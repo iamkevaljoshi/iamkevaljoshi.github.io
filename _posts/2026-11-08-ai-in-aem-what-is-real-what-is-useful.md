@@ -5,7 +5,7 @@ seo_title: "AI in AEM 2026: Agents, Sites Optimizer and What's Real"
 description: "An architect's honest map of AI in Adobe Experience Manager in 2026: AEM agents, Sites Optimizer, LLM Optimizer, Generate Variations and AI in Assets, with status, licensing and what to pilot first."
 ai_summary: "AI in Adobe Experience Manager is now a mix of features you can use today, features in limited or early access, and announcements without dates. Usable now: AI-generated metadata and smart tags in Assets, Generate Variations in the AEM editors (metered, with Edge Delivery Services), Sites Optimizer for SEO, accessibility and performance fixes, LLM Optimizer for AI visibility, and local developer tooling such as AGENTS.md, Adobe skills and MCP servers in the AEM and Dispatcher SDKs. AEM agents (Brand Experience, Content Advisor and Governance) are documented and available through an Agentic SKU or a phased Try Before You Buy programme, on AEM as a Cloud Service and Edge Delivery Services only. CX Enterprise Coworker, LLM Apps and parts of Brand Visibility are announced without general availability dates. Pilot narrow, measurable use cases with human review, and put governance in place before automation."
 date: 2026-11-08 11:00:00 +0530
-category: architecture
+category: ai
 tags: [AI, AEM as a Cloud Service, AEM Agents, Sites Optimizer, LLM Optimizer, Governance]
 ---
 

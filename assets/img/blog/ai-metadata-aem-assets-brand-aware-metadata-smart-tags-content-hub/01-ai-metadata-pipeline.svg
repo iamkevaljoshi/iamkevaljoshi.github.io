@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="The AI metadata pipeline in AEM Assets. Step 1, upload or reprocess. Step 2, processing: renditions, text and XMP extraction. Step 3, Smart Tags: generic keywords with confidence scores. Step 4, Brand-Aware Metadata fills your own fields using prompts. Step 5, a quality gate: sample, review low-confidence results, sign off. Step 6, search: keyword or AI Search, which is a hybrid of keyword and semantic. Reprocessing re-runs steps 2 to 4, which loses moderated Smart Tags and overwrites Brand-Aware Metadata values.">
+<defs>
+  <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6478"/></marker>
+</defs>
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700;fill:#10182B}
+  .sub{font-size:14px;fill:#5B6478}
+  .t{font-size:13.5px;font-weight:700;fill:#10182B}
+  .s{font-size:12.5px;fill:#10182B}
+  .n{font-size:12px;fill:#5B6478}
+  .ct{font-size:13px;font-weight:700;fill:#B45309}
+  .navy{fill:#EEF0F6;stroke:#10182B;stroke-width:2}
+  .blue{fill:#EFF4FF;stroke:#2563EB;stroke-width:2}
+  .green{fill:#ECFDF5;stroke:#059669;stroke-width:2}
+  .violet{fill:#F3F0FF;stroke:#6D5BD0;stroke-width:2}
+  .orange{fill:#FFF4EC;stroke:#EA580C;stroke-width:2}
+  .arr{stroke:#5B6478;stroke-width:2;fill:none}
+  .loop{stroke:#EA580C;stroke-width:2.5;fill:none;stroke-dasharray:7 5}
+</style>
+<rect width="1200" height="480" rx="16" fill="#F7F8FB"/>
+<text class="h" x="30" y="46">Three AI layers, one pipeline: what runs when, and what a reprocess resets</text>
+<text class="sub" x="30" y="70">Smart Tags describe pixels, Brand-Aware Metadata fills your own fields, AI Search retrieves. Quality is decided by the model you define first.</text>
+
+<rect class="navy" x="20" y="100" width="150" height="104" rx="12"/>
+<text class="t" x="34" y="126">1. Upload or</text><text class="t" x="34" y="144">reprocess</text>
+<text class="n" x="34" y="170">New assets, or an</text><text class="n" x="34" y="186">admin reprocess</text>
+
+<rect class="blue" x="222" y="100" width="150" height="104" rx="12"/>
+<text class="t" x="236" y="126">2. Processing</text>
+<text class="s" x="236" y="150">Renditions, text</text><text class="s" x="236" y="168">and XMP extraction</text>
+
+<rect class="green" x="424" y="100" width="150" height="104" rx="12"/>
+<text class="t" x="438" y="126">3. Smart Tags</text>
+<text class="s" x="438" y="150">Generic keywords</text><text class="s" x="438" y="168">with confidence</text><text class="s" x="438" y="186">scores</text>
+
+<rect class="violet" x="626" y="100" width="150" height="104" rx="12"/>
+<text class="t" x="640" y="126">4. Brand-Aware</text><text class="t" x="640" y="144">Metadata</text>
+<text class="s" x="640" y="168">Fills YOUR fields</text><text class="s" x="640" y="186">from prompts</text>
+
+<rect class="orange" x="828" y="100" width="150" height="104" rx="12"/>
+<text class="t" x="842" y="126">5. Quality gate</text>
+<text class="s" x="842" y="150">Sample, review</text><text class="s" x="842" y="168">low confidence,</text><text class="s" x="842" y="186">sign off</text>
+
+<rect class="blue" x="1030" y="100" width="150" height="104" rx="12"/>
+<text class="t" x="1044" y="126">6. Search</text>
+<text class="s" x="1044" y="150">Keyword or AI</text><text class="s" x="1044" y="168">Search (hybrid</text><text class="s" x="1044" y="186">semantic)</text>
+
+<path class="arr" d="M170 152 H220" marker-end="url(#a1)"/>
+<path class="arr" d="M372 152 H422" marker-end="url(#a1)"/>
+<path class="arr" d="M574 152 H624" marker-end="url(#a1)"/>
+<path class="arr" d="M776 152 H826" marker-end="url(#a1)"/>
+<path class="arr" d="M978 152 H1028" marker-end="url(#a1)"/>
+
+<path class="loop" d="M903 204 V240 H95 V206" marker-end="url(#a1)"/>
+<text class="ct" x="498" y="232" text-anchor="middle">Reprocess re-runs steps 2 to 4</text>
+
+<rect class="blue" x="30" y="272" width="360" height="118" rx="12"/>
+<text class="t" x="48" y="298">Before you start</text>
+<text class="s" x="48" y="322">Metadata schema and tag hierarchy come</text>
+<text class="s" x="48" y="340">first. BAM fills the fields you define,</text>
+<text class="s" x="48" y="358">so a weak model gives weak results.</text>
+
+<rect class="violet" x="420" y="272" width="360" height="118" rx="12"/>
+<text class="t" x="438" y="298">What BAM reads</text>
+<text class="s" x="438" y="322">Image, file name and path, brand prompt,</text>
+<text class="s" x="438" y="340">referenced properties, controlled values.</text>
+<text class="s" x="438" y="358">It evaluates images only.</text>
+
+<rect class="orange" x="810" y="272" width="360" height="118" rx="12"/>
+<text class="t" x="828" y="298">What a reprocess resets</text>
+<text class="s" x="828" y="322">Moderated Smart Tags are lost and BAM</text>
+<text class="s" x="828" y="340">values are overwritten. Sample first,</text>
+<text class="s" x="828" y="358">then scale.</text>
+
+<text class="n" x="30" y="428">Sources: Adobe Experience League pages for Smart Tags, Brand-Aware Metadata and its best practices, and AEM Assets search. Status as of 30 November 2026.</text>
+<text class="n" x="30" y="448">Brand-Aware Metadata is listed as generally available in the current Cloud Service release notes; check your environment's entitlement.</text>
+</svg>

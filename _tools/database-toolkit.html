@@ -1,0 +1,104 @@
+---
+title: 'Database toolkit: connection pool sizing, EXPLAIN plan reader and Oracle to PostgreSQL mapper'
+seo_title: "Database Toolkit: Pool Sizer, EXPLAIN Reader, Oracle to PG"
+description: "Free database toolkit that runs in your browser: size HikariCP and PgBouncer pools, read PostgreSQL EXPLAIN JSON plans, and scan Oracle SQL for PostgreSQL type and function changes."
+lede: 'Three small tools for the database problems I meet most on AEM and Java projects. Work out a connection pool size from your load and your database limits, with the HikariCP and PgBouncer settings to match. Paste an EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) plan to see where the time went and what to fix. Paste Oracle SQL to get a first-draft PostgreSQL version and a list of everything that needs a person.'
+summary: 'Size HikariCP and PgBouncer pools, read PostgreSQL EXPLAIN JSON plans, and scan Oracle SQL for PostgreSQL changes.'
+category: Databases
+icon: database
+order: 35
+added: 2026-12-29 12:00:00 +0530
+tags: [PostgreSQL, HikariCP, PgBouncer, EXPLAIN, Oracle, Migration, Connection pooling]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/db-toolkit.js
+  - src: /assets/js/tools/db-toolkit-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is anything uploaded?'
+    a: 'No. Pool sizes, plans and SQL are analysed in your browser and nothing is sent or stored. Even so, remove literal values, table names or customer data from a plan or script before you paste it anywhere you do not control.'
+  - q: 'How is the pool size worked out?'
+    a: 'Two checks. Little''s law gives the connections your load needs: requests per second times the time each request holds a connection, plus headroom. The HikariCP pool-sizing guidance gives a starting point for what the database can run efficiently: cores x 2 plus the effective spindle count. The tool then caps the result by the connection slots left under max_connections, including instances added during a rolling deploy. It tells you when those numbers disagree, and the right answer is then found by load testing.'
+  - q: 'Why would I use PgBouncer?'
+    a: 'To let many client connections share a small number of server connections. In transaction mode a server connection is held only for the length of a transaction, so a few dozen server connections can serve thousands of clients. The cost is that session features such as SET, LISTEN, PREPARE and session advisory locks do not work in that mode, so check your application first.'
+  - q: 'Which EXPLAIN formats does the plan reader take?'
+    a: 'EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) output, as a JSON array, a single object, or copied from psql with its header and trailing plus signs. A plan without ANALYZE works but has no timings, so the tool can only show the estimates. Text-format plans are not read. Only run ANALYZE on a query that is safe to execute, because it runs the statement for real.'
+  - q: 'How accurate is the Oracle conversion?'
+    a: 'It is a first draft. It rewrites column types and a few safe functions and tells you about everything else. It does not parse SQL, so it cannot convert PL/SQL, hierarchical queries or outer joins, and it cannot know how your application uses NULL and empty strings. Treat every Review and Behaves differently item as work for a person, then test with real data. For a full schema and data move, use a tool such as Ora2Pg and use this page to learn what it changed.'
+  - q: 'Why does it flag an empty string?'
+    a: 'Oracle treats an empty string as NULL and PostgreSQL does not. Conditions, concatenation, unique constraints and NOT NULL columns can all behave differently, and the compiler will not warn you. It is one of the most common causes of subtle bugs after a migration.'
+---
+<div class="kt-tool">
+  <div role="tablist" aria-label="Database tools" class="kt-tabs">
+    <button type="button" role="tab" id="dbTabPool" aria-controls="dbPanelPool" aria-selected="true" class="btn ghost pc-sm">Pool sizing</button>
+    <button type="button" role="tab" id="dbTabPlan" aria-controls="dbPanelPlan" aria-selected="false" class="btn ghost pc-sm">EXPLAIN reader</button>
+    <button type="button" role="tab" id="dbTabOra" aria-controls="dbPanelOra" aria-selected="false" class="btn ghost pc-sm">Oracle to PostgreSQL</button>
+  </div>
+
+  <div role="tabpanel" id="dbPanelPool" aria-labelledby="dbTabPool">
+    <form id="dbPoolForm" class="pc-form" novalidate>
+      <fieldset class="pc-field">
+        <legend>Your application</legend>
+        <div class="kt-grid">
+          <label class="pc-field"><span>App instances <small>Pods or servers that each run a pool.</small></span><input name="dbInst" type="number" min="1" step="1" value="4" inputmode="numeric"></label>
+          <label class="pc-field"><span>Extra instances in a rolling deploy <small>Old and new pods overlap.</small></span><input name="dbSurge" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+          <label class="pc-field"><span>Peak requests per second per instance <small>Only requests that use the database.</small></span><input name="dbRps" type="number" min="0.001" step="any" value="80" inputmode="decimal"></label>
+          <label class="pc-field"><span>Connection hold time per request (ms) <small>From checkout to return, not only query time.</small></span><input name="dbHold" type="number" min="0.1" step="any" value="25" inputmode="decimal"></label>
+          <label class="pc-field"><span>Headroom factor <small>1.25 adds a quarter.</small></span><input name="dbHead" type="number" min="1" step="any" value="1.25" inputmode="decimal"></label>
+        </div>
+      </fieldset>
+      <fieldset class="pc-field" style="margin-top:1rem">
+        <legend>Your database</legend>
+        <div class="kt-grid">
+          <label class="pc-field"><span>CPU cores <small>Physical cores, not hyperthreads.</small></span><input name="dbCores" type="number" min="1" step="any" value="8" inputmode="decimal"></label>
+          <label class="pc-field"><span>Effective spindle count <small>0 if the working set is cached.</small></span><input name="dbSpindles" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+          <label class="pc-field"><span>max_connections <small>The server default is usually 100.</small></span><input name="dbMax" type="number" min="1" step="1" value="100" inputmode="numeric"></label>
+          <label class="pc-field"><span>Slots used by other clients <small>Superuser reserve, monitoring, jobs, replicas.</small></span><input name="dbReserved" type="number" min="0" step="1" value="3" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <fieldset class="pc-field" style="margin-top:1rem">
+        <legend>HikariCP</legend>
+        <div class="kt-grid">
+          <label class="pc-field"><span>Connection timeout (ms) <small>HikariCP minimum is 250.</small></span><input name="dbTimeout" type="number" min="250" step="1" value="30000" inputmode="numeric"></label>
+          <label class="pc-field"><span>Infrastructure connection limit (seconds) <small>Firewall, proxy or database idle limit. 0 for none.</small></span><input name="dbLife" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+        </div>
+      </fieldset>
+      <fieldset class="pc-field" style="margin-top:1rem">
+        <legend>PgBouncer</legend>
+        <label><input type="checkbox" name="dbPooler"> Put PgBouncer between the application and PostgreSQL</label>
+        <div class="kt-grid" style="margin-top:.75rem">
+          <label class="pc-field"><span>Pool mode</span><select name="dbMode"><option value="transaction" selected>Transaction</option><option value="session">Session</option><option value="statement">Statement</option></select></label>
+          <label class="pc-field"><span>User and database pairs <small>default_pool_size applies to each pair.</small></span><input name="dbPairs" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+          <label class="pc-field"><span>Time inside transactions per request (ms) <small>Optional. Leave empty to use the hold time.</small></span><input name="dbTx" type="number" min="0.1" step="any" inputmode="decimal"></label>
+        </div>
+        <label><input type="checkbox" name="dbPrep"> The driver uses protocol-level prepared statements</label>
+      </fieldset>
+      <div class="kt-row"><button class="btn solid" type="submit">Size the pool</button></div>
+    </form>
+    <div id="dbPoolOut" hidden aria-live="polite"></div>
+  </div>
+
+  <div role="tabpanel" id="dbPanelPlan" aria-labelledby="dbTabPlan" hidden>
+    <form id="dbPlanForm" class="pc-form" novalidate>
+      <label class="pc-field"><span>Plan <small>Output of EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON). ANALYZE runs the query, so use a safe statement or a copy of the data.</small></span>
+        <textarea name="dbPlanText" rows="12" spellcheck="false" placeholder='[ { "Plan": { "Node Type": "Seq Scan", ... }, "Execution Time": 12.3 } ]'></textarea></label>
+      <div class="kt-row"><button class="btn solid" type="submit">Read the plan</button><button class="pc-link" type="button" id="dbPlanSample">Try a sample</button></div>
+      <label class="pc-field" style="margin-top:.75rem"><span>Or load a plan from a file <small>.json or .txt, up to 5 MB.</small></span><input id="dbPlanFile" type="file" accept=".json,.txt,application/json,text/plain"></label>
+    </form>
+    <div id="dbPlanOut" hidden aria-live="polite"></div>
+  </div>
+
+  <div role="tabpanel" id="dbPanelOra" aria-labelledby="dbTabOra" hidden>
+    <form id="dbOraForm" class="pc-form" novalidate>
+      <label class="pc-field"><span>Oracle SQL <small>DDL, queries or both. Remove real data first.</small></span>
+        <textarea name="dbOraText" rows="14" spellcheck="false" placeholder="CREATE TABLE orders (id NUMBER(10), created DATE DEFAULT SYSDATE);"></textarea></label>
+      <div class="kt-row"><button class="btn solid" type="submit">Scan the SQL</button><button class="pc-link" type="button" id="dbOraSample">Try a sample</button></div>
+    </form>
+    <div id="dbOraOut" hidden aria-live="polite"></div>
+    <h2 class="sub">Type mapping</h2>
+    <details><summary>Show the type mapping this page uses</summary><div id="dbTypes"></div></details>
+    <h2 class="sub" id="rules">Rules checked</h2>
+    <details><summary>Show every Oracle rule and where it comes from</summary><div id="dbRules"></div></details>
+  </div>
+</div>

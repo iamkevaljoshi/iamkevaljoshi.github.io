@@ -5,7 +5,7 @@ seo_title: "Letting AI Agents Query Your Database Safely (MCP, RLS)"
 description: "Letting AI agents and MCP servers query Postgres, MySQL, Oracle or MongoDB safely: least-privilege roles, views, row-level security, limits and auditing."
 ai_summary: "Connecting an AI agent to a database through an MCP server turns every piece of text the agent reads into a potential instruction, so safety has to come from the database, not the prompt. The post explains the threat model, including the lethal trifecta of private data, untrusted content and an exfiltration channel, and two real lessons: a read-only MCP server bypassed with COMMIT, and a prompt-injected support ticket that read secrets through a privileged key. It then sets out layered controls: a dedicated identity per agent, read-only by privileges or a replica, curated views, row-level security, server-enforced timeouts and row limits, parameterised tools instead of free SQL, auditing, and human approval for writes, with examples for Postgres, MySQL, Oracle and MongoDB."
 date: 2026-11-15 13:00:00 +0530
-category: databases
+category: ai
 tags: [AI Agents, MCP, Database Security, PostgreSQL, MongoDB, Row-Level Security]
 ---
 

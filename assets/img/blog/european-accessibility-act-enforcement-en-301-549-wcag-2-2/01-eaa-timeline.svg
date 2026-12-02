@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Timeline of the European Accessibility Act. 28 June 2022: transposition deadline. 28 June 2025: the rules apply to in-scope services. 4 June 2026: Caen court orders Carrefour France to comply. 2 September 2026: EN 301 549 V4.1.1, based on WCAG 2.2, published. About 16 December 2026: citation in the Official Journal expected but not confirmed. 28 June 2027: latest date for an optional deferral of Article 4(8). 28 June 2030: transitional period ends and the first Commission report is due.">
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700;fill:#10182B}
+  .sub{font-size:14px;fill:#5B6478}
+  .d{font-size:15px;font-weight:700;fill:#10182B}
+  .s{font-size:12.5px;fill:#10182B}
+  .n{font-size:12px;fill:#5B6478}
+  .law{fill:#EFF4FF;stroke:#2563EB;stroke-width:2}
+  .court{fill:#FFF4EC;stroke:#EA580C;stroke-width:2}
+  .std{fill:#F3F0FF;stroke:#6D5BD0;stroke-width:2}
+  .exp{fill:#ECFDF5;stroke:#059669;stroke-width:2;stroke-dasharray:6 4}
+  .axis{stroke:#10182B;stroke-width:3}
+  .stem{stroke:#5B6478;stroke-width:2}
+  .dot{fill:#10182B}
+</style>
+<rect width="1200" height="500" rx="16" fill="#F7F8FB"/>
+<text class="h" x="30" y="46">The EAA timeline: what is fixed, what has happened, what is still expected</text>
+<text class="sub" x="30" y="70">Blue is statute, orange is a court order, violet is the standard, dashed green is an expectation that is not yet confirmed.</text>
+<line class="axis" x1="40" y1="250" x2="1160" y2="250"/>
+
+<!-- 1 -->
+<line class="stem" x1="110" y1="200" x2="110" y2="250"/><circle class="dot" cx="110" cy="250" r="6"/>
+<rect class="law" x="32" y="100" width="156" height="100" rx="10"/>
+<text class="d" x="46" y="126">28 Jun 2022</text>
+<text class="s" x="46" y="148">Transposition</text>
+<text class="s" x="46" y="166">deadline</text>
+<text class="n" x="46" y="186">Art. 31(1)</text>
+
+<!-- 2 -->
+<line class="stem" x1="275" y1="250" x2="275" y2="300"/><circle class="dot" cx="275" cy="250" r="6"/>
+<rect class="law" x="197" y="300" width="156" height="100" rx="10"/>
+<text class="d" x="211" y="326">28 Jun 2025</text>
+<text class="s" x="211" y="348">Rules apply to</text>
+<text class="s" x="211" y="366">in-scope services</text>
+<text class="n" x="211" y="386">Art. 31(2)</text>
+
+<!-- 3 -->
+<line class="stem" x1="440" y1="200" x2="440" y2="250"/><circle class="dot" cx="440" cy="250" r="6"/>
+<rect class="court" x="362" y="100" width="156" height="100" rx="10"/>
+<text class="d" x="376" y="126">4 Jun 2026</text>
+<text class="s" x="376" y="148">Caen court orders</text>
+<text class="s" x="376" y="166">Carrefour France</text>
+<text class="n" x="376" y="186">to comply</text>
+
+<!-- 4 -->
+<line class="stem" x1="605" y1="250" x2="605" y2="300"/><circle class="dot" cx="605" cy="250" r="6"/>
+<rect class="std" x="527" y="300" width="156" height="100" rx="10"/>
+<text class="d" x="541" y="326">2 Sep 2026</text>
+<text class="s" x="541" y="348">EN 301 549 V4.1.1</text>
+<text class="s" x="541" y="366">published</text>
+<text class="n" x="541" y="386">based on WCAG 2.2</text>
+
+<!-- 5 -->
+<line class="stem" x1="770" y1="200" x2="770" y2="250"/><circle class="dot" cx="770" cy="250" r="6"/>
+<rect class="exp" x="692" y="100" width="156" height="100" rx="10"/>
+<text class="d" x="706" y="126">~16 Dec 2026</text>
+<text class="s" x="706" y="148">Citation in the OJ</text>
+<text class="s" x="706" y="166">expected (per NDA)</text>
+<text class="n" x="706" y="186">not yet confirmed</text>
+
+<!-- 6 -->
+<line class="stem" x1="935" y1="250" x2="935" y2="300"/><circle class="dot" cx="935" cy="250" r="6"/>
+<rect class="law" x="857" y="300" width="156" height="100" rx="10"/>
+<text class="d" x="871" y="326">28 Jun 2027</text>
+<text class="s" x="871" y="348">Latest date for an</text>
+<text class="s" x="871" y="366">optional deferral</text>
+<text class="n" x="871" y="386">Art. 31(3), 4(8)</text>
+
+<!-- 7 -->
+<line class="stem" x1="1100" y1="200" x2="1100" y2="250"/><circle class="dot" cx="1100" cy="250" r="6"/>
+<rect class="law" x="1022" y="100" width="156" height="100" rx="10"/>
+<text class="d" x="1036" y="126">28 Jun 2030</text>
+<text class="s" x="1036" y="148">Transition ends;</text>
+<text class="s" x="1036" y="166">first EU report</text>
+<text class="n" x="1036" y="186">Art. 32(1), 33(1)</text>
+
+<text class="n" x="30" y="456">The Carrefour order sets a penalty of 500 euros a day starting six months after the order, which is about 4 December 2026.</text>
+<text class="n" x="30" y="476">Statutory dates are from Directive (EU) 2019/882. Status as of 30 November 2026.</text>
+</svg>

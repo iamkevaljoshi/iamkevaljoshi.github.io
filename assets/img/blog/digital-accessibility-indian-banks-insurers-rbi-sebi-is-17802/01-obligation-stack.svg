@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="How Indian accessibility obligations stack up for banks and insurers. Top: the Constitution, Article 21, with the Supreme Court judgment of 30 April 2025 holding that the right to digital access is part of the right to life. Then the Rights of Persons with Disabilities Act 2016 and the 2017 Rules, whose rule 15 points to IS 17802. Then sector regulators: RBI KYC Master Directions and the SEBI circular of 31 July 2025. Then the technical standards: IS 17802, which adopts EN 301 549 version 3.2.1 with WCAG 2.1 AA, and GIGW 3.0 for government sites. At the bottom, what you must deliver: digital platforms, KYC journeys, documents and PDFs, vendors, audits and training.">
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700;fill:#10182B}
+  .sub{font-size:14px;fill:#5B6478}
+  .t{font-size:15px;font-weight:700;fill:#10182B}
+  .s{font-size:12.5px;fill:#10182B}
+  .n{font-size:12px;fill:#5B6478}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.06em}
+  .t1{fill:#EEF0F6;stroke:#10182B;stroke-width:2}
+  .t2{fill:#EFF4FF;stroke:#2563EB;stroke-width:2}
+  .t3{fill:#ECFDF5;stroke:#059669;stroke-width:2}
+  .t4{fill:#F3F0FF;stroke:#6D5BD0;stroke-width:2}
+  .t5{fill:#FFF4EC;stroke:#EA580C;stroke-width:2}
+  .stem{stroke:#5B6478;stroke-width:2;fill:none}
+</style>
+<rect width="1200" height="560" rx="16" fill="#F7F8FB"/>
+<text class="h" x="30" y="46">Where the obligations come from, and what they ask of a bank or insurer</text>
+<text class="sub" x="30" y="70">Read top to bottom: principle, statute, sector rule, technical standard, delivery. Status as of 30 November 2026.</text>
+
+<rect class="t1" x="30" y="92" width="1140" height="74" rx="12"/>
+<text class="tag" x="48" y="112" fill="#10182B">PRINCIPLE</text>
+<text class="t" x="48" y="136">Constitution, Article 21, and the Supreme Court judgment of 30 April 2025</text>
+<text class="s" x="48" y="155">Pragya Prasun v Union of India and Amar Jain v Union of India: the right to digital access is part of the right to life and personal liberty.</text>
+
+<path class="stem" d="M600 166 V178"/>
+<rect class="t2" x="30" y="178" width="1140" height="74" rx="12"/>
+<text class="tag" x="48" y="198" fill="#2563EB">STATUTE (BINDING)</text>
+<text class="t" x="48" y="222">Rights of Persons with Disabilities Act 2016 and the 2017 Rules</text>
+<text class="s" x="48" y="241">Rule 15 points websites, apps and other ICT to IS 17802 (as summarised by secondary sources; check the Rules text with counsel).</text>
+
+<path class="stem" d="M600 252 V264"/>
+<rect class="t3" x="30" y="264" width="1140" height="86" rx="12"/>
+<text class="tag" x="48" y="284" fill="#059669">SECTOR RULES (BINDING ON REGULATED ENTITIES)</text>
+<text class="t" x="48" y="308">RBI KYC Master Directions  |  SEBI circular of 31 July 2025</text>
+<text class="s" x="48" y="328">RBI: no rejection of a disabled applicant without application of mind; liveness checks must not exclude. SEBI: accessible by design,</text>
+<text class="s" x="48" y="344">an accessibility audit, accessible documents, newly procured solutions to conform, responsibility stays with the entity.</text>
+
+<path class="stem" d="M600 350 V362"/>
+<rect class="t4" x="30" y="362" width="1140" height="74" rx="12"/>
+<text class="tag" x="48" y="382" fill="#6D5BD0">TECHNICAL STANDARDS</text>
+<text class="t" x="48" y="406">IS 17802 Parts 1 and 2  |  WCAG 2.1 AA  |  GIGW 3.0</text>
+<text class="s" x="48" y="425">IS 17802 Part 1 is the technical adoption of EN 301 549 V3.2.1, whose web clauses are WCAG 2.1 A and AA. GIGW 3.0 targets government sites.</text>
+
+<path class="stem" d="M600 436 V448"/>
+<rect class="t5" x="30" y="448" width="1140" height="74" rx="12"/>
+<text class="tag" x="48" y="468" fill="#B45309">WHAT YOU DELIVER</text>
+<text class="t" x="48" y="492">Websites and apps  |  KYC journeys  |  statements and circulars as accessible PDFs  |  vendors  |  audits  |  training</text>
+<text class="s" x="48" y="511">Fix at the component, template and process level, keep dated evidence, and test with people who use assistive technology.</text>
+
+<text class="n" x="30" y="545">Sources: Supreme Court judgment [2025] 4 SCR 2851 (2025 INSC 599); RBI KYC Master Directions; SEBI circular SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/111; BIS IS 17802.</text>
+</svg>

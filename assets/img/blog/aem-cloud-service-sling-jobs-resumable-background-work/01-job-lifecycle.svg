@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Life of a Sling Job on AEM as a Cloud Service. A job is created with a topic and payload and persisted under /var/eventing/jobs. It is assigned to an instance and processed by a job consumer. If the consumer returns OK the job is finished and removed. If it returns FAILED it is retried after the retry delay, up to the configured retries. If the pod is recycled during processing, the job is reassigned and run again, because delivery is at least once. A checkpoint stored in the repository lets the new run resume near where the first stopped instead of starting over.">
+<defs>
+  <marker id="j1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6478"/></marker>
+</defs>
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700;fill:#10182B}
+  .sub{font-size:14px;fill:#5B6478}
+  .t{font-size:14px;font-weight:700;fill:#10182B}
+  .s{font-size:12.5px;fill:#10182B}
+  .n{font-size:12px;fill:#5B6478}
+  .l{font-size:12px;font-weight:700;fill:#B45309}
+  .navy{fill:#EEF0F6;stroke:#10182B;stroke-width:2}
+  .blue{fill:#EFF4FF;stroke:#2563EB;stroke-width:2}
+  .green{fill:#ECFDF5;stroke:#059669;stroke-width:2}
+  .violet{fill:#F3F0FF;stroke:#6D5BD0;stroke-width:2}
+  .orange{fill:#FFF4EC;stroke:#EA580C;stroke-width:2}
+  .arr{stroke:#5B6478;stroke-width:2;fill:none}
+  .loop{stroke:#EA580C;stroke-width:2.5;fill:none;stroke-dasharray:7 5}
+</style>
+<rect width="1200" height="520" rx="16" fill="#F7F8FB"/>
+<text class="h" x="30" y="46">Life of a Sling Job: why "at least once" means "design for twice"</text>
+<text class="sub" x="30" y="70">On AEM as a Cloud Service an instance can be replaced at any time, so a running job may be started again by another instance.</text>
+
+<rect class="navy" x="30" y="110" width="200" height="110" rx="12"/>
+<text class="t" x="46" y="136">1. Create</text>
+<text class="s" x="46" y="158">Topic plus payload map.</text>
+<text class="s" x="46" y="176">Persisted before addJob</text>
+<text class="s" x="46" y="194">returns.</text>
+
+<rect class="blue" x="290" y="110" width="200" height="110" rx="12"/>
+<text class="t" x="306" y="136">2. Queue</text>
+<text class="s" x="306" y="158">Stored under</text>
+<text class="s" x="306" y="176">/var/eventing/jobs and</text>
+<text class="s" x="306" y="194">matched to a queue.</text>
+
+<rect class="violet" x="550" y="110" width="200" height="110" rx="12"/>
+<text class="t" x="566" y="136">3. Consume</text>
+<text class="s" x="566" y="158">An instance runs your</text>
+<text class="s" x="566" y="176">JobConsumer.process.</text>
+<text class="s" x="566" y="194">Work in small batches.</text>
+
+<rect class="green" x="860" y="110" width="310" height="46" rx="12"/>
+<text class="t" x="876" y="131">OK: finished and removed</text>
+<text class="n" x="876" y="148">History kept for two days by default.</text>
+<rect class="orange" x="860" y="170" width="310" height="62" rx="12"/>
+<text class="t" x="876" y="191">FAILED: retry after the delay</text>
+<text class="n" x="876" y="208">Up to queue.retries times. An exception is</text>
+<text class="n" x="876" y="223">not retried.</text>
+
+<path class="arr" d="M230 165 H288" marker-end="url(#j1)"/>
+<path class="arr" d="M490 165 H548" marker-end="url(#j1)"/>
+<path class="arr" d="M750 150 H858" marker-end="url(#j1)"/>
+<path class="arr" d="M750 185 H858" marker-end="url(#j1)"/>
+
+<rect class="orange" x="550" y="290" width="620" height="84" rx="12"/>
+<text class="t" x="566" y="316">Pod recycled mid-run, or a rolling update</text>
+<text class="s" x="566" y="338">The job is reassigned and run again from the start of process().</text>
+<text class="s" x="566" y="356">Old and new code can run side by side, so the payload must stay compatible.</text>
+<path class="loop" d="M650 220 V288" marker-end="url(#j1)"/>
+
+<rect class="green" x="30" y="290" width="470" height="84" rx="12"/>
+<text class="t" x="46" y="316">Checkpoint in the repository</text>
+<text class="s" x="46" y="338">Save the last processed key every N items, for example under</text>
+<text class="s" x="46" y="356">/var/myapp/state. The re-run reads it and resumes.</text>
+<path class="loop" d="M550 332 H502" marker-end="url(#j1)"/>
+
+<rect class="navy" x="30" y="400" width="1140" height="96" rx="12"/>
+<text class="t" x="46" y="426">Rules from Adobe's development guidelines</text>
+<text class="s" x="46" y="448">Persist state in the repository, not memory or disk. Make background work resumable. Use Sling Jobs for guaranteed execution and the Sling Jobs</text>
+<text class="s" x="46" y="466">scheduler for scheduling, not the Sling Commons Scheduler. Set HTTP timeouts (suggested 1 s connect, 5 s read) and back off on HTTP 429.</text>
+<text class="n" x="46" y="486">Sources: Adobe Experience League development guidelines for AEM as a Cloud Service; Apache Sling Eventing and Job Handling.</text>
+</svg>

@@ -24,6 +24,18 @@ databases:
   heading: "Choosing or fixing a data layer?"
   text: "I help teams model content and data, pick between relational, document and JCR storage, and fix slow queries, indexes and migrations."
   button: "Talk about your data architecture"
+aem-assets:
+  heading: "Planning, fixing or migrating a DAM?"
+  text: "I design asset structures, metadata models and governance on AEM Assets, and plan migrations from other DAMs, with delivery that stays fast."
+  button: "Talk about your DAM"
+integration:
+  heading: "Connecting AEM to the rest of your stack?"
+  text: "I help teams choose between events, APIs, App Builder and headless delivery, and design integrations that fail safely and are easy to run."
+  button: "Discuss your integration design"
+ai:
+  heading: "Adding AI to your content platform?"
+  text: "I help teams separate what is real from what is hype, pick the smallest model that passes evaluation, and keep cost, privacy and governance under control."
+  button: "Talk about your AI plans"
 default:
   heading: "Working on an AEM platform?"
   text: "Whether it's a migration, a new build or an architecture review, I'm happy to talk it through."

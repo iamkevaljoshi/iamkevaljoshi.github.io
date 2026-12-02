@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t d"><title id="t">Where AEM as a Cloud Service logs are produced and where they can be sent</title><desc id="d">A request passes through the CDN, the Apache and Dispatcher layer, and AEM. Each layer writes its own logs. Log forwarding sends them to a logging destination and OpenTelemetry sends traces, metrics and warning logs to an APM platform.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1200" height="540" rx="18" fill="#F7F8FB"/>
+<text x="28" y="42" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#10182B">What writes which log</text>
+<text x="28" y="66" font-family="system-ui,sans-serif" font-size="13" fill="#475569">A request that is answered by a layer never reaches the layers to its right, so it is missing from their logs.</text>
+<rect x="28.0" y="100" width="240" height="190" rx="14" fill="#fff" stroke="#E2E8F0"/>
+<rect x="28.0" y="100" width="240" height="40" rx="14" fill="#10182B"/><rect x="28.0" y="122" width="240" height="18" fill="#10182B"/>
+<text x="44.0" y="126" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">Visitor</text>
+<text x="44.0" y="164" font-family="system-ui,sans-serif" font-size="12.5" fill="#475569">A browser, app or bot</text>
+<line x1="272.0" y1="195.0" x2="325.3333333333333" y2="195.0" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="329.3333333333333" y="100" width="240" height="190" rx="14" fill="#fff" stroke="#E2E8F0"/>
+<rect x="329.3333333333333" y="100" width="240" height="40" rx="14" fill="#2563EB"/><rect x="329.3333333333333" y="122" width="240" height="18" fill="#2563EB"/>
+<text x="345.3333333333333" y="126" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">CDN</text>
+<text x="345.3333333333333" y="164" font-family="system-ui,sans-serif" font-size="12.5" fill="#475569">Fastly. Always on, format fixed</text>
+<rect x="345.3333333333333" y="182" width="208" height="26" rx="8" fill="#2563EB" fill-opacity=".1"/>
+<text x="357.3333333333333" y="200" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">CDN log (aemcdn)</text>
+<line x1="573.3333333333333" y1="195.0" x2="626.6666666666666" y2="195.0" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="630.6666666666666" y="100" width="240" height="190" rx="14" fill="#fff" stroke="#E2E8F0"/>
+<rect x="630.6666666666666" y="100" width="240" height="40" rx="14" fill="#059669"/><rect x="630.6666666666666" y="122" width="240" height="18" fill="#059669"/>
+<text x="646.6666666666666" y="126" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">Apache and Dispatcher</text>
+<text x="646.6666666666666" y="164" font-family="system-ui,sans-serif" font-size="12.5" fill="#475569">Publish tier only</text>
+<rect x="646.6666666666666" y="182" width="208" height="26" rx="8" fill="#059669" fill-opacity=".1"/>
+<text x="658.6666666666666" y="200" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">httpd access</text>
+<rect x="646.6666666666666" y="216" width="208" height="26" rx="8" fill="#059669" fill-opacity=".1"/>
+<text x="658.6666666666666" y="234" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">httpd error</text>
+<rect x="646.6666666666666" y="250" width="208" height="26" rx="8" fill="#059669" fill-opacity=".1"/>
+<text x="658.6666666666666" y="268" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">dispatcher</text>
+<line x1="874.6666666666666" y1="195.0" x2="928.0" y2="195.0" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="932.0" y="100" width="240" height="190" rx="14" fill="#fff" stroke="#E2E8F0"/>
+<rect x="932.0" y="100" width="240" height="40" rx="14" fill="#EA580C"/><rect x="932.0" y="122" width="240" height="18" fill="#EA580C"/>
+<text x="948.0" y="126" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">AEM author or publish</text>
+<text x="948.0" y="164" font-family="system-ui,sans-serif" font-size="12.5" fill="#475569">Application level</text>
+<rect x="948.0" y="182" width="208" height="26" rx="8" fill="#EA580C" fill-opacity=".1"/>
+<text x="960.0" y="200" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">error.log (Java)</text>
+<rect x="948.0" y="216" width="208" height="26" rx="8" fill="#EA580C" fill-opacity=".1"/>
+<text x="960.0" y="234" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">request log</text>
+<rect x="948.0" y="250" width="208" height="26" rx="8" fill="#EA580C" fill-opacity=".1"/>
+<text x="960.0" y="268" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">access log</text>
+<rect x="28" y="350" width="500" height="110" rx="14" fill="#10182B"/>
+<text x="48" y="380" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">Log forwarding (logForwarding.yaml)</text>
+<text x="48" y="404" font-family="system-ui,sans-serif" font-size="12.5" fill="#E2E8F0">Splunk, Datadog, Elasticsearch or OpenSearch, Azure Blob,</text>
+<text x="48" y="422" font-family="system-ui,sans-serif" font-size="12.5" fill="#E2E8F0">HTTPS, Sumo Logic. S3, Dynatrace and New Relic: AEM and</text>
+<text x="48" y="440" font-family="system-ui,sans-serif" font-size="12.5" fill="#E2E8F0">Dispatcher logs, with CDN logs in beta.</text>
+<rect x="672" y="350" width="500" height="110" rx="14" fill="#6D5BD0"/>
+<text x="692" y="380" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">OpenTelemetry (otel.yaml), Limited Availability</text>
+<text x="692" y="404" font-family="system-ui,sans-serif" font-size="12.5" fill="#fff">Traces, metrics and WARN-and-above logs from the AEM</text>
+<text x="692" y="422" font-family="system-ui,sans-serif" font-size="12.5" fill="#fff">application to your APM over OTLP/HTTPS. Dispatcher and CDN</text>
+<text x="692" y="440" font-family="system-ui,sans-serif" font-size="12.5" fill="#fff">logs are not included.</text>
+<line x1="449.3333333333333" y1="294" x2="203.0" y2="346" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<line x1="750.6666666666666" y1="294" x2="378.0" y2="346" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<line x1="1052.0" y1="294" x2="503.0" y2="346" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<line x1="1052.0" y1="294" x2="922.0" y2="346" stroke="#6D5BD0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" role="img" aria-label="Decision guide for choosing an AEM integration style. Start by asking who starts the interaction. If a visitor's request starts it: use an Edge Function, EDS edge worker or browser call for live data; a browser call to an API or App Builder web action for forms and actions; API Mesh or edge stitching to combine many APIs. If a change in AEM starts it: use AEM Events to a webhook or Runtime action to push changes; the Journaling API to catch up or process in bulk; polling an AEM API or a Sling Job when the event type does not exist. If AEM has to call out: a Sling servlet or OSGi service with tight timeouts for quick lookups; a Sling Job or non-blocking App Builder action for long or bulk work; advanced networking for fixed IP, VPN or non-HTTP ports. Always use idempotent handlers, timeouts, secrets outside code and reconciliation for what events can miss.">
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700;fill:#10182B}
+  .sub{font-size:14px;fill:#5B6478}
+  .q{font-size:17px;font-weight:700;fill:#FFFFFF}
+  .ch{font-size:16px;font-weight:700;fill:#10182B}
+  .cs{font-size:12.5px;fill:#5B6478}
+  .t{font-size:13.5px;font-weight:700;fill:#10182B}
+  .s{font-size:12.5px;fill:#10182B}
+  .f{font-size:13px;font-weight:700;fill:#B45309}
+  .fs{font-size:12.5px;fill:#10182B}
+  .stem{stroke:#5B6478;stroke-width:2;fill:none}
+  .blue{fill:#EFF4FF;stroke:#2563EB;stroke-width:2}
+  .green{fill:#ECFDF5;stroke:#059669;stroke-width:2}
+  .violet{fill:#F3F0FF;stroke:#6D5BD0;stroke-width:2}
+  .navy{fill:#10182B}
+  .orange{fill:#FFF4EC;stroke:#EA580C;stroke-width:2}
+</style>
+<rect width="1200" height="690" rx="16" fill="#F7F8FB"/>
+<text class="h" x="30" y="46">Pick the integration style by who starts the interaction</text>
+<text class="sub" x="30" y="70">Then check the limits and failure modes of the option you picked. Details and numbers are in the post.</text>
+
+<rect class="navy" x="420" y="92" width="360" height="44" rx="22"/>
+<text class="q" x="600" y="120" text-anchor="middle">Who starts the interaction?</text>
+<path class="stem" d="M600 136 V152 M220 152 H980 M220 152 V168 M600 152 V168 M980 152 V168"/>
+
+<!-- column headers -->
+<rect class="blue" x="40" y="168" width="360" height="62" rx="12"/>
+<text class="ch" x="60" y="195">A visitor's request</text>
+<text class="cs" x="60" y="216">Read or write at page-view time</text>
+<rect class="green" x="420" y="168" width="360" height="62" rx="12"/>
+<text class="ch" x="440" y="195">A change in AEM</text>
+<text class="cs" x="440" y="216">Publish, update, asset processed</text>
+<rect class="violet" x="800" y="168" width="360" height="62" rx="12"/>
+<text class="ch" x="820" y="195">AEM has to call out</text>
+<text class="cs" x="820" y="216">Author-time lookup, import, sync</text>
+
+<!-- column 1 -->
+<rect class="blue" x="40" y="252" width="360" height="104" rx="12"/>
+<text class="t" x="58" y="278">Live data on the page</text>
+<text class="s" x="58" y="302">Edge Function, EDS edge worker or a</text>
+<text class="s" x="58" y="320">browser call to an API (stock, price)</text>
+<rect class="blue" x="40" y="372" width="360" height="104" rx="12"/>
+<text class="t" x="58" y="398">A form or action posts data</text>
+<text class="s" x="58" y="422">Browser to an API or App Builder web</text>
+<text class="s" x="58" y="440">action; keep it off the author tier</text>
+<rect class="blue" x="40" y="492" width="360" height="104" rx="12"/>
+<text class="t" x="58" y="518">Many APIs behind one query</text>
+<text class="s" x="58" y="542">API Mesh (GraphQL gateway) or stitch</text>
+<text class="s" x="58" y="560">the responses in an edge function</text>
+
+<!-- column 2 -->
+<rect class="green" x="420" y="252" width="360" height="104" rx="12"/>
+<text class="t" x="438" y="278">Push a change to another system</text>
+<text class="s" x="438" y="302">AEM Events to a webhook or a Runtime</text>
+<text class="s" x="438" y="320">action; retries run for up to 24 hours</text>
+<rect class="green" x="420" y="372" width="360" height="104" rx="12"/>
+<text class="t" x="438" y="398">Catch up or process in bulk</text>
+<text class="s" x="438" y="422">Journaling API: pull at your own pace;</text>
+<text class="s" x="438" y="440">events are kept for 7 days</text>
+<rect class="green" x="420" y="492" width="360" height="104" rx="12"/>
+<text class="t" x="438" y="518">Your event type does not exist yet</text>
+<text class="s" x="438" y="542">Poll an AEM API, or use a Sling Job in</text>
+<text class="s" x="438" y="560">AEM; reconcile on a schedule</text>
+
+<!-- column 3 -->
+<rect class="violet" x="800" y="252" width="360" height="104" rx="12"/>
+<text class="t" x="818" y="278">A quick lookup in the author UI</text>
+<text class="s" x="818" y="302">Sling servlet or OSGi service with tight</text>
+<text class="s" x="818" y="320">timeouts and a fallback</text>
+<rect class="violet" x="800" y="372" width="360" height="104" rx="12"/>
+<text class="t" x="818" y="398">Long or bulk work</text>
+<text class="s" x="818" y="422">Sling Job (at-least-once) or a non-</text>
+<text class="s" x="818" y="440">blocking App Builder action (up to 3 h)</text>
+<rect class="violet" x="800" y="492" width="360" height="104" rx="12"/>
+<text class="t" x="818" y="518">Fixed IP, VPN or non-HTTP port</text>
+<text class="s" x="818" y="542">Advanced networking: one option per</text>
+<text class="s" x="818" y="560">program, not on sandbox programs</text>
+
+<rect class="orange" x="40" y="616" width="1120" height="52" rx="12"/>
+<text class="f" x="60" y="639">Whatever you pick</text>
+<text class="fs" x="60" y="657">Idempotent handlers, explicit timeouts, secrets outside code, and a scheduled reconciliation for anything an event feed can miss.</text>
+</svg>

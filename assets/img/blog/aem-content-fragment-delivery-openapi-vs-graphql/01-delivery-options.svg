@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="t d"><title id="t">GraphQL persisted queries compared with the OpenAPI delivery API for AEM Content Fragments</title><desc id="d">Two columns list how each API works, followed by the practices that apply to both.</desc>
+<rect width="1200" height="430" rx="18" fill="#F7F8FB"/>
+<text x="28" y="42" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#10182B">Two ways to deliver Content Fragments as JSON</text>
+<text x="28" y="66" font-family="system-ui,sans-serif" font-size="13" fill="#475569">From Adobe documentation, November 2026. Verify limits for your environment before you design around them.</text>
+<rect x="28.0" y="96" width="560.0" height="250" rx="14" fill="#fff" stroke="#E2E8F0"/>
+<rect x="28.0" y="96" width="560.0" height="38" rx="14" fill="#2563EB"/><rect x="28.0" y="116" width="560.0" height="18" fill="#2563EB"/>
+<text x="48.0" y="121" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">GraphQL with persisted queries</text>
+<circle cx="52.0" cy="158" r="3.5" fill="#2563EB"/>
+<text x="66.0" y="162" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">You choose the fields in each query</text>
+<circle cx="52.0" cy="186" r="3.5" fill="#2563EB"/>
+<text x="66.0" y="190" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Filter, sort and page on the server</text>
+<circle cx="52.0" cy="214" r="3.5" fill="#2563EB"/>
+<text x="66.0" y="218" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Cache TTLs set per query. Publish defaults: 60 s browser, 2 h CDN</text>
+<circle cx="52.0" cy="242" r="3.5" fill="#2563EB"/>
+<text x="66.0" y="246" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Query stored in AEM, called by GET</text>
+<circle cx="52.0" cy="270" r="3.5" fill="#2563EB"/>
+<text x="66.0" y="274" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Schema follows your Content Fragment Models</text>
+<circle cx="52.0" cy="298" r="3.5" fill="#2563EB"/>
+<text x="66.0" y="302" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Query size limits apply: 15,000 tokens by default</text>
+<rect x="612.0" y="96" width="560.0" height="250" rx="14" fill="#fff" stroke="#E2E8F0"/>
+<rect x="612.0" y="96" width="560.0" height="38" rx="14" fill="#059669"/><rect x="612.0" y="116" width="560.0" height="18" fill="#059669"/>
+<text x="632.0" y="121" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">OpenAPI Content Fragment Delivery</text>
+<circle cx="636.0" cy="158" r="3.5" fill="#059669"/>
+<text x="650.0" y="162" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Fetch by ID or by path, full fragment JSON</text>
+<circle cx="636.0" cy="186" r="3.5" fill="#059669"/>
+<text x="650.0" y="190" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">References by the references, depth and hydrated parameters</text>
+<circle cx="636.0" cy="214" r="3.5" fill="#059669"/>
+<text x="650.0" y="218" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Fixed cache headers: 5 min browser, 1 h CDN</text>
+<circle cx="636.0" cy="242" r="3.5" fill="#059669"/>
+<text x="650.0" y="246" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Publish bucket needs no authentication</text>
+<circle cx="636.0" cy="270" r="3.5" fill="#059669"/>
+<text x="650.0" y="274" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Up to 200 requests per second per environment, then 429</text>
+<circle cx="636.0" cy="298" r="3.5" fill="#059669"/>
+<text x="650.0" y="302" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Enabled for an environment through an Adobe support ticket</text>
+<rect x="28" y="362" width="1144" height="52" rx="12" fill="#10182B"/>
+<text x="600.0" y="393" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" fill="#fff">Either way: cache at the CDN, hide the API behind one client module, test the contract in the pipeline.</text>
+</svg>

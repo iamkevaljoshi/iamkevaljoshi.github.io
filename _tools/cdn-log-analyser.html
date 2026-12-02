@@ -1,0 +1,77 @@
+---
+title: 'AEM as a Cloud Service CDN log analyser'
+seo_title: "AEM CDN Log Analyser: Cache Hit Ratio, Bots and WAF Rules"
+description: "Free AEM as a Cloud Service CDN log analyser: load your downloaded CDN logs to see cache hit ratio, top uncached paths, query-string cache busters, AI crawlers and bots, heavy clients and WAF matches, with cdn.yaml suggestions. Parsed locally in your browser."
+lede: 'Load the CDN logs you downloaded from Cloud Manager, or forwarded to a file. The analyser shows your cache hit ratio by content type, the paths that miss the cache, query strings that fragment it, which bots and AI crawlers are calling, the heaviest clients and traffic filter matches, then drafts cdn.yaml rules from what it finds. Large files are read in chunks and never leave your computer.'
+summary: 'Analyse AEM CDN logs for cache misses, bots, AI crawlers and WAF matches, and get cdn.yaml suggestions.'
+category: CDN
+icon: cdn
+order: 30
+added: 2026-12-15 12:00:00 +0530
+tags: [AEMaaCS, CDN logs, Cache hit ratio, AI crawlers, WAF, cdn.yaml]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/cdn-log.js
+  - src: /assets/js/tools/cdn-log-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is my log uploaded anywhere?'
+    a: 'No. Files are read in your browser in 4 MB pieces and analysed on your computer. Nothing is sent to a server, stored or logged. Client IP addresses are masked in the output by default, and you can untick that option if you need them.'
+  - q: 'Where do I get CDN logs?'
+    a: 'From Cloud Manager: download the CDN log for an environment from the logs section, or tail it with the Adobe I/O command line. You can also forward CDN logs to a destination such as Splunk, Datadog or Elasticsearch and export lines from there. The analyser reads JSON lines in the documented CDN log format and also accepts common wrappers such as a Splunk event object, a message string, or a JSON array file.'
+  - q: 'Which fields does it use?'
+    a: 'The documented CDN log fields: timestamp, ttfb, cli_ip, cli_country, req_ua, host, url, method, res_ctype, cache (HIT, MISS or PASS), status, res_age, pop and rules. If you added bot_name or cli_network with a logProperty rule, it uses those too. A log without bot_name still works: the bot analysis then relies on the user-agent header.'
+  - q: 'What do MISS and PASS mean?'
+    a: 'The documentation lists three cache states. HIT was served from the CDN cache. MISS means the CDN looked in its cache and had to fetch from the origin. PASS means the CDN did not try to cache the response, for example a private or no-store response, a POST request, or a cache rule. A low hit ratio from PASS needs different fixes than one from MISS.'
+  - q: 'Does this tell me my content request bill?'
+    a: 'No. It shows the shape: how many HTML and JSON responses there are and how many come from well-known search and AI bots. Adobe defines billable content requests and publishes the list of bots that are excluded, and that definition is authoritative. Use this tool to find the traffic worth investigating, then count with Adobe\'s rules.'
+  - q: 'How accurate is the bot classification?'
+    a: 'It matches user-agent tokens from a curated list, which is shown on the page. User agents can be faked, vendors add and change tokens, and many AI agents use ordinary browser user agents. Treat the result as a guide. Adding the bot_name log property gives you Fastly\'s own classification.'
+  - q: 'How large a file can it handle?'
+    a: 'It reads plain files in 4 MB pieces and processes about 100,000 lines a second on a typical laptop, so a log of several hundred megabytes takes under a minute. Very high variety, such as millions of distinct URLs or IP addresses, is capped: the lowest-volume items are not tracked individually, but the totals stay complete. A single JSON array file is limited to 150 MB. Compressed .gz files are decompressed in the browser when it supports it.'
+  - q: 'Is it safe to deploy the cdn.yaml it suggests?'
+    a: 'Treat the output as a draft. The rate-limit rule starts in log mode so you can check what it would match, and it follows Adobe's documented limits: requests per second per CDN POP from 10 to 10,000, a window of 1, 10 or 60 seconds, and a penalty from 60 to 3600 seconds. The query-parameter rule removes parameters before the cache lookup, so confirm that no component depends on a parameter you drop. Always test on a development environment first, and merge the rules into your existing cdn.yaml rather than adding duplicate sections.'
+---
+<div class="kt-tool">
+  <form id="clForm" class="pc-form" novalidate>
+    <div id="clDrop">
+      <label class="pc-field">
+        <span>CDN log files <small>JSON lines. You can choose several files. .log, .json, .txt and .gz are accepted.</small></span>
+        <input type="file" name="clFiles" multiple accept=".log,.json,.txt,.gz,.gzip,application/json,text/plain">
+      </label>
+    </div>
+    <label class="pc-field" style="margin-top:1rem">
+      <span>Or paste log lines <small>One JSON object per line.</small></span>
+      <textarea name="clText" rows="5" spellcheck="false" placeholder='{"timestamp":"2026-11-25T10:00:00+0000","ttfb":19,"cli_ip":"203.0.113.10","req_ua":"Mozilla/5.0 ...","url":"/content/site/en.html","method":"GET","res_ctype":"text/html","cache":"MISS","status":200,"pop":"LON","rules":""}'></textarea>
+    </label>
+    <div class="kt-grid" style="margin-top:1rem">
+      <label class="pc-field"><span>Path group depth <small>Segments used to group paths.</small></span>
+        <select name="clDepth"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+      <label class="pc-field"><span>Query parameters to keep <small>Optional, comma separated. Builds a cdn.yaml rule.</small></span><input name="clKeep" type="text" spellcheck="false" placeholder="page, q, sort"></label>
+      <label class="pc-field"><span>Rate limit <small>Requests per second per CDN POP, 10 to 10,000.</small></span><input name="clLimit" type="text" inputmode="numeric" value="100"></label>
+      <label class="pc-field"><span>Rate limit window <small>1, 10 or 60 seconds.</small></span><select name="clWindow"><option value="1">1</option><option value="10" selected>10</option><option value="60">60</option></select></label>
+      <label class="pc-field"><span>Penalty <small>60 to 3600 seconds.</small></span><input name="clPenalty" type="text" inputmode="numeric" value="300"></label>
+      <label class="pc-field"><span>Count <small>What the limit counts.</small></span><select name="clCount"><option value="fetches" selected>fetches (requests to origin)</option><option value="all">all (edge requests)</option><option value="errors">errors</option></select></label>
+    </div>
+    <div class="kt-row" style="gap:1.5rem;flex-wrap:wrap">
+      <label><input type="checkbox" name="clStrip" checked> Group URLs without the query string</label>
+      <label><input type="checkbox" name="clMask" checked> Mask client IP addresses in the output</label>
+    </div>
+    <div class="kt-row">
+      <button class="btn solid" type="submit">Analyse logs</button>
+      <button class="pc-link" type="button" id="clSample">Try a sample (20,000 generated lines)</button>
+      <button class="btn ghost pc-sm" type="button" id="clCancel" hidden>Cancel</button>
+    </div>
+    <progress id="clProg" max="100" value="0" hidden aria-label="Reading progress"></progress>
+    <p id="clStatus" class="muted" role="status"></p>
+  </form>
+  <div id="clOut" hidden aria-live="polite"></div>
+
+  <h2 class="sub" id="bots">Bot tokens used for classification</h2>
+  <details>
+    <summary>Show the user-agent tokens behind each category</summary>
+    <p class="muted">A curated, non-exhaustive list based on vendor documentation and common tools. User agents can be faked and vendors change tokens.</p>
+    <div id="clBots"></div>
+  </details>
+</div>

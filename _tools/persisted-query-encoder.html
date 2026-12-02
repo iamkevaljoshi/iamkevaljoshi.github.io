@@ -1,0 +1,92 @@
+---
+title: 'AEM persisted query URL encoder, checker and cache headers builder'
+seo_title: "AEM Persisted Query URL Encoder and Cache Header Builder"
+description: "Free AEM GraphQL persisted query helper: encode ;variable=value URLs correctly, check existing execute.json URLs, and build cache-control and surrogate-control settings."
+lede: 'Build a persisted query request URL for AEM as a Cloud Service with the semicolons, equals signs and slashes encoded the way Adobe documents. Paste an existing URL to see its configuration, query and decoded variables and to catch the usual mistakes, or build the cache-control and surrogate-control settings for a query. Nothing is sent to AEM.'
+summary: 'Encode AEM GraphQL persisted query URLs, check existing ones, and build cache header settings.'
+category: AEM headless
+icon: bolt
+order: 29
+added: 2027-01-05 12:00:00 +0530
+tags: [AEM, GraphQL, Persisted queries, Headless, Dispatcher, CDN, Caching]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/pq-url.js
+  - src: /assets/js/tools/pq-url-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is anything sent to AEM?'
+    a: 'No. The URLs and settings are built and checked in your browser. The tool never calls your AEM instance. Do not paste access tokens or passwords: the cURL examples use a $TOKEN placeholder.'
+  - q: 'How are persisted query variables written?'
+    a: 'After the query name, each variable is added as ;name=value, and several variables are separated by semicolons: /graphql/execute.json/<config>/<query>;variable1=value1;variable2=value2. Adobe recommends encoding all special characters, so the semicolons and equals signs become %3B and %3D, as in /graphql/execute.json/wknd/adventures-by-activity%3Bactivity%3DCamping.'
+  - q: 'Why does a value with a slash need care?'
+    a: 'Adobe documents that when CACHE_GRAPHQL_PERSISTED_QUERIES is enabled for the Dispatcher, parameters whose values contain / or \ are encoded twice at the Dispatcher level. The recommended fix is to enable DispatcherNoCanonURL on the vhost. If you cannot, send the slashes unencoded, which the tool does when you tick the option.'
+  - q: 'Can a value contain a semicolon?'
+    a: 'Adobe states that with CACHE_GRAPHQL_PERSISTED_QUERIES enabled, the semicolon cannot be used in a variable value. The tool flags it. Choose a different representation for the value, for example an identifier or a slug instead of free text.'
+  - q: 'Why sort the variables?'
+    a: 'Two URLs with the same variables in a different order are different URLs, so the Dispatcher and the CDN cache them as separate entries. Sorting by name gives one entry per set of values. This is a caching habit and not an Adobe requirement, so you can turn it off.'
+  - q: 'What do the cache values mean?'
+    a: 'Adobe lists four settings: browser max-age (cache-control), CDN max-age (surrogate-control max-age, also called s-maxage), stale-while-revalidate and stale-if-error. For publish the defaults are 60, 7200, 86400 and 86400 seconds. Persisted query responses are refreshed by TTL, so a change can take up to the CDN max-age to reach every user unless you lower it for that query.'
+---
+<div class="kt-tool">
+  <div role="tablist" aria-label="Persisted query tool" class="kt-tabs">
+    <button type="button" role="tab" id="pqTabBuild" aria-controls="pqPanelBuild" aria-selected="true" class="btn ghost pc-sm">Build a URL</button>
+    <button type="button" role="tab" id="pqTabCheck" aria-controls="pqPanelCheck" aria-selected="false" class="btn ghost pc-sm">Check a URL</button>
+    <button type="button" role="tab" id="pqTabCache" aria-controls="pqPanelCache" aria-selected="false" class="btn ghost pc-sm">Cache headers</button>
+  </div>
+
+  <div role="tabpanel" id="pqPanelBuild" aria-labelledby="pqTabBuild">
+    <form id="pqBuildForm" class="pc-form" novalidate>
+      <div class="kt-grid">
+        <label class="pc-field"><span>Publish host <small>Optional. Leave empty for a path only.</small></span><input name="pqHost" type="text" spellcheck="false" placeholder="https://publish-p123-e456.adobeaemcloud.com"></label>
+        <label class="pc-field"><span>Configuration name</span><input name="pqConfig" type="text" spellcheck="false" value="wknd"></label>
+        <label class="pc-field"><span>Persisted query name</span><input name="pqName" type="text" spellcheck="false" value="adventures-by-activity"></label>
+      </div>
+      <fieldset class="pc-field" style="margin-top:1rem">
+        <legend>Variables</legend>
+        <div id="pqRows"></div>
+        <button type="button" class="btn ghost pc-sm" id="pqAdd">Add variable</button>
+      </fieldset>
+      <div class="kt-row" style="gap:1.5rem;flex-wrap:wrap;margin-top:1rem">
+        <label>Style <select name="pqForm"><option value="encoded" selected>Fully encoded (recommended)</option><option value="trailing">Readable, trailing semicolon</option></select></label>
+        <label><input type="checkbox" name="pqSort" checked> Sort variables by name</label>
+        <label><input type="checkbox" name="pqKeep"> Leave / and \ unencoded in values</label>
+      </div>
+      <div class="kt-row"><button class="btn solid" type="submit">Build the URL</button><button class="pc-link" type="button" id="pqBuildSample">Try Adobe's example</button></div>
+    </form>
+    <div id="pqBuildOut" hidden aria-live="polite"></div>
+  </div>
+
+  <div role="tabpanel" id="pqPanelCheck" aria-labelledby="pqTabCheck" hidden>
+    <form id="pqCheckForm" class="pc-form" novalidate>
+      <label class="pc-field"><span>Persisted query URL or path <small>Encoded or readable.</small></span>
+        <textarea name="pqUrl" rows="4" spellcheck="false" placeholder="/graphql/execute.json/wknd/adventures-by-activity%3Bactivity%3DCamping"></textarea></label>
+      <div class="kt-row"><button class="btn solid" type="submit">Check the URL</button><button class="pc-link" type="button" id="pqCheckSample">Try a sample with problems</button></div>
+    </form>
+    <div id="pqCheckOut" hidden aria-live="polite"></div>
+  </div>
+
+  <div role="tabpanel" id="pqPanelCache" aria-labelledby="pqTabCache" hidden>
+    <form id="pqCacheForm" class="pc-form" novalidate>
+      <div class="kt-grid">
+        <label class="pc-field"><span>Author host <small>Optional.</small></span><input name="pqcHost" type="text" spellcheck="false" placeholder="https://author-p123-e456.adobeaemcloud.com"></label>
+        <label class="pc-field"><span>Configuration name</span><input name="pqcConfig" type="text" spellcheck="false" value="wknd"></label>
+        <label class="pc-field"><span>Persisted query name</span><input name="pqcName" type="text" spellcheck="false" value="articles"></label>
+        <label class="pc-field"><span>Method</span><select name="pqcMethod"><option value="PUT" selected>PUT (create)</option><option value="POST">POST (update)</option></select></label>
+      </div>
+      <label class="pc-field" style="margin-top:1rem"><span>GraphQL query</span><textarea name="pqcQuery" rows="3" spellcheck="false">{ articleList { items { _path author } } }</textarea></label>
+      <fieldset class="pc-field" style="margin-top:1rem">
+        <legend>Seconds <small>Leave a box empty to use the Adobe default.</small></legend>
+        <div class="kt-grid">
+          <label class="pc-field"><span>Browser max-age</span><input name="pqcMax" type="number" min="0" step="1" inputmode="numeric" placeholder="60"></label>
+          <label class="pc-field"><span>CDN max-age</span><input name="pqcS" type="number" min="0" step="1" inputmode="numeric" placeholder="7200"></label>
+          <label class="pc-field"><span>stale-while-revalidate</span><input name="pqcSwr" type="number" min="0" step="1" inputmode="numeric" placeholder="86400"></label>
+          <label class="pc-field"><span>stale-if-error</span><input name="pqcSie" type="number" min="0" step="1" inputmode="numeric" placeholder="86400"></label>
+        </div>
+      </fieldset>
+      <div class="kt-row"><button class="btn solid" type="submit">Build the request</button></div>
+    </form>
+    <div id="pqCacheOut" hidden aria-live="polite"></div>
+  </div>
+</div>

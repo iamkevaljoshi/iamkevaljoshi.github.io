@@ -1,0 +1,49 @@
+---
+title: 'HTTP cache and security header inspector'
+seo_title: "HTTP Cache and Security Header Inspector (CDN, CSP, HSTS)"
+description: "Free HTTP header inspector: paste curl -I or DevTools response headers to see how Cache-Control, Surrogate-Control, Age and Vary behave in browsers and CDNs, grade security headers such as CSP and HSTS, and get cdn.yaml and Apache fixes."
+lede: 'Paste the response headers from curl -I or your browser DevTools. The inspector explains in plain English how browsers and a CDN will cache the response, checks the security headers and cookies, follows a redirect chain, and writes the fixes as cdn.yaml for AEM as a Cloud Service or as Apache lines for Dispatcher.'
+summary: 'Paste response headers to see how they cache, check CSP, HSTS and cookies, and copy fixes as cdn.yaml or Apache config.'
+category: CDN
+icon: cdn
+order: 20
+added: 2026-12-01 12:00:00 +0530
+tags: [HTTP headers, Cache-Control, CSP, HSTS, cdn.yaml, AEMaaCS]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/header-inspector.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is my data sent anywhere?'
+    a: 'No. The headers you paste are parsed in your browser and never uploaded or stored. The tool does not fetch your URL either: browsers block cross-origin header reads, so you paste the headers yourself, for example from curl -I https://www.example.com/.'
+  - q: 'How do I get the headers?'
+    a: 'Run curl -sIL https://www.example.com/ to follow redirects and print every response, or curl -sI for one response. In Chrome or Edge DevTools, open the Network panel, select the request and copy the Response Headers. curl -v output also works: lines that start with > or * are ignored.'
+  - q: 'How is the header grade calculated?'
+    a: 'Each check has a weight: Content-Security-Policy 25, Strict-Transport-Security 15, framing protection 15, X-Content-Type-Options 10, Referrer-Policy 10, cookies 10, Permissions-Policy 5, X-XSS-Protection 5 and technology disclosure 5. A pass scores full weight, a warning half and a failure none. Checks that do not apply, such as CSP on a JSON response, are left out. The grade shows header hygiene. It is not a security audit and says nothing about your application code.'
+  - q: 'How accurate is the caching explanation?'
+    a: 'It follows RFC 9111: s-maxage overrides max-age for shared caches, max-age overrides Expires, and private or no-store keeps a response out of shared caches. CDNs add their own rules. Surrogate-Control, cache keys, query-string handling and per-path overrides in cdn.yaml or Dispatcher can all change what really happens, so treat the result as the intent expressed by the headers and confirm with a repeat request: Age and a cache-status header such as x-cache show whether a cache served it.'
+  - q: 'What does it not check?'
+    a: 'It does not test your application for vulnerabilities, check TLS settings or certificates, verify that a Content-Security-Policy breaks nothing on the page, or read headers that differ per request, user or country. It reads the one response you paste. A CSP that looks strong can still be bypassed through an allowed host, so test it with a browser and a report-only phase.'
+  - q: 'Why is the suggested Content-Security-Policy report-only?'
+    a: 'A strict CSP can block scripts, styles and embeds your pages rely on. The suggestion uses Content-Security-Policy-Report-Only, which reports violations without blocking, so you can collect reports, add the origins and nonces you need, and then switch to an enforced policy.'
+  - q: 'Where do I put the cdn.yaml output on AEM as a Cloud Service?'
+    a: 'In a file of kind CDN in your config folder, deployed through a Cloud Manager config pipeline. Response transformations run on every response, including cache hits, and set or unset response headers. If you already have a cdn.yaml, merge the rule into the existing responseTransformations section instead of adding a second file with the same section.'
+---
+<div class="kt-tool">
+  <form id="hiForm" class="pc-form" novalidate>
+    <label class="pc-field">
+      <span>Response headers <small>Paste curl -I, curl -sIL (redirect chain) or DevTools headers.</small></span>
+      <textarea name="hiInput" rows="12" spellcheck="false" placeholder="HTTP/2 200&#10;content-type: text/html; charset=utf-8&#10;cache-control: public, max-age=300, s-maxage=3600&#10;strict-transport-security: max-age=31536000"></textarea>
+    </label>
+    <label class="pc-field" style="margin-top:1rem">
+      <span>Page URL <small>Optional. Used only to tell HTTP from HTTPS; the tool never fetches it.</small></span>
+      <input name="hiUrl" type="text" spellcheck="false" placeholder="https://www.example.com/">
+    </label>
+    <div class="kt-row">
+      <button class="btn solid" type="submit">Inspect headers</button>
+      <button class="pc-link" type="button" id="hiSample">Try a sample</button>
+    </div>
+  </form>
+  <div id="hiOut" hidden aria-live="polite"></div>
+</div>

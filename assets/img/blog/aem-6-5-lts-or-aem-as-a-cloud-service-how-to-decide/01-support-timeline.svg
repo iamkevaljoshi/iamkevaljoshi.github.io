@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="Support timeline from January 2026 to December 2028 for three AEM options. AEM 6.5 on Managed Services: support ended by 31 August 2026. AEM 6.5 on premise: core support planned to end by 28 February 2027, with extended critical-fix support listed to 28 February 2028 in one Adobe knowledge base translation that should be confirmed. AEM 6.5 LTS: service packs SP2 in February 2026, SP3 in August 2026, then planned SP4 February 2027, SP5 May 2027, SP6 August 2027 and SP7 November 2027; an end-of-support date was not stated in the sources reviewed. AEM as a Cloud Service: monthly feature releases and twice-monthly maintenance, with the requirement to stay current.">
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700;fill:#10182B}
+  .sub{font-size:14px;fill:#5B6478}
+  .lane{font-size:15px;font-weight:700;fill:#10182B}
+  .ls{font-size:12.5px;fill:#5B6478}
+  .t{font-size:12.5px;font-weight:700;fill:#10182B}
+  .n{font-size:12px;fill:#5B6478}
+  .yr{font-size:13px;font-weight:700;fill:#10182B}
+  .mk{font-size:11.5px;fill:#10182B}
+  .warn{font-size:12px;font-weight:700;fill:#B45309}
+  .grid{stroke:#D8DCE6;stroke-width:1}
+  .yrline{stroke:#10182B;stroke-width:1.5}
+</style>
+<rect width="1200" height="540" rx="16" fill="#F7F8FB"/>
+<text class="h" x="30" y="46">Support dates that frame the decision, January 2026 to December 2028</text>
+<text class="sub" x="30" y="70">Status as of 30 November 2026, from Adobe's release roadmap and AEM 6.5 LTS FAQ. Dates are Adobe's plans and can change.</text>
+<line class="yrline" x1="90.0" y1="96" x2="90.0" y2="470"/><text class="yr" x="96.0" y="112">2026</text>
+<line class="yrline" x1="440.4" y1="96" x2="440.4" y2="470"/><text class="yr" x="446.4" y="112">2027</text>
+<line class="yrline" x1="790.8" y1="96" x2="790.8" y2="470"/><text class="yr" x="796.8" y="112">2028</text>
+<line class="yrline" x1="1141.2" y1="96" x2="1141.2" y2="470"/>
+<line class="grid" x1="119.2" y1="118" x2="119.2" y2="470"/>
+<line class="grid" x1="148.4" y1="118" x2="148.4" y2="470"/>
+<line class="grid" x1="177.6" y1="118" x2="177.6" y2="470"/>
+<line class="grid" x1="206.8" y1="118" x2="206.8" y2="470"/>
+<line class="grid" x1="236.0" y1="118" x2="236.0" y2="470"/>
+<line class="grid" x1="265.2" y1="118" x2="265.2" y2="470"/>
+<line class="grid" x1="294.4" y1="118" x2="294.4" y2="470"/>
+<line class="grid" x1="323.6" y1="118" x2="323.6" y2="470"/>
+<line class="grid" x1="352.8" y1="118" x2="352.8" y2="470"/>
+<line class="grid" x1="382.0" y1="118" x2="382.0" y2="470"/>
+<line class="grid" x1="411.2" y1="118" x2="411.2" y2="470"/>
+<line class="grid" x1="469.6" y1="118" x2="469.6" y2="470"/>
+<line class="grid" x1="498.8" y1="118" x2="498.8" y2="470"/>
+<line class="grid" x1="528.0" y1="118" x2="528.0" y2="470"/>
+<line class="grid" x1="557.2" y1="118" x2="557.2" y2="470"/>
+<line class="grid" x1="586.4" y1="118" x2="586.4" y2="470"/>
+<line class="grid" x1="615.6" y1="118" x2="615.6" y2="470"/>
+<line class="grid" x1="644.8" y1="118" x2="644.8" y2="470"/>
+<line class="grid" x1="674.0" y1="118" x2="674.0" y2="470"/>
+<line class="grid" x1="703.2" y1="118" x2="703.2" y2="470"/>
+<line class="grid" x1="732.4" y1="118" x2="732.4" y2="470"/>
+<line class="grid" x1="761.6" y1="118" x2="761.6" y2="470"/>
+<line class="grid" x1="820.0" y1="118" x2="820.0" y2="470"/>
+<line class="grid" x1="849.2" y1="118" x2="849.2" y2="470"/>
+<line class="grid" x1="878.4" y1="118" x2="878.4" y2="470"/>
+<line class="grid" x1="907.6" y1="118" x2="907.6" y2="470"/>
+<line class="grid" x1="936.8" y1="118" x2="936.8" y2="470"/>
+<line class="grid" x1="966.0" y1="118" x2="966.0" y2="470"/>
+<line class="grid" x1="995.2" y1="118" x2="995.2" y2="470"/>
+<line class="grid" x1="1024.4" y1="118" x2="1024.4" y2="470"/>
+<line class="grid" x1="1053.6" y1="118" x2="1053.6" y2="470"/>
+<line class="grid" x1="1082.8" y1="118" x2="1082.8" y2="470"/>
+<line class="grid" x1="1112.0" y1="118" x2="1112.0" y2="470"/>
+<text class="n" x="94.0" y="130">Q1</text>
+<text class="n" x="181.6" y="130">Q2</text>
+<text class="n" x="269.2" y="130">Q3</text>
+<text class="n" x="356.8" y="130">Q4</text>
+<text class="n" x="444.4" y="130">Q1</text>
+<text class="n" x="532.0" y="130">Q2</text>
+<text class="n" x="619.6" y="130">Q3</text>
+<text class="n" x="707.2" y="130">Q4</text>
+<text class="n" x="794.8" y="130">Q1</text>
+<text class="n" x="882.4" y="130">Q2</text>
+<text class="n" x="970.0" y="130">Q3</text>
+<text class="n" x="1057.6" y="130">Q4</text>
+<text class="lane" x="30" y="168">AEM 6.5</text><text class="ls" x="30" y="186">Managed Services and on premise</text>
+<rect x="90.0" y="150" width="233.6" height="36" rx="6" fill="#FFF4EC" stroke="#EA580C" stroke-width="2"/>
+<rect x="323.6" y="150" width="175.2" height="36" rx="6" fill="#EEF0F6" stroke="#10182B" stroke-width="2"/>
+<rect x="498.8" y="150" width="350.4" height="36" rx="6" fill="#F7F8FB" stroke="#5B6478" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="t" x="98.0" y="172">Managed Services</text>
+<text class="t" x="329.6" y="172">On-prem core</text>
+<text class="n" x="506.8" y="172">Extended (critical fixes) - confirm</text>
+<text class="warn" x="323.6" y="146" text-anchor="middle">AMS ends 31 Aug 2026</text>
+<text class="warn" x="498.8" y="146" text-anchor="middle">Core ends 28 Feb 2027</text>
+<text class="lane" x="30" y="268">AEM 6.5 LTS</text><text class="ls" x="30" y="286">Service packs, on premise and AMS path</text>
+<rect x="90.0" y="250" width="1051.2" height="36" rx="6" fill="#F3F0FF" stroke="#6D5BD0" stroke-width="2"/>
+<circle cx="119.2" cy="268" r="5" fill="#6D5BD0"/><text class="mk" x="119.2" y="246" text-anchor="middle">SP2</text>
+<circle cx="294.4" cy="268" r="5" fill="#6D5BD0"/><text class="mk" x="294.4" y="246" text-anchor="middle">SP3</text>
+<circle cx="469.6" cy="268" r="5" fill="#6D5BD0"/><text class="mk" x="469.6" y="246" text-anchor="middle">SP4</text>
+<circle cx="557.2" cy="268" r="5" fill="#6D5BD0"/><text class="mk" x="557.2" y="246" text-anchor="middle">SP5</text>
+<circle cx="644.8" cy="268" r="5" fill="#6D5BD0"/><text class="mk" x="644.8" y="246" text-anchor="middle">SP6</text>
+<circle cx="732.4" cy="268" r="5" fill="#6D5BD0"/><text class="mk" x="732.4" y="246" text-anchor="middle">SP7</text>
+<text class="n" x="761.6" y="272">planned to Nov 2027; LTS end date not stated</text>
+<text class="n" x="129.2" y="300">Delivered: SP1 Aug 2025, SP2 Feb 2026, SP3 Aug 2026. Planned: SP4 Feb 2027, then SP5 to SP7 in 2027.</text>
+<text class="lane" x="30" y="368">AEM as a Cloud Service</text><text class="ls" x="30" y="386">Continuous delivery</text>
+<rect x="90.0" y="350" width="1051.2" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<line x1="104.6" y1="354" x2="104.6" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="133.8" y1="354" x2="133.8" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="163.0" y1="354" x2="163.0" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="192.2" y1="354" x2="192.2" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="221.4" y1="354" x2="221.4" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="250.6" y1="354" x2="250.6" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="279.8" y1="354" x2="279.8" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="309.0" y1="354" x2="309.0" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="338.20000000000005" y1="354" x2="338.20000000000005" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="367.40000000000003" y1="354" x2="367.40000000000003" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="396.6" y1="354" x2="396.6" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="425.8" y1="354" x2="425.8" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="455.0" y1="354" x2="455.0" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="484.20000000000005" y1="354" x2="484.20000000000005" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="513.4" y1="354" x2="513.4" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="542.6" y1="354" x2="542.6" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="571.8000000000001" y1="354" x2="571.8000000000001" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="601.0" y1="354" x2="601.0" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="630.2" y1="354" x2="630.2" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="659.4" y1="354" x2="659.4" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="688.6" y1="354" x2="688.6" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="717.8000000000001" y1="354" x2="717.8000000000001" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="747.0" y1="354" x2="747.0" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="776.2" y1="354" x2="776.2" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="805.4" y1="354" x2="805.4" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="834.6" y1="354" x2="834.6" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="863.8000000000001" y1="354" x2="863.8000000000001" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="893.0" y1="354" x2="893.0" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="922.2" y1="354" x2="922.2" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="951.4" y1="354" x2="951.4" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="980.6" y1="354" x2="980.6" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="1009.8000000000001" y1="354" x2="1009.8000000000001" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="1039.0" y1="354" x2="1039.0" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="1068.1999999999998" y1="354" x2="1068.1999999999998" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="1097.3999999999999" y1="354" x2="1097.3999999999999" y2="382" stroke="#059669" stroke-width="1.2"/>
+<line x1="1126.6" y1="354" x2="1126.6" y2="382" stroke="#059669" stroke-width="1.2"/>
+<text class="t" x="119.2" y="408">Monthly feature releases, two maintenance releases a month. Stay current: versions more than six months old need Adobe-assisted updates.</text>
+<text class="n" x="119.2" y="426">Planned plan-ahead items in the 2026.9 notes include Java API deprecations (28 Sep 2026) and a Java 25 runtime upgrade.</text>
+<rect x="30" y="448" width="1140" height="64" rx="12" fill="#EEF0F6" stroke="#10182B" stroke-width="2"/>
+<text class="t" x="46" y="472">Read the gaps as questions for Adobe</text>
+<text class="mk" x="46" y="492">1. What is the written support end date for AEM 6.5 LTS itself?   2. Is the extended support to February 2028 for 6.5 confirmed for your contract?</text>
+<text class="mk" x="46" y="508">3. If you are on Managed Services, what is your contractual position now that the published 31 August 2026 date has passed?</text>
+</svg>

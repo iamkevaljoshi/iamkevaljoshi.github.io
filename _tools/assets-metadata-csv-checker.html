@@ -1,0 +1,91 @@
+---
+title: 'AEM Assets metadata CSV and file name checker'
+seo_title: "AEM Assets Bulk Metadata CSV and File Name Checker"
+description: "Free AEM Assets bulk metadata import checker: validate your CSV (header syntax, types, multi value cells, dates, asset paths, batch size) and check file and folder names for forbidden characters before you upload. Runs in your browser."
+lede: 'Check a bulk metadata import CSV before AEM Assets rejects or mis-imports it: header syntax, property types and case, multi value cells, dates, asset paths and batch size. Then check a list of file and folder names for the characters AEM blocks, get suggested names, and download a rename map and a CSV template.'
+summary: 'Validate an AEM Assets metadata import CSV and file names before upload, with every rule listed and sourced.'
+category: AEM Assets
+icon: image
+order: 24
+added: 2026-12-08 12:00:00 +0530
+tags: [AEM Assets, Metadata, CSV, Bulk import, DAM migration]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/assets-csv.js
+  - src: /assets/js/tools/assets-csv-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is my file uploaded anywhere?'
+    a: 'No. The CSV and the file names are read and checked in your browser. A chosen folder contributes only file names and relative paths, never file contents. Nothing is sent to a server.'
+  - q: 'What does the metadata CSV check cover?'
+    a: 'The rules in the list at the bottom of the page: that the first row has the asset path column, that headers use the name {{Type}} or name {{Type : MULTI}} syntax, that types are valid JCR property types, that known property names have the right case, that every row has the same number of cells as the header, that asset paths are absolute and free of forbidden characters, that values match their column type, that multi value cells use your delimiter, and that the batch size is between 1 and 100. Each rule shows where it comes from.'
+  - q: 'How accurate is it?'
+    a: 'It follows the Adobe documentation for the Assets as a Cloud Service metadata import and for asset and folder naming, but it cannot see your repository. It does not know whether an asset exists, whether a metadata property is in your schema, whether a namespace is registered, or what your importer version tolerates. Run a small test import in a non-production environment before the full file.'
+  - q: 'Why do blank cells matter?'
+    a: 'Adobe states that a missing value in the CSV means that property is not updated for that asset. A blank cell does not clear an existing value, so you cannot use an import to empty a field. The checker reports how many blank cells each column has so this does not surprise you.'
+  - q: 'What are the forbidden characters?'
+    a: 'For asset names: * / : [ \ ] | # % { } ? & and the sequence ;= . For folder names: * / : [ \ ] | # % { } ? " . ^ ; + & and the tab character. The AEM upload screen blocks these. Adobe notes that bulk imports and API ingestion silently sanitise or encode them instead, which can leave broken paths downstream, so it is better to fix names before ingestion.'
+  - q: 'Are the suggested names an Adobe rule?'
+    a: 'Partly. Adobe knowledge base guidance suggests replacing & with "and", removing #, and replacing spaces with hyphens. Replacing the other forbidden characters with a hyphen is my own convention to keep names readable. Agree a naming standard with the people who own your taxonomy before you rename thousands of files.'
+  - q: 'Does it work for AEM 6.5?'
+    a: 'The documented behaviour is for AEM Assets as a Cloud Service, and the tutorial that describes the CSV format also lists AEM 6.4 and 6.5. Batch size limits and some options can differ by version, so check your version documentation if you are not on the Cloud Service.'
+---
+<div class="kt-tool">
+  <div role="tablist" aria-label="Checker" class="kt-tabs">
+    <button type="button" role="tab" id="acTabCsv" aria-controls="acPanelCsv" aria-selected="true" class="btn ghost pc-sm">Metadata CSV</button>
+    <button type="button" role="tab" id="acTabNames" aria-controls="acPanelNames" aria-selected="false" class="btn ghost pc-sm">File and folder names</button>
+  </div>
+
+  <div role="tabpanel" id="acPanelCsv" aria-labelledby="acTabCsv">
+    <form id="acCsvForm" class="pc-form" novalidate>
+      <label class="pc-field">
+        <span>CSV file <small>Read in your browser; up to 40 MB.</small></span>
+        <input type="file" id="acFile" accept=".csv,.txt,text/csv">
+      </label>
+      <label class="pc-field" style="margin-top:1rem">
+        <span>Or paste the CSV <small>The first row is the header.</small></span>
+        <textarea name="acCsvText" rows="9" spellcheck="false" placeholder="assetPath,dc:title,cq:tags {{String : MULTI}}&#10;/content/dam/brand/hero.jpg,Hero,summer|sale"></textarea>
+      </label>
+      <div class="kt-grid" style="margin-top:1rem">
+        <label class="pc-field"><span>Field separator <small>Importer default is a comma. Type \t for tab.</small></span><input name="acSep" type="text" value="," maxlength="2" spellcheck="false"></label>
+        <label class="pc-field"><span>Multi value delimiter <small>Importer default is a pipe.</small></span><input name="acMulti" type="text" value="|" maxlength="2" spellcheck="false"></label>
+        <label class="pc-field"><span>Asset path column name</span><input name="acPathCol" type="text" value="assetPath" spellcheck="false"></label>
+        <label class="pc-field"><span>Batch size <small>Default 50, maximum 100.</small></span><input name="acBatch" type="text" inputmode="numeric" value="50"></label>
+      </div>
+      <div class="kt-row">
+        <button class="btn solid" type="submit">Check CSV</button>
+        <button class="pc-link" type="button" id="acCsvSample">Try a sample</button>
+      </div>
+    </form>
+    <div id="acCsvOut" hidden aria-live="polite"></div>
+  </div>
+
+  <div role="tabpanel" id="acPanelNames" aria-labelledby="acTabNames" hidden>
+    <form id="acNamesForm" class="pc-form" novalidate>
+      <label class="pc-field">
+        <span>File and folder paths <small>One per line, for example Brand/Summer/hero image.jpg. End a line with / for a folder.</small></span>
+        <textarea name="acNamesText" rows="9" spellcheck="false" placeholder="Brand Assets/Summer 2026/hero image #1.jpg&#10;Brand Assets/v1.2 final/poster.pdf"></textarea>
+      </label>
+      <label class="pc-field" style="margin-top:1rem">
+        <span>Or choose a folder <small>Only the file names and relative paths are read. No file contents leave your computer.</small></span>
+        <input type="file" id="acDir" webkitdirectory multiple>
+      </label>
+      <label class="pc-field" style="margin-top:1rem">
+        <span>Target folder in AEM <small>Optional. Used to build asset paths for the CSV template.</small></span>
+        <input name="acBase" type="text" spellcheck="false" placeholder="/content/dam/brand">
+      </label>
+      <div class="kt-row">
+        <button class="btn solid" type="submit">Check names</button>
+        <button class="pc-link" type="button" id="acNamesSample">Try a sample</button>
+      </div>
+    </form>
+    <div id="acNamesOut" hidden aria-live="polite"></div>
+  </div>
+
+  <h2 class="sub" id="rules">Rules checked</h2>
+  <details>
+    <summary>Show all rules and where each one comes from</summary>
+    <div id="acRules"></div>
+  </details>
+</div>

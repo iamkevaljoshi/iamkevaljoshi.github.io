@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" role="img" aria-labelledby="t d"><title id="t">Architecture comparison of AEM, SitecoreAI, Contentful and Optimizely CMS 13</title><desc id="d">A grid comparing authoring, content model, delivery, published limits and operating model for four enterprise content platforms.</desc>
+<rect width="1200" height="530" rx="18" fill="#F7F8FB"/>
+<text x="28" y="42" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#10182B">Four platforms, one comparison grid</text>
+<text x="28" y="66" font-family="system-ui,sans-serif" font-size="13" fill="#475569">Facts taken from each vendor's own documentation, November 2026. Limits are examples, not full lists.</text>
+<rect x="182.0" y="88" width="240.5" height="34" rx="8" fill="#2563EB"/><text x="302.25" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#fff">Adobe AEM Sites</text>
+<rect x="430.5" y="88" width="240.5" height="34" rx="8" fill="#EA580C"/><text x="550.75" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#fff">SitecoreAI / XM Cloud</text>
+<rect x="679.0" y="88" width="240.5" height="34" rx="8" fill="#059669"/><text x="799.25" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#fff">Contentful</text>
+<rect x="927.5" y="88" width="240.5" height="34" rx="8" fill="#6D5BD0"/><text x="1047.75" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#fff">Optimizely CMS 13</text>
+<rect x="28" y="130" width="1144" height="76" fill="#fff" stroke="#E2E8F0"/>
+<text x="40" y="152" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#10182B">Authoring</text>
+<text x="190.0" y="152" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Universal Editor, document-based</text>
+<text x="190.0" y="170" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">authoring (EDS), Page Editor,</text>
+<text x="190.0" y="188" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Content Fragment Editor</text>
+<text x="438.5" y="152" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Pages (visual editor) and</text>
+<text x="438.5" y="170" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Content Editor on the XM Cloud</text>
+<text x="438.5" y="188" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">core</text>
+<text x="687.0" y="152" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Web app with content types,</text>
+<text x="687.0" y="170" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">entries, tasks and workflows</text>
+<text x="935.5" y="152" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Visual Builder, Content Manager,</text>
+<text x="935.5" y="170" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">content variations</text>
+<rect x="28" y="206" width="1144" height="58" fill="#fff" stroke="#E2E8F0"/>
+<text x="40" y="228" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#10182B">Content model</text>
+<text x="190.0" y="228" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Content Fragment Models (nested,</text>
+<text x="190.0" y="246" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">composite) plus page components</text>
+<text x="438.5" y="228" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Templates and items in a content</text>
+<text x="438.5" y="246" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">tree</text>
+<text x="687.0" y="228" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Content types, up to 50 fields</text>
+<text x="687.0" y="246" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">each, per environment</text>
+<text x="935.5" y="228" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">C# classes indexed to Optimizely</text>
+<text x="935.5" y="246" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Graph</text>
+<rect x="28" y="264" width="1144" height="76" fill="#fff" stroke="#E2E8F0"/>
+<text x="40" y="286" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#10182B">Delivery</text>
+<text x="190.0" y="286" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">EDS from Adobe's edge network,</text>
+<text x="190.0" y="304" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">or JSON via GraphQL on AEM</text>
+<text x="190.0" y="322" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Publish</text>
+<text x="438.5" y="286" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Experience Edge GraphQL, layout</text>
+<text x="438.5" y="304" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">snapshots for Next.js</text>
+<text x="687.0" y="286" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">CDA, Preview API and GraphQL</text>
+<text x="687.0" y="304" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Content API</text>
+<text x="935.5" y="286" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Optimizely Graph (GraphQL), or</text>
+<text x="935.5" y="304" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">ASP.NET MVC rendering</text>
+<rect x="28" y="340" width="1144" height="58" fill="#fff" stroke="#E2E8F0"/>
+<text x="40" y="362" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#10182B">Published limits</text>
+<text x="190.0" y="362" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Dev guidelines: cluster-aware,</text>
+<text x="190.0" y="380" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">ephemeral disk, immutable code</text>
+<text x="438.5" y="362" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">80 uncached requests per second</text>
+<text x="438.5" y="380" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">on Edge</text>
+<text x="687.0" y="362" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">GraphQL request 8 KB, response 7</text>
+<text x="687.0" y="380" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">MB</text>
+<text x="935.5" y="362" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Graph: 1,500 requests per 10 s</text>
+<text x="935.5" y="380" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">by default</text>
+<rect x="28" y="398" width="1144" height="58" fill="#fff" stroke="#E2E8F0"/>
+<text x="40" y="420" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#10182B">Operating model</text>
+<text x="190.0" y="420" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Adobe-run service, monthly</text>
+<text x="190.0" y="438" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">feature releases</text>
+<text x="438.5" y="420" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">SaaS, one subscription</text>
+<text x="438.5" y="438" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">(SitecoreAI)</text>
+<text x="687.0" y="420" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">SaaS, spaces and environments</text>
+<text x="935.5" y="420" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">Cloud-first, Graph and Opti ID</text>
+<text x="935.5" y="438" font-family="system-ui,sans-serif" font-size="12.5" fill="#1E293B">mandatory</text>
+<text x="28" y="488" font-family="system-ui,sans-serif" font-size="13" fill="#475569">Read it as architecture, not a ranking. Fit depends on your team, estate and roadmap.</text>
+</svg>

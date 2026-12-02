@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Choosing how to share AEM assets outside the DAM, by audience. Agency or one-off recipient with no login: an Assets view share link with an expiry date. Partners and regions who need ongoing self-service access to approved assets: Content Hub with onboarded users, within the licence cap. Broad, short-term external recipients: a Content Hub public link with an expiry between 24 hours and one week. Websites and apps that embed assets: delivery URLs from Dynamic Media or the OpenAPI delivery, not sharing links. Existing Brand Portal estate: plan a migration to Content Hub and confirm the support timeline with Adobe.">
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700;fill:#10182B}
+  .sub{font-size:14px;fill:#5B6478}
+  .ah{font-size:14px;font-weight:700;fill:#10182B}
+  .as{font-size:12.5px;fill:#5B6478}
+  .t{font-size:14px;font-weight:700;fill:#10182B}
+  .s{font-size:12.5px;fill:#10182B}
+  .n{font-size:12px;fill:#5B6478}
+  .aud{fill:#EEF0F6;stroke:#10182B;stroke-width:2}
+  .blue{fill:#EFF4FF;stroke:#2563EB;stroke-width:2}
+  .green{fill:#ECFDF5;stroke:#059669;stroke-width:2}
+  .violet{fill:#F3F0FF;stroke:#6D5BD0;stroke-width:2}
+  .orange{fill:#FFF4EC;stroke:#EA580C;stroke-width:2}
+  .arr{stroke:#5B6478;stroke-width:2;fill:none}
+</style>
+<defs><marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6478"/></marker></defs>
+<rect width="1200" height="520" rx="16" fill="#F7F8FB"/>
+<text class="h" x="30" y="46">Start from the audience, then pick the mechanism</text>
+<text class="sub" x="30" y="70">Sharing a file with a person is different from delivering an asset to a website. Status as of 30 November 2026.</text>
+
+<rect class="aud" x="30" y="96" width="400" height="66" rx="12"/>
+<text class="ah" x="48" y="122">One-off recipient, no login</text>
+<text class="as" x="48" y="143">An agency, a journalist, a colleague elsewhere</text>
+<rect class="blue" x="520" y="96" width="650" height="66" rx="12"/>
+<text class="t" x="540" y="122">Assets view share link, with an expiry date</text>
+<text class="s" x="540" y="143">Recipients preview and download with no sign-in. Default expiry is two weeks.</text>
+<path class="arr" d="M430 129 H518" marker-end="url(#c1)"/>
+
+<rect class="aud" x="30" y="176" width="400" height="66" rx="12"/>
+<text class="ah" x="48" y="202">Ongoing self-service access</text>
+<text class="as" x="48" y="223">Regional marketers, partners, retailers</text>
+<rect class="green" x="520" y="176" width="650" height="66" rx="12"/>
+<text class="t" x="540" y="202">Content Hub with onboarded users</text>
+<text class="s" x="540" y="223">Approved assets, flat and searchable. Check the Limited user cap for your licence tier.</text>
+<path class="arr" d="M430 209 H518" marker-end="url(#c1)"/>
+
+<rect class="aud" x="30" y="256" width="400" height="66" rx="12"/>
+<text class="ah" x="48" y="282">Broad, short-lived distribution</text>
+<text class="as" x="48" y="303">A campaign launch, an event, a press pack</text>
+<rect class="green" x="520" y="256" width="650" height="66" rx="12"/>
+<text class="t" x="540" y="282">Content Hub public link, short expiry</text>
+<text class="s" x="540" y="303">Anyone with the link, no sign-in. Typical expiry 24 hours to a week; admins can revoke.</text>
+<path class="arr" d="M430 289 H518" marker-end="url(#c1)"/>
+
+<rect class="aud" x="30" y="336" width="400" height="66" rx="12"/>
+<text class="ah" x="48" y="362">A website or app shows the asset</text>
+<text class="as" x="48" y="383">Product pages, campaigns, emails</text>
+<rect class="violet" x="520" y="336" width="650" height="66" rx="12"/>
+<text class="t" x="540" y="362">Delivery URLs, not share links</text>
+<text class="s" x="540" y="383">Dynamic Media, OpenAPI delivery or EDS asset delivery, with caching and governance.</text>
+<path class="arr" d="M430 369 H518" marker-end="url(#c1)"/>
+
+<rect class="aud" x="30" y="416" width="400" height="66" rx="12"/>
+<text class="ah" x="48" y="442">You already run Brand Portal</text>
+<text class="as" x="48" y="463">Partners, publishing workflows, users</text>
+<rect class="orange" x="520" y="416" width="650" height="66" rx="12"/>
+<text class="t" x="540" y="442">Plan the move to Content Hub</text>
+<text class="s" x="540" y="463">Adobe calls it the next evolution. Confirm the timeline and support in writing.</text>
+<path class="arr" d="M430 449 H518" marker-end="url(#c1)"/>
+
+<text class="n" x="30" y="506">Sources: Adobe Experience League for Assets view share links, Content Hub sharing, Content Hub features and limitations, and the Content Hub vs Brand Portal session.</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="A tuning loop for traffic filter and WAF rules on AEM as a Cloud Service. Step 1: deploy rules in log mode to dev, then production, through a config pipeline. Step 2: let real and simulated traffic hit them. Step 3: download CDN logs, which arrive up to five minutes late. Step 4: analyse matches by rule, WAF flag, client, user agent and path. Step 5: add allow rules for false positives. Step 6: switch rules to block and add alerts. Then monitor, and loop back when the threat or the site changes. Precedence: Cloud Manager IP allowlist first, then allow rules, then block rules. A blocked request returns 406 by default.">
+<defs>
+  <marker id="w1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6478"/></marker>
+</defs>
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700;fill:#10182B}
+  .sub{font-size:14px;fill:#5B6478}
+  .t{font-size:14px;font-weight:700;fill:#10182B}
+  .s{font-size:12.5px;fill:#10182B}
+  .n{font-size:12px;fill:#5B6478}
+  .ct{font-size:13px;font-weight:700;fill:#B45309}
+  .blue{fill:#EFF4FF;stroke:#2563EB;stroke-width:2}
+  .green{fill:#ECFDF5;stroke:#059669;stroke-width:2}
+  .violet{fill:#F3F0FF;stroke:#6D5BD0;stroke-width:2}
+  .orange{fill:#FFF4EC;stroke:#EA580C;stroke-width:2}
+  .navy{fill:#EEF0F6;stroke:#10182B;stroke-width:2}
+  .arr{stroke:#5B6478;stroke-width:2;fill:none}
+  .loop{stroke:#EA580C;stroke-width:2.5;fill:none;stroke-dasharray:7 5}
+</style>
+<rect width="1200" height="540" rx="16" fill="#F7F8FB"/>
+<text class="h" x="30" y="46">Tune traffic filter and WAF rules from your own CDN logs</text>
+<text class="sub" x="30" y="70">Start in log mode, learn what matches, fix false positives, then block. Repeat when the site or the threats change.</text>
+
+<rect class="blue" x="40" y="100" width="320" height="110" rx="12"/>
+<text class="t" x="58" y="126">1. Deploy in log mode</text>
+<text class="s" x="58" y="150">Dev first, then production, through a</text>
+<text class="s" x="58" y="168">config pipeline. Block only what is</text>
+<text class="s" x="58" y="186">certain (known-bad IP plus attack).</text>
+
+<rect class="blue" x="440" y="100" width="320" height="110" rx="12"/>
+<text class="t" x="458" y="126">2. Let traffic hit the rules</text>
+<text class="s" x="458" y="150">Real visitors plus simulated attacks</text>
+<text class="s" x="458" y="168">on dev. Production needs a few days of</text>
+<text class="s" x="458" y="186">normal traffic, including peak.</text>
+
+<rect class="green" x="840" y="100" width="320" height="110" rx="12"/>
+<text class="t" x="858" y="126">3. Download the CDN logs</text>
+<text class="s" x="858" y="150">Cloud Manager Download Logs. Logs lag</text>
+<text class="s" x="858" y="168">by up to five minutes. WAF matches show</text>
+<text class="s" x="858" y="186">only for misses and passes, not hits.</text>
+
+<rect class="orange" x="40" y="290" width="320" height="110" rx="12"/>
+<text class="t" x="58" y="316">6. Switch to block, add alerts</text>
+<text class="s" x="58" y="340">Move proven rules to block. Add alert:</text>
+<text class="s" x="58" y="358">true where you want an Actions Center</text>
+<text class="s" x="58" y="376">notification (10 hits in 5 minutes).</text>
+
+<rect class="violet" x="440" y="290" width="320" height="110" rx="12"/>
+<text class="t" x="458" y="316">5. Allow rules for false positives</text>
+<text class="s" x="458" y="340">An allow rule can switch off specific</text>
+<text class="s" x="458" y="358">WAF flags for one path, so you keep the</text>
+<text class="s" x="458" y="376">protection everywhere else.</text>
+
+<rect class="green" x="840" y="290" width="320" height="110" rx="12"/>
+<text class="t" x="858" y="316">4. Analyse what matched</text>
+<text class="s" x="858" y="340">By rule, WAF flag, client IP, user agent,</text>
+<text class="s" x="858" y="358">path and country. Mark each as true or</text>
+<text class="s" x="858" y="376">false positive.</text>
+
+<path class="arr" d="M360 155 H438" marker-end="url(#w1)"/>
+<path class="arr" d="M760 155 H838" marker-end="url(#w1)"/>
+<path class="arr" d="M1000 210 V288" marker-end="url(#w1)"/>
+<path class="arr" d="M838 345 H762" marker-end="url(#w1)"/>
+<path class="arr" d="M438 345 H362" marker-end="url(#w1)"/>
+<path class="loop" d="M200 400 V430 H600 V440" />
+<path class="loop" d="M200 400 V430 H60 V155 H38" marker-end="url(#w1)"/>
+<text class="ct" x="330" y="452">Monitor. Loop back when a rule misfires or the threat changes.</text>
+
+<rect class="navy" x="40" y="474" width="1120" height="46" rx="10"/>
+<text class="t" x="58" y="494">Precedence</text>
+<text class="s" x="150" y="494">Cloud Manager IP allowlist first, then allow rules, then block rules. A blocked request returns 406 by default.</text>
+<text class="n" x="58" y="512">Source: Adobe Experience League, Traffic filter rules including WAF rules (updated 27 October 2026).</text>
+</svg>

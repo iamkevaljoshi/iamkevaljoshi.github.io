@@ -5,7 +5,7 @@ seo_title: "LLM vs SLM: When to Use a Small Language Model (2026)"
 description: "Large vs small language models in 2026: what counts as an SLM, where small models match frontier ones, where they fail, real cost maths, and the routing patterns that combine both."
 ai_summary: "There is no official parameter cut-off between a large language model (LLM) and a small language model (SLM); a practical definition is a model that fits on a consumer device or a single GPU and serves one user fast enough, which in 2026 usually means under about 10 billion parameters. Small models such as Phi-4-mini, Gemma 4 E2B/E4B and Qwen3.5 0.8B to 9B now match much larger models on narrow, well-specified tasks like classification, extraction, structured output, tool calls and summarising supplied text, and they run on phones, laptops and in the browser. They remain weak on world knowledge (Qwen3.5 4B and 9B answered under 15 percent of AA-Omniscience knowledge questions correctly and guessed wrongly instead of declining on 80 to 82 percent of the rest), long multi-step reasoning, open-ended agentic planning and non-English languages. The post explains the memory and cost maths, shows a 40x price gap between hosted small and large tiers, and recommends architectures that combine both: routing or cascades, a large planner with small executors, RAG with a small model, distilling a small model from large-model logs, and on-device first with cloud fallback."
 date: 2026-11-25 10:00:00 +0530
-category: architecture
+category: ai
 tags: [LLM, SLM, Generative AI, AI Architecture, On-device AI, Cost Optimisation]
 ---
 

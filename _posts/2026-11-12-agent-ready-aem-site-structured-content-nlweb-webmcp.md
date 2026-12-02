@@ -5,7 +5,7 @@ seo_title: "Agent-Ready AEM Sites: Structured Content, NLWeb and WebMCP"
 description: "How to prepare an AEM or Edge Delivery Services site for AI agents that query and act, not just read: structured content, Schema.org, NLWeb, MCP, WebMCP and security."
 ai_summary: "AI search cites pages; AI agents query sites and take actions. For AEM teams the durable preparation is unglamorous: structured content in Content Fragments, accurate Schema.org JSON-LD, semantic and accessible HTML, stable URLs, and forms that work without JavaScript tricks. On top of that sit emerging protocols with very different maturity: MCP is widely supported, NLWeb is an open-source reference implementation from Microsoft, WebMCP is a draft W3C community group report in a Chrome origin trial, and A2A is for agent-to-agent systems rather than websites. The post separates what to do now, next and what to watch, and covers prompt injection, rate limits and measuring agent traffic."
 date: 2026-11-12 12:00:00 +0530
-category: seo-ai-search
+category: ai
 tags: [AI agents, Structured content, Schema.org, NLWeb, WebMCP, MCP, AEM as a Cloud Service, Edge Delivery Services]
 ---
 

@@ -5,7 +5,7 @@ seo_title: "Building Browser Tools for AEM Teams with AI: What Worked"
 description: "How I build free, privacy-first browser tools for AEM teams with an AI coding assistant: the architecture, how I research and test, and the bugs AI's first drafts missed."
 ai_summary: "The six tools on this site, from page comparison and SEO, GEO and accessibility audits to an image optimiser and an AEM as a Cloud Service migration estimator, are static pages on GitHub Pages that do all their work in the browser. Files are never uploaded; public pages are fetched through Jina Reader. An AI coding assistant drafted much of the code and research, but testing against real sites, real files, mobile, dark mode and accessibility scans found problems the first drafts missed: a sitemap read that took over five minutes, unreliable component detection, stale auto-filled values, a mobile layout overflow and two Jekyll publishing bugs. The lesson: AI speeds up drafting, but verification, scope and decisions stay with a person."
 date: 2026-11-12 13:00:00 +0530
-category: architecture
+category: ai
 tags: [AI, Tools, AEM, Testing, Privacy]
 ---
 
