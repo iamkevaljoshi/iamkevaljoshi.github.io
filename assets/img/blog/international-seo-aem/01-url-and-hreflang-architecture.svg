@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">International URL structures and hreflang relationships</title>
+  <desc id="desc">Country domains, subdomains and subdirectories can all represent locale URLs. Equivalent pages link to each other using reciprocal hreflang annotations, while users retain control through a locale selector.</desc>
+  <rect width="1200" height="500" rx="24" fill="#f4f7fb"/>
+  <text x="54" y="58" fill="#172554" font-family="Arial, sans-serif" font-size="26" font-weight="700">International SEO: structure first, relationships second</text>
+
+  <g font-family="Arial, sans-serif">
+    <text x="54" y="106" fill="#334155" font-size="17" font-weight="700">Choose a URL pattern that matches your operating model</text>
+    <rect x="54" y="126" width="330" height="82" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="76" y="157" fill="#1e3a8a" font-size="16" font-weight="700">Country domain</text>
+    <text x="76" y="184" fill="#475569" font-size="15">example.fr · strong country signal</text>
+    <rect x="435" y="126" width="330" height="82" rx="12" fill="#fff" stroke="#a5b4fc" stroke-width="2"/>
+    <text x="457" y="157" fill="#3730a3" font-size="16" font-weight="700">Subdomain</text>
+    <text x="457" y="184" fill="#475569" font-size="15">fr.example.com · operational separation</text>
+    <rect x="816" y="126" width="330" height="82" rx="12" fill="#fff" stroke="#86efac" stroke-width="2"/>
+    <text x="838" y="157" fill="#166534" font-size="16" font-weight="700">Subdirectory</text>
+    <text x="838" y="184" fill="#475569" font-size="15">example.com/fr-fr/ · central governance</text>
+
+    <text x="54" y="252" fill="#334155" font-size="17" font-weight="700">Each equivalent page publishes the same reciprocal alternate set</text>
+    <rect x="86" y="280" width="250" height="86" rx="12" fill="#fff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="211" y="314" text-anchor="middle" fill="#172554" font-size="17" font-weight="700">en-US</text>
+    <text x="211" y="342" text-anchor="middle" fill="#475569" font-size="14">US product page</text>
+    <rect x="475" y="280" width="250" height="86" rx="12" fill="#fff" stroke="#818cf8" stroke-width="2"/>
+    <text x="600" y="314" text-anchor="middle" fill="#172554" font-size="17" font-weight="700">en-GB</text>
+    <text x="600" y="342" text-anchor="middle" fill="#475569" font-size="14">UK product page</text>
+    <rect x="864" y="280" width="250" height="86" rx="12" fill="#fff" stroke="#4ade80" stroke-width="2"/>
+    <text x="989" y="314" text-anchor="middle" fill="#172554" font-size="17" font-weight="700">fr-FR</text>
+    <text x="989" y="342" text-anchor="middle" fill="#475569" font-size="14">France product page</text>
+
+    <path d="M338 298 C420 255 453 255 473 298" fill="none" stroke="#64748b" stroke-width="2"/>
+    <path d="M473 349 C420 395 390 395 338 349" fill="none" stroke="#64748b" stroke-width="2"/>
+    <path d="M727 298 C809 255 842 255 862 298" fill="none" stroke="#64748b" stroke-width="2"/>
+    <path d="M862 349 C809 395 779 395 727 349" fill="none" stroke="#64748b" stroke-width="2"/>
+    <text x="600" y="399" text-anchor="middle" fill="#475569" font-size="14">Self-reference + every equivalent locale + return links</text>
+
+    <rect x="54" y="430" width="1092" height="44" rx="12" fill="#e2e8f0"/>
+    <text x="78" y="458" fill="#172554" font-size="15" font-weight="700">User control:</text>
+    <text x="177" y="458" fill="#334155" font-size="15">keep every locale directly reachable; suggest a switch instead of forcing an IP or browser-language redirect.</text>
+  </g>
+</svg>
