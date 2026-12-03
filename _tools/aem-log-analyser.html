@@ -1,0 +1,68 @@
+---
+title: 'AEM as a Cloud Service log analyser'
+seo_title: "AEM Log Analyser: error.log, Request, Access and Dispatcher Logs"
+description: "Free AEM as a Cloud Service log analyser: load error.log, request.log, access.log and Dispatcher or Apache logs to find top errors, slow requests, 5xx spikes and cache misses."
+lede: 'Load the logs you downloaded from Cloud Manager and see what matters. The analyser recognises the AEM Java error log, the HTTP request and access logs, and the Apache and Dispatcher logs, merges repeated errors into signatures, pairs request and response lines to find slow paths, and flags well-known problems such as Oak queries without an index. Everything runs in your browser.'
+summary: 'Analyse AEM Cloud Service error, request, access, Apache and Dispatcher logs for top errors, slow requests and 5xx spikes.'
+category: AEM
+icon: doc
+order: 26
+added: 2027-01-12 12:00:00 +0530
+tags: [AEMaaCS, Logs, error.log, Dispatcher, Troubleshooting, Cloud Manager]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/aem-log.js
+  - src: /assets/js/tools/aem-log-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is my log uploaded anywhere?'
+    a: 'No. Files are read in your browser in 4 MB pieces and analysed on your computer. Nothing is sent to a server or stored. Logs can still contain personal data such as user names, IP addresses and URLs, so the tool masks them in the output by default, and you should treat any downloaded log and summary as confidential.'
+  - q: 'Which logs does it understand?'
+    a: 'The server-side logs Adobe documents for AEM as a Cloud Service: the AEM Java log (error.log), the HTTP request log, the HTTP access log, and on publish the Apache HTTPD access and error logs and the Dispatcher log. It detects the format of each line, so you can load several files at once. CDN logs are JSON and have their own analyser.'
+  - q: 'Where do I get the logs?'
+    a: 'From Cloud Manager: download the logs for an environment and service, or tail them with the Adobe I/O command line. You can also forward logs to a platform and export from there. The Apache and Dispatcher logs exist only on the publish tier, and requests answered by the CDN or the Dispatcher cache never appear in the AEM logs.'
+  - q: 'How are repeated errors grouped?'
+    a: 'By level, logger and message, with numbers, UUIDs, IP addresses and long hexadecimal ids replaced by placeholders. Two errors that differ only by an order number become one line with a count. The exception type comes from the first stack trace line, and the root cause from the last Caused by line.'
+  - q: 'What are the known patterns?'
+    a: 'A short list of well-known messages: Oak queries that traversed nodes without an index or hit the read limit, OutOfMemoryError, service user login failures, outbound timeouts and anonymous access refusals. They are hints that point you at where to look, not diagnoses. The list is shown on the page.'
+  - q: 'How large a file can it handle?'
+    a: 'It processes several hundred thousand lines a second on a typical laptop and reads plain files in pieces, so a log of several hundred megabytes finishes in under a minute. Compressed .gz files are read when your browser supports it. Very high variety, such as millions of distinct URLs, is capped and the page says when that happens.'
+---
+<div class="kt-tool">
+  <form id="alForm" class="pc-form" novalidate>
+    <div id="alDrop">
+      <label class="pc-field">
+        <span>Log files <small>error.log, request.log, access.log, httpd_access.log, httpd_error.log, dispatcher.log. You can choose several. .log, .txt and .gz are accepted.</small></span>
+        <input type="file" name="alFiles" multiple accept=".log,.txt,.gz,.gzip,text/plain">
+      </label>
+    </div>
+    <label class="pc-field" style="margin-top:1rem">
+      <span>Or paste log lines <small>Stack traces under an error entry are kept with it.</small></span>
+      <textarea name="alText" rows="5" spellcheck="false" placeholder="22.06.2020 18:33:30.120 [cm-p12345-e6789-aem-author-86657cbb55-xrnzq] *ERROR* [qtp501076283-1809] com.example.Service Something failed"></textarea>
+    </label>
+    <div class="kt-grid" style="margin-top:1rem">
+      <label class="pc-field"><span>Path group depth <small>Segments used to group request paths.</small></span>
+        <select name="alDepth"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+    </div>
+    <div class="kt-row" style="gap:1.5rem;flex-wrap:wrap">
+      <label><input type="checkbox" name="alStrip" checked> Drop query strings from request paths</label>
+      <label><input type="checkbox" name="alMask" checked> Mask user names and client addresses in the output</label>
+    </div>
+    <div class="kt-row">
+      <button class="btn solid" type="submit">Analyse logs</button>
+      <button class="pc-link" type="button" id="alSample">Try a sample (generated, five log types)</button>
+      <button class="btn ghost pc-sm" type="button" id="alCancel" hidden>Cancel</button>
+    </div>
+    <progress id="alProg" max="100" value="0" hidden aria-label="Reading progress"></progress>
+    <p id="alStatus" class="muted" role="status"></p>
+  </form>
+  <div id="alOut" hidden aria-live="polite"></div>
+
+  <h2 class="sub" id="patterns">Known patterns</h2>
+  <details>
+    <summary>Show the messages the analyser looks for</summary>
+    <p class="muted">Matches are hints. A message can have more than one cause, and a pattern that is absent does not mean the problem is absent.</p>
+    <div id="alPatterns"></div>
+  </details>
+</div>
