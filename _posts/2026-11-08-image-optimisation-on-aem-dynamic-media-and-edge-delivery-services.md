@@ -253,6 +253,9 @@ Web-optimised delivery and Smart Imaging use content negotiation, so the URL kee
 **What quality setting should I use?**
 For photos, 75–82 is usually indistinguishable from the original at a fraction of the size. Use a side-by-side comparison, such as the one in my [image optimiser]({{ '/tools/image-optimiser/' | relative_url }}), to check your own content.
 
+{% assign video_post = site.posts | where: 'url', '/blog/2027/02/aem-dynamic-media-video-accessibility/' | first %}
+{% if video_post %}For captions, audio tracks and accessible video playback, see the [Dynamic Media video accessibility guide]({{ video_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 Image optimisation on AEM isn't one feature. It's four jobs (size, format, compression and priority) spread across the DAM, the delivery service, your components and your authors. AEM as a Cloud Service and Edge Delivery Services handle the first three very well once they're switched on and configured. The fourth, getting the LCP image discovered and fetched first, is still down to your markup.

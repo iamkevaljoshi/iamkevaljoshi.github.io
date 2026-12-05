@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Accessible video release workflow</title>
+  <desc id="desc">Plan the video, create caption and audio tracks, review them, test the published player and maintain the release.</desc>
+  <rect width="1200" height="420" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="#162844">Accessible video is a release workflow</text>
+  <path d="M140 183H1060" stroke="#90a5c1" stroke-width="5"/>
+  <g font-family="sans-serif" fill="#162844" font-size="19">
+    <g transform="translate(40 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">1. Plan</text><text x="18" y="78">Content and rights</text></g>
+    <g transform="translate(275 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">2. Create</text><text x="18" y="78">Caption and audio</text></g>
+    <g transform="translate(510 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">3. Review</text><text x="18" y="78">Accuracy and timing</text></g>
+    <g transform="translate(745 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">4. Test</text><text x="18" y="78">Published player</text></g>
+    <g transform="translate(980 125)"><rect width="180" height="120" rx="16" fill="#dceafb" stroke="#8ba9d0"/><text x="18" y="46" font-weight="700">5. Maintain</text><text x="18" y="78">Recheck changes</text></g>
+    <text x="50" y="325">Track approval and product features do not replace accessibility review.</text>
+  </g>
+</svg>

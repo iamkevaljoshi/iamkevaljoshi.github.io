@@ -212,6 +212,9 @@ Accessibility regresses when teams ship. Add the checks to your definition of do
 
 If you run AEM Sites or Edge Delivery Services for a covered business, the practical order is: sticky header and global navigation, forms and checkout, shared icon-button and tag components, then login and consent. Those cover most of the six new criteria with a handful of component changes, which is why the component-first approach is cheaper than page-by-page remediation.
 
+{% assign video_post = site.posts | where: 'url', '/blog/2027/02/aem-dynamic-media-video-accessibility/' | first %}
+{% if video_post %}For an AEM video workflow, see the [Dynamic Media video accessibility guide]({{ video_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The question is no longer whether the EAA will be enforced; it is who gets tested first and with what evidence. The Caen order, the Dutch sweep and the move to WCAG 2.2 all point the same way: test against the newer standard, fix at the component, keep dated evidence and say plainly in your statement what you have and have not achieved.
