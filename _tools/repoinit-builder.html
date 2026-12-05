@@ -1,0 +1,46 @@
+---
+title: 'AEM service user and repoinit builder'
+seo_title: "AEM Service User and Repoinit Builder"
+description: "Build a least-privilege AEM repoinit service user and service-user mapping, and review existing scripts locally."
+lede: 'Generate a service user, principal ACL and Sling service-user mapping, or review an existing repoinit script for common risks.'
+summary: 'Generate a service user, principal ACL and service-user mapping, and review repoinit scripts.'
+category: AEM
+icon: shield
+order: 33
+added: 2027-02-09 12:00:00 +0530
+tags: [AEM, Repoinit, Service users, ACL, Security]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/repoinit.js
+  - src: /assets/js/tools/repoinit-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Does this make a secure configuration automatically?'
+    a: 'No. Select only the privileges and paths your service actually needs, review with your security team, and test using a service resolver in a non-production environment. The checker cannot inspect your repository or validate the complete repoinit language.'
+  - q: 'Where do the files go?'
+    a: 'Place both .cfg.json files in the appropriate ui.config run-mode folder. Confirm the bundle symbolic name, subservice name and configuration filenames do not conflict with existing configurations.'
+  - q: 'Is my script uploaded?'
+    a: 'No. Generation and review run in the browser. Do not paste credentials or secrets.'
+---
+<div class="kt-tool">
+  <form id="riForm" class="pc-form" novalidate>
+    <div class="kt-grid">
+      <label class="pc-field"><span>Service user</span><input name="user" value="example-reader" spellcheck="false"></label>
+      <label class="pc-field"><span>Service user folder <small>Relative to system/cq:services/.</small></span><input name="folder" value="example" spellcheck="false"></label>
+      <label class="pc-field"><span>Bundle symbolic name</span><input name="bundle" value="example.core" spellcheck="false"></label>
+      <label class="pc-field"><span>Subservice name</span><input name="subservice" value="content-reader" spellcheck="false"></label>
+      <label class="pc-field"><span>Repository path <small>Use the narrowest path that works.</small></span><input name="path" value="/content/example" spellcheck="false"></label>
+      <label class="pc-field"><span>Privileges <small>Comma-separated JCR privileges.</small></span><input name="privileges" value="jcr:read" spellcheck="false"></label>
+    </div>
+    <div class="kt-row"><button type="submit" class="btn solid">Generate configuration</button></div>
+  </form>
+  <div id="riOut" hidden aria-live="polite"></div>
+  <h2 class="sub">Review an existing script</h2>
+  <form id="riLintForm" class="pc-form" novalidate>
+    <label class="pc-field"><span>Repoinit script <small>Plain script, not .cfg.json. Never paste secrets.</small></span><textarea name="script" rows="9" spellcheck="false"></textarea></label>
+    <div class="kt-row"><button type="submit" class="btn solid">Review script</button></div>
+  </form>
+  <div id="riLintOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Reference: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/developing/advanced/service-users">Adobe service users</a> and <a href="https://sling.apache.org/documentation/bundles/repository-initialization.html">Apache Sling repoinit</a>.</p>
+</div>

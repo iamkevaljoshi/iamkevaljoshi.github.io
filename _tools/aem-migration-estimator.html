@@ -12,6 +12,7 @@ tags: [AEMaaCS, BPA, Estimation, QA]
 scripts:
   - src: /assets/js/tools/kit.js
   - src: /assets/js/tools/aem-estimator.js
+  - src: /assets/js/tools/aem-lts-estimator.js
 styles: [/assets/css/tools.css]
 faq:
   - q: Where do I get the BPA report?
@@ -28,6 +29,25 @@ faq:
     a: "Export it as CSV for your plan or proposal, or print the page to PDF. Your effort rates are remembered in this browser so the next estimate uses them."
 ---
 <div class="me-tool">
+  <details class="me-step">
+    <summary>AEM 6.5 LTS upgrade estimate</summary>
+    <p>Use your own effort estimates for an in-place LTS upgrade. This separate calculation does not use the Cloud Service rates or BPA results below. Validate the supported upgrade path, dependencies and testing scope for your estate.</p>
+    <form id="ltsForm" class="pc-form" novalidate>
+      <div class="me-grid">
+        <label class="pc-field"><span>Assessment and compatibility (person-days)</span><input name="assessment" type="number" min="0" step="any" value="0"></label>
+        <label class="pc-field"><span>Code and dependency changes (person-days)</span><input name="code" type="number" min="0" step="any" value="0"></label>
+        <label class="pc-field"><span>Platform upgrade and operations (person-days)</span><input name="platform" type="number" min="0" step="any" value="0"></label>
+        <label class="pc-field"><span>Testing and remediation (person-days)</span><input name="testing" type="number" min="0" step="any" value="0"></label>
+        <label class="pc-field"><span>Cutover and rollback preparation (person-days)</span><input name="cutover" type="number" min="0" step="any" value="0"></label>
+        <label class="pc-field"><span>Contingency (%)</span><input name="contingency" type="number" min="0" max="1000" step="any" value="20"></label>
+        <label class="pc-field"><span>Available full-time equivalents</span><input name="team" type="number" min="0.1" step="any" value="3"></label>
+        <label class="pc-field"><span>Project focus (%)</span><input name="focus" type="number" min="1" max="100" step="any" value="80"></label>
+      </div>
+      <div class="kt-row"><button type="submit" class="btn solid">Calculate LTS estimate</button></div>
+    </form>
+    <div id="ltsOut" hidden aria-live="polite"></div>
+  </details>
+
   <section class="me-step" aria-labelledby="me-s1">
     <h2 class="me-h" id="me-s1"><span class="me-n">1</span> Best Practices Analyzer report</h2>
     <label class="io-drop me-drop" id="meBpaDrop" for="meBpaFile">

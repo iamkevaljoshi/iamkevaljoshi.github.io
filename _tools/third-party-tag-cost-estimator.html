@@ -1,0 +1,36 @@
+---
+title: 'Third-party tag cost estimator'
+seo_title: "Third-Party Tag Cost and Load Phase Estimator"
+description: "Estimate the transfer and main-thread cost of third-party tags and plan their loading phase without uploading your data."
+lede: 'Enter measured or estimated tag transfer sizes and main-thread times. Compare totals, flag possible LCP or INP risks and plan when each tag should load.'
+summary: 'Estimate third-party tag transfer and main-thread cost and review loading phases.'
+category: Performance
+icon: bolt
+order: 36
+added: 2027-03-09 12:00:00 +0530
+tags: [Performance, Third parties, EDS, Privacy, Core Web Vitals]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/tag-cost.js
+  - src: /assets/js/tools/tag-cost-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Are the totals actual page measurements?'
+    a: 'No. The totals are simple sums of the values you enter, not predictions of LCP, INP or real-user behavior. Scripts may share dependencies, overlap, cache or run asynchronously. Measure the actual page on representative devices and networks.'
+  - q: 'Does a recommendation override consent?'
+    a: 'No. Consent and applicable legal obligations come first. Do not load optional tags before valid consent where it is required. The suggested phase is a starting point, not legal or performance advice.'
+  - q: 'Is my input uploaded?'
+    a: 'No. Calculations run locally in your browser.'
+---
+<div class="kt-tool">
+  <form id="tcForm" class="pc-form" novalidate>
+    <p>One tag per line, separated by a pipe: <code>name | transfer KB | main-thread ms | type</code>. Types: essential, analytics, marketing, chat, other. Use measured values where possible.</p>
+    <label class="pc-field"><span>Tag inventory</span><textarea name="tags" rows="8" spellcheck="false">Consent manager | 25 | 30 | essential
+Analytics | 45 | 80 | analytics
+Chat widget | 120 | 180 | chat</textarea></label>
+    <div class="kt-row"><button type="submit" class="btn solid">Estimate</button></div>
+  </form>
+  <div id="tcOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Reference: <a href="https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript">web.dev: loading third-party JavaScript</a> and <a href="https://www.aem.live/developer/keeping-it-100">AEM Edge Delivery Services performance guidance</a>.</p>
+</div>

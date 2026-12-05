@@ -1,0 +1,41 @@
+---
+title: 'Architecture decision record and NFR builder'
+seo_title: "ADR and NFR Builder for Digital Platforms"
+description: "Build a Markdown architecture decision record and select measurable non-functional requirements for your digital platform."
+lede: 'Record a decision in a concise ADR and select non-functional requirement examples to adapt to your own platform. Export Markdown locally.'
+summary: 'Create a Markdown architecture decision record and a measurable NFR starting catalogue.'
+category: Architecture
+icon: doc
+order: 34
+added: 2027-02-23 12:00:00 +0530
+tags: [Architecture, ADR, NFR, Requirements, Governance]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/adr-nfr.js
+  - src: /assets/js/tools/adr-nfr-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Are the example targets recommendations?'
+    a: 'No. They are illustrative placeholders, not commitments or universal standards. Agree the scope, percentile, measurement method, environment, exclusions and target with stakeholders before adopting them.'
+  - q: 'Is my information uploaded?'
+    a: 'No. Markdown is generated in your browser. Avoid putting confidential information into any shared device or public tool.'
+---
+<div class="kt-tool">
+  <form id="anForm" class="pc-form" novalidate>
+    <div class="kt-grid">
+      <label class="pc-field"><span>Decision title</span><input name="title" placeholder="Choose a content delivery architecture"></label>
+      <label class="pc-field"><span>Status</span><select name="status"><option>Proposed</option><option>Accepted</option><option>Deprecated</option><option>Superseded</option></select></label>
+      <label class="pc-field"><span>Date</span><input name="date" type="date"></label>
+      <label class="pc-field"><span>Decision owners</span><input name="owners" placeholder="Architecture team"></label>
+    </div>
+    <label class="pc-field"><span>Context and problem</span><textarea name="context" rows="3"></textarea></label>
+    <label class="pc-field"><span>Options considered <small>Describe alternatives and trade-offs.</small></span><textarea name="options" rows="4"></textarea></label>
+    <label class="pc-field"><span>Decision and rationale</span><textarea name="decision" rows="4"></textarea></label>
+    <label class="pc-field"><span>Consequences and follow-up</span><textarea name="consequences" rows="4"></textarea></label>
+    <fieldset class="pc-field"><legend>Illustrative NFRs <small>Adapt every target and measurement method.</small></legend><div id="anChoices"></div></fieldset>
+    <div class="kt-row"><button type="submit" class="btn solid">Generate Markdown</button></div>
+  </form>
+  <div id="anOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Reference: <a href="https://adr.github.io/madr/">Markdown Architectural Decision Records</a>.</p>
+</div>

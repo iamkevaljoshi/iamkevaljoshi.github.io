@@ -1,0 +1,40 @@
+---
+title: 'AEM content package filter.xml validator'
+seo_title: "AEM filter.xml Validator for Content Packages"
+description: "Check AEM FileVault filter.xml roots, import modes, overlapping packages and Cloud Service package boundaries locally in your browser."
+lede: 'Paste a FileVault filter.xml and optionally another package filter. Check roots, import modes and overlapping paths before deploying to AEM as a Cloud Service.'
+summary: 'Check content package filter roots, import modes and overlaps against AEM Cloud Service boundaries.'
+category: AEM
+icon: blocks
+order: 31
+added: 2027-01-26 12:00:00 +0530
+tags: [AEM, FileVault, Content packages, Cloud Service, filter.xml]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/content-package-filter.js
+  - src: /assets/js/tools/content-package-filter-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is my filter uploaded?'
+    a: 'No. The XML is parsed and checked in your browser. Do not paste secrets or customer content.'
+  - q: 'Does a clean result guarantee a successful deployment?'
+    a: 'No. This is a limited static review, not FileVault schema or Java regular expression validation. It cannot see package contents, dependencies, repository state, effective ACLs, installation order or the build configuration. Run the FileVault validators and test on a non-production environment.'
+  - q: 'Are overlapping roots always wrong?'
+    a: 'No. Overlap is a review warning. FileVault chooses the first matching filter in a package, while interactions between packages depend on their contents, dependencies and installation order. Include and exclude patterns are not evaluated by this tool.'
+  - q: 'What about container packages and Oak indexes?'
+    a: 'Container filters can cover embedded package paths under /apps without containing ordinary repository nodes. Oak indexes are mutable at runtime but Adobe deploys their definitions in code packages. The checker treats these as special cases and cannot verify package contents.'
+---
+<div class="kt-tool">
+  <form id="fpForm" class="pc-form" novalidate>
+    <div class="kt-grid">
+      <label class="pc-field"><span>Package name</span><input name="name" value="ui.content" required></label>
+      <label class="pc-field"><span>Declared package type <small>From the package configuration, not filter.xml.</small></span><select name="type"><option value="unknown">Not specified</option><option value="application">application</option><option value="content" selected>content</option><option value="container">container</option></select></label>
+    </div>
+    <label class="pc-field"><span>filter.xml</span><textarea name="xml" rows="10" spellcheck="false" placeholder="&lt;workspaceFilter version=&quot;1.0&quot;&gt;&#10;  &lt;filter root=&quot;/content/example&quot; mode=&quot;merge_properties&quot;/&gt;&#10;&lt;/workspaceFilter&gt;"></textarea></label>
+    <label class="pc-field"><span>Another package's filter.xml <small>Optional. Used only to identify possible overlaps.</small></span><textarea name="other" rows="7" spellcheck="false"></textarea></label>
+    <div class="kt-row"><button type="submit" class="btn solid">Check filters</button><button type="button" class="pc-link" id="fpSample">Try a sample</button></div>
+  </form>
+  <div id="fpOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Reference: <a href="https://jackrabbit.apache.org/filevault/filter.html">Apache FileVault workspace filters</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/aem-project-content-package-structure">Adobe's AEM project structure</a>.</p>
+</div>

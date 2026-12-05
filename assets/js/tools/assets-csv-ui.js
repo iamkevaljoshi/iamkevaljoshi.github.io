@@ -111,6 +111,22 @@
       if (!text.trim()) { nOut.appendChild(h('p', { class: 'pc-error', role: 'alert', text: 'Paste a list of file names or paths, or choose a folder first.' })); return; }
       var base = el.acBase.value.trim();
       if (base && base.charAt(0) !== '/') { nOut.appendChild(h('p', { class: 'pc-error', role: 'alert', text: 'The target folder must be an absolute path such as /content/dam/brand.' })); return; }
+      var files = Array.prototype.slice.call(document.getElementById('acDir').files || [], 0, 200000), sizes;
+      try { sizes = A.checkSizes(files, el.acMaxSize.value); }
+      catch (error) { nOut.appendChild(h('p', { class: 'pc-error', role: 'alert', text: error.message })); return; }
+      if (files.length) {
+        nOut.appendChild(h('p', { text: sizes.checked.toLocaleString('en-US') + ' selected file sizes checked' + (sizes.limit === null ? '; enter your own maximum to flag large files.' : ' against your ' + sizes.limit + ' MiB threshold: ' + sizes.oversized.length + ' over limit.') }));
+        if (document.getElementById('acDir').files.length > files.length) nOut.appendChild(h('p', { class: 'pc-error', text: 'Only the first 200,000 selected files were checked. Split the selection to check the rest.' }));
+        if (sizes.oversized.length) {
+          nOut.appendChild(h('ul', { class: 'kt-findings' }, sizes.oversized.slice(0, 100).map(function (file) {
+            return h('li', { class: 'pc-f-warn', text: file.path + ': ' + (file.size / 1048576).toFixed(2) + ' MiB' });
+          })));
+          if (sizes.oversized.length > 100) nOut.appendChild(h('p', { text: 'Showing the first 100 oversized files.' }));
+          nOut.appendChild(button('Download oversized files (CSV)', function () {
+            KJA.download(A.toCsv([['path', 'size_bytes']].concat(sizes.oversized.map(function (f) { return [/^[\s]*[=+\-@]/.test(f.path) ? "'" + f.path : f.path, f.size]; }))), 'oversized-files.csv', 'text/csv');
+          }));
+        }
+      } else if (el.acMaxSize.value) nOut.appendChild(h('p', { class: 'muted', text: 'Pasted names have no file sizes. Select a folder to check sizes.' }));
       var r = A.checkNames(text, { basePath: base }), changed = r.rows.filter(function (x) { return x.changed; });
       nOut.appendChild(h('div', { class: 'me-tiles' }, KJA.stat('Names checked', r.rows.length.toLocaleString('en-US')),
         KJA.stat('Blocked by AEM', r.errors, r.errors ? 'bad' : 'good'), KJA.stat('Suggested renames', changed.length, changed.length ? 'mid' : 'good')));

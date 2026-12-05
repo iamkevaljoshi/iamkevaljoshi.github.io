@@ -1,0 +1,40 @@
+---
+title: 'Sling and Quartz cron builder'
+seo_title: "Sling and Quartz Cron Builder"
+description: "Build daily, weekly or monthly Quartz cron expressions and preview upcoming local times in an IANA timezone."
+lede: 'Build a Quartz expression for a daily, weekly or monthly schedule, see the next ten matching wall-clock times and copy a scheduler configuration.'
+summary: 'Build daily, weekly and monthly Quartz expressions with timezone-aware previews.'
+category: AEM
+icon: flow
+order: 39
+added: 2027-02-16 12:00:00 +0530
+tags: [AEM, Sling, Quartz, Scheduler, Cron]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/quartz-cron.js
+  - src: /assets/js/tools/quartz-cron-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Does this accept arbitrary Quartz expressions?'
+    a: 'No. The visual builder supports daily, one weekday per week, and one day per month (1–28). It does not parse arbitrary Quartz expressions, ranges or special characters such as L, W and #.'
+  - q: 'Are the preview times guaranteed trigger times?'
+    a: 'No. The preview finds matching wall-clock instants using browser timezone data, including repeated times during daylight-saving transitions. Quartz misfire behavior, ambiguous local times, clock changes, server configuration and multiple instances can change actual execution. Verify with your Quartz version and configured scheduler timezone.'
+  - q: 'Does the generated expression set the timezone?'
+    a: 'No. A cron expression has no timezone. Configure the timezone separately using the scheduler API or configuration supported by your application; otherwise the scheduler uses its configured default.'
+---
+<div class="kt-tool">
+  <form id="qcForm" class="pc-form" novalidate>
+    <div class="kt-grid">
+      <label class="pc-field"><span>Schedule</span><select name="frequency"><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select></label>
+      <label class="pc-field"><span>Hour (0–23)</span><input name="hour" type="number" min="0" max="23" value="9"></label>
+      <label class="pc-field"><span>Minute (0–59)</span><input name="minute" type="number" min="0" max="59" value="0"></label>
+      <label class="pc-field"><span>Weekday <small>Weekly schedule only.</small></span><select name="weekday"><option>MON</option><option>TUE</option><option>WED</option><option>THU</option><option>FRI</option><option>SAT</option><option>SUN</option></select></label>
+      <label class="pc-field"><span>Day of month (1–28) <small>Monthly schedule only.</small></span><input name="day" type="number" min="1" max="28" value="1"></label>
+      <label class="pc-field"><span>IANA timezone</span><input name="zone" value="Asia/Kolkata" spellcheck="false"></label>
+    </div>
+    <div class="kt-row"><button type="submit" class="btn solid">Build schedule</button></div>
+  </form>
+  <div id="qcOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Reference: <a href="https://www.quartz-scheduler.org/documentation/quartz-2.5.x/tutorials/crontrigger.html">Quartz cron expressions</a> and <a href="https://sling.apache.org/documentation/bundles/scheduler-service-commons-scheduler.html">Sling scheduler</a>.</p>
+</div>

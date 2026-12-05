@@ -1,0 +1,42 @@
+---
+title: 'Event payload and idempotency simulator'
+seo_title: "Event Payload and Idempotency Simulator"
+description: "Inspect an event payload and simulate duplicate and out-of-order deliveries locally in your browser."
+lede: 'Inspect a JSON event, select its source and ID fields, and walk through duplicate and out-of-order delivery scenarios. Nothing is sent to a server.'
+summary: 'Inspect an event payload and simulate duplicate and out-of-order deliveries.'
+category: Integration
+icon: flow
+order: 38
+added: 2027-03-16 12:00:00 +0530
+tags: [Events, Adobe I/O, Idempotency, Integration, Webhooks]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/event-simulator.js
+  - src: /assets/js/tools/event-simulator-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Does this validate Adobe event signatures or schemas?'
+    a: 'No. It examines JSON structure and selected key fields only. Event schemas and verification depend on the provider and delivery format. Verify the signature and actual provider documentation before processing a real webhook.'
+  - q: 'Does the simulation prove my handler is idempotent?'
+    a: 'No. It illustrates the decision process only. Implement deduplication in durable storage with an atomic unique constraint, and coordinate the marker and side effect within a suitable transaction or reliable outbox workflow.'
+  - q: 'Is my payload uploaded?'
+    a: 'No. Parsing and simulation run locally. Remove secrets and customer data before pasting.'
+---
+<div class="kt-tool">
+  <form id="evForm" class="pc-form" novalidate>
+    <label class="pc-field"><span>Event JSON <small>Use a single event object. Sample is fictional.</small></span><textarea name="payload" rows="10" spellcheck="false">{
+  "id": "event-001",
+  "source": "example/provider",
+  "type": "content.updated",
+  "data": { "path": "/content/example" }
+}</textarea></label>
+    <div class="kt-grid">
+      <label class="pc-field"><span>ID field path <small>Dot-separated object keys.</small></span><input name="idPath" value="id"></label>
+      <label class="pc-field"><span>Source field path <small>Dot-separated object keys.</small></span><input name="sourcePath" value="source"></label>
+    </div>
+    <div class="kt-row"><button type="submit" class="btn solid">Inspect and simulate</button></div>
+  </form>
+  <div id="evOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Reference: <a href="https://developer.adobe.com/events/docs/guides/">Adobe I/O Events webhooks</a> and <a href="https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md">CloudEvents specification</a>.</p>
+</div>

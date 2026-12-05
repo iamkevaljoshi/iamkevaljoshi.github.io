@@ -23,11 +23,11 @@ faq:
   - q: 'What happens if the same PID is in two folders?'
     a: 'Adobe states that if several configurations for one PID apply, the one with the highest number of matching run modes is used, and it replaces the whole PID. Properties are not merged across folders. So when you generate config and config.dev, keep both files complete.'
   - q: 'Why a tilde in factory file names?'
-    a: 'Factory configurations are named <factoryPid>~<name>.cfg.json in Adobe examples such as the CORS policy, and Adobe\'s OSGi page also shows a hyphen. The tool lets you choose. The tilde is less ambiguous because factory PIDs and names often contain hyphens.'
+    a: 'Factory configurations are named <factoryPid>~<name>.cfg.json in Adobe examples such as the CORS policy, and Adobe''s OSGi page also shows a hyphen. The tool lets you choose. The tilde is less ambiguous because factory PIDs and names often contain hyphens.'
   - q: 'When should I use $[env:] and $[secret:]?'
     a: 'Start with inline values, which are versioned in Git and tied to your deployments. Use a secret placeholder for anything that must not be in Git, such as passwords and API keys, in every environment. Use an environment placeholder for non-secret values that differ between development environments or between publish and preview. Adobe advises avoiding non-secret environment placeholders for Stage and Production.'
   - q: 'How accurate is the checker?'
-    a: 'It applies the rules in Adobe\'s OSGi and logging documentation and the property names from Adobe, Sling and CORS documentation for the presets. It cannot see your project, so it does not know whether a PID exists, whether a property name is valid for your component version, or what your environments define. Treat a clean result as "follows the documented rules", then verify in the Developer Console configuration status after deployment.'
+    a: 'It applies the rules in Adobe''s OSGi and logging documentation and the property names from Adobe, Sling and CORS documentation for the presets. It cannot see your project, so it does not know whether a PID exists, whether a property name is valid for your component version, or what your environments define. Treat a clean result as "follows the documented rules", then verify in the Developer Console configuration status after deployment.'
   - q: 'Does it support the older .cfg, .config and sling:OsgiConfig formats?'
     a: 'No. Adobe states those formats are superseded by .cfg.json on AEM as a Cloud Service, and the checker flags them.'
 ---

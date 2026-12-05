@@ -320,7 +320,18 @@
     return toCsv(out, ',');
   }
 
-  var api = { parseCsv: parseCsv, parseHeader: parseHeader, checkCsv: checkCsv, checkNames: checkNames, sanitizeName: sanitizeName, sanitizeFolder: sanitizeFolder, RULES: RULES, RULE: RULE, toCsv: toCsv, buildTemplate: buildTemplate, assetNameProblems: assetNameProblems, folderNameProblems: folderNameProblems };
+  function checkSizes(files, maxMiB) {
+    var limit = maxMiB === '' ? null : Number(maxMiB);
+    if (limit !== null && (!Number.isFinite(limit) || limit <= 0)) throw new Error('Enter a positive maximum file size in MiB.');
+    var oversized = [];
+    files.forEach(function (file) {
+      if (!Number.isFinite(file.size) || file.size < 0) throw new Error('A selected file has an invalid size.');
+      if (limit !== null && file.size > limit * 1024 * 1024) oversized.push({ path: file.webkitRelativePath || file.name, size: file.size });
+    });
+    return { checked: files.length, limit: limit, oversized: oversized };
+  }
+
+  var api = { parseCsv: parseCsv, parseHeader: parseHeader, checkCsv: checkCsv, checkNames: checkNames, checkSizes: checkSizes, sanitizeName: sanitizeName, sanitizeFolder: sanitizeFolder, RULES: RULES, RULE: RULE, toCsv: toCsv, buildTemplate: buildTemplate, assetNameProblems: assetNameProblems, folderNameProblems: folderNameProblems };
   root.KJAssetsCsv = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

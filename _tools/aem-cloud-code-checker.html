@@ -1,0 +1,31 @@
+---
+title: 'AEM Cloud Service code checker'
+seo_title: "AEM Cloud Service Code Checker"
+description: "Review pasted AEM Java and configuration snippets for selected Cloud Service migration risks in your browser."
+lede: 'Paste a Java class or AEM configuration snippet for a quick, limited pattern review of common Cloud Service migration risks.'
+summary: 'Review pasted AEM code for selected Cloud Service migration risks.'
+category: AEM
+icon: shield
+order: 37
+added: 2027-03-02 12:00:00 +0530
+tags: [AEM, Cloud Service, Java, Migration, Code review]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/aem-cloud-code.js
+  - src: /assets/js/tools/aem-cloud-code-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Does this replace code review or compilation?'
+    a: 'No. The checker uses simple textual patterns, not a Java parser or data-flow analysis. It can miss real issues and report harmless examples, including strings and comments. Review each finding and run your normal compiler, tests and security review.'
+  - q: 'Is my code uploaded?'
+    a: 'No. The input is checked in your browser. Remove credentials and customer data before pasting code into any tool.'
+---
+<div class="kt-tool">
+  <form id="ccForm" class="pc-form" novalidate>
+    <label class="pc-field"><span>Java or configuration snippet <small>Remove secrets and customer data.</small></span><textarea name="code" rows="16" spellcheck="false"></textarea></label>
+    <div class="kt-row"><button type="submit" class="btn solid">Review snippet</button></div>
+  </form>
+  <div id="ccOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Reference: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/development-guidelines">AEM as a Cloud Service development guidelines</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/developing/advanced/service-users">Adobe service users</a>.</p>
+</div>

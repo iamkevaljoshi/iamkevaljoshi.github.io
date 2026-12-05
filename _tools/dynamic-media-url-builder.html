@@ -1,0 +1,45 @@
+---
+title: 'Dynamic Media URL and srcset builder'
+seo_title: "Dynamic Media URL and srcset Builder"
+description: "Build Dynamic Media Classic and OpenAPI image delivery URLs and responsive srcsets in your browser."
+lede: 'Start with an existing image delivery URL, add supported image modifiers, and generate a responsive srcset. Preview is optional and contacts the image delivery host.'
+summary: 'Build Dynamic Media Classic and OpenAPI image delivery URLs and responsive srcsets.'
+category: AEM Assets
+icon: image
+order: 32
+added: 2027-02-02 12:00:00 +0530
+tags: [Dynamic Media, AEM Assets, Images, srcset]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/dynamic-media-url.js
+  - src: /assets/js/tools/dynamic-media-url-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Does the tool send my input anywhere?'
+    a: 'Generating URLs happens locally. If you choose Preview, your browser requests the image from the delivery host in the URL, disclosing your IP address and the requested URL to that host. Do not preview confidential or signed URLs on a shared device.'
+  - q: 'Which URLs are supported?'
+    a: 'Paste a complete HTTPS Dynamic Media Classic /is/image/ URL or an OpenAPI /adobe/assets/.../as/... URL copied from your own delivery system. Presets and Smart Crop names must already exist and apply to that asset.'
+  - q: 'Can I use a signed URL?'
+    a: 'Changing a signed URL can invalidate its signature. Generate or sign the final URLs using your own delivery workflow. The tool does not generate signatures or validate access permissions.'
+  - q: 'Does srcset guarantee the requested widths?'
+    a: 'No. The delivery service, configured presets, crop profiles, source image dimensions and entitlement affect the output. Check actual dimensions and adjust the srcset before publishing. The builder does not inspect the image.'
+---
+<div class="kt-tool">
+  <form id="dmForm" class="pc-form" novalidate>
+    <div class="kt-grid">
+      <label class="pc-field"><span>Delivery type</span><select name="mode"><option value="classic">Dynamic Media Classic</option><option value="openapi">Dynamic Media with OpenAPI</option></select></label>
+      <label class="pc-field"><span>HTTPS image delivery URL <small>Copy the URL from your own system.</small></span><input name="url" type="url" spellcheck="false" placeholder="https://example.scene7.com/is/image/company/asset"></label>
+      <label class="pc-field"><span>Width in pixels <small>Optional.</small></span><input name="width" type="number" min="1" step="1"></label>
+      <label class="pc-field"><span>Height in pixels <small>Optional; review the resulting aspect ratio.</small></span><input name="height" type="number" min="1" step="1"></label>
+      <label class="pc-field"><span>Quality <small>1–100; optional.</small></span><input name="quality" type="number" min="1" max="100" step="1"></label>
+      <label class="pc-field"><span>Classic format <small>OpenAPI uses the extension in the pasted URL.</small></span><select name="format"><option value="">Unchanged</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+      <label class="pc-field"><span>Preset name <small>Must already exist in your delivery system.</small></span><input name="preset" spellcheck="false"></label>
+      <label class="pc-field"><span>OpenAPI Smart Crop profile <small>Optional; must already exist and apply to the asset.</small></span><input name="crop" spellcheck="false"></label>
+      <label class="pc-field"><span>srcset widths <small>Comma-separated pixels, for example 320, 640, 1280. Leave empty to omit srcset.</small></span><input name="widths" value="320, 640, 1280"></label>
+    </div>
+    <div class="kt-row"><button type="submit" class="btn solid">Build URLs</button></div>
+  </form>
+  <div id="dmOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Reference: <a href="https://experienceleague.adobe.com/en/docs/dynamic-media-classic/using/image-sizing/linking-urls-web-application">Classic URLs and presets</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/optimize-images-using-dynamic-media-with-openapi-capabilities">OpenAPI image optimization</a>.</p>
+</div>
