@@ -259,6 +259,9 @@ Notice what is absent: one tool for everything. Three of the four use different 
 
 If you are an AEM-first team, the practical sequence is: list your integrations, classify each by starting point and waiting, pick from the diagram, then write the failure-mode row for each in your architecture decision records. Link each integration to a named owner and an alert. For headless delivery of content itself, see the post on [Content Fragment delivery APIs]({{ '/blog/2027/01/aem-content-fragment-delivery-openapi-vs-graphql/' | relative_url }}) and the lesson on [persisted queries]({{ '/learn/aem/graphql-persisted-queries/' | relative_url }}). For asset processing that must run next to the binary, look at [Asset Compute microservices]({{ '/learn/assets/asset-compute-microservices/' | relative_url }}).
 
+{% assign events_post = site.posts | where: 'url', '/blog/2027/01/event-driven-aem-adobe-io-events-idempotency/' | first %}
+{% if events_post %}For the consumer-side failure cases, see [AEM Eventing, retries and the dual-write trap]({{ events_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The best integration architecture is rarely the cleverest. It is the one where each system talks to the others in the way that fits the problem: reads at the edge, changes as events, calls out rarely and carefully, and every handler safe to run twice. Choose by who starts the interaction, check the limits you will actually hit, and write down what happens when the other side is down.

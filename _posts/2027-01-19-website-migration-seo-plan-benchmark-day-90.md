@@ -189,6 +189,9 @@ Make the URL register a shared artifact between SEO, content, platform and analy
 
 For an AEM 6.5 to AEMaaCS move, pair this plan with the [migration playbook]({{ '/blog/2026/11/aem-on-premise-and-managed-services-to-aem-as-a-cloud-service-migration/' | relative_url }}). For the final two-week cutover, use the [go-live checklist]({{ '/blog/2026/11/aem-go-live-checklist/' | relative_url }}). Run the [redirect map builder]({{ '/tools/aem-redirect-map-builder/' | relative_url }}), [page comparison tool]({{ '/tools/web-page-comparison/' | relative_url }}) and [sitemap validator]({{ '/tools/sitemap-validator/' | relative_url }}) on real migration outputs.
 
+{% assign schema_post = site.posts | where: 'url', '/blog/2027/02/schema-markup-aem-eds-at-scale/' | first %}
+{% if schema_post %}For the template-level implementation, see [structured data on AEM and EDS at scale]({{ schema_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The best migration plan is not the one that claims no ranking will move. It is the one that knows which URLs and outcomes matter, preserves the relevant destinations, catches technical mistakes quickly, and keeps enough evidence to learn from the first 90 days.

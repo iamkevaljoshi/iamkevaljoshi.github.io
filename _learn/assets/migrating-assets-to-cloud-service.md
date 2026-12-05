@@ -61,6 +61,9 @@ go_deeper:
 ---
 ## The problem: moving house with the rubbish
 
+{% assign dam_migration_post = site.posts | where: 'url', '/blog/2027/02/migrate-dam-to-aem-assets/' | first %}
+{% if dam_migration_post %}For non-AEM sources, see the [DAM migration playbook]({{ dam_migration_post.url | relative_url }}).{% endif %}
+
 A migration looks like a copy job. It is really a chance to decide what deserves a place in the new house. Teams that copy everything move 600,000 files and discover later that a third were duplicates, a fifth were unused, and half had metadata that nobody can interpret.
 
 The plan below is the order that works.

@@ -364,6 +364,9 @@ Both, for different reasons. RDEs are for fast iteration by individual developer
 **How do we roll back a bad production deployment?**
 Roll forward: revert and run the pipeline again, or redeploy a known-good tag. Re-execution only redeploys the last run. Canary deployments (beta) let you cancel on publish within three hours before promotion.
 
+{% assign audit_post = site.posts | where: 'url', '/blog/2027/01/auditing-an-inherited-aem-codebase-in-five-days/' | first %}
+{% if audit_post %}When inheriting an existing delivery setup, the [five-day AEM codebase audit]({{ audit_post.url | relative_url }}) includes a focused pipeline and operations review.{% endif %}
+
 ## Closing thought
 
 Cloud Manager is opinionated, and most of the frustration I see comes from fighting those opinions instead of using them. Teams that split their changes across the right pipelines, keep the quality gates green and give developers RDEs tend to ship small changes often, with little drama.

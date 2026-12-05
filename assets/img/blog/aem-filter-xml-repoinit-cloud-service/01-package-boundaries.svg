@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Cloud Service package boundaries</title>
+  <desc id="desc">The container embeds application, configuration and content packages. Repoinit creates application prerequisites; authored content remains mutable.</desc>
+  <rect width="1200" height="420" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="58" font-family="sans-serif" font-size="30" font-weight="700" fill="#162844">Package ownership and repository boundaries</text>
+  <rect x="50" y="90" width="1100" height="235" rx="18" fill="#fff" stroke="#9eb2cc" stroke-width="2"/>
+  <text x="75" y="124" font-family="sans-serif" font-size="20" font-weight="700" fill="#162844">Container: embedded deployable artifacts</text>
+  <g font-family="sans-serif" fill="#162844" font-size="19">
+    <g transform="translate(80 150)"><rect width="300" height="125" rx="14" fill="#eaf1fa"/><text x="20" y="42" font-weight="700">Application package</text><text x="20" y="76">Code under /apps</text><text x="20" y="104">Immutable at runtime</text></g>
+    <g transform="translate(450 150)"><rect width="300" height="125" rx="14" fill="#eaf1fa"/><text x="20" y="42" font-weight="700">Configuration</text><text x="20" y="76">OSGi and repoinit</text><text x="20" y="104">Users and baseline ACLs</text></g>
+    <g transform="translate(820 150)"><rect width="300" height="125" rx="14" fill="#dceafb"/><text x="20" y="42" font-weight="700">Content package</text><text x="20" y="76">Mutable paths</text><text x="20" y="104">Review filter and mode</text></g>
+    <text x="50" y="375">Index definitions require special packaging review. Test repeat deployments with existing content.</text>
+  </g>
+</svg>

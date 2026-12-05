@@ -22,6 +22,9 @@ The useful question is not "what features should we turn on?" It is "who is acco
 
 {::options toc_levels="2" /}
 
+{% assign dam_migration_post = site.posts | where: 'url', '/blog/2027/02/migrate-dam-to-aem-assets/' | first %}
+{% if dam_migration_post %}For moving a third-party library into this operating model, see the [DAM migration playbook]({{ dam_migration_post.url | relative_url }}).{% endif %}
+
 ## TL;DR
 
 - **Name owners before you add fields.** Each metadata group, vocabulary, access boundary and approval gate needs one accountable owner.

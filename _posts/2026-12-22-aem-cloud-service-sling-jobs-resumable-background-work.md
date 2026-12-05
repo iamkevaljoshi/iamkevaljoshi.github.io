@@ -365,6 +365,9 @@ A static review helps too: my [code checker]({{ '/tools/aem-cloud-code-checker/'
 
 If you inherit background code, search for `Thread`, `ScheduledExecutorService`, `Scheduler` and `@Component(... immediate = true)` classes that start work on activation. For each, ask three questions: what happens if this instance disappears halfway, what happens if two instances run it at once, and where is its state. Move guaranteed work to Sling Jobs, add a checkpoint, give it a queue and write the failure test. The related post on [Cloud Manager pipelines]({{ '/blog/2026/11/aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline/' | relative_url }}) covers how rolling deployments interact with the code you ship, and the lesson on [configuration, secrets and run modes]({{ '/learn/aem/config-secrets-run-modes/' | relative_url }}) covers how to configure the queue per environment.
 
+{% assign events_post = site.posts | where: 'url', '/blog/2027/01/event-driven-aem-adobe-io-events-idempotency/' | first %}
+{% if events_post %}For event delivery to external systems, see [AEM Eventing, retries and the dual-write trap]({{ events_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The cloud platform did not make background work harder. It removed an assumption that was never true: that the machine you started on is the machine you finish on. Once you design for interruption, with idempotent units, a checkpoint in the repository, a queue with sensible retries and explicit timeouts, the platform's constant replacement stops being a risk and becomes a routine event your code simply absorbs.

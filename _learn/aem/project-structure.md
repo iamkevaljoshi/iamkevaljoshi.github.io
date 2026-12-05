@@ -61,6 +61,9 @@ go_deeper:
 ---
 ## Why a project has modules
 
+{% assign packages_post = site.posts | where: 'url', '/blog/2027/02/aem-filter-xml-repoinit-cloud-service/' | first %}
+{% if packages_post %}For deployment decisions, see [packages, filters and repoinit on AEM Cloud Service]({{ packages_post.url | relative_url }}).{% endif %}
+
 Imagine moving house. You would not throw furniture, boxes of books and the family pets into one van. Each needs different handling. An AEM project has the same problem: Java code, front-end assets, component definitions, configuration, sample content and web-server rules all need different treatment, so they are kept in separate modules.
 
 The **AEM Project Archetype** generates that layout for you, and Cloud Manager expects it.

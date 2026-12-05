@@ -292,6 +292,9 @@ Propose numbers and ask them to disagree. Core Web Vitals give defensible perfor
 **C4 or arc42: do I need both?**
 They solve different problems. C4 is a way to draw diagrams at consistent levels of detail; arc42 is a template for organising architecture documentation. C4 diagrams slot neatly into arc42's context, building block and deployment sections.
 
+{% assign audit_post = site.posts | where: 'url', '/blog/2027/01/auditing-an-inherited-aem-codebase-in-five-days/' | first %}
+{% if audit_post %}For a time-boxed review of an existing implementation, use the [five-day AEM codebase audit]({{ audit_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The first two weeks aren't about producing architecture. They're about earning the right to make architecture decisions with the client rather than for them. Listen properly in week 1, make a handful of decisions visible in week 2, and leave the team a runway they can build on from sprint 1.

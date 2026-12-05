@@ -271,6 +271,9 @@ The principles are identical. EDS gives you fast, simple HTML by default, which 
 **How does this relate to GEO?**
 GEO gets you cited; agent readiness gets you used. The foundations overlap heavily: crawlable pages, structured data, clear answers and trust. Start with my [SEO vs GEO]({{ '/blog/2026/10/seo-vs-geo-making-your-site-visible-in-ai-search/' | relative_url }}) post if you haven't done that work.
 
+{% assign schema_post = site.posts | where: 'url', '/blog/2027/02/schema-markup-aem-eds-at-scale/' | first %}
+{% if schema_post %}For the implementation contract, see [structured data on AEM and EDS at scale]({{ schema_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 There's a lot of noise about the "agentic web", and most of the protocols behind it are months or years from being dependable. But the direction is clear, and the preparation is reassuringly old-fashioned: **model your facts as content, describe them with Schema.org, build accessible components and honest forms, and protect your endpoints.** A site that does that well is better for customers today and ready for whichever agent standard wins.
