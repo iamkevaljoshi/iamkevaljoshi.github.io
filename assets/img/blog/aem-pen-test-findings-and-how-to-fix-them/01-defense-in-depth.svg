@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="AEM defense in depth: the CDN filters traffic, Dispatcher restricts public paths, AEM enforces application authorization, and monitoring verifies the boundaries.">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6478"/></marker>
+</defs>
+<style>
+  text{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .h{font-size:24px;font-weight:700;fill:#10182B}
+  .sub{font-size:15px;fill:#5B6478}
+  .t{font-size:17px;font-weight:700;fill:#10182B}
+  .s{font-size:14px;fill:#10182B}
+  .n{font-size:13px;font-weight:600;fill:#5B6478}
+  .box{stroke-width:2}
+  .blue{fill:#EFF4FF;stroke:#2563EB}
+  .green{fill:#ECFDF5;stroke:#059669}
+  .violet{fill:#F3F0FF;stroke:#6D5BD0}
+  .orange{fill:#FFF4EC;stroke:#EA580C}
+  .arr{stroke:#5B6478;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+</style>
+<rect width="1200" height="560" rx="16" fill="#F7F8FB"/>
+<text class="h" x="36" y="46">Review each boundary; fix the layer that owns the decision</text>
+<text class="sub" x="36" y="72">AEM security is defense in depth. No single filter replaces application authorization.</text>
+
+<rect class="box blue" x="36" y="120" width="250" height="180" rx="14"/>
+<text class="t" x="58" y="156">CDN / WAF</text>
+<text class="s" x="58" y="188">Traffic and rate rules</text>
+<text class="s" x="58" y="214">Security response headers</text>
+<text class="n" x="58" y="266">Review: edge policy, logs, TLS</text>
+
+<path class="arr" d="M290 210h42"/>
+<rect class="box green" x="340" y="120" width="250" height="180" rx="14"/>
+<text class="t" x="362" y="156">Dispatcher</text>
+<text class="s" x="362" y="188">Allow only needed paths</text>
+<text class="s" x="362" y="214">Check methods and selectors</text>
+<text class="n" x="362" y="266">Review: filters and cache rules</text>
+
+<path class="arr" d="M594 210h42"/>
+<rect class="box violet" x="644" y="120" width="250" height="180" rx="14"/>
+<text class="t" x="666" y="156">AEM Publish</text>
+<text class="s" x="666" y="188">Authenticate requests</text>
+<text class="s" x="666" y="214">Authorize each resource</text>
+<text class="n" x="666" y="266">Review: ACLs and service users</text>
+
+<path class="arr" d="M898 210h42"/>
+<rect class="box orange" x="948" y="120" width="216" height="180" rx="14"/>
+<text class="t" x="970" y="156">Monitoring</text>
+<text class="s" x="970" y="188">Redacted evidence</text>
+<text class="s" x="970" y="214">Regression checks</text>
+<text class="n" x="970" y="266">Review: logs and outcomes</text>
+
+<rect x="36" y="354" width="1128" height="126" rx="14" fill="#EEF0F6" stroke="#D7DBE5"/>
+<text class="t" x="60" y="390">Cross-cutting checks</text>
+<text class="s" x="60" y="423">CSRF tokens on authenticated state changes</text>
+<text class="s" x="420" y="423">Exact CORS origins; server-side authorization</text>
+<text class="s" x="822" y="423">No private responses in shared caches</text>
+<text class="n" x="60" y="456">Validate the finding, scope the change, then test both the protected case and the legitimate journey.</text>
+</svg>

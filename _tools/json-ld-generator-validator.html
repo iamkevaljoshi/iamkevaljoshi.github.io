@@ -1,0 +1,54 @@
+---
+title: 'JSON-LD generator and validator'
+seo_title: "JSON-LD Generator and Validator for Schema.org"
+description: "Build and check JSON-LD for articles, FAQs, products, organisations, people, breadcrumbs and events. Generate a static AEM HTL snippet in your browser."
+lede: 'Start with an editable example for an article, FAQ, product, organisation, person, breadcrumbs or event, or paste your own JSON-LD. Check common fields and copy the JSON-LD or a static AEM HTL snippet. Everything stays in your browser.'
+summary: 'Generate and check JSON-LD for seven Schema.org types, with a copyable AEM HTL snippet.'
+category: SEO
+icon: doc
+order: 30
+added: 2027-01-19 12:00:00 +0530
+tags: [JSON-LD, Schema.org, SEO, AEM, Structured data]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/json-ld.js
+  - src: /assets/js/tools/json-ld-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is my data sent anywhere?'
+    a: 'No. The examples, parsing, checks and output are handled in your browser. The tool does not fetch pages or upload your input.'
+  - q: 'What does the validator check?'
+    a: 'JSON syntax and a limited set of common fields for Article, FAQPage, Product, Organization, Person, BreadcrumbList and Event, including basic nested fields, dates and URLs. It is not a complete Schema.org or Google rich-result validator. Use the official validators and check the rendered page as well.'
+  - q: 'Will the markup guarantee a rich result?'
+    a: 'No. The content must accurately describe and be visible on the page, and Google decides which features and sites are eligible. FAQ rich results are restricted to eligible authoritative government and health sites.'
+  - q: 'How do I use the examples?'
+    a: 'Select a type and load its fictional example. Replace every example value with accurate page content, add or remove properties as appropriate, then check it. Loading a new example replaces the current editor contents.'
+  - q: 'How does the HTL output work?'
+    a: 'It is a static script element containing your JSON-LD, suitable for a template only when its data is truly static. It escapes characters that could terminate the script or start an HTL expression. For dynamic content, generate JSON safely on the server and use an implementation reviewed for HTL context and injection risks.'
+---
+<div class="kt-tool">
+  <form id="jlForm" class="pc-form" novalidate>
+    <div class="kt-grid">
+      <label class="pc-field"><span>Example type</span>
+        <select name="jlType">
+          <option value="Article">Article</option>
+          <option value="FAQPage">FAQ page</option>
+          <option value="Product">Product</option>
+          <option value="Organization">Organization</option>
+          <option value="Person">Person</option>
+          <option value="BreadcrumbList">Breadcrumbs</option>
+          <option value="Event">Event</option>
+        </select>
+      </label>
+      <div class="pc-field"><span>Start from an example</span><button type="button" class="btn ghost pc-sm" id="jlExample">Load example (replaces editor)</button></div>
+    </div>
+    <label class="pc-field" style="margin-top:1rem">
+      <span>JSON-LD <small>Paste JSON or one complete JSON-LD script element. Examples are fictional: replace all values before publishing.</small></span>
+      <textarea name="jlText" rows="18" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"@context":"https://schema.org","@type":"Article","headline":"Your article"}'></textarea>
+    </label>
+    <div class="kt-row"><button class="btn solid" type="submit">Check and generate</button></div>
+  </form>
+  <div id="jlOut" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">Checks are limited and do not guarantee eligibility. Confirm the result with <a href="https://validator.schema.org/" rel="noopener">Schema Markup Validator</a> and Google's <a href="https://search.google.com/test/rich-results" rel="noopener">Rich Results Test</a> before publishing.</p>
+</div>
