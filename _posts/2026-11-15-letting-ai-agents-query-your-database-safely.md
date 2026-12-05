@@ -295,6 +295,9 @@ There's no reliable filter that detects malicious instructions in text. What hel
 | Agent shares the application pool | Agent traffic starves the app | Separate pool and connection limit |
 | Untrusted content plus outbound tool | Data exfiltration by injection | Separate agents; remove the outbound channel |
 
+{% assign rag_eval_post = site.posts | where: 'url', '/blog/2027/03/evaluating-rag-assistants/' | first %}
+{% if rag_eval_post %}For retrieval and permission regression checks, see [evaluating RAG assistants]({{ rag_eval_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The question isn't whether an agent can be tricked; it can. The question is what its database identity lets it do once it has been. If the answer is "read five curated views of one tenant's data on a replica, for fifteen seconds, with every query logged", you can let the agent loose and sleep well. If the answer is "whatever the application can do", no prompt will save you.

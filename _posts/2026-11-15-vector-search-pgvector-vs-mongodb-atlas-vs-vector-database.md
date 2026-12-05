@@ -297,6 +297,9 @@ Before comparing engines, build an evaluation set: 50–100 real questions from 
 | Vector-only search | Misses SKUs, names, acronyms | Hybrid with RRF, then rerank |
 | Ignoring permissions | Restricted content appears in public answers | Filter by audience in the retrieval query |
 
+{% assign rag_eval_post = site.posts | where: 'url', '/blog/2027/03/evaluating-rag-assistants/' | first %}
+{% if rag_eval_post %}For a release-ready evaluation, see [RAG golden sets and regression tests]({{ rag_eval_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The vector store is the least interesting decision in a RAG project, and the one that gets the most meeting time. For CMS content, pick the database you already operate, pgvector or Atlas, and move a dedicated vector database to the "when we outgrow it" column. Spend the saved time on chunking that respects how AEM pages are built, metadata that makes filtering possible, event-driven sync with publishing, and hybrid search. That's what users notice.

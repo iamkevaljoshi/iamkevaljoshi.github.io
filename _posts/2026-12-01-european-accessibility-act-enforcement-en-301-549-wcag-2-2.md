@@ -215,6 +215,9 @@ If you run AEM Sites or Edge Delivery Services for a covered business, the pract
 {% assign video_post = site.posts | where: 'url', '/blog/2027/02/aem-dynamic-media-video-accessibility/' | first %}
 {% if video_post %}For an AEM video workflow, see the [Dynamic Media video accessibility guide]({{ video_post.url | relative_url }}).{% endif %}
 
+{% assign forms_choice_post = site.posts | where: 'url', '/blog/2027/03/aem-forms-vs-eds-forms/' | first %}
+{% if forms_choice_post %}For form-specific trade-offs, see [AEM and EDS forms choices]({{ forms_choice_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The question is no longer whether the EAA will be enforced; it is who gets tested first and with what evidence. The Caen order, the Dutch sweep and the move to WCAG 2.2 all point the same way: test against the newer standard, fix at the component, keep dated evidence and say plainly in your statement what you have and have not achieved.

@@ -232,6 +232,9 @@ Most of my clients run content platforms, so here's how this maps to that work. 
 
 **"The benchmark says it's as good as GPT-4."** On that benchmark. Test on your own data.
 
+{% assign ai_cost_post = site.posts | where: 'url', '/blog/2027/03/real-cost-of-ai-features/' | first %}
+{% if ai_cost_post %}For token and routing economics, see [the real cost of AI features]({{ ai_cost_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The useful question is not "LLM or SLM?" but "what is the smallest model that passes my evaluation for this task?" Answer that per task and you get the cost, speed and privacy of small models where they work, and the judgement of large models where you need it. Skip the evaluation and you'll overpay with a large model everywhere or ship a small model that hallucinates in production.

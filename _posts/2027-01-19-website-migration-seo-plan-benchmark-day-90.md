@@ -192,6 +192,9 @@ For an AEM 6.5 to AEMaaCS move, pair this plan with the [migration playbook]({{ 
 {% assign schema_post = site.posts | where: 'url', '/blog/2027/02/schema-markup-aem-eds-at-scale/' | first %}
 {% if schema_post %}For the template-level implementation, see [structured data on AEM and EDS at scale]({{ schema_post.url | relative_url }}).{% endif %}
 
+{% assign strangler_post = site.posts | where: 'url', '/blog/2027/03/incremental-aem-migration-strangler-canary/' | first %}
+{% if strangler_post %}For phased routing and rollback, see [incremental AEM migration]({{ strangler_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The best migration plan is not the one that claims no ranking will move. It is the one that knows which URLs and outcomes matter, preserves the relevant destinations, catches technical mistakes quickly, and keeps enough evidence to learn from the first 90 days.

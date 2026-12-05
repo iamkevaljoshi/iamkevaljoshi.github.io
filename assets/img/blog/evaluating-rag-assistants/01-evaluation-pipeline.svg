@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">RAG evaluation pipeline</title>
+  <desc id="desc">A golden question and identity pass through authorized retrieval, answer checks and a release gate.</desc>
+  <rect width="1200" height="420" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="#162844">Evaluate the whole assistant, not just its answer</text>
+  <path d="M140 185H1060" stroke="#90a5c1" stroke-width="5"/>
+  <g font-family="sans-serif" fill="#162844" font-size="19">
+    <g transform="translate(50 125)"><rect width="220" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Golden case</text><text x="18" y="80">Question + identity</text></g>
+    <g transform="translate(340 125)"><rect width="220" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Retrieval</text><text x="18" y="80">Access + freshness</text></g>
+    <g transform="translate(630 125)"><rect width="220" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Answer</text><text x="18" y="80">Evidence + relevance</text></g>
+    <g transform="translate(920 125)"><rect width="230" height="120" rx="16" fill="#dceafb" stroke="#8ba9d0"/><text x="18" y="48" font-weight="700">Release gate</text><text x="18" y="80">Human review</text></g>
+    <text x="50" y="325">Track unauthorized retrieval and critical failures separately from averages.</text>
+  </g>
+</svg>

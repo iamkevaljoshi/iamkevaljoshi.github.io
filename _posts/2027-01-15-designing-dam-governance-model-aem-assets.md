@@ -191,6 +191,9 @@ Begin with the access map and the rights lifecycle, not a redesigned folder tree
 
 If you are designing a new AEM Assets programme, use the [DAM capstone]({{ '/learn/assets/capstone-design-a-dam/' | relative_url }}) to work through structure and migration trade-offs, and the [AI metadata article]({{ '/blog/2026/12/ai-metadata-aem-assets-brand-aware-metadata-smart-tags-content-hub/' | relative_url }}) for controls around generated values. The [metadata governance project]({{ '/learn/assets/project-governance-model/' | relative_url }}) is a practical exercise for writing down roles, permissions, approvals and expiry rules.
 
+{% assign governed_delivery_post = site.posts | where: 'url', '/blog/2027/03/governed-dynamic-media-openapi-delivery/' | first %}
+{% if governed_delivery_post %}For access and cache boundaries, see [governed Dynamic Media delivery]({{ governed_delivery_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 A useful DAM is not the one with the most fields or the most folders. It is the one where a person can find the right asset, understand whether it is safe to use, and see who owns the next decision. Make those responsibilities visible, measure the exceptions, and the system has a chance of remaining trustworthy after launch.

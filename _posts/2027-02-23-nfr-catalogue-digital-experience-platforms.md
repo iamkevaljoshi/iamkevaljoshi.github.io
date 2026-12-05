@@ -113,6 +113,9 @@ The [ADR and NFR builder]({{ '/tools/adr-nfr-builder/' | relative_url }}) export
 - **Making security a single percentage.** A passed test does not prove that no vulnerabilities exist; define specific controls and independent review.
 - **Collecting NFRs once and never operating them.** Give each one an owner, evidence and a review cadence.
 
+{% assign adr_post = site.posts | where: 'url', '/blog/2027/02/architecture-decision-record-examples-aem/' | first %}
+{% if adr_post %}For capturing the choices that support these requirements, see [architecture decision records for AEM]({{ adr_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The catalogue is not the deliverable. The deliverable is a small set of agreed, measurable outcomes that teams can design for, verify and operate. If you need help turning platform goals into testable requirements, [get in touch]({{ '/contact/' | relative_url }}).

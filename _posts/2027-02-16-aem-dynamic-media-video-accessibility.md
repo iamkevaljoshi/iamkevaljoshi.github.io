@@ -100,6 +100,9 @@ As an illustrative planning example, **10 videos × 2 caption languages = 20 cap
 
 The [Dynamic Media URL and srcset builder]({{ '/tools/dynamic-media-url-builder/' | relative_url }}) is useful for related **image** delivery, such as a video poster; it does not generate video playback URLs, captions or an accessibility assessment.
 
+{% assign governed_delivery_post = site.posts | where: 'url', '/blog/2027/03/governed-dynamic-media-openapi-delivery/' | first %}
+{% if governed_delivery_post %}For restricted asset delivery, see [governed Dynamic Media delivery]({{ governed_delivery_post.url | relative_url }}).{% endif %}
+
 ## EAA and common mistakes
 
 The [European Commission's EAA overview](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en) lists covered categories, including e-commerce and access to audiovisual media services. Whether a particular organization, service, content item or exception is covered depends on the applicable law and facts. Ask qualified counsel to assess scope and national implementation; do not infer a legal verdict solely from a WCAG checklist or a vendor feature.

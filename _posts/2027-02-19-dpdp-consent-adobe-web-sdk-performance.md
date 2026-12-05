@@ -119,6 +119,9 @@ Repeat with a new browser profile and after relevant tag, CMP or SDK changes. In
 - **“Withdrawal deletes everything automatically.”** Future enforcement and rights handling are separate work.
 - **“A performance recommendation overrides privacy.”** Confirm authorization first; measure loading choices afterward.
 
+{% assign forms_choice_post = site.posts | where: 'url', '/blog/2027/03/aem-forms-vs-eds-forms/' | first %}
+{% if forms_choice_post %}For submission and residency decisions, see [AEM and EDS forms choices]({{ forms_choice_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 Consent works when the legal decision, the visitor's choice and the actual data flow agree. Make that agreement observable, test it after changes and give someone ownership of the exceptions. If you are reviewing an AEM or EDS consent architecture, [get in touch]({{ '/contact/' | relative_url }}).

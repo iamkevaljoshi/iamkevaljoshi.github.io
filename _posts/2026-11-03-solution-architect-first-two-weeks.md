@@ -301,6 +301,9 @@ They solve different problems. C4 is a way to draw diagrams at consistent levels
 {% assign nfr_post = site.posts | where: 'url', '/blog/2027/02/nfr-catalogue-digital-experience-platforms/' | first %}
 {% if nfr_post %}For a copyable requirements template, see the [digital experience NFR catalogue]({{ nfr_post.url | relative_url }}).{% endif %}
 
+{% assign adr_post = site.posts | where: 'url', '/blog/2027/02/architecture-decision-record-examples-aem/' | first %}
+{% if adr_post %}For a decision-record template and examples, see [architecture decision records for AEM]({{ adr_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The first two weeks aren't about producing architecture. They're about earning the right to make architecture decisions with the client rather than for them. Listen properly in week 1, make a handful of decisions visible in week 2, and leave the team a runway they can build on from sprint 1.

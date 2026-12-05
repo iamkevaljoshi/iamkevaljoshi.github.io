@@ -242,6 +242,9 @@ This blog is mostly about AEM, so a short platform note.
 - Set up the AI referral channel in analytics and AI crawler monitoring in your logs.
 - Re-run the prompt set and compare against the baseline.
 
+{% assign ai_measure_post = site.posts | where: 'url', '/blog/2027/03/measuring-ai-search-visibility/' | first %}
+{% if ai_measure_post %}For a practical reporting plan, see [measuring AI search visibility]({{ ai_measure_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 GEO isn't a new discipline that makes SEO obsolete. It's SEO under new conditions: **more of the journey happens before the click, more of the reading is done by machines, and more of your reputation is decided off your own site.** The winners won't be the teams with the cleverest AI hacks. They'll be the ones with fast, crawlable sites, clear and specific content, consistent facts and a brand that other people talk about.

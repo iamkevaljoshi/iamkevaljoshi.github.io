@@ -262,6 +262,12 @@ If you are an AEM-first team, the practical sequence is: list your integrations,
 {% assign events_post = site.posts | where: 'url', '/blog/2027/01/event-driven-aem-adobe-io-events-idempotency/' | first %}
 {% if events_post %}For the consumer-side failure cases, see [AEM Eventing, retries and the dual-write trap]({{ events_post.url | relative_url }}).{% endif %}
 
+{% assign search_post = site.posts | where: 'url', '/blog/2027/03/aem-site-search-options/' | first %}
+{% if search_post %}For indexing and visitor-facing search choices, see [AEM site-search options]({{ search_post.url | relative_url }}).{% endif %}
+
+{% assign commerce_post = site.posts | where: 'url', '/blog/2027/03/aem-commerce-integration-options/' | first %}
+{% if commerce_post %}For commerce-specific boundaries, see [AEM commerce integration options]({{ commerce_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The best integration architecture is rarely the cleverest. It is the one where each system talks to the others in the way that fits the problem: reads at the edge, changes as events, calls out rarely and carefully, and every handler safe to run twice. Choose by who starts the interaction, check the limits you will actually hit, and write down what happens when the other side is down.

@@ -332,6 +332,9 @@ That's a legitimate choice for some publishers, but for most brands and B2B site
 **How often should we review this?**
 Quarterly. New bots appear, vendors rename and split their crawlers, and the crawl-to-refer ratios change. Keep the policy in a short document next to your `cdn.yaml`.
 
+{% assign ai_measure_post = site.posts | where: 'url', '/blog/2027/03/measuring-ai-search-visibility/' | first %}
+{% if ai_measure_post %}To distinguish crawler traffic from citations and visits, see [measuring AI search visibility]({{ ai_measure_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 AI crawlers turned bot management from an operations footnote into a business decision. The good news for AEM teams is that the tools are already in place: Fastly's bot classification, CDN logs, `cdn.yaml` traffic filters and the caching levers in Dispatcher. Adobe has also drawn a sensible line on licensing by excluding the bots it can recognise.

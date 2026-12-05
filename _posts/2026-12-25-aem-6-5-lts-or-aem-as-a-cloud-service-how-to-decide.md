@@ -167,6 +167,9 @@ Put these in an email and ask for written answers:
 
 If you are on AEM 6.5 today: pull the support dates for your exact hosting model, run the Best Practices Analyzer, score the three paths with your own weights, and send the six questions to Adobe this week. If the migration answer is yes, plan it for the first half of 2027. If the answer is LTS, plan the Java and code work now, because the service-pack cadence starts in February.
 
+{% assign strangler_post = site.posts | where: 'url', '/blog/2027/03/incremental-aem-migration-strangler-canary/' | first %}
+{% if strangler_post %}For an incremental transition, see [strangler routing and canary migration]({{ strangler_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 LTS and Cloud Service are not two versions of the same thing. One is a longer life for a platform you operate. The other is a different way of buying and running AEM. Neither is wrong, but only one of them fits a given estate, and the fit depends on dates, capabilities and code you can measure. Start with the dates, put your open questions to Adobe in writing, and let the scoring conversation do its job.

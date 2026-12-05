@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Commerce delivery boundaries</title>
+  <desc id="desc">Content and storefront delivery connect to catalogue, price and stock, and transactional services with different caching and access needs.</desc>
+  <rect width="1200" height="420" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="#162844">One page, several data owners</text>
+  <path d="M170 185H1030" stroke="#90a5c1" stroke-width="5"/>
+  <g font-family="sans-serif" fill="#162844" font-size="19">
+    <g transform="translate(50 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Content</text><text x="18" y="80">Copy + assets</text></g>
+    <g transform="translate(290 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Storefront</text><text x="18" y="80">PDP + PLP</text></g>
+    <g transform="translate(530 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Catalogue</text><text x="18" y="80">Product data</text></g>
+    <g transform="translate(770 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Price + stock</text><text x="18" y="80">Freshness + access</text></g>
+    <g transform="translate(1010 125)"><rect width="140" height="120" rx="16" fill="#dceafb" stroke="#8ba9d0"/><text x="18" y="48" font-weight="700">Order</text><text x="18" y="80">Transaction</text></g>
+    <text x="50" y="325">Define ownership, failure behavior and cache policy for every boundary.</text>
+  </g>
+</svg>

@@ -295,6 +295,9 @@ When I review a query, I go through these in order:
 | Query immediately after write | Async index hasn't caught up | Read by path for read-your-own-writes |
 | Tested only on a small content set | Fine in dev, traversal in production | Test with production-like volume |
 
+{% assign search_post = site.posts | where: 'url', '/blog/2027/03/aem-site-search-options/' | first %}
+{% if search_post %}For visitor-facing search choices, see [AEM site-search options]({{ search_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 Oak queries aren't slow. Unindexed and unbounded queries are slow, and Oak makes it unusually easy to write one without noticing, because the query still returns the right answer on a small repository. The habits that fix it are the same as in any database: restrict, index, bound and read the plan. AEM adds one more, which is the most effective of all: design the content tree so you don't need the query in the first place.

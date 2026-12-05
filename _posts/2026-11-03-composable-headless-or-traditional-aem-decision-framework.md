@@ -259,6 +259,9 @@ Sometimes on licences, rarely in total. The integration layer, platform team and
 **How long should this decision take?**
 In my experience, four to six weeks: a discovery of channels, authors and systems, a weighted scoring workshop, and a short proof of concept on the two leading options with real content and real authors. Longer than that usually means the weights haven't been agreed.
 
+{% assign commerce_post = site.posts | where: 'url', '/blog/2027/03/aem-commerce-integration-options/' | first %}
+{% if commerce_post %}For storefront-specific trade-offs, see [AEM commerce integration options]({{ commerce_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The debate between composable, headless and traditional is rarely about technology. It's about **where you want complexity to live**: inside a vendor's product, or inside your own team. Suites put it in the product and charge you for it. Composable puts it in your team and charges you for that instead.

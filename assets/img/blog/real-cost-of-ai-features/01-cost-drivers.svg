@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">AI feature cost drivers</title>
+  <desc id="desc">Traffic, tokens, cache behavior and model routing contribute to cost alongside infrastructure and quality assurance.</desc>
+  <rect width="1200" height="420" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="#162844">Measure cost per successful task</text>
+  <path d="M170 185H1040" stroke="#90a5c1" stroke-width="5"/>
+  <g font-family="sans-serif" fill="#162844" font-size="19">
+    <g transform="translate(50 125)"><rect width="235" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Traffic</text><text x="18" y="80">Volume + retries</text></g>
+    <g transform="translate(340 125)"><rect width="235" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Tokens</text><text x="18" y="80">Input + output</text></g>
+    <g transform="translate(630 125)"><rect width="235" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="48" font-weight="700">Caching</text><text x="18" y="80">Reads + writes</text></g>
+    <g transform="translate(920 125)"><rect width="230" height="120" rx="16" fill="#dceafb" stroke="#8ba9d0"/><text x="18" y="48" font-weight="700">Routing</text><text x="18" y="80">Quality + cost</text></g>
+    <text x="50" y="325">Add retrieval, infrastructure, evaluation and human review to the model bill.</text>
+  </g>
+</svg>

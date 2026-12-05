@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Separate AI visibility measures</title>
+  <desc id="desc">Sampled mentions and citations, referral visits, crawler requests and outcomes are distinct observations.</desc>
+  <rect width="1200" height="420" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="#162844">Different signals answer different questions</text>
+  <g font-family="sans-serif" fill="#162844" font-size="19">
+    <g transform="translate(50 125)"><rect width="240" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">Sampled answers</text><text x="18" y="78">Mentions + citations</text></g>
+    <g transform="translate(330 125)"><rect width="240" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">Referrals</text><text x="18" y="78">Identifiable visits</text></g>
+    <g transform="translate(610 125)"><rect width="240" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">Crawler requests</text><text x="18" y="78">Machine traffic</text></g>
+    <g transform="translate(890 125)"><rect width="240" height="120" rx="16" fill="#dceafb" stroke="#8ba9d0"/><text x="18" y="46" font-weight="700">Outcomes</text><text x="18" y="78">Observed actions</text></g>
+    <text x="50" y="325">Do not treat these lanes as a complete or automatically attributable funnel.</text>
+  </g>
+</svg>
