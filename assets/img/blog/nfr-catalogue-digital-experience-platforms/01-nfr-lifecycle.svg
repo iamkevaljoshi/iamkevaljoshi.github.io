@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Non-functional requirement lifecycle</title>
+  <desc id="desc">Business outcomes lead to a scoped metric, an agreed target, verification evidence and ongoing ownership.</desc>
+  <rect width="1200" height="420" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="#162844">Turn a quality goal into an operating decision</text>
+  <path d="M140 183H1060" stroke="#90a5c1" stroke-width="5"/>
+  <g font-family="sans-serif" fill="#162844" font-size="19">
+    <g transform="translate(40 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">1. Outcome</text><text x="18" y="78">User + journey</text></g>
+    <g transform="translate(275 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">2. Measure</text><text x="18" y="78">Scope + window</text></g>
+    <g transform="translate(510 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">3. Target</text><text x="18" y="78">Agreed threshold</text></g>
+    <g transform="translate(745 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">4. Verify</text><text x="18" y="78">Evidence + gaps</text></g>
+    <g transform="translate(980 125)"><rect width="180" height="120" rx="16" fill="#dceafb" stroke="#8ba9d0"/><text x="18" y="46" font-weight="700">5. Operate</text><text x="18" y="78">Owner + review</text></g>
+    <text x="50" y="325">Choose targets for the service; examples are not universal commitments.</text>
+  </g>
+</svg>

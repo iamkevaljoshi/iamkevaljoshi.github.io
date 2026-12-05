@@ -345,6 +345,9 @@ You can, but it costs LCP: a second origin before LCP means another connection a
 **Is Operational Telemetry GDPR-friendly?**
 Adobe's documentation says it uses no cookies, local or session storage for metrics, doesn't fingerprint visitors, strips URL parameters and doesn't allow personal data. Whether you need to declare it is still a question for your privacy team.
 
+{% assign privacy_post = site.posts | where: 'url', '/blog/2027/02/dpdp-consent-adobe-web-sdk-performance/' | first %}
+{% if privacy_post %}For consent-state enforcement and third-party network checks, see [consent, privacy and performance]({{ privacy_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 EDS makes a fast site the default, but defaults don't survive contact with a busy marketing calendar. The sites that stay at 100 aren't the ones with the cleverest code. They're the ones where the team understands the E-L-D contract, every tag has an owner and a phase, and someone looks at field data every week.

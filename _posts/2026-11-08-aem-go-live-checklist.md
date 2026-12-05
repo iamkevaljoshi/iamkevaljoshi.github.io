@@ -226,6 +226,9 @@ Yes, and you should, unchanged and not indexed, for at least the hypercare perio
 **How do I know the launch was a success?**
 Decide before launch: for example, error rates normal within 24 hours, 404s from old URLs under an agreed threshold within a week, organic traffic within normal variation of the baseline after a few weeks, and conversions at or above baseline. Then report against those numbers at T+14.
 
+{% assign nfr_post = site.posts | where: 'url', '/blog/2027/02/nfr-catalogue-digital-experience-platforms/' | first %}
+{% if nfr_post %}For defining the quality targets behind launch checks, see the [digital experience NFR catalogue]({{ nfr_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 A go-live checklist isn't about distrust. It's how a team turns hard-won lessons into habits, so the launch is boring. Boring is the goal: no surprises on the bridge call, a quiet first week, and a steering group that talks about results instead of incidents.

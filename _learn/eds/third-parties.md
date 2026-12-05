@@ -61,6 +61,9 @@ go_deeper:
 ---
 ## The problem: a page you do not fully control
 
+{% assign privacy_post = site.posts | where: 'url', '/blog/2027/02/dpdp-consent-adobe-web-sdk-performance/' | first %}
+{% if privacy_post %}For consent states, vendor enforcement and jurisdictional decisions, see [consent, privacy and performance]({{ privacy_post.url | relative_url }}).{% endif %}
+
 You wrote a clean, fast page. Then marketing adds a tag manager. Legal adds a consent banner. Support adds chat. None of that code is yours, none of it is small, and all of it is served from servers you cannot tune. A year later the same page scores 70 and nobody can say which request did it.
 
 The most common cause of lost performance on EDS sites is not your blocks. It is third parties arriving through the front door.
