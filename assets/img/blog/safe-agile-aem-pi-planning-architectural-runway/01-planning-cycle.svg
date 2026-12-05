@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">AEM planning and feedback cycle</title>
+  <desc id="desc">Business outcomes and capacity inform team planning, enablers and dependencies. Integrated evidence feeds the next planning cycle.</desc>
+  <rect width="1200" height="420" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="#162844">Plan outcomes, runway and dependencies together</text>
+  <path d="M140 183H1060" stroke="#90a5c1" stroke-width="5"/>
+  <g font-family="sans-serif" fill="#162844" font-size="19">
+    <g transform="translate(40 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">Outcomes</text><text x="18" y="78">Business needs</text></g>
+    <g transform="translate(275 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">Capacity</text><text x="18" y="78">Realistic forecasts</text></g>
+    <g transform="translate(510 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">Runway</text><text x="18" y="78">Owned enablers</text></g>
+    <g transform="translate(745 125)"><rect width="190" height="120" rx="16" fill="#fff" stroke="#cad5e5"/><text x="18" y="46" font-weight="700">Dependencies</text><text x="18" y="78">Agreed evidence</text></g>
+    <g transform="translate(980 125)"><rect width="180" height="120" rx="16" fill="#dceafb" stroke="#8ba9d0"/><text x="18" y="46" font-weight="700">Feedback</text><text x="18" y="78">Test and replan</text></g>
+    <text x="50" y="325">Use integrated evidence and owner decisions to update the next plan.</text>
+  </g>
+</svg>

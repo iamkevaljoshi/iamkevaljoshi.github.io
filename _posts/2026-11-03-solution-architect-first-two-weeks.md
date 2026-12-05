@@ -295,6 +295,9 @@ They solve different problems. C4 is a way to draw diagrams at consistent levels
 {% assign audit_post = site.posts | where: 'url', '/blog/2027/01/auditing-an-inherited-aem-codebase-in-five-days/' | first %}
 {% if audit_post %}For a time-boxed review of an existing implementation, use the [five-day AEM codebase audit]({{ audit_post.url | relative_url }}).{% endif %}
 
+{% assign safe_post = site.posts | where: 'url', '/blog/2027/02/safe-agile-aem-pi-planning-architectural-runway/' | first %}
+{% if safe_post %}For planning across AEM delivery teams, see [SAFe, PI planning and architectural runway]({{ safe_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 The first two weeks aren't about producing architecture. They're about earning the right to make architecture decisions with the client rather than for them. Listen properly in week 1, make a handful of decisions visible in week 2, and leave the team a runway they can build on from sprint 1.

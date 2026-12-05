@@ -367,6 +367,9 @@ Roll forward: revert and run the pipeline again, or redeploy a known-good tag. R
 {% assign audit_post = site.posts | where: 'url', '/blog/2027/01/auditing-an-inherited-aem-codebase-in-five-days/' | first %}
 {% if audit_post %}When inheriting an existing delivery setup, the [five-day AEM codebase audit]({{ audit_post.url | relative_url }}) includes a focused pipeline and operations review.{% endif %}
 
+{% assign safe_post = site.posts | where: 'url', '/blog/2027/02/safe-agile-aem-pi-planning-architectural-runway/' | first %}
+{% if safe_post %}For coordinating shared delivery capabilities across teams, see [SAFe, PI planning and architectural runway]({{ safe_post.url | relative_url }}).{% endif %}
+
 ## Closing thought
 
 Cloud Manager is opinionated, and most of the frustration I see comes from fighting those opinions instead of using them. Teams that split their changes across the right pipelines, keep the quality gates green and give developers RDEs tend to ship small changes often, with little drama.
