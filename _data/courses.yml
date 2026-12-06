@@ -151,3 +151,69 @@ assets:
     - { order: 35, level: 6, slug: migrating-assets-to-cloud-service, title: "Migrating assets to Cloud Service", minutes: 10 }
     - { order: 36, level: 6, slug: performance-scale-and-bulk-operations, title: "Performance, scale and bulk operations", minutes: 9 }
     - { order: 37, level: 6, slug: capstone-design-a-dam, title: "Capstone: design a DAM end to end", minutes: 30, kind: project }
+ai:
+  title: "Artificial intelligence: zero to hero"
+  short: "Artificial intelligence"
+  icon: ai
+  lede: "A guided path from 'what is machine learning?' to building, evaluating and shipping LLM applications and agents. Forty-nine short lessons, a quiz after each one and a hands-on project at the end of every level, all runnable on a laptop or a free notebook."
+  audience: "Developers, architects, analysts and curious professionals with no machine learning background, and practitioners who use AI tools daily and want to understand how they really work."
+  outcome: "You can explain how models learn, build a neural network and a tiny GPT from scratch, and design, evaluate, secure and ship real LLM features, RAG systems and agents."
+  levels:
+    - { n: 1, title: "Foundations", goal: "Understand what AI and machine learning are, how data becomes a model, and the little maths you need." }
+    - { n: 2, title: "Classical machine learning", goal: "Train, tune and honestly evaluate the models that still solve most business problems." }
+    - { n: 3, title: "Neural networks from scratch", goal: "Understand how a network learns, down to the gradient, and train one yourself." }
+    - { n: 4, title: "Representations and sequences", goal: "See how networks represent words, images and sequences, and how they generate new data." }
+    - { n: 5, title: "Transformers and large language models", goal: "Understand every part of a GPT-style model, from tokens to inference, and build a tiny one." }
+    - { n: 6, title: "From base model to assistant", goal: "Learn how chat models are post-trained, and steer them with prompts, retrieval and fine-tuning." }
+    - { n: 7, title: "Agents", goal: "Give models tools, structure and memory, and connect them with open protocols." }
+    - { n: 8, title: "Production and responsibility", goal: "Evaluate, run, secure and govern AI systems, then ship one end to end." }
+  lessons:
+    - { order: 1, level: 1, slug: what-is-ai, title: "What AI is: AI, machine learning, deep learning and generative AI", minutes: 8 }
+    - { order: 2, level: 1, slug: how-machines-learn, title: "How machines learn: supervised, unsupervised and reinforcement learning", minutes: 9 }
+    - { order: 3, level: 1, slug: data-features-labels, title: "Data, features, labels and the train, validation and test split", minutes: 9 }
+    - { order: 4, level: 1, slug: models-are-functions, title: "A model is a function with parameters", minutes: 8 }
+    - { order: 5, level: 1, slug: maths-you-actually-need, title: "The maths you actually need: vectors, slopes and probabilities", minutes: 10 }
+    - { order: 6, level: 1, slug: project-first-model, title: "Project: train and evaluate your first model", minutes: 15, kind: project }
+    - { order: 7, level: 2, slug: linear-regression-and-loss, title: "Linear regression and loss", minutes: 9 }
+    - { order: 8, level: 2, slug: gradient-descent, title: "Gradient descent: learning by walking downhill", minutes: 10 }
+    - { order: 9, level: 2, slug: classification-and-cross-entropy, title: "Classification: logistic regression, softmax and cross-entropy", minutes: 10 }
+    - { order: 10, level: 2, slug: overfitting-and-regularisation, title: "Overfitting, generalisation and regularisation", minutes: 9 }
+    - { order: 11, level: 2, slug: metrics-and-baselines, title: "Metrics that don't lie, and baselines that are hard to beat", minutes: 10 }
+    - { order: 12, level: 2, slug: project-spam-classifier, title: "Project: build and evaluate a spam classifier", minutes: 20, kind: project }
+    - { order: 13, level: 3, slug: neurons-and-layers, title: "Neurons, layers and activation functions", minutes: 9 }
+    - { order: 14, level: 3, slug: backpropagation, title: "Backpropagation: the chain rule on a graph", minutes: 10 }
+    - { order: 15, level: 3, slug: training-loop-and-optimisers, title: "The training loop: batches, optimisers and learning rates", minutes: 10 }
+    - { order: 16, level: 3, slug: healthy-training, title: "Keeping training healthy: initialisation, normalisation and residual connections", minutes: 10 }
+    - { order: 17, level: 3, slug: tensors-and-pytorch, title: "Tensors and PyTorch: thinking in shapes", minutes: 9 }
+    - { order: 18, level: 3, slug: project-micrograd, title: "Project: build a tiny autograd engine and train a network", minutes: 25, kind: project }
+    - { order: 19, level: 4, slug: embeddings, title: "Embeddings: meaning as coordinates", minutes: 9 }
+    - { order: 20, level: 4, slug: cnns-and-transfer-learning, title: "Images and convolution: CNNs and transfer learning", minutes: 9 }
+    - { order: 21, level: 4, slug: language-models-next-token, title: "Language models: predicting the next token", minutes: 9 }
+    - { order: 22, level: 4, slug: rnns-and-their-limits, title: "Before transformers: recurrent networks and their limits", minutes: 8 }
+    - { order: 23, level: 4, slug: generative-models, title: "Generative models: autoencoders, GANs and diffusion", minutes: 9 }
+    - { order: 24, level: 4, slug: project-name-generator, title: "Project: a name generator, from a count table to a neural network", minutes: 20, kind: project }
+    - { order: 25, level: 5, slug: tokenisation, title: "Tokenisation: how text becomes numbers", minutes: 9 }
+    - { order: 26, level: 5, slug: attention, title: "Attention: letting tokens look at each other", minutes: 10 }
+    - { order: 27, level: 5, slug: transformer-block, title: "The transformer, layer by layer", minutes: 10 }
+    - { order: 28, level: 5, slug: decoding-and-sampling, title: "Decoding: temperature, top-k and top-p", minutes: 8 }
+    - { order: 29, level: 5, slug: pretraining-and-scaling-laws, title: "Pretraining, data and scaling laws", minutes: 10 }
+    - { order: 30, level: 5, slug: inference-efficiency, title: "Inside inference: KV cache, quantisation, mixture of experts and long context", minutes: 10 }
+    - { order: 31, level: 5, slug: project-tiny-gpt, title: "Project: build and train a tiny GPT", minutes: 30, kind: project }
+    - { order: 32, level: 6, slug: instruction-tuning, title: "From base model to assistant: instruction tuning", minutes: 9 }
+    - { order: 33, level: 6, slug: preference-tuning, title: "Learning from preferences: RLHF, DPO and constitutional AI", minutes: 10 }
+    - { order: 34, level: 6, slug: reasoning-models, title: "Reasoning models: reinforcement learning and test-time compute", minutes: 10 }
+    - { order: 35, level: 6, slug: prompting-and-context-engineering, title: "Prompting and context engineering", minutes: 10 }
+    - { order: 36, level: 6, slug: retrieval-augmented-generation, title: "Retrieval-augmented generation: chunking, hybrid search and reranking", minutes: 10 }
+    - { order: 37, level: 6, slug: fine-tuning-and-lora, title: "Prompt, retrieve or fine-tune? LoRA and when to train", minutes: 10 }
+    - { order: 38, level: 6, slug: project-rag-assistant, title: "Project: build a RAG assistant over your own documents", minutes: 25, kind: project }
+    - { order: 39, level: 7, slug: tool-calling, title: "Tool calling and structured output", minutes: 9 }
+    - { order: 40, level: 7, slug: workflows-and-agents, title: "Workflows and agents: the patterns that work", minutes: 10 }
+    - { order: 41, level: 7, slug: mcp-a2a-and-skills, title: "MCP, A2A and agent skills", minutes: 10 }
+    - { order: 42, level: 7, slug: memory-and-long-running-agents, title: "Memory, compaction and long-running agents", minutes: 9 }
+    - { order: 43, level: 7, slug: project-tool-using-agent, title: "Project: build a tool-using agent and a small MCP server", minutes: 25, kind: project }
+    - { order: 44, level: 8, slug: evaluating-ai-systems, title: "Evaluating AI: benchmarks, eval sets and LLM-as-judge", minutes: 10 }
+    - { order: 45, level: 8, slug: ai-in-production, title: "AI in production: cost, latency, caching and observability", minutes: 10 }
+    - { order: 46, level: 8, slug: ai-security-prompt-injection, title: "AI security: prompt injection, data leaks and guardrails", minutes: 10 }
+    - { order: 47, level: 8, slug: safety-alignment-interpretability, title: "Safety, alignment and interpretability", minutes: 10 }
+    - { order: 48, level: 8, slug: responsible-ai-and-regulation, title: "Responsible AI and regulation: bias, the EU AI Act and beyond", minutes: 9 }
+    - { order: 49, level: 8, slug: capstone-ship-an-ai-feature, title: "Capstone: design, evaluate and ship an AI feature", minutes: 30, kind: project }
