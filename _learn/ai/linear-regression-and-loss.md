@@ -57,7 +57,7 @@ quiz:
     why: "Loss on the data you trained on only measures fit to those points. You need held-out data, as in lesson 3, to judge new predictions. Equal training loss does not imply equal performance on unseen examples."
 go_deeper:
   - { title: "Machine Learning Crash Course: Linear regression", url: "https://developers.google.com/machine-learning/crash-course", why: "short, visual treatment of the same ideas, including loss" }
-  - { title: "Dive into Deep Learning: Linear regression", url: "https://d2l.ai", why: "the same model derived and coded from scratch, with the closed form" }
+  - { title: "Dive into Deep Learning: Linear regression", url: "https://d2l.ai/chapter_linear-regression/index.html", why: "the same model derived and coded from scratch, with the closed form" }
   - { title: "Next lesson: Gradient descent: learning by walking downhill", url: "/learn/ai/gradient-descent/" }
 ---
 ## The problem: draw the best line through the dots

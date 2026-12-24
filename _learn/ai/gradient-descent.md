@@ -56,8 +56,8 @@ quiz:
     answer: 2
     why: "In high dimensions a point where the slope is zero is more often a saddle than a true minimum, and plateaus slow progress. The common trouble is flat regions and a badly chosen step size, not trapping in bad minima. This is the usual empirical picture, not a theorem for every model."
 go_deeper:
-  - { title: "Machine Learning Crash Course: Gradient descent", url: "https://developers.google.com/machine-learning/crash-course", why: "interactive plots of loss curves and learning rates" }
-  - { title: "3Blue1Brown: Neural networks series, gradient descent chapter", url: "https://3blue1brown.com/topics/neural-networks", why: "the clearest visual of walking down a loss surface" }
+  - { title: "Machine Learning Crash Course: Gradient descent", url: "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent", why: "interactive plots of loss curves and learning rates" }
+  - { title: "3Blue1Brown: Neural networks series, gradient descent chapter", url: "https://www.3blue1brown.com/lessons/gradient-descent", why: "the clearest visual of walking down a loss surface" }
   - { title: "Next lesson: Classification: logistic regression, softmax and cross-entropy", url: "/learn/ai/classification-and-cross-entropy/" }
 ---
 ## The problem: finding the bottom of a valley in fog
@@ -135,6 +135,20 @@ step 500  w=1.997  b=0.922  mse=0.941
 ```
 
 The slope settles quickly. The intercept `b` is still creeping towards 0.99 at step 500, because inputs near 5 on average make the loss much more sensitive to `w` than to `b`. This is a real effect: parameters with different sensitivities converge at different speeds, and it is one reason scaling inputs helps and one reason optimisers such as Adam (lesson 15) exist.
+
+### Scale your inputs
+
+The usual fix is to **standardise** each input feature before training: subtract its mean and divide by its standard deviation, so every feature has mean 0 and spread 1. With scikit-learn:
+
+```python
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler().fit(X_train)   # learn the mean and spread from training data only
+X_train_s = scaler.transform(X_train)
+X_test_s = scaler.transform(X_test)      # reuse the same numbers on the test set
+```
+
+Fit the scaler on the training split only, as lesson 3 warned: statistics from the test set would leak information. For a plain linear regression the predictions do not change, but the coefficients become comparable in size, and gradient descent converges faster and with a single learning rate that suits every feature.
 
 ## Stochastic and mini-batch
 

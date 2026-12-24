@@ -54,7 +54,7 @@ quiz:
     answer: 2
     why: "Training updates parameters. In ordinary inference they stay frozen, which is why a chat model does not learn from your conversation unless the system stores it elsewhere."
 go_deeper:
-  - { title: "Dive into Deep Learning: linear regression", url: "https://d2l.ai", why: "the same function with code and plots" }
+  - { title: "Dive into Deep Learning: linear regression", url: "https://d2l.ai/chapter_linear-regression/index.html", why: "the same function with code and plots" }
   - { title: "When to use large or small language models", url: "/blog/2026/11/llm-vs-slm-when-to-use-large-or-small-language-models/", why: "model size and its practical cost" }
   - { title: "Next lesson: The maths you actually need", url: "/learn/ai/maths-you-actually-need/" }
 ---

@@ -57,7 +57,7 @@ quiz:
 go_deeper:
   - { title: "Vector search for RAG: pgvector vs MongoDB Atlas vs a vector database", url: "/blog/2026/11/vector-search-pgvector-vs-mongodb-atlas-vs-vector-database/", why: "how embeddings are stored and searched in production" }
   - { title: "Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)", url: "https://arxiv.org/abs/1301.3781", why: "the word2vec paper" }
-  - { title: "Dive into Deep Learning: word embedding (word2vec)", url: "https://d2l.ai", why: "a free, runnable treatment of the same ideas" }
+  - { title: "Dive into Deep Learning: word embedding (word2vec)", url: "https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html", why: "a free, runnable treatment of the same ideas" }
   - { title: "Next lesson: Images and convolution: CNNs and transfer learning", url: "/learn/ai/cnns-and-transfer-learning/" }
 ---
 ## The problem: a computer has no idea what "cat" means

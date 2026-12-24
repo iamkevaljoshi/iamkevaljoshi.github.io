@@ -55,7 +55,7 @@ quiz:
     answer: 1
     why: "Clipping caps the size of any one update without changing its direction. More epochs or a bigger model would not stop a single bad batch from throwing the weights off."
 go_deeper:
-  - { title: "Dive into Deep Learning: Numerical stability and initialisation", url: "https://d2l.ai", why: "the variance derivation with plots" }
+  - { title: "Dive into Deep Learning: Numerical stability and initialisation", url: "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html", why: "the variance derivation with plots" }
   - { title: "Karpathy: Neural Networks, Zero to Hero", url: "https://karpathy.ai/zero-to-hero.html", why: "the makemore lectures on initialisation, batch norm and activation statistics" }
   - { title: "Next lesson: Tensors and PyTorch: thinking in shapes", url: "/learn/ai/tensors-and-pytorch/" }
 ---
@@ -67,7 +67,7 @@ Multiplying fifty numbers slightly below 1 gives almost zero: 0.9⁵⁰ is about
 
 ## Fix 1: initialise at the right scale
 
-Weights start random. The scale matters. A neuron with `n` inputs adds up `n` products. If the weights have variance `Var(w)` and the inputs have variance `Var(x)`, the output variance is about `n · Var(w) · Var(x)`. To keep it the same as the input, you want `Var(w) = 1/n`, so a standard deviation of `1/√n`. Here `n` is the **fan-in**. This is the idea behind Xavier/Glorot initialisation (2010). For ReLU, which zeroes half the values, the fix is to double the variance: `√(2/n)`, often called He or Kaiming initialisation (2015).
+Weights start random. The scale matters. A neuron with `n` inputs adds up `n` products. If the weights have variance `Var(w)` and the inputs have variance `Var(x)`, the output variance is about `n · Var(w) · Var(x)`. To keep it the same as the input, you want `Var(w) = 1/n`, so a standard deviation of `1/√n`. Here `n` is the **fan-in**. This is LeCun initialisation (1998). Xavier/Glorot initialisation (2010) averages the fan-in and fan-out instead. For ReLU, which zeroes half the values, the fix is to double the variance: `√(2/n)`, often called He or Kaiming initialisation (2015).
 
 Run ten tanh layers of 100 units at three scales:
 
@@ -113,7 +113,7 @@ A **residual connection** (He et al., 2015, ResNet) changes a layer from `y = f(
 <details markdown="1">
 <summary>Predict first, then reveal: 20 layers that each halve the gradient</summary>
 
-Without shortcuts, the gradient at the first layer is multiplied by 0.5 twenty times: 0.5²⁰ ≈ 0.00000095, roughly one millionth. With residual connections each layer contributes (1 + 0.5) or at worst 1, so the direct path still carries the full gradient of 1. The shortcut is not magic: it just ensures there is always one route where nothing shrinks.
+Without shortcuts, the gradient at the first layer is multiplied by 0.5 twenty times: 0.5²⁰ ≈ 0.00000095, roughly one millionth. With residual connections the total gradient is a sum over paths, and one path (straight down the shortcuts) is always exactly 1, however small each layer's own contribution is, so the direct path still carries the full gradient of 1. The shortcut is not magic: it just ensures there is always one route where nothing shrinks.
 
 </details>
 

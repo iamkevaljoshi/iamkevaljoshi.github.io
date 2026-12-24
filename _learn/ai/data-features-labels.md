@@ -56,13 +56,13 @@ quiz:
     answer: 1
     why: "9,950 of 10,000 are correct, so accuracy is 99.5 percent while catching no fraud at all. Imbalanced classes need other metrics, which lesson 11 covers."
 go_deeper:
-  - { title: "Machine Learning Crash Course: Data", url: "https://developers.google.com/machine-learning/crash-course", why: "short modules on datasets, generalisation and splits" }
-  - { title: "Dive into Deep Learning", url: "https://d2l.ai", why: "preliminaries chapter on data handling" }
+  - { title: "Machine Learning Crash Course", url: "https://developers.google.com/machine-learning/crash-course", why: "short modules on datasets, generalisation and splits" }
+  - { title: "Dive into Deep Learning: Preliminaries", url: "https://d2l.ai/chapter_preliminaries/index.html", why: "preliminaries chapter on data handling" }
   - { title: "Next lesson: A model is a function with parameters", url: "/learn/ai/models-are-functions/" }
 ---
 ## The problem: a model that was perfect until it met real customers
 
-A team builds a model to predict which subscribers will cancel. In testing it scores 98 percent. In production it is no better than a coin flip. Nothing is wrong with the algorithm. One column in the data, "days since cancellation request", was empty for loyal customers and filled for leavers. The model learned to read that column. In real life, at the time you need the prediction, the column does not exist yet.
+A team builds a model to predict which subscribers will cancel. In testing it scores 99 percent. In production it is no better than a coin flip. Nothing is wrong with the algorithm. One column in the data, "days since cancellation request", was empty for loyal customers and filled for leavers. The model learned to read that column. In real life, at the time you need the prediction, the column does not exist yet.
 
 Most failed machine learning projects fail in the data, not the model. This lesson gives you the vocabulary and the habits to avoid that.
 

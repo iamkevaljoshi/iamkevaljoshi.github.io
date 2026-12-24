@@ -62,7 +62,7 @@ go_deeper:
 ---
 ## The problem: reading one word at a time
 
-A bigram model sees one token. A bag of words sees all of them but loses the order. Consider "The keys that I left on the kitchen table are missing." To get "are" right, the model must remember "keys" (plural) across eight intervening words.
+A bigram model sees one token. A bag of words sees all of them but loses the order. Consider "The keys that I left on the kitchen table are missing." To get "are" right, the model must remember "keys" (plural) across seven intervening words.
 
 The natural idea, from the 1980s and 1990s, is to read the sequence like a person does: one token at a time, keeping a running summary. That is a **recurrent neural network** (RNN). It was the standard approach to language, speech and time series for roughly two decades.
 
@@ -107,7 +107,7 @@ Over 50 steps, 0.9 to the power 50 is about 0.005, so the gradient vanishes. 1.1
 
 ## LSTMs and gates
 
-The **LSTM** (Hochreiter and Schmidhuber, 1997) changes the architecture. Alongside the hidden state it keeps a separate **cell state**, and it learns three gates, each a layer with a sigmoid output between 0 and 1. A forget gate decides how much of the old cell state to keep, an input gate decides how much new information to write, and an output gate decides how much of the cell to expose. The crucial detail is that the cell state is updated mostly by addition and element-wise scaling, which gives the gradient a much straighter path back through time. It is the same idea as the residual connections of lesson 16: a highway for gradients. The GRU (Cho and colleagues, 2014) is a lighter variant with two gates.
+The **LSTM** (Hochreiter and Schmidhuber, 1997; the forget gate was added by Gers and colleagues in 1999 and 2000) changes the architecture. Alongside the hidden state it keeps a separate **cell state**, and the modern version learns three gates, each a layer with a sigmoid output between 0 and 1. A forget gate decides how much of the old cell state to keep, an input gate decides how much new information to write, and an output gate decides how much of the cell to expose. The crucial detail is that the cell state is updated mostly by addition and element-wise scaling, which gives the gradient a much straighter path back through time. It is the same idea as the residual connections of lesson 16: a highway for gradients. The GRU (Cho and colleagues, 2014) is a lighter variant with two gates.
 
 LSTMs stretched useful memory from a handful of steps to hundreds. They powered much of speech recognition and machine translation in the 2010s. The memory is still a fixed-size vector, though. Everything the model wants to remember must fit in it, so something is always being overwritten.
 
@@ -115,7 +115,7 @@ LSTMs stretched useful memory from a handful of steps to hundreds. They powered 
 
 **Wall one: training is sequential.** Step *t* needs the hidden state from step *t*−1. You cannot compute step 50 until step 49 is done, so you cannot spread a sequence across thousands of GPU cores. GPUs are built for large parallel matrix products, and an RNN wastes that. Training on web-scale text with this design was impractical.
 
-**Wall two: the bottleneck.** In the translation models of 2014 (Sutskever and colleagues), an encoder RNN read the source sentence and compressed it into one fixed-size vector, from which a decoder RNN wrote the translation. A 5-word sentence and a 100-word sentence had to squeeze through the same vector. Quality dropped as sentences grew.
+**Wall two: the bottleneck.** In the translation models of 2014 (Sutskever and colleagues; Cho and colleagues), an encoder RNN read the source sentence and compressed it into one fixed-size vector, from which a decoder RNN wrote the translation. A 5-word sentence and a 100-word sentence had to squeeze through the same vector. Cho and colleagues showed that translation quality degraded rapidly as sentences grew longer.
 
 Bahdanau, Cho and Bengio (2014) proposed a fix: let the decoder look back at every encoder state and take a weighted average of them, with weights learned for each output word. This is **attention**, and it worked well. In 2017, "Attention Is All You Need" (Vaswani and colleagues) asked what happens if you keep attention and delete the recurrence. The result, the transformer, lets every token look at every other token directly, and every position is computed in parallel. Level 5 builds it from the ground up.
 

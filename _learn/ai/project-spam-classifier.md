@@ -66,7 +66,7 @@ go_deeper:
 
 A phone company wants to filter spam text messages. You have **5,574 real English messages** in the file, each labelled `ham` (a normal message) or `spam`. After removing exact duplicates (explained in Step 1) there are **5,171**, and about 13% of them are spam. The company's rule of thumb: sending a real message to the spam folder is far worse than letting one spam message through. We will say **20 times worse**. That number is invented for the exercise, but the habit of writing the cost down is the real skill.
 
-**Environment:** a free Colab notebook on the default CPU runtime. Nothing here needs a GPU. The dataset is the SMS Spam Collection from the UCI Machine Learning Repository (Almeida and Hidalgo), downloaded by the script itself.
+**Environment:** a free Colab notebook on the default CPU runtime. Nothing here needs a GPU. The dataset is the SMS Spam Collection from the UCI Machine Learning Repository (Almeida and Hidalgo), downloaded by the script itself. On a Mac with Python from python.org, a `CERTIFICATE_VERIFY_FAILED` error on the download usually means you need to run *Install Certificates.command* from your Python folder in Applications. The outputs quoted below came from Python 3.11 with scikit-learn 1.9.1.
 
 ## Step 1: load the data
 
@@ -195,7 +195,7 @@ for text, truth in zip(errors.head(8), y_test[errors.index].head(8)):
     print("spam" if truth else "ham ", "|", text[:90])
 ```
 
-This is the most useful step, and it is the one people skip. In one run every error was a missed spam message. Several were written like ordinary messages ("LIFE has never been this much fun and great until you came in...", or "SMS. ac sun0819 posts HELLO: You seem cool, wanted to say hi..."), looked like news ("Latest News! Police station toilet stolen..."), or were subscription and ringtone offers. The model leans on words like "free" and "win" and struggles when spam is written like a friend.
+This is the most useful step, and it is the one people skip. In one run every error was a missed spam message. Several were written like ordinary messages ("LIFE has never been this much fun and great until you came in...", or "SMS. ac sun0819 posts HELLO: You seem cool, wanted to say hi..."), looked like news ("Latest News! Police station toilet stolen..."), or were subscription and ringtone offers. The model leans on words like "call", "txt" and "free" (these had among the largest weights in one run) and struggles when spam is written like a friend.
 
 <details markdown="1">
 <summary>Predict first, then reveal: what happens if you set the threshold back to 0.5 for the final test?</summary>

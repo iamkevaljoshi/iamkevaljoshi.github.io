@@ -56,7 +56,7 @@ quiz:
     why: "At the start, weights are random and Adam's running averages are poorly estimated, so big steps can cause instability. Warmup is about stability, not speed."
 go_deeper:
   - { title: "Karpathy: Neural Networks, Zero to Hero", url: "https://karpathy.ai/zero-to-hero.html", why: "watch these loops and optimisers built and debugged live" }
-  - { title: "Dive into Deep Learning: Optimization algorithms", url: "https://d2l.ai", why: "derivations of momentum and Adam with code" }
+  - { title: "Dive into Deep Learning: Optimization algorithms", url: "https://d2l.ai/chapter_optimization/index.html", why: "derivations of momentum and Adam with code" }
   - { title: "Next lesson: Keeping training healthy: initialisation, normalisation and residual connections", url: "/learn/ai/healthy-training/" }
 ---
 ## The problem: you have gradients, now what?

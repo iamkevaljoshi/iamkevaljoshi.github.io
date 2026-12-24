@@ -56,7 +56,7 @@ quiz:
     why: "RL fits sequences of decisions with delayed reward. The other three have labels or no feedback loop. Supervised learning is the tempting default but it needs a correct answer for each step."
 go_deeper:
   - { title: "Machine Learning Crash Course", url: "https://developers.google.com/machine-learning/crash-course", why: "short interactive modules on supervised learning" }
-  - { title: "Dive into Deep Learning", url: "https://d2l.ai", why: "a free textbook with runnable code" }
+  - { title: "Dive into Deep Learning: Introduction", url: "https://d2l.ai/chapter_introduction/index.html", why: "a free textbook with runnable code" }
   - { title: "Next lesson: Data, features, labels and the train, validation and test split", url: "/learn/ai/data-features-labels/" }
 ---
 ## The problem: how does the computer know it is right?
@@ -101,9 +101,9 @@ Self-supervised learning is technically supervised, since there are labels, but 
 
 ## Reinforcement learning: trial, error, reward
 
-In **reinforcement learning (RL)** an agent takes actions in an environment and receives a **reward** number. It is never told the right action. It learns which choices lead to more reward over time. A programme that plays a board game, a robot learning to walk and a simulated trader all fit this pattern.
+In **reinforcement learning (RL)** an agent takes actions in an environment and receives a **reward** number. It is never told the right action. It learns which choices lead to more reward over time. A program that plays a board game, a robot learning to walk and a simulated trader all fit this pattern.
 
-The hard part is that rewards come late. A game move might only be judged good or bad twenty moves later, so the learner has to work out which earlier choice deserves credit. RL also plays a growing role in how chat assistants are polished after pre-training, which Level 6 covers.
+The hard part is that rewards come late. A game move might only be judged good or bad twenty moves later, so the learner has to work out which earlier choice deserves credit. RL also plays a growing role in how chat assistants are polished after pre-training, which Level 6 covers. At the time of writing (December 2026), RL against automatically checkable answers, such as maths problems and code tests, is also how reasoning models are trained (lesson 34).
 
 ## A map from problem to type
 
@@ -125,7 +125,7 @@ It depends on how you frame it. If you predict the star rating a user would give
 
 ## Mixing the types
 
-Real systems rarely use only one. A modern chat assistant is first trained with self-supervised learning on a vast amount of text. It is then tuned on labelled examples of good conversations, which is supervised learning. Finally it is refined with feedback that rates its answers, using reinforcement learning ideas. A recommender might cluster users (unsupervised), predict ratings (supervised) and then learn from clicks (reinforcement). When you meet a new system, ask which feedback signal shaped each stage. That question is more useful than memorising names.
+Real systems rarely use only one. A modern chat assistant is first trained with self-supervised learning on a vast amount of text. It is then tuned on labelled examples of good conversations, which is supervised learning. Finally it is refined with feedback that rates its answers, or with automatically checkable rewards such as passing code tests, using reinforcement learning ideas. A recommender might cluster users (unsupervised), predict ratings (supervised) and then learn from clicks (reinforcement). When you meet a new system, ask which feedback signal shaped each stage. That question is more useful than memorising names.
 
 ## Choosing in practice
 

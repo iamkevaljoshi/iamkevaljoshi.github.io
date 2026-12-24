@@ -56,8 +56,8 @@ quiz:
     answer: 1
     why: "The model gives a score. Labelling mail spam when it is not (losing a real message) usually costs more than letting one spam through, so you might demand 0.9. Picking the threshold on training data is also a mistake: choose it on validation data."
 go_deeper:
-  - { title: "Machine Learning Crash Course: Logistic regression and classification", url: "https://developers.google.com/machine-learning/crash-course", why: "sigmoid, log loss and thresholds with interactive exercises" }
-  - { title: "Dive into Deep Learning: Softmax regression", url: "https://d2l.ai", why: "softmax and cross-entropy derived and coded from scratch" }
+  - { title: "Machine Learning Crash Course: Logistic regression and classification", url: "https://developers.google.com/machine-learning/crash-course/logistic-regression", why: "sigmoid, log loss and thresholds with interactive exercises" }
+  - { title: "Dive into Deep Learning: Softmax regression", url: "https://d2l.ai/chapter_linear-classification/softmax-regression.html", why: "softmax and cross-entropy derived and coded from scratch" }
   - { title: "Next lesson: Overfitting, generalisation and regularisation", url: "/learn/ai/overfitting-and-regularisation/" }
 ---
 ## The problem: yes or no, but how sure?

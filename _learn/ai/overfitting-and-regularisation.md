@@ -56,8 +56,8 @@ quiz:
     answer: 1
     why: "High loss on both means the model cannot capture the pattern yet: underfitting. Regularisation or early stopping would make it even more constrained. It needs more capacity or more informative features."
 go_deeper:
-  - { title: "Machine Learning Crash Course: Overfitting and regularisation", url: "https://developers.google.com/machine-learning/crash-course", why: "clear plots of the generalisation gap and L1/L2 regularisation" }
-  - { title: "Dive into Deep Learning: Generalization", url: "https://d2l.ai", why: "a careful treatment of overfitting, validation sets and weight decay" }
+  - { title: "Machine Learning Crash Course: Overfitting and regularisation", url: "https://developers.google.com/machine-learning/crash-course/overfitting", why: "clear plots of the generalisation gap and L1/L2 regularisation" }
+  - { title: "Dive into Deep Learning: Generalization", url: "https://d2l.ai/chapter_linear-regression/generalization.html", why: "a careful treatment of overfitting, validation sets and weight decay" }
   - { title: "Next lesson: Metrics that don't lie, and baselines that are hard to beat", url: "/learn/ai/metrics-and-baselines/" }
 ---
 ## The problem: the student who memorised the answers
@@ -103,7 +103,7 @@ More data is the most reliable cure for overfitting. It is often also the most e
 
 **2. A simpler model.** Fewer parameters, lower degree, fewer features. The easiest fix if it still works.
 
-**3. Regularisation.** Constrain the model without shrinking it. The most common form is an **L2 penalty**, also called weight decay or ridge regression: add the sum of the squared weights, scaled by a strength `λ`, to the loss.
+**3. Regularisation.** Constrain the model without shrinking it. The most common form is an **L2 penalty**, also called weight decay or ridge regression (the two are equivalent for plain gradient descent, and lesson 15 shows where they differ with Adam): add the sum of the squared weights, scaled by a strength `λ`, to the loss.
 
 ```text
 loss = data loss + λ × (w₁² + w₂² + …)
@@ -120,7 +120,7 @@ Large weights are what let a curve wiggle wildly, so penalising them gives smoot
 
 A small penalty cut validation error more than tenfold, at the cost of a slightly higher training error. Too strong (`λ = 1`) and the model underfits again. `λ` is a hyperparameter you choose with validation data. A related penalty, L1, pushes some weights to exactly zero, which helps with feature selection.
 
-**4. Early stopping.** Watch validation loss during training and stop when it stops improving, keeping the best checkpoint. In neural networks training loss keeps falling for ever, but validation loss starts rising once the model starts memorising.
+**4. Early stopping.** Watch validation loss during training and stop when it stops improving, keeping the best checkpoint. In neural networks training loss keeps falling long after validation loss has turned, but validation loss starts rising once the model starts memorising.
 
 **5. Dropout** (a preview of lesson 16). During training, randomly switch off a fraction of the neurons at each step. The network cannot lean on any one pathway, which acts like a regulariser.
 
@@ -158,7 +158,7 @@ for lam in (0, 1e-3, 1e-1, 1):
           f"  val {((Av @ w - yv) ** 2).mean():.3f}")
 ```
 
-Different library versions can shift the last digits, but the pattern is stable: validation error is U-shaped in flexibility, and a small penalty tames the degree-9 fit.
+Different library versions can shift the last digits, but the pattern is stable: validation error is U-shaped in flexibility, and a small penalty tames the degree-9 fit. The size of the blow-up is not stable. Seed 0 is the mildest case: with seeds 0 to 3 the degree-9 validation MSE came out at about 1.9, 9, 69,000 and 224,000. That instability is variance, and it is why you should change the seed and look.
 
 ## A rule you can use tomorrow
 

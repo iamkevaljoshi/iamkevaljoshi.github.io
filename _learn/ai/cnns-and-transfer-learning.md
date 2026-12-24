@@ -55,7 +55,7 @@ quiz:
     answer: 1
     why: "A pretrained model already knows general visual features, so a small dataset is enough to teach it your categories. Random initialisation with only 800 images would overfit badly."
 go_deeper:
-  - { title: "Dive into Deep Learning: convolutional neural networks", url: "https://d2l.ai", why: "runnable code for every concept here" }
+  - { title: "Dive into Deep Learning: convolutional neural networks", url: "https://d2l.ai/chapter_convolutional-neural-networks/index.html", why: "runnable code for every concept here" }
   - { title: "Course: fast.ai Practical Deep Learning", url: "https://course.fast.ai", why: "a top-down, code-first route that fine-tunes pretrained image models in lesson one" }
   - { title: "An Image is Worth 16x16 Words (Dosovitskiy et al., 2020)", url: "https://arxiv.org/abs/2010.11929", why: "the vision transformer paper" }
   - { title: "Next lesson: Language models: predicting the next token", url: "/learn/ai/language-models-next-token/" }
@@ -138,7 +138,7 @@ for p in model.parameters():           # freeze the pretrained body
 model.fc = nn.Linear(model.fc.in_features, 5)   # new head for 5 classes, trainable
 ```
 
-Then train with your usual loop (lesson 15), passing only the parameters that still require gradients to the optimiser. Two practical rules: use the same preprocessing the model was trained with, and judge the result on a held-out test set, not on training accuracy.
+The sketch ran with torch 2.2.2 and torchvision 0.17.2, where the new head is the only trainable part, with 2,565 parameters (512 × 5 weights plus 5 biases). Then train with your usual loop (lesson 15), passing only the parameters that still require gradients to the optimiser. Two practical rules: use the same preprocessing the model was trained with, and judge the result on a held-out test set, not on training accuracy.
 
 ## Vision transformers
 

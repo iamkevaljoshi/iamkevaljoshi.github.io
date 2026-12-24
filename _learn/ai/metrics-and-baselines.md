@@ -56,8 +56,8 @@ quiz:
     answer: 0
     why: "A baseline tells you how much value the model adds at all. Complexity does not guarantee a better model, and training accuracy is optimistic. Simple baselines are often surprisingly hard to beat."
 go_deeper:
-  - { title: "Machine Learning Crash Course: Classification metrics", url: "https://developers.google.com/machine-learning/crash-course", why: "accuracy, precision, recall, ROC and AUC with interactive examples" }
-  - { title: "Dive into Deep Learning", url: "https://d2l.ai", why: "free textbook with code for evaluation and model selection" }
+  - { title: "Machine Learning Crash Course: Classification metrics", url: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall", why: "accuracy, precision, recall, ROC and AUC with interactive examples" }
+  - { title: "Dive into Deep Learning: Generalization in classification", url: "https://d2l.ai/chapter_linear-classification/generalization-classification.html", why: "free textbook treatment of evaluation and model selection" }
   - { title: "Next lesson: Project: build and evaluate a spam classifier", url: "/learn/ai/project-spam-classifier/" }
 ---
 ## The problem: 99% accurate and completely useless
@@ -109,7 +109,7 @@ The lower threshold has worse precision and better recall, and it is cheaper ove
 
 ## ROC-AUC: ranking without choosing a threshold
 
-Most models output a score, and thresholds turn it into a decision. **ROC-AUC** (area under the receiver operating characteristic curve) judges the scores themselves. It equals the probability that a randomly chosen positive example gets a higher score than a randomly chosen negative one.
+Most models output a score, and thresholds turn it into a decision. **ROC-AUC** (area under the receiver operating characteristic curve) judges the scores themselves. It equals the probability that a randomly chosen positive example gets a higher score than a randomly chosen negative one (ties count as half).
 
 A tiny example. Three positives score 0.9, 0.8 and 0.4. Four negatives score 0.7, 0.3, 0.2 and 0.1. There are 3 × 4 = 12 positive-negative pairs. The positive wins in 4 pairs for 0.9, 4 for 0.8, and 3 for 0.4 (it loses to 0.7). That is 11 of 12, so AUC = **0.917**. A random scorer gets 0.5.
 
@@ -144,7 +144,7 @@ A model score means nothing without something to compare it with. Always build t
 1. **Majority class, or predict the mean.** The do-nothing model. If your model barely beats it, you have learnt nothing.
 2. **A simple rule.** "Flag any transaction over 5,000." Business rules are baselines too.
 3. **Logistic regression or linear regression.** Fast, interpretable, and often within a few points of anything fancier.
-4. **Gradient-boosted decision trees** (XGBoost, LightGBM, scikit-learn's `HistGradientBoostingClassifier`). On tabular data (rows and columns, like a customer table) these remain very strong, and at the time of writing (December 2026) they are still the first thing to try before a neural network.
+4. **Gradient-boosted decision trees** (XGBoost, LightGBM, scikit-learn's `HistGradientBoostingClassifier`). On tabular data (rows and columns, like a customer table) these remain very strong, and at the time of writing (December 2026) they are still the first thing to try before a neural network. For small tables (thousands of rows), pretrained tabular foundation models such as TabPFN (Hollmann et al., Nature, 2025) are also worth trying alongside them.
 
 This script compares three baselines on a synthetic, imbalanced dataset with scikit-learn (`pip install scikit-learn`). It prints several metrics so you can see accuracy hide what recall reveals.
 
@@ -175,7 +175,7 @@ for name, model in models.items():
           f"avg precision={average_precision_score(y_te, score):.3f}")
 ```
 
-Expect all three to show accuracy near 0.99, while recall and average precision separate them. The exact numbers depend on the library version, so do not treat any single run as a benchmark.
+Expect all three to show accuracy near 0.99, while recall and average precision separate them. In a run with scikit-learn 1.9.1 the accuracies were 0.985, 0.986 and 0.986, the recalls 0.000, 0.065 and 0.195, and the average precisions 0.015, 0.331 and 0.326. Other versions can differ slightly, so do not treat any single run as a benchmark.
 
 ## Where this leads
 

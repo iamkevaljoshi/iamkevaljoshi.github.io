@@ -19,7 +19,7 @@ try_it:
   - "Find three cases where your rules would fail. Those cases are where learning from examples helps."
   - "Name one product you use that contains machine learning but is not a chatbot."
   - "Open the How AI answers tool, type a short prompt, and look at how the answer is built one piece at a time."
-  - "Ask any chat assistant to count the letters in a long word and to multiply two six-digit numbers. Note which it gets wrong, and keep that in mind for later lessons."
+  - "Ask a chat assistant to count the letters in a long word and to multiply two six-digit numbers. Try it in a fast mode and in a reasoning mode, or with a small local model, and compare. Note which settings get it wrong, and keep that in mind for later lessons."
 quiz:
   - q: "Which statement best describes how machine learning differs from traditional programming?"
     options:
@@ -77,10 +77,10 @@ The rules it learns are not readable `if` statements. They are a large pile of n
 
 These four terms are nested, like Russian dolls.
 
-- **Artificial intelligence (AI)** is the widest circle. The term dates from a 1956 workshop at Dartmouth. It covers anything from a 1970s chess program built on hand-written search rules to a modern chatbot.
+- **Artificial intelligence (AI)** is the widest circle. The term was coined in the 1955 proposal for a 1956 summer workshop at Dartmouth. It covers anything from a 1970s chess program built on hand-written search rules to a modern chatbot.
 - **Machine learning (ML)** is the part of AI where the system learns its behaviour from data.
 - **Deep learning** is the part of ML that uses neural networks with many layers. You will build one from scratch in Level 3.
-- **Generative AI** is the part of deep learning that creates new content. **Large language models (LLMs)** are the text-generating members of this group, and they are the subject of Levels 5 to 7.
+- **Generative AI** is the family of models that create new content. Most generative AI today is deep learning, though older methods such as n-gram text generators also count. **Large language models (LLMs)** are the text-generating members of this group, and they are the subject of Levels 5 to 7.
 
 Not everything inside AI is learned. A route planner or a rule-based tax calculator is AI in the broad sense but contains no learning. And not all ML is deep: a lot of business prediction still uses simpler models that you will meet in Level 2.
 
@@ -98,7 +98,7 @@ The ingredients were the same each time: more data, more computing power, and an
 
 Most AI is **narrow**: it does one task well, such as reading X-rays or recommending a video. **General** AI, a system that can do any intellectual task a person can, is a research goal, not a product. People disagree about how close language models are to it. For this course the useful answer is practical: language models are broad, because text can describe almost any task, but their reliability varies from task to task.
 
-At the time of writing (December 2026), a good frontier model can write and explain code, summarise long documents, translate, draft, and reason through multi-step problems. It can also state falsehoods fluently, miscount letters, fail at exact arithmetic without a calculator tool, and follow an instruction injected into a document it was only meant to read. You will learn the mechanical reasons for each of these, which is better than memorising a list.
+At the time of writing (December 2026), a good frontier model can write and explain code, summarise long documents, translate, draft, and reason through multi-step problems. It can also state falsehoods fluently, invent citations, and follow an instruction injected into a document it was only meant to read. Fast, non-reasoning modes and small local models also still miscount letters and slip on exact arithmetic without a calculator tool, while reasoning modes usually get these right. You will learn the mechanical reasons for each of these, which is better than memorising a list.
 
 <details markdown="1">
 <summary>Predict first, then reveal: should a bank use machine learning to calculate the interest on a savings account?</summary>

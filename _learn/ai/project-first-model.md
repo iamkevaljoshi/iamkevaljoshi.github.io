@@ -69,7 +69,7 @@ Predict the median house value in a California census block from eight numbers a
 
 You judge both on a held-out **test set** using **mean absolute error (MAE)**: the average of |prediction − truth|.
 
-**Environment:** a free Google Colab notebook on the default CPU runtime. It also runs on a laptop with Python 3.10 or later. Colab already includes scikit-learn and pandas. On a laptop, first run `pip install scikit-learn pandas`.
+**Environment:** a free Google Colab notebook on the default CPU runtime. It also runs on a laptop with Python 3.10 or later. Colab already includes scikit-learn and pandas. On a laptop, first run `pip install scikit-learn pandas`. The outputs quoted in this lesson came from Python 3.11 with scikit-learn 1.9.1, pandas 3.1.2 and numpy 2.4.6.
 
 ## The code
 
@@ -121,7 +121,7 @@ print("bias:", model.intercept_)
 
 ## What the numbers mean
 
-The 20,640 rows are census blocks from the 1990 US census, so this is a teaching dataset, not a guide to today's prices. The label is capped at 5 (that is, $500,000) in the original data, so very expensive blocks are all recorded at the same value, which makes the highest prices hard for any model to predict.
+The 20,640 rows are census block groups from the 1990 US census, so this is a teaching dataset, not a guide to today's prices. The label is capped at 5 (that is, $500,000) in the original data, so very expensive blocks are all recorded at the same value, which makes the highest prices hard for any model to predict.
 
 Run the cell and compare three numbers:
 
@@ -131,9 +131,9 @@ Run the cell and compare three numbers:
 | Linear test MAE | How wrong is the learned model on unseen data? |
 | Linear train MAE | Is the model much better on data it has seen? |
 
-Your linear model should score clearly lower than the baseline on the test set. If it does not, check that you did not accidentally run the baseline twice or pass the wrong arrays. Your exact numbers depend on the library version, so quote your own output in your notes rather than numbers from anywhere else.
+Your linear model should score clearly lower than the baseline on the test set. If it does not, check that you did not accidentally run the baseline twice or pass the wrong arrays. Your numbers should match a run with the same library versions closely, and small differences can come from other versions, so quote your own output in your notes.
 
-Now read the coefficients. Each one is the amount the prediction changes when that feature rises by one unit, with the others held fixed. Features are on different scales (income is in tens of thousands of dollars, latitude is in degrees), so coefficients are not directly comparable in size. Treat them as hints, not a ranking. Level 2 shows how scaling fixes that.
+Now read the coefficients. Each one is the amount the prediction changes when that feature rises by one unit, with the others held fixed. Features are on different scales (income is in tens of thousands of dollars, latitude is in degrees), so coefficients are not directly comparable in size. Treat them as hints, not a ranking. Lesson 8 shows how scaling the inputs fixes that, with a short `StandardScaler` example.
 
 <details markdown="1">
 <summary>Predict first, then reveal: will the linear model's training MAE be a lot lower than its test MAE?</summary>
@@ -148,13 +148,13 @@ In a text cell, write three short observations, each tied to a number you can po
 
 1. **Does the model beat the baseline?** State both MAEs and the difference, in dollars.
 2. **Is it overfitting?** Compare train and test MAE and say what the gap tells you.
-3. **What did it learn?** Name the feature with the largest-magnitude coefficient and say one reason that could be sensible, and one reason to be careful about reading it causally.
+3. **What did it learn?** Name the feature with the largest-magnitude coefficient and say one reason that could be sensible, and one reason to be careful about reading it causally. Careful: `AveRooms` and `AveBedrms` move together, so their weights partly cancel (in one run `AveBedrms` was positive and `AveRooms` negative). Do not read either one alone. `MedInc` is a safer feature to reason about.
 
 A good observation names the evidence and stays modest. "The model predicts within about $X on average" is better than "the model is accurate". Also note a limit: a linear model draws straight-line relationships, and house prices near the coast are probably not straight lines.
 
 ## Common snags
 
-- **The download fails.** Check that Colab has internet access, then rerun the cell. The dataset is fetched once and cached for the session.
+- **The download fails.** Check that Colab has internet access, then rerun the cell. On a Mac with Python from python.org, a `CERTIFICATE_VERIFY_FAILED` error usually means you need to run *Install Certificates.command* from your Python folder in Applications. The dataset is fetched once and cached for the session.
 - **Your numbers differ from a friend's.** Different library versions and a different `random_state` change the split. Fix the seed, as the code does, and compare like with like.
 - **The linear model barely beats the baseline.** Check that you evaluated on `X_test` and not on a shuffled copy of `y_test`. Row order must match between features and labels.
 - **You want to try more.** Change one thing at a time and write down what changed. If you try ten variations and quote the best test score, you have used the test set for tuning, which lesson 3 warned against.

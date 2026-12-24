@@ -57,7 +57,7 @@ quiz:
 go_deeper:
   - { title: "Denoising Diffusion Probabilistic Models (Ho et al., 2020)", url: "https://arxiv.org/abs/2006.11239", why: "the paper that made diffusion practical" }
   - { title: "Generative Adversarial Networks (Goodfellow et al., 2014)", url: "https://arxiv.org/abs/1406.2661", why: "the original GAN paper, short and readable" }
-  - { title: "Dive into Deep Learning", url: "https://d2l.ai", why: "chapters on GANs with runnable code" }
+  - { title: "Dive into Deep Learning: Generative adversarial networks", url: "https://d2l.ai/chapter_generative-adversarial-networks/index.html", why: "chapters on GANs with runnable code" }
   - { title: "Next lesson: Project: a name generator, from a count table to a neural network", url: "/learn/ai/project-name-generator/" }
 ---
 ## The problem: from labelling to creating
