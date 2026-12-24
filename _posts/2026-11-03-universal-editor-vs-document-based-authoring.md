@@ -57,7 +57,7 @@ One important constraint: Adobe states that Experience Workspace "only works wit
 
 Here content lives in the AEM as a Cloud Service author repository. Authors work in the **Universal Editor** (UE) for in-context editing and the **Sites console** for page management. When an author publishes, AEM renders semantic HTML for EDS ingestion and the page goes to preview or live. Adobe's documentation lists workflows, MSM, translation and Launches as available through AEM in this setup.
 
-Projects start from the `aem-boilerplate-xwalk` template, and blocks are instrumented for the UE with three JSON files at the project root: `component-definition.json`, `component-models.json` and `component-filters.json`. More on those in the developer section below.
+Projects start from the `aem-boilerplate-xwalk` template, and blocks are instrumented for the UE with three JSON files at the project root: `component-definition.json`, `component-models.json` and `component-filters.json`. In the xwalk template these are build output. Each block keeps its own `_<block>.json` file next to its code, and `npm run build:json` merges them into the three root files. The template is in the `adobe-rnd` GitHub organisation. More on those in the developer section below.
 
 ### Universal Editor on other content sources
 
@@ -165,7 +165,7 @@ AEM then renders the stored fields as rows and cells, using conventions you need
 Three practical consequences:
 
 1. **Model first.** Adobe recommends building UE blocks in three phases: definition and model, then content, then decoration. Changing a model after authors have created content means migrating that content.
-2. **The three JSON files grow quickly.** Keep them per block and merge them in a build step. Adobe's `da-block-collection` uses a `build:json` script for exactly this, with a pre-commit hook.
+2. **The three JSON files grow quickly.** Keep them per block (the xwalk template already does, with `blocks/*/_*.json` files) and merge them in a build step. Adobe's `da-block-collection` uses a `build:json` script for exactly this, with a pre-commit hook.
 3. **Editor-aware JavaScript.** Blocks that restructure the DOM can lose the UE's instrumentation attributes, and interactive blocks like carousels and accordions need to react to selection in the editor. Plan a `ue.js` for those cases.
 
 A block written for document authoring usually needs rework for the UE, and vice versa.

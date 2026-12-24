@@ -29,11 +29,11 @@ This post compares them as an architect would: how they work, where EDS is genui
 ## TL;DR
 
 - **Both are AEM as a Cloud Service.** EDS is part of AEM Sites and needs an AEM Sites license. The difference is the *delivery* architecture, not the product.
-- **EDS replaces Publish + Dispatcher** with pre-rendered semantic HTML served from an edge origin (`aem.live`) behind a CDN. Code lives in GitHub and goes live in seconds, with no Maven build or Cloud Manager deployment.
+- **EDS replaces Publish + Dispatcher** with pre-rendered semantic HTML served from an edge origin (`aem.live`) behind a CDN. Code lives in GitHub and goes live in seconds, with no Maven build or Cloud Manager deployment of code. (CDN configuration on the Adobe-managed CDN is still deployed through a Cloud Manager configuration pipeline.)
 - **EDS wins on** performance (Adobe's target is a Lighthouse score of 100 for every site), developer velocity, operational simplicity, SEO and AI-search readiness, and running cost.
 - **Traditional AEMaaCS still wins on** server-side Java logic on publish, deep per-user gated experiences, strict template and component-policy governance, and protecting a large existing component investment.
 - **You don't have to choose for the whole estate.** Both can serve one domain behind the CDN, so you can migrate section by section.
-- **My default for new content-led sites in 2026:** Edge Delivery Services with Universal Editor authoring, plus edge or API-based logic for the dynamic parts.
+- **My default for new content-led sites in 2026:** Edge Delivery Services with Universal Editor authoring when you need AEM workflows, permissions and MSM, plus edge or API-based logic for the dynamic parts. One caveat: aem.live now says that for new projects it recommends Experience Workspace instead of Universal Editor, and Experience Workspace works only with the document-based repository. The [Universal Editor versus document-based authoring](/blog/2026/11/universal-editor-vs-document-based-authoring/) post explains how to choose.
 
 ## Two delivery architectures, side by side
 
@@ -52,7 +52,7 @@ This model is powerful. Anything Java can do, Publish can do at request time. It
 Content comes from an authoring source:
 
 - **Universal Editor** on AEM Author (AEM authoring);
-- **Document Authoring**;
+- **Experience Workspace** (formerly Document Authoring, da.live);
 - **Microsoft Word and Excel** via SharePoint, or **Google Docs and Sheets** via Drive.
 
 When an author previews or publishes, the **Admin API** ingests the content as semantic HTML into the **Content Bus**. Code (blocks, styles, scripts) lives in **GitHub** and is synced to the **Code Bus** by AEM Code Sync. Visitors are served from the `aem.live` origin through a CDN, either Adobe-managed or your own Akamai, Cloudflare, Fastly or CloudFront.
@@ -90,7 +90,7 @@ EDS serves clean semantic HTML in the initial response, with metadata managed th
 
 ### 5. Authoring choice
 
-You can keep **AEM authoring with the Universal Editor**, with AEM workflows, permissions, MSM and Content Fragments. You can use **Document Authoring** for speed, or let marketing teams write in **Word or Google Docs**. Different sites in one organisation can use different authoring models on the same platform.
+You can keep **AEM authoring with the Universal Editor**, with AEM workflows, permissions, MSM and Content Fragments. You can use **Experience Workspace** (formerly Document Authoring) for speed, or let marketing teams write in **Word or Google Docs**. Different sites in one organisation can use different authoring models on the same platform.
 
 ### 6. Built-in experimentation and real-user monitoring
 
@@ -122,7 +122,7 @@ EDS isn't the right tool for everything, and Adobe's own comparison is candid th
 | **Rendering** | Server-side Java/HTL per uncached request | Pre-rendered semantic HTML, decorated by block JS |
 | **Front-end stack** | HTL, clientlibs, often a webpack/Node build | Vanilla JS and CSS blocks, no build step |
 | **Deploy** | Cloud Manager pipeline (tens of minutes) | GitHub push, live in seconds |
-| **Authoring** | Page Editor, Universal Editor | Universal Editor, Document Authoring, Word/Excel, Google Docs/Sheets |
+| **Authoring** | Page Editor, Universal Editor | Universal Editor, Experience Workspace (formerly Document Authoring), Word/Excel, Google Docs/Sheets |
 | **Performance** | Achievable with tuning | Lighthouse 100 is the design target |
 | **Server-side logic** | Full Java/OSGi on publish | None in the delivery path; use APIs, edge or App Builder |
 | **Auth and gated content** | CUGs and publish-side auth | Site token auth; per-user auth at the CDN with your IdP |
@@ -167,8 +167,8 @@ My rules of thumb from real programmes:
 
 | Scenario | Recommendation |
 |---|---|
-| New marketing, brand or product-information site | **EDS** with Universal Editor |
-| Campaign microsites and landing pages | **EDS**, often with Document Authoring for speed |
+| New marketing, brand or product-information site | **EDS** with Universal Editor (or Experience Workspace if you do not need AEM Author workflows) |
+| Campaign microsites and landing pages | **EDS**, often with Experience Workspace for speed |
 | Blog, newsroom, documentation, knowledge base | **EDS** |
 | Multi-brand, multi-market estate on one design system | **EDS + repoless**, MSM via AEM authoring |
 | Commerce storefront | **EDS** with Adobe Commerce storefront drop-ins; prices and stock via APIs |
@@ -202,7 +202,7 @@ A sequence that has worked well for me:
 
 1. **Inventory and classify** templates and components by usage. In most estates, a small share of components does most of the work. Retire the long tail rather than porting it.
 2. **Map components to blocks**, designing each block's content model for authors, not for the old markup. Variants usually replace near-duplicate components.
-3. **Choose the authoring model.** Universal Editor keeps AEM workflows, permissions, MSM and translation. Document Authoring is fastest for teams that don't need them.
+3. **Choose the authoring model.** Universal Editor keeps AEM workflows, permissions, MSM and translation. Experience Workspace is fastest for teams that don't need them.
 4. **Plan multi-site from day one** with repoless and the Configuration Service, so markets and environments share one codebase.
 5. **Move server-side logic out** to APIs, App Builder, edge workers or publish-time rendering.
 6. **Protect SEO:** URL mapping, redirects, canonicals, metadata and sitemaps, validated on staging before cut-over.

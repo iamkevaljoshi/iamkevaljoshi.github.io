@@ -7,7 +7,7 @@ order: 6
 minutes: 15
 kind: project
 outcome: "By the end you can take a new site from an empty GitHub template to a page live on .aem.live that you wrote in a document."
-prereq: "Lessons 1 to 5. You need a GitHub account, Chrome, Node.js, and access to a content source (Google Drive, SharePoint, or Document Authoring at da.live)."
+prereq: "Lessons 1 to 5. You need a GitHub account, Chrome, Node.js, and access to a content source (Google Drive, SharePoint, or Experience Workspace, formerly Document Authoring, at da.live)."
 terms:
   - { t: "Use this template", d: "The GitHub button that copies the aem-boilerplate repository into a new repository you own." }
   - { t: "AEM Code Sync", d: "The GitHub app you install on your repository so pushed code reaches the code bus." }
@@ -73,7 +73,7 @@ Setup screens change, so use `https://www.aem.live/developer/tutorial` as the so
 
 **2. Install AEM Code Sync.** Install the app on the new repository only. Under Repository access, choose **Only select repositories**, select your repo and save. If your GitHub Enterprise uses IP filtering, the tutorial lists an IP to allow.
 
-**3. Connect a content source.** Follow the tutorial's setup to choose where authors write. The tutorial uses Document Authoring (da.live). Google Drive, SharePoint and AEM authoring are also supported. The source is stored in the configuration service, which you reach through tools.aem.live or the Admin API. There is no `fstab.yaml` to edit in a current project. Finish the setup when asked.
+**3. Connect a content source.** Follow the tutorial's setup to choose where authors write. The tutorial uses da.live, now called Experience Workspace (formerly Document Authoring). Google Drive, SharePoint and AEM authoring are also supported. The source is stored in the configuration service, which you reach through tools.aem.live or the Admin API. There is no `fstab.yaml` to edit in a current project. Finish the setup when asked.
 
 **4. Install the Sidekick.** Add the AEM Sidekick from the Chrome Web Store and pin it.
 

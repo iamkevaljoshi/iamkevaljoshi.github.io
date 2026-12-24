@@ -43,7 +43,7 @@ quiz:
       - "It goes live on the main site straight away"
       - "It is blocked until a Cloud Manager pipeline runs"
     answer: 1
-    why: "The code bus keeps each branch as its own environment, with its own URLs. Only merging into `main` affects the main site, and there is no Cloud Manager pipeline in this setup."
+    why: "The code bus keeps each branch as its own environment, with its own URLs. Only merging into `main` affects the main site, and there is no pipeline for code in this setup."
   - q: "Which statement about blocks is NOT true?"
     options:
       - "A block starts life as a table in the document"
@@ -67,7 +67,7 @@ Think of a print shop. Authors hand in a manuscript (the document). The shop kee
 ## The flow
 
 ```text
- Author edits document  (Google Docs, Word, Document Authoring, AEM)
+ Author edits document  (Google Docs, Word, Experience Workspace, AEM)
           |
           |  Sidekick: Preview
           v

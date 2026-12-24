@@ -71,7 +71,7 @@ The guidance is specific: keep the aggregate payload before LCP **below 100 KB**
 
 Third-party and "non-material" assets: analytics, marketing tags, consent, chat. Adobe's rule is that this phase should start **at least three seconds after LCP**.
 
-There's a detail here worth knowing if you maintain older projects. The boilerplate used to enforce the delay with a hard-coded timer that imported `delayed.js` after 3,000 ms. The current boilerplate's `loadDelayed()` instead imports `consent-check.js`, which declines consent by default and only imports `consented.js` when consent is granted. The guide notes that `loadDelayed()` no longer enforces the three-second minimum, so if you need it, you add it explicitly. Check which version your project forked from.
+There's a detail here worth knowing, because the two boilerplates differ. At the time of writing (December 2026), the document-based boilerplate's `loadDelayed()` imports `consent-check.js`, which declines consent by default and only imports `consented.js` when consent is granted. The guide notes that it no longer enforces the three-second minimum, so if you need it, you add it explicitly. The Universal Editor (xwalk) boilerplate still enforces the delay with a hard-coded timer that imports `delayed.js` after 3,000 ms, and so do older document-based projects. Check which one your project forked from.
 
 Erosion almost never comes from one big decision. It comes from twenty small ones, each made by someone who wasn't in the room when the loading model was explained.
 
@@ -147,6 +147,12 @@ document.querySelectorAll('a[href="#chat"]').forEach((link) => {
 ```
 
 Two rules I enforce in code review: **nothing third-party in `head.html`** (if a vendor says their script "must be in the head", ask what breaks if it isn't; usually nothing), and **one tag manager owns all other tags**, fed by a data layer rather than pixels inside blocks.
+
+### Content Security Policy and the `aem` nonce
+
+Current boilerplates also ship a Content Security Policy in `head.html`: a meta tag marked `move-to-http-header="true"` that allows scripts carrying `nonce="aem"` and the scripts they load (`strict-dynamic`), and requires Trusted Types for script sinks. `scripts.js` registers a default Trusted Types policy. Adobe's [CSP guide](https://www.aem.live/docs/csp) says AEM replaces the `aem` placeholder with a random value per rendering.
+
+This catches people out when they paste a vendor snippet. An inline script or a script tag without the nonce can be blocked silently, and the only sign is a CSP error in the console. The consent-first pattern above avoids most of this, because scripts your own `consented.js` adds are trusted through `strict-dynamic`. If something truly must sit in `head.html`, give it `nonce="aem"`. Read the policy in your own project, as it can differ by version.
 
 ### When something genuinely can't wait
 
@@ -281,7 +287,7 @@ The AEM GitHub bot runs PageSpeed Insights against the test URLs listed in the p
 
 ### Field monitoring and alerting
 
-EDS collects Operational Telemetry (OpTel, the successor to RUM) by default. Adobe's documentation says it samples one in a hundred page views, uses no cookies or client-side identifiers, doesn't fingerprint visitors, and records Core Web Vitals (LCP, INP and CLS) plus TTFB. The [Operational Telemetry Explorer](https://www.aem.live/tools/oversight/explorer.html) shows them over time, filterable by device type, URL and checkpoint. You need a domain key for your site. Two caveats from the docs: iOS traffic doesn't report these metrics, and narrow filters widen the margin of error.
+EDS collects Operational Telemetry (OpTel, the successor to RUM) by default. Adobe's documentation says it samples one in a hundred page views, uses no cookies or client-side identifiers, doesn't fingerprint visitors, and records Core Web Vitals (LCP, INP and CLS) plus TTFB. The [Operational Telemetry Explorer](https://www.aem.live/tools/oversight/explorer.html) shows them over time, filterable by device type, URL and checkpoint. You need a domain key for your site. Two caveats: Adobe's explorer documentation still says iOS traffic doesn't report Core Web Vitals, which was historically true because all iOS browsers use WebKit. Safari 26.2 (12 December 2025) added the LCP and INP APIs, but I couldn't confirm whether Operational Telemetry now collects them from iOS, and CLS is still unsupported in Safari. Check the explorer's operating-system breakdown yourself. Also, narrow filters widen the margin of error.
 
 My routine:
 
@@ -299,7 +305,7 @@ I run this about eight weeks after go-live, once the first wave of "small" addit
 **Loading model**
 - [ ] `head.html` contains only boilerplate scripts and styles, with no vendor snippets
 - [ ] `loadDelayed()` waits at least three seconds after LCP and goes through consent
-- [ ] Everything third-party is in `consented.js` (or `delayed.js` on older projects)
+- [ ] Everything third-party is in `consented.js` (or `delayed.js` on Universal Editor and older projects)
 - [ ] No `preload`, `preconnect` or `fetchpriority` hints added "for performance"
 
 **LCP**
@@ -334,7 +340,7 @@ If you run several sites from one codebase, run the audit per site. A tag that's
 No. Lighthouse is a single lab run on a simulated device. Core Web Vitals come from real Chrome users at the 75th percentile, and INP isn't measured in a Lighthouse page load at all. A site can score 100 and still fail INP or CLS in the field, usually because of scripts that run after the lab test ends.
 
 **Where should Google Tag Manager or Adobe Launch go on an EDS site?**
-In the delayed phase, after consent: in the current boilerplate that means `consented.js`, imported from `consent-check.js`. On older projects it's `delayed.js`. Never in `head.html`. If you use the AEM martech plugin, follow its eager, lazy and delayed split instead.
+In the delayed phase, after consent: in the current boilerplate that means `consented.js`, imported from `consent-check.js`. On Universal Editor (xwalk) and older projects it's `delayed.js`. Never in `head.html`, and note that a vendor script pasted there without `nonce="aem"` can be blocked by the boilerplate's Content Security Policy. If you use the AEM martech plugin, follow its eager, lazy and delayed split instead.
 
 **Is the three-second delay still enforced by the boilerplate?**
 Not any more. Adobe's guidance still says the delayed phase should start at least three seconds after LCP, but the current `loadDelayed()` no longer has a hard-coded timer. Add the delay yourself, in `loadDelayed()`, `consent-check.js` or `consented.js`.
@@ -361,6 +367,7 @@ Has your EDS site drifted from 100, or do you want a performance governance mode
 - [Keeping it 100: Web Performance](https://www.aem.live/developer/keeping-it-100) (Adobe, aem.live)
 - [AEM boilerplate: scripts.js and consent-check.js](https://github.com/adobe/aem-boilerplate/tree/main/scripts) (Adobe, GitHub)
 - [Font fallback](https://www.aem.live/developer/font-fallback) (Adobe, aem.live)
+- [Content Security Policy: strict-dynamic and nonce](https://www.aem.live/docs/csp) (Adobe, aem.live)
 - [Operational Telemetry](https://www.aem.live/docs/operational-telemetry) (Adobe, aem.live)
 - [Operational Telemetry Explorer](https://www.aem.live/docs/optel-explorer) (Adobe, aem.live)
 - [Martech integration](https://www.aem.live/developer/martech-integration) (Adobe, aem.live)

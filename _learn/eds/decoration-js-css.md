@@ -65,6 +65,8 @@ Lesson 7 ended with a block that looks like nested divs. That is correct markup 
 
 The boilerplate's `aem.js` does the plumbing. For each block on the page, `loadBlock(block)` checks that the block is not already loading, sets `data-block-status="loading"`, then fetches `blocks/<name>/<name>.css` and imports `blocks/<name>/<name>.js` at the same time. When the module arrives, it calls the default export with the block's element. Errors are logged, and the status becomes `loaded` either way.
 
+One thing the block does not decorate is buttons. In the current boilerplate, `scripts.js` turns a link into a button only when the author has made it bold (primary), italic (secondary) or both (accent). A plain link on its own line stays a link. This changed when `aem.js` 3.0.0 (19 February 2026) removed its built-in `decorateButtons`, and the boilerplate now carries that function in `scripts.js`. If your block's CSS targets `.button`, remember that authors must apply the formatting.
+
 You never call `loadBlock` yourself in a normal block. You only write the function it will call. The function may be `async` if it needs to fetch something.
 
 ## A small, real example

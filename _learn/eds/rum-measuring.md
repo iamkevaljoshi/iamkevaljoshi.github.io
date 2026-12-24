@@ -67,7 +67,7 @@ That is **RUM**, real user monitoring. On Edge Delivery Services it comes built 
 
 ## What gets measured
 
-Operational Telemetry is collected by default. Adobe's documentation describes it as sampling a small share of page views, using no cookies or client-side identifiers for visitors, and not fingerprinting. It records Core Web Vitals plus checkpoints such as time to first byte. Two caveats from the docs matter in practice: iOS traffic does not report these metrics, and narrow filters widen the margin of error. Whether you must declare it in your privacy notice is a question for your privacy team.
+Operational Telemetry is collected by default. Adobe's documentation describes it as sampling a small share of page views, using no cookies or client-side identifiers for visitors, and not fingerprinting. It records Core Web Vitals plus checkpoints such as time to first byte. Two caveats matter in practice. First, Adobe's Operational Telemetry Explorer documentation still says that iOS traffic does not report Core Web Vitals. That was true historically, because every iOS browser uses Apple's WebKit engine. Safari 26.2 (12 December 2025) added the LCP and INP browser APIs, but it is not confirmed whether Operational Telemetry now collects them from iOS. CLS remains unsupported in Safari. Check your own explorer data by operating system before you rely on either statement. Second, narrow filters widen the margin of error. Whether you must declare it in your privacy notice is a question for your privacy team.
 
 The three Core Web Vitals, judged at the 75th percentile of visits, are:
 

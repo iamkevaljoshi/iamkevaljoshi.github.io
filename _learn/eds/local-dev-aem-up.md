@@ -74,6 +74,8 @@ npm install
 aem up
 ```
 
+If you would rather not install anything globally, `npx -y @adobe/aem-cli up` runs the same command. The boilerplate's `AGENTS.md` leads with that form.
+
 `aem up` starts the **AEM Proxy** and opens `http://localhost:3000/`. The boilerplate README gives the same commands. Edits to `.css` and `.js` files show in the browser straight away, because there is no bundler or build step.
 
 ## What the proxy does

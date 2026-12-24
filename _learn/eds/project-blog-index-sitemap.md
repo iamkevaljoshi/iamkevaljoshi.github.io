@@ -202,6 +202,6 @@ An empty index usually means unpublished pages, a wrong `include`, or selectors 
 <details markdown="1">
 <summary>Stretch question: what changes if the blog gets 5,000 posts?</summary>
 
-Fetching one huge JSON file and sorting it in the browser stops being sensible. You would page the request, or split the index by section or year, and keep the sitemap within its 50,000 URL limit. Check the current indexing reference for paging parameters before you build it.
+First, notice that the listing block in step 3 would already be wrong. A JSON response from `/query-index.json` returns at most 1,000 rows unless you pass a `limit` (Adobe's [spreadsheets and JSON page](https://www.aem.live/developer/spreadsheets)), so a 5,000-post blog would silently show a fraction of its posts. Fetching one huge JSON file and sorting it in the browser also stops being sensible. You would page the request with `?offset=` and `&limit=`, reading `total` from each response until you have every row, or split the index by section or year, and keep the sitemap within its 50,000 URL limit. The lesson on metadata and indexing has a paging loop you can reuse.
 
 </details>

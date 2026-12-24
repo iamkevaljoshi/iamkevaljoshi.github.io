@@ -11,7 +11,7 @@ terms:
   - { t: "Boilerplate", d: "The starter repository (`aem-boilerplate`) with the blocks nearly every project needs, such as Hero, Columns, Cards, Header and Footer." }
   - { t: "Block Collection", d: "A set of well-built blocks for common needs, such as Accordion, Tabs, Carousel and Video, offered as blueprints to copy." }
   - { t: "Sidekick Library", d: "A tool inside the AEM Sidekick for browsing block examples and copying their content structure into a document." }
-  - { t: "Widget", d: "Larger functionality, such as a calculator or a search results application. Widgets are not blocks." }
+  - { t: "Widget", d: "Larger functionality, such as a calculator or a search results application. Adobe's documentation treats widgets as separate from content blocks, although the boilerplate now ships a `widget` block that embeds one." }
 mistake: "Treating the Block Collection as a package you install and update. Its blocks are starting points, not versioned dependencies. Teams that expect upgrades find that nothing arrives and the copied code is theirs to maintain."
 try_it:
   - "Open the Block Collection page at aem.live/developer/block-collection and list three blocks you would otherwise build yourself."
@@ -67,10 +67,10 @@ Two sources of blocks are easy to mix up:
 
 | Source | What it holds | Rule of thumb |
 |---|---|---|
-| **Boilerplate** (`aem-boilerplate`) | Hero, Columns, Cards, Header, Footer, Metadata, Section Metadata | In nearly every project |
+| **Boilerplate** (`aem-boilerplate`) | Hero, Columns, Cards, Header, Footer, Fragment, Widget (plus the Metadata and Section Metadata conventions) | In nearly every project |
 | **Block Collection** (`aem-block-collection`) | Accordion, Carousel, Tabs, Quote, Video, Embed, Fragment, Table, Search and more | Commonly used, but not in every project |
 
-The documentation sets the bar for the collection at blocks used by more than half of projects. A boilerplate block that falls out of favour can move across. Headings, text, buttons and similar are *default content*, not blocks, and need no code beyond styles.
+The documentation sets the bar for the collection at blocks used by more than half of projects. The aem.live Block Collection page still describes the older, shorter boilerplate list, so the documentation lags the code. At the time of writing (December 2026), the `blocks` folder of the boilerplate repository holds `cards`, `columns`, `footer`, `fragment`, `header`, `hero` and `widget`, and its `scripts.js` turns links to `/widgets/` paths into a `widget` block automatically. A boilerplate block that falls out of favour can move across. Headings, text, buttons and similar are *default content*, not blocks, and need no code beyond styles.
 
 ## Copy, then own
 

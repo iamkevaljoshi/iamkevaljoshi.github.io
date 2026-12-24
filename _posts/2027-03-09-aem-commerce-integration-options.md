@@ -3,7 +3,7 @@ layout: post
 title: "Commerce on AEM: Edge Delivery storefront, CIF or a custom headless experience?"
 seo_title: "AEM Commerce Integration: EDS, CIF or Headless"
 description: "Compare AEM commerce integration options and design safe product, price, stock and checkout boundaries."
-ai_summary: "AEM commerce teams can evaluate Commerce Storefront on Edge Delivery Services, AEM Commerce Integration Framework or a custom headless storefront. The choice depends on backend compatibility, authoring, component reuse and operational ownership; product content, customer-specific pricing, stock and transactional state require different caching and security policies."
+ai_summary: "AEM commerce teams can evaluate Commerce Storefront on Edge Delivery Services, a custom headless storefront or, for existing estates only, the AEM Commerce Integration Framework (in maintenance mode). The choice depends on backend compatibility, authoring, component reuse and operational ownership; product content, customer-specific pricing, stock and transactional state require different caching and security policies."
 date: 2027-03-09 10:00:00 +0530
 category: integration
 tags: [AEM, Adobe Commerce, Edge Delivery Services, CIF, Headless Commerce]
@@ -25,7 +25,7 @@ The [integration architecture guide]({{ '/blog/2026/12/integrating-aem-app-build
 ## TL;DR
 
 - **Separate content from commerce state.** Editorial assets, price, inventory, cart and order have different owners and freshness needs.
-- **Evaluate three approaches:** Commerce Storefront on EDS, AEM CIF, or a custom headless experience.
+- **Evaluate three approaches:** Commerce Storefront on EDS (Adobe's recommended route), a custom headless experience, or AEM CIF for existing estates only. Adobe says the CIF storefront is in maintenance mode and should not be used in new projects.
 - **Check backend compatibility and entitlement.** A drop-in does not automatically connect to every commerce platform or support every custom flow.
 - **Cache only what is safe to share.** Customer-specific price, cart and account data need explicit isolation.
 - **Measure product-listing and product-detail journeys end to end**, including API failures, not just page HTML.
@@ -37,12 +37,18 @@ The [integration architecture guide]({{ '/blog/2026/12/integrating-aem-app-build
 | Approach | Candidate fit | What the team still owns |
 |---|---|---|
 | Commerce Storefront on Edge Delivery Services | A supported Adobe Commerce storefront architecture where EDS content blocks and commerce drop-ins fit the experience | Backend compatibility, data contracts, custom flows, security, performance and operations |
-| AEM Commerce Integration Framework (CIF) | An AEM Sites implementation using supported CIF components and Adobe Commerce integration | Component customization, GraphQL contracts, authoring, deployment and cache behavior |
+| AEM Commerce Integration Framework (CIF) storefront | Existing estates only. Adobe lists it as in maintenance mode and not for new projects | Component customization, GraphQL contracts, authoring, deployment, cache behavior and a migration plan |
 | Custom headless storefront | A team needs a substantially different front end or already operates one | Integration, accessibility, rendering, state, testing and the full storefront lifecycle |
 
 Adobe's [storefront architecture overview](https://experienceleague.adobe.com/en/docs/commerce/information-center/explore-platforms-and-services/overview) describes Commerce Storefront, Adobe Commerce backends and third-party backend arrangements. Its [commerce services guide](https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/architecture/commerce-services-and-backends/) describes browser-side drop-ins and the API families used for catalogue and shopping operations. Exact support varies by backend and version; validate the architecture and licence rather than assuming a drop-in is a universal connector.
 
-Adobe's [CIF integration documentation](https://experienceleague.adobe.com/en/docs/experience-manager-65/content/commerce/integrations/magento) describes AEM components and GraphQL integration. Check the documentation and support matrix for the actual AEM and Commerce versions; AEM 6.5 guidance is not automatically a Cloud Service guarantee.
+Adobe's [Content and Commerce overview for AEM as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/content-and-commerce/introduction) (last updated 9 October 2026, as checked in December 2026) recommends Edge Delivery Services for the storefront. Its guidance depends on the backend:
+
+- **Adobe Commerce as a Cloud Service:** start with Edge Delivery Services and Adobe Commerce Storefront.
+- **An existing third-party commerce platform:** Adobe recommends [Adobe Commerce Optimizer](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/adobe-commerce-optimizer/overview) as the integration layer, with the same storefront on top. Adobe says integrations for some commercial platforms exist and tells you to talk to your Adobe representative, so confirm yours.
+- **A custom integration or your own front end:** Edge Delivery Services with your own components, or headless AEM with Content Fragments.
+
+The same page says the CIF storefront and its [CIF Core Components](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/content-and-commerce/cif-storefront/introduction) are in maintenance mode and should not be used in new projects. For an existing CIF estate, Adobe suggests moving a subset of pages to Edge Delivery Services and running both side by side, or replacing CIF components with the Commerce drop-in components. Check the support matrix for your actual AEM and Commerce versions before committing to a plan.
 
 ## Decide who owns each piece of the page
 
@@ -84,4 +90,6 @@ If you are choosing an AEM commerce architecture, [get in touch]({{ '/contact/' 
 
 - [Commerce storefront architecture overview](https://experienceleague.adobe.com/en/docs/commerce/information-center/explore-platforms-and-services/overview) (Adobe Experience League)
 - [Commerce services and backends](https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/architecture/commerce-services-and-backends/) (Adobe Commerce Storefront)
-- [AEM and Adobe Commerce integration using CIF](https://experienceleague.adobe.com/en/docs/experience-manager-65/content/commerce/integrations/magento) (Adobe Experience League)
+- [Content and Commerce for AEM as a Cloud Service: storefront approaches](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/content-and-commerce/introduction) (Adobe Experience League)
+- [CIF storefront for AEM as a Cloud Service (maintenance mode)](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/content-and-commerce/cif-storefront/introduction) (Adobe Experience League)
+- [Adobe Commerce Optimizer overview](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/adobe-commerce-optimizer/overview) (Adobe Experience League)

@@ -98,7 +98,7 @@ function loadDelayed() {
 }
 ```
 
-Older projects used `delayed.js` with a hard-coded delay of about three seconds. Same idea, different file. Check which your project has.
+The Universal Editor (xwalk) boilerplate still uses `delayed.js` with a hard-coded delay of about three seconds (checked December 2026), and so do older document-based projects. Same idea, different file. Check which your project has.
 
 ## The pattern: facades for heavy widgets
 
@@ -129,6 +129,12 @@ The same idea works for videos (a poster image and a play button) and maps (a st
 Then it is a deliberate exception, not a default. Scope it to one block with a short timeout, and measure the cost on real users. Adobe publishes a martech plugin that splits work across eager, lazy and delayed hooks for this case, and the cost is not zero, so treat it as a trade you chose, not a free feature.
 
 </details>
+
+## Content Security Policy and the `aem` nonce
+
+Current boilerplates ship a Content Security Policy (CSP) in `head.html`, in a `<meta http-equiv="Content-Security-Policy">` tag marked `move-to-http-header="true"`. It allows scripts that carry `nonce="aem"`, plus scripts those scripts load (`strict-dynamic`), and it requires Trusted Types for script sinks. `scripts.js` also registers a default Trusted Types policy. Adobe's [CSP guide](https://www.aem.live/docs/csp) explains that AEM swaps the `aem` placeholder for a random value on each rendering of the page.
+
+The practical effect: a vendor snippet that you paste into `head.html` as an inline script, or a script tag without the nonce, may be blocked silently. Check the browser console for CSP errors. If a script must sit in `head.html`, add `nonce="aem"` to it. Scripts you load from your own code (such as `consented.js`) are trusted through `strict-dynamic`, which is one more reason to load tags that way. Read the exact policy in your own `head.html`, because it can differ by project and version.
 
 ## Seeing the damage
 

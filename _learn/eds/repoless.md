@@ -91,7 +91,7 @@ The new site appears at a URL of the form `https://main--brand-ch--acme.aem.page
 
 ## Config becomes data, not files
 
-This is the part people underestimate. Content source, folder mappings, index definitions (`content/query.yaml`), sitemap (`content/sitemap.yaml`) and robots settings live in per-site configuration, not in files in the repo. The old files are no longer read, so delete them. It also means your configuration needs the same discipline as code: keep the JSON in a repository, review changes, and apply them from a pipeline.
+This is the part people underestimate. Content source, folder mappings (deprecated, so avoid them in new work), index definitions (`content/query.yaml`), sitemap (`content/sitemap.yaml`) and robots settings live in per-site configuration, not in files in the repo. The old files are no longer read, so delete them. It also means your configuration needs the same discipline as code: keep the JSON in a repository, review changes, and apply them from a pipeline.
 
 ## When it pays off, and when it does not
 

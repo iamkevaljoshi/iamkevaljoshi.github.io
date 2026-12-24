@@ -71,9 +71,11 @@ Forms on EDS are built by a forms block. For current projects, Adobe documents t
 - **Document-based:** you define the form in a spreadsheet (Excel or Google Sheets). It suits simple forms.
 - **Universal Editor:** you build the form visually, with panels, business logic and integrations. It suits complex forms.
 
-Adobe's documentation notes that this needs an AEM Forms licence, so confirm that before promising it. Older projects, and the aem-boilerplate and Block Collection, have used a simpler `form` block that reads a definition sheet. Check which one your codebase already has, as the names and columns differ.
+Adobe's documentation notes that this needs an AEM Forms licence, so confirm that before promising it.
 
-In the simple spreadsheet style, each row describes a field:
+The older route is retired. The aem.live [deprecation page](https://www.aem.live/docs/deprecation) lists the manual forms sheet setup as no longer supported and replaced by Edge Delivery Services for AEM Forms, and the Block Collection marks its `form` block as deprecated. The aem-boilerplate does not ship a form block. If you inherit a project with the old `form` block and a plain definition sheet, treat it as legacy and plan to move to Edge Delivery Services for AEM Forms (Universal Editor or document-based). If your pages are authored in Experience Workspace (formerly Document Authoring), note that Adobe's forms guide says it does not build forms itself: you embed a Universal Editor or document-based form in the page.
+
+In the document-based style, a spreadsheet describes the form. The columns below are a simplified illustration, not the exact schema of the current block, so check Adobe's forms documentation for the real column names:
 
 | Name | Type | Label | Mandatory |
 |---|---|---|---|

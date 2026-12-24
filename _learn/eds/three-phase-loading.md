@@ -103,7 +103,7 @@ async function loadLazy(doc) {
 
 Read that slowly. `decorateMain` turns the document structure into sections and blocks. The body starts hidden and gets the `appear` class once the first section is ready, so visitors never see half-built content. `loadSection` is given `waitForFirstImage`, so the first section waits for its first image, which the boilerplate marks as eager rather than lazy. Everything else, including the header, footer and the remaining sections, waits for `loadLazy`.
 
-The third function, `loadDelayed`, is where non-essential code belongs. In older projects it imported `delayed.js` after a hard-coded timer of about three seconds. In the current boilerplate it imports `consent-check.js`, which declines consent by default and only loads `consented.js` when consent is granted. The current version does not enforce the three-second wait, so if you want a minimum delay you add it yourself. Check which version your own project forked from before relying on either behaviour.
+The third function, `loadDelayed`, is where non-essential code belongs. There are now two patterns, and which you have depends on the boilerplate you started from. At the time of writing (December 2026), the document-based boilerplate imports `consent-check.js`, which declines consent by default and only loads `consented.js` when consent is granted. It does not enforce a three-second wait, so if you want a minimum delay you add it yourself. The Universal Editor (xwalk) boilerplate still uses the older pattern: it imports `delayed.js` after a timer of three seconds, with no consent files. Check which your own project has before relying on either behaviour.
 
 ## How to decide a phase
 

@@ -101,12 +101,12 @@
         var r = root.KJRedirects.build(form.elements.edRedirects.value, { flatten: true, status: 301 });
         if (!r.total) { out.appendChild(h('p', { class: 'pc-error', role: 'alert', text: 'Paste at least one "old, new" pair.' })); return; }
         out.appendChild(KJA.findings(r.issues.length ? r.issues : [{ level: 'ok', text: 'No duplicates, loops or chains.' }]));
-        if (r.rows.length) out.appendChild(KJA.codeBlock('redirects sheet', r.eds, 'redirects.tsv', 'Paste into a spreadsheet named "redirects" (columns Source and Destination), preview and publish it. Chains are flattened.'));
+        if (r.rows.length) out.appendChild(KJA.codeBlock('redirects sheet', r.eds, 'redirects.tsv', 'Paste into a spreadsheet named "redirects" (columns Source and Destination), preview and publish it. Chains are flattened. If the workbook has several sheets, only the one named helix-default is used for redirects.'));
       } else {
         var m = metadata(form.elements.edMeta.value);
         if (m.errors.length) out.appendChild(KJA.findings(m.errors.map(function (t) { return { level: 'error', text: t }; })));
         if (!m.rows.length) { if (!m.errors.length) out.appendChild(h('p', { class: 'pc-error', role: 'alert', text: 'Add at least one "pattern | key=value" line.' })); return; }
-        out.appendChild(KJA.codeBlock('metadata sheet', m.tsv, 'metadata.tsv', 'Paste into a sheet named "metadata" at the root of your content. URL patterns support * and ** wildcards.'));
+        out.appendChild(KJA.codeBlock('metadata sheet', m.tsv, 'metadata.tsv', 'Paste into a file named "metadata" at the root of your content, and keep the workbook to one sheet (Adobe says the bulk metadata workbook should have only one). URL patterns support * and ** wildcards.'));
       }
     });
   }

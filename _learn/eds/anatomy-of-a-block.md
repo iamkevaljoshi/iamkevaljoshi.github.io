@@ -96,6 +96,8 @@ Why divs and not a `table`? Because the table was only an authoring convenience.
 
 Before your code runs, the boilerplate script `scripts/aem.js` marks the block. It adds the class `block`, sets `data-block-name="cards"` and `data-block-status="initialized"`, wraps it in a `cards-wrapper` div and adds a `cards-container` class to the section. Those hooks are handy in CSS and in the debugger.
 
+Section Metadata is a special case. On a current document-based project (`aem.js` 3.1.0 or later), the server applies it to the section before the browser sees the page, so there is no `section-metadata` block to decorate. The Universal Editor boilerplate still handles it in the browser. The variants lesson explains the difference.
+
 ## The folder
 
 The block name decides which code loads:

@@ -121,6 +121,22 @@ The documented go-live steps are short but unforgiving. In your plan, cover:
 
 The [go-live checklist post](/blog/2026/11/aem-go-live-checklist/) expands every item.
 
+### Deprecated and removed: check old advice before you follow it
+
+Tutorials and older projects often mention features that Adobe has since retired. At the time of writing (December 2026), the [aem.live deprecation page](https://www.aem.live/docs/deprecation) lists these. Check it again before launch, because it changes.
+
+| Item | Status on the page | What to do |
+|---|---|---|
+| Scheduling | Deprecation notice | Do not build a launch plan that depends on scheduled publishing. Adobe invites you to contact them with a use case |
+| Custom domains without a custom CDN (bring your own DNS) | Deprecation notice: new domains are no longer accepted | Use the Adobe-managed CDN or your own CDN |
+| Folder mapping | Deprecation notice | Avoid it in new work (see the fstab and mappings lesson) |
+| Using GitHub Actions to handle publication events | Deprecation notice | Contact Adobe if you have a real use case |
+| IDP-based site authentication | No longer supported | Use token-based authentication |
+| Manual forms sheet setup | No longer supported | Use Edge Delivery Services for AEM Forms |
+| File-based configuration (`fstab.yaml` and similar) | No longer supported | Use the configuration service |
+| AEM Sidekick v6 | Retired on 2 February 2026 | Use the current Sidekick |
+| `*.hlx.page` and `*.hlx.live` | Retired on 18 December 2025 in favour of `*.aem.page` and `*.aem.live` | Update old links. `admin.hlx.page` stays |
+
 ## Phase 5: monitor
 
 Open the Operational Telemetry Explorer for your site (you need the domain key). Record LCP, INP and CLS by device. Check weekly, and after every release compare with the week before. Add a post-launch checklist: 404s, redirect behaviour, indexing in Search Console, Core Web Vitals and any new third-party tag, which must go in the delayed phase behind consent.

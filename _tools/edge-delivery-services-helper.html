@@ -23,9 +23,9 @@ faq:
   - q: 'Where do I put the YAML?'
     a: 'Paste it into the Index Admin tool on tools.aem.live, or post it to the configuration service with the Admin API. The tool prints a curl command with a token placeholder: replace the org, site and token yourself. The old repository files helix-query.yaml and helix-sitemap.yaml are no longer supported.'
   - q: 'How do I use the redirects output?'
-    a: 'Create a spreadsheet named redirects at the root of your content with the columns Source and Destination, paste the rows, then preview and publish it. Chains are flattened so each source goes straight to its final destination.'
+    a: 'Create a spreadsheet named redirects at the root of your content with the columns Source and Destination, paste the rows, then preview and publish it. Chains are flattened so each source goes straight to its final destination. If your redirects workbook has several sheets, only the sheet named helix-default is read.'
   - q: 'How does the metadata sheet work?'
-    a: 'A sheet named metadata applies page metadata by URL pattern, so you do not edit every page. Each line here is a pattern, then key=value pairs separated by semicolons. The tool produces the columns for you to paste. Patterns support wildcards.'
+    a: 'A file named metadata at the root of your content applies page metadata by URL pattern, so you do not edit every page. Keep that workbook to a single sheet. Each line here is a pattern, then key=value pairs separated by semicolons. The tool produces the columns for you to paste. Patterns support wildcards.'
   - q: 'Should I check the output?'
     a: 'Yes. These files are generated from common conventions. Review them against the current Adobe Edge Delivery Services documentation and test on a feature branch before publishing.'
 ---

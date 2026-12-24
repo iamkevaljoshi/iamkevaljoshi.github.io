@@ -17,8 +17,8 @@ mistake: "Choosing the authoring model last. Delivery is identical for all of th
 try_it:
   - "List the authors of a site you know and write down, for each, the tool they already use daily."
   - "Score the three models against four questions: is validation needed, is copy and paste speed critical, are workflows and approvals needed, is time to market critical?"
-  - "Open the `aem-boilerplate-xwalk` repository on GitHub and find `component-definition.json`, `component-models.json` and `component-filters.json` at the root."
-  - "Pick one block, such as `quote`, and find its entry in all three files."
+  - "Open the `aem-boilerplate-xwalk` repository (in the `adobe-rnd` GitHub organisation) and find a block's own JSON file, such as `blocks/hero/_hero.json`, and the generated `component-definition.json`, `component-models.json` and `component-filters.json` at the root."
+  - "Pick one block, such as `hero`, and find its entry in the three generated files."
   - "Write down which fields the author would see for that block, and which would be required."
 quiz:
   - q: "Which statement about the three authoring models is correct?"
@@ -78,11 +78,13 @@ In a document, a block is a table whose first row is the block name. In the Univ
 
 ## How the Universal Editor learns about your blocks
 
-Projects built for the UE usually start from the `aem-boilerplate-xwalk` template. Three JSON files at the project root teach the editor what exists:
+Projects built for the UE usually start from the `aem-boilerplate-xwalk` template (in the `adobe-rnd` GitHub organisation). The editor reads three JSON files at the project root:
 
 1. **`component-definition.json`**: the menu of things authors can add.
 2. **`component-models.json`**: the fields shown for each one.
 3. **`component-filters.json`**: the rules for where each may go.
+
+You do not normally edit those three files by hand. In the template they are build output. Each block keeps its own definition, model and filter in a file next to its code, named with a leading underscore (for example `blocks/hero/_hero.json`), and shared models live in `models/_*.json`. Running `npm run build:json` merges them into the three root files, and you commit the result. The template also enables multi-field support in `xwalk.json` (`public.xwalk.multi-field.enabled`), which is the flag to check if a field that holds several values does not appear.
 
 A trimmed example for a quote block:
 
@@ -103,21 +105,21 @@ A trimmed example for a quote block:
   "model": {
     "id": "quote",
     "fields": [
-      { "component": "text-area", "name": "quote", "label": "Quote", "valueType": "string" },
-      { "component": "text-input", "name": "author", "label": "Author", "valueType": "string" }
+      { "component": "textarea", "name": "quote", "label": "Quote", "valueType": "string" },
+      { "component": "text", "name": "author", "label": "Author", "valueType": "string" }
     ]
   },
   "filter": { "id": "section", "components": ["text", "image", "quote"] }
 }
 ```
 
-In the real project these live in three separate files (shown together here for reading). The pattern is: a definition names the block and its model, the model lists the fields, and the filter list controls placement. Adding `quote` to the `section` filter is what lets authors drop it into a section.
+In the real project, the pieces of a block like this live in one `_quote.json` file, and the build merges them into the three root files (shown together here for reading). The field types are `text` for a single line and `textarea` for several lines, as listed in Adobe's [field types reference](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/universal-editor/field-types). The pattern is: a definition names the block and its model, the model lists the fields, and the filter list controls placement. Adding `quote` to the `section` filter is what lets authors drop it into a section.
 
 AEM then turns the stored fields into the same rows and cells your decoration code expects. Your block JavaScript still runs as in lesson 8, though blocks that rearrange the DOM may need extra care so the editor can still select them.
 
 ## Decide early, build in order
 
-Three habits save pain. Choose the model **per site before content production starts**. Build in this order: definition and model, then content, then decoration. Finally, keep JSON files per block and merge them in a build step, because three monolithic files grow quickly. Verify exact property names against the current Adobe documentation before you copy any snippet, since the schema evolves.
+Three habits save pain. Choose the model **per site before content production starts**. Build in this order: definition and model, then content, then decoration. Finally, keep JSON files per block and merge them in a build step, as the template does, because three monolithic files grow quickly. Verify exact property names against the current Adobe documentation before you copy any snippet, since the schema evolves.
 
 <details markdown="1">
 <summary>Stretch question: why not let every team pick whatever they like?</summary>

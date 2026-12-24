@@ -93,16 +93,18 @@ The plugin also adds classes to `<body>`, such as `experiment-hero-test variant-
 
 ### 5. Telemetry and events record the exposure
 
-Once the page is active, the plugin calls `sampleRUM('experiment', { source: experimentId, target: variant })`. That's a checkpoint in [Operational Telemetry](https://www.aem.live/docs/rum), AEM's cookieless real user monitoring. If the page view is in the sample, the checkpoint is sent with the page's clicks, form submissions, Core Web Vitals and errors. Those are the raw material for your results.
+Once the page is active, the plugin calls `sampleRUM('experiment', { source: experimentId, target: variant })`. That's a checkpoint in [Operational Telemetry](https://www.aem.live/docs/operational-telemetry), AEM's cookieless real user monitoring. If the page view is in the sample, the checkpoint is sent with the page's clicks, form submissions, Core Web Vitals and errors. Those are the raw material for your results.
 
 The plugin also dispatches an `aem:experimentation` DOM event with the experiment, variant and modified element. That event is your bridge to Adobe Analytics, Customer Journey Analytics or GA4, and **for most sites it's how the experiment should really be measured.** More on that below.
 
 ### Scopes: page, section, fragment and multi-page
 
+A caveat on section experiments, at the time of writing (December 2026). Since `aem.js` 3.1.0 the server applies Section Metadata as classes and `data-*` attributes, and no `.section-metadata` element reaches the browser on document-based sites. The `aem-experimentation` plugin's source on its main branch still looks for `.section-metadata` elements when it detects section-level experiments. I have not tested a section experiment on the current boilerplate, so confirm one works on your project before you promise it. The Universal Editor (xwalk) boilerplate still handles Section Metadata in the browser, which may behave differently. Page and fragment experiments do not depend on this.
+
 | Scope | How it's authored | Limit | Good for |
 |---|---|---|---|
 | **Page** | Page metadata | One per page | Full redesigns, template changes, long-form copy |
-| **Section** | Section Metadata with the same keys | One per section; runs after the page experiment resolves | Testing one band of a page while the rest stays fixed |
+| **Section** | Section Metadata with the same keys (see the caveat below) | One per section; runs after the page experiment resolves | Testing one band of a page while the rest stays fixed |
 | **Fragment** | `Experiment Manifest` pointing to a sheet with Page, Experiment, Variant, Selector and Url columns | Many; one sheet can serve many pages | Shared components such as a header promo or a pricing table |
 | **Code-only** | `Experiment Variants: 2` (a number) | Same as page or section | New block logic, interaction patterns, performance changes |
 | **Multi-page** | Same experiment ID on several pages, with challenger URLs in matching order | Order must match on every page | A consistent journey change, such as a new product-page template across a range |
@@ -381,7 +383,7 @@ If you're setting up experimentation on an EDS or AEM as a Cloud Service site, o
 - [aem-experimentation plugin, README](https://github.com/adobe/aem-experimentation) (Adobe, GitHub)
 - [Experiments documentation](https://github.com/adobe/aem-experimentation/blob/main/documentation/experiments.md) (Adobe, GitHub)
 - [AEM RUM conversion tracking plugin](https://github.com/adobe/aem-rum-conversion) (Adobe, GitHub)
-- [Operational Telemetry](https://www.aem.live/docs/rum) and [OpTel Explorer](https://www.aem.live/docs/optel-explorer) (aem.live)
+- [Operational Telemetry](https://www.aem.live/docs/operational-telemetry) and [OpTel Explorer](https://www.aem.live/docs/optel-explorer) (aem.live)
 - [Operational Telemetry checkpoints](https://www.aem.live/developer/rum) (aem.live)
 - [Contextual experimentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/contextual-experimentation) (Adobe Experience League)
 - [Universal Editor experimentation for AEM crosswalk](https://developer.adobe.com/uix/docs/extension-manager/extension-developed-by-adobe/universal-editor-crosswalk-experimentation/) (Adobe Developer)

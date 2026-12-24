@@ -11,7 +11,7 @@ terms:
   - { t: "Edge Delivery Services (EDS)", d: "Adobe's way of building and delivering websites where content comes from a document-style source and pages are served from a CDN with minimal JavaScript." }
   - { t: "aem.page and aem.live", d: "The two domains your site is served from: `.aem.page` shows previewed content, `.aem.live` shows published content." }
   - { t: "Block", d: "A reusable piece of a page, authored as a table in a document and turned into markup by a little JavaScript and CSS." }
-  - { t: "Content source", d: "Where authors write content, for example Google Drive, SharePoint, Document Authoring or AEM authoring." }
+  - { t: "Content source", d: "Where authors write content, for example Google Drive, SharePoint, Experience Workspace (formerly Document Authoring) or AEM authoring." }
   - { t: "Sidekick", d: "A browser extension authors use to preview and publish pages." }
 mistake: "Believing a perfect Lighthouse score is guaranteed. EDS makes 100 achievable by default, but heavy third-party scripts, large images or sloppy block code can still pull it down."
 try_it:
@@ -80,9 +80,9 @@ On EDS, there is no AEM publish tier in the delivery path. Content is pulled fro
 |---|---|---|
 | Delivery | Publish tier, Dispatcher, CDN | Adobe delivery infrastructure, CDN |
 | Where content lives for delivery | JCR | Content store populated from the source |
-| Authoring | AEM editors | Documents, spreadsheets, Document Authoring, or AEM authoring |
+| Authoring | AEM editors | Documents, spreadsheets, Experience Workspace (formerly Document Authoring), or AEM authoring |
 | Page assembly | Server-side components (HTL, Sling Models) | Generated markup plus block JavaScript in the browser |
-| Deployment | Cloud Manager pipeline | `git push`, picked up by the AEM Code Sync app |
+| Deployment | Cloud Manager pipeline | `git push`, picked up by the AEM Code Sync app (no pipeline for code; CDN configuration on the Adobe-managed CDN still uses a Cloud Manager configuration pipeline) |
 
 The two are not rivals in every project. EDS can use AEM authoring as a content source, so you can keep an author experience and still deliver through EDS. The blog post on [EDS versus traditional AEMaaCS](/blog/2026/11/aem-edge-delivery-services-vs-traditional-aemaacs/) goes deeper.
 

@@ -116,6 +116,8 @@ For that, authors add a **Section Metadata** block inside the section, with each
 
 The `Style` entry adds its values as classes on the section element, so the section gets `highlight`. The boilerplate's `styles.css` already ships rules for `main .section.light` and `main .section.highlight`, which set a background, remove the margin and add padding. Other entries become `data-*` attributes on the section, with names the project chooses, which suits CSS attribute selectors or JavaScript.
 
+Who does that work depends on your project. Since `aem.js` 3.1.0 (1 May 2026), the document-based boilerplate no longer handles Section Metadata in the browser: the server applies the classes and `data-*` attributes to the section, and no `.section-metadata` block reaches your code. So on a current document-based project, do not write JavaScript that queries `.section-metadata`. Read the section's classes and `data` attributes instead. The Universal Editor (xwalk) boilerplate is different. At the time of writing (December 2026), its `aem.js` still handles Section Metadata in the browser. Check which `aem.js` your project has.
+
 ```css
 main .section.highlight {
   background-color: var(--light-color);

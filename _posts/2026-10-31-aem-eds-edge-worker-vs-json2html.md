@@ -47,7 +47,7 @@ Everything else (performance, SEO, freshness, cost, ops) follows from that one c
 
 JSON2HTML is built on **BYOM (Bring Your Own Markup)**, the EDS contract that lets any service act as a content source as long as it returns HTML that follows EDS semantics: sections, blocks and default content.
 
-Instead of replacing your primary content source, you add the JSON2HTML worker as a **content overlay**. When a page is previewed, the Admin API asks the overlay first. If the overlay doesn't have the path, it falls back to your primary source (Document Authoring, Universal Editor, SharePoint and so on). Authored pages and data-driven pages can live side by side under one site.
+Instead of replacing your primary content source, you add the JSON2HTML worker as a **content overlay**. When a page is previewed, the Admin API asks the overlay first. If the overlay doesn't have the path, it falls back to your primary source (Experience Workspace, formerly Document Authoring; Universal Editor; SharePoint and so on). Authored pages and data-driven pages can live side by side under one site.
 
 ![JSON2HTML architecture: dynamic pages rendered at preview and publish time]({{ '/assets/img/blog/eds-edge-worker-vs-json2html/02-json2html-architecture.svg' | relative_url }}){: width="1200" height="590" loading="lazy" decoding="async"}
 

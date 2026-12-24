@@ -3,7 +3,7 @@ layout: post
 title: "Search on AEM: Oak, the EDS query index or a dedicated search service?"
 seo_title: "AEM Site Search Options: Oak, EDS and Search Services"
 description: "Choose an AEM site-search architecture using relevance, indexing, permissions, freshness and operating cost."
-ai_summary: "AEM site search can use repository queries backed by Oak indexes, an Edge Delivery Services query index for published content, or a separately operated search service. The right choice depends on relevance, data sources, scale, permissions, freshness and operational ownership; index synchronization and access control need explicit design."
+ai_summary: "AEM site search can use repository queries backed by Oak indexes, an Edge Delivery Services query index for published content (with the Block Collection Search block as the client-side baseline), or a separately operated search service. The right choice depends on relevance, data sources, scale, permissions, freshness and operational ownership; index synchronization and access control need explicit design."
 date: 2027-03-02 10:00:00 +0530
 category: integration
 tags: [AEM, Edge Delivery Services, Search, Oak, Architecture]
@@ -45,7 +45,9 @@ These are architectural categories, not a feature-by-feature claim about all ver
 
 Adobe's [Cloud Service indexing documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/operations/indexing) says customers manage supported Lucene index definitions; some indexes may execute internally on another implementation. Do not equate that managed internal detail with owning a separately configured Elasticsearch search service.
 
-Adobe's [EDS indexing guide](https://www.aem.live/developer/indexing) describes a JSON query index of published content; its default path is `/query-index.json`, though it can be configured. Public index fields should be treated as public data. A browser-side filter does not enforce authorization.
+Adobe's [EDS indexing guide](https://www.aem.live/developer/indexing) describes a JSON query index of published content; its default path is `/query-index.json`, though it can be configured. Public index fields should be treated as public data. A browser-side filter does not enforce authorization. The index is also paged: Adobe's [spreadsheets and JSON documentation](https://www.aem.live/developer/spreadsheets) says a request without a `limit` returns at most 1,000 rows, so a client that fetches `/query-index.json` once silently misses everything past that on a large site. Use `offset` and `limit` and read `total`.
+
+For a client-side baseline, start with the **Search** block in Adobe's [Block Collection](https://www.aem.live/developer/block-collection). It lets visitors find site content by entering a search term, and it reads the site's `/query-index.json` unless you give it another source. Its source code (December 2026) fetches that URL as one request, so it inherits the 1,000-row default unless you change it. It suits a modest site with a public index. Reach for a dedicated service when you need the relevance, facets, permissions or scale it cannot give.
 
 ## Design the search contract
 
@@ -81,5 +83,7 @@ Use the [Oak index generator]({{ '/tools/oak-index-generator/' | relative_url }}
 
 - [Content Search and Indexing](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/operations/indexing) (Adobe Experience League)
 - [Indexing](https://www.aem.live/developer/indexing) (Adobe Edge Delivery Services)
+- [Spreadsheets and JSON](https://www.aem.live/developer/spreadsheets) (Adobe Edge Delivery Services)
+- [Block Collection](https://www.aem.live/developer/block-collection) (Adobe Edge Delivery Services)
 - [Get Started with AEM Content AI Search](https://experienceleague.adobe.com/en/docs/experience-manager-content-ai/using/site-search) (Adobe Experience League)
 - [AEM Eventing overview](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/aem-eventing/overview) (Adobe Experience League)

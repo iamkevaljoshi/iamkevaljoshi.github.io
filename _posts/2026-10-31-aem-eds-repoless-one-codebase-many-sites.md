@@ -13,7 +13,7 @@ Almost every enterprise I work with runs more than one website. Usually it's the
 
 That works for site number two. By site number ten you're running a code-replication business: cherry-picking the same block fix across repos, chasing drift and reviewing the same pull request over and over.
 
-**Repoless** is Adobe's answer. One codebase serves many sites, and what makes each site different is configuration, not code. In this post I'll cover what repoless is, why and when to use it, how to set it up with both Document Authoring and AEM authoring (Universal Editor), and, most importantly for enterprise programmes, how to govern it.
+**Repoless** is Adobe's answer. One codebase serves many sites, and what makes each site different is configuration, not code. In this post I'll cover what repoless is, why and when to use it, how to set it up with both Experience Workspace (formerly Document Authoring) and AEM authoring (Universal Editor), and, most importantly for enterprise programmes, how to govern it.
 
 <nav class="toc" aria-label="Contents" markdown="1">
 **Contents**
@@ -54,7 +54,7 @@ Repoless is built on the **Configuration Service**, which is managed through RES
 
 - **Organization.** The top-level container. It carries the same name as your GitHub org, so there are no naming conflicts. An org holds sites, profiles and users.
 - **Code (repository).** One GitHub repo per codebase, connected via **AEM Code Sync**. Your first site, the *canonical* site, keeps the code synchronised. When you push, every site using that codebase gets the update.
-- **Content source.** Where a site's content comes from when authors preview and publish: AEM authoring (Universal Editor), Document Authoring, SharePoint, Google Drive or BYOM.
+- **Content source.** Where a site's content comes from when authors preview and publish: AEM authoring (Universal Editor), Experience Workspace (formerly Document Authoring), SharePoint, Google Drive or BYOM.
 - **Profile.** A reusable bundle of configuration (headers, index definitions, additional metadata, Sidekick plugins and so on) that many sites can share. A site can have at most one profile, and where a site and its profile disagree, **the site wins**.
 - **Site.** The thing that combines code, content and configuration into a web experience. A site lives at `https://main--{site}--{org}.aem.page`.
 
@@ -67,7 +67,7 @@ This is the part teams underestimate. In "document mode", configuration was scat
 | Concern | Document mode | Configuration Service |
 |---|---|---|
 | Content source | `fstab.yaml` | ContentConfig |
-| Folder mappings | `fstab.yaml` | FoldersConfig |
+| Folder mappings (deprecated by Adobe, avoid for new work) | `fstab.yaml` | FoldersConfig |
 | Headers | `.helix/headers.xlsx` | HeadersConfig |
 | CDN, access, extra metadata | `.helix/config.xlsx` | CDN / Access / Metadata config |
 | Index definitions | `helix-query.yaml` | IndexConfig |
@@ -92,7 +92,7 @@ The common thread: **many sites that look and behave mostly the same but have di
 
 ## Setting it up
 
-### Option A: Document Authoring or SharePoint content
+### Option A: Experience Workspace (da.live) or SharePoint content
 
 Prerequisites: a canonical site already set up with code and content (the developer tutorial gets you there), an Admin API access token, and the content source URL for the new site.
 

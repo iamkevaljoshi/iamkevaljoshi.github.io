@@ -10,7 +10,7 @@ prereq: "Lessons 1 and 2."
 terms:
   - { t: "aem-boilerplate", d: "Adobe's starter repository on GitHub that you copy as a template to begin a new project." }
   - { t: "AEM Code Sync", d: "A GitHub app that sends code pushed to your repository to the code bus." }
-  - { t: "Content source", d: "The place authors write content, such as Google Drive, SharePoint, Document Authoring or AEM authoring." }
+  - { t: "Content source", d: "The place authors write content, such as Google Drive, SharePoint, Experience Workspace (formerly Document Authoring) or AEM authoring." }
   - { t: "Configuration service", d: "How every site's settings are stored, including its content source. You change it on tools.aem.live or through the Admin API, not through a file in the repository." }
   - { t: "fstab.yaml", d: "The old repository file that mounted a content source. File-based configuration is no longer supported, so it is history, apart from the bootstrap copy in the Universal Editor (xwalk) template." }
 mistake: "Putting content in the repository, or code in the content source. They are separate on purpose: Git holds code, the content source holds content, and mixing them breaks the independent workflows."
@@ -87,11 +87,11 @@ It is only code. There is no content in the repository, and no build step.
 
 You install the **AEM Code Sync** GitHub app on your new repository. In the installation, you choose **Only select repositories** and pick the repo. From then on, every push to any branch is sent to the code bus. Merging into `main` updates the main site.
 
-That is the entire deployment story for code: `git push`. There is no Cloud Manager pipeline.
+That is the entire deployment story for code: `git push`. There is no pipeline for code. (One qualification: if you use the Adobe-managed CDN, its configuration files such as `cdn.yaml` are deployed through a Cloud Manager configuration pipeline. That covers CDN configuration, not your blocks and scripts.)
 
 ## The content source
 
-Authors need somewhere to write. Current options include Google Drive, Microsoft SharePoint, Document Authoring (da.live) and AEM authoring with the Universal Editor. The tutorial on aem.live uses Document Authoring; check the docs for what your organisation has enabled.
+Authors need somewhere to write. Current options include Google Drive, Microsoft SharePoint, Experience Workspace (formerly Document Authoring, da.live) and AEM authoring with the Universal Editor. The tutorial on aem.live uses da.live; check the docs for what your organisation has enabled.
 
 How is the source connected? Through the **configuration service**. A site is an org plus a site name, and its content source is a `url` plus a `type`, such as `https://content.da.live/acme/website/` with type `markup`. You set it on [tools.aem.live](https://tools.aem.live/) (the Site Admin tool) or with the Admin API, and the setup flow in the developer tutorial does this for you.
 

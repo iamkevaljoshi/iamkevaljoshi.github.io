@@ -103,6 +103,8 @@ import { loadScript } from './aem.js';
 await loadScript('https://www.googletagmanager.com/gtm.js?id=GTM-XXXXXXX', { async: '' });
 ```
 
+The boilerplate's Content Security Policy trusts scripts that your own code loads this way, but it can silently block a vendor script pasted into `head.html` without `nonce="aem"`. If the tag does not load, check the console for a CSP error.
+
 Test with `?consent=accept` on the URL to confirm it loads, and without it to confirm it does not. If you want a minimum wait, add it in `loadDelayed()` yourself. Watch blocking time in the re-measure.
 
 ## Step 3: remove the layout shift

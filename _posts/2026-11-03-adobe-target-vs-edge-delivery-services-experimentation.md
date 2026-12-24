@@ -59,7 +59,7 @@ A typical page metadata block looks like this:
 The plugin's [experiments documentation](https://github.com/adobe/aem-experimentation/blob/main/documentation/experiments.md) lists the full set of keys: `Experiment`, `Experiment Variants`, `Experiment Split`, `Experiment Variant Names`, `Experiment Audience`, `Experiment Status`, `Experiment Start Date`, `Experiment End Date`, `Experiment Requires Consent` and `Experiment Resolution`. A few details matter in practice:
 
 - **The split is per challenger, and the control gets the remainder.** With one challenger and a split of `20`, the challenger gets 20% and the control 80%. With no split, traffic is divided evenly across control and challengers.
-- **Scope can be page, section or fragment.** Section experiments use the same keys in Section Metadata. Fragment experiments use an `Experiment Manifest` spreadsheet with a CSS selector per row. You get one page-level experiment per page.
+- **Scope can be page, section or fragment.** Section experiments use the same keys in Section Metadata. That is the documented design, but since `aem.js` 3.1.0 document-based sites render Section Metadata on the server, and I have not confirmed that the plugin's section detection still works with that markup, so test one before relying on it. Fragment experiments use an `Experiment Manifest` spreadsheet with a CSS selector per row. You get one page-level experiment per page.
 - **Variants are swapped in place by default.** The visitor stays on the control URL. Setting `Experiment Resolution` to `redirect` sends them to the variant URL instead.
 - **Assignment is sticky per session.** The chosen variant is kept in `sessionStorage` by default.
 - **Code-only tests are possible.** Put a number in `Experiment Variants` and the plugin adds `experiment-*` and `variant-*` classes to `<body>` for your CSS or JavaScript to act on.
@@ -74,7 +74,7 @@ This is rule-based, client-side segmentation. It's useful, but it's not an audie
 
 In preview, authors can switch between variants to check the setup. In v2 that simulation panel moved out of the page and into the AEM Sidekick extension. A contextual "experimentation rail" is described in the README as still in development, so I wouldn't plan a workflow around it yet.
 
-Reporting comes from [Operational Telemetry](https://www.aem.live/docs/rum), the cookieless real user monitoring built into EDS. By default, any click counts as a conversion; with the RUM conversion plugin you can name specific conversions in metadata. Results need a domain key to view. Operational Telemetry samples **one in 100 page views** by default, and that single fact shapes most of what follows about statistics.
+Reporting comes from [Operational Telemetry](https://www.aem.live/docs/operational-telemetry), the cookieless real user monitoring built into EDS. By default, any click counts as a conversion; with the RUM conversion plugin you can name specific conversions in metadata. Results need a domain key to view. Operational Telemetry samples **one in 100 page views** by default, and that single fact shapes most of what follows about statistics.
 
 ## What Adobe Target brings
 
@@ -131,7 +131,7 @@ That design is sensible, but it can't remove the round trip. Adobe's own measure
 
 The guide's advice is to **enable Target only on pages that need it**, using `Target: on` in page metadata as a feature flag, and to keep offers lightweight because complex modifications add their own delay and can flicker. Target applies changes after blocks are decorated, so any block logic that depends on a Target change needs a `MutationObserver`.
 
-If you've used the Web SDK elsewhere, you'll know the standard [prehiding snippet](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/personalization/manage-flicker), which hides the body for up to 3,000 ms by default. On EDS I don't use a body-hiding snippet. Waiting for the decision in the eager phase, with a tight timeout and a good default, is a better trade.
+If you've used the Web SDK elsewhere, you'll know the standard [prehiding snippet](https://experienceleague.adobe.com/en/docs/experience-platform/collection/use-cases/personalization/manage-flicker), which hides the body for up to 3,000 ms by default. On EDS I don't use a body-hiding snippet. Waiting for the decision in the eager phase, with a tight timeout and a good default, is a better trade.
 
 If performance is the deciding factor for you, my notes on [keeping Lighthouse at 100 on EDS]({{ '/blog/2026/11/edge-delivery-services-performance-keep-lighthouse-100/' | relative_url }}) go deeper on the eager, lazy and delayed budget.
 
@@ -297,7 +297,7 @@ If you're weighing Target against EDS experimentation, or trying to get both run
 
 - [Experimentation](https://www.aem.live/docs/experimentation) (aem.live)
 - [Integrating Adobe Target with Edge Delivery Services](https://www.aem.live/developer/target-integration) (aem.live)
-- [Operational Telemetry](https://www.aem.live/docs/rum) (aem.live)
+- [Operational Telemetry](https://www.aem.live/docs/operational-telemetry) (aem.live)
 - [aem-experimentation plugin and documentation](https://github.com/adobe/aem-experimentation) (Adobe, GitHub)
 - [AEM martech plugin](https://github.com/adobe-rnd/aem-martech) (Adobe, GitHub)
 - [Target activities guide](https://experienceleague.adobe.com/en/docs/target/using/activities/target-activities-guide) (Adobe Experience League)
@@ -306,5 +306,5 @@ If you're weighing Target against EDS experimentation, or trying to get both run
 - [Auto-Allocate overview](https://experienceleague.adobe.com/en/docs/target/using/activities/auto-allocate/automated-traffic-allocation) (Adobe Experience League)
 - [Adobe Analytics for Target (A4T)](https://experienceleague.adobe.com/en/docs/target/using/integrate/a4t/a4t) (Adobe Experience League)
 - [Adobe Target connection (Real-Time CDP destination)](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/catalog/personalization/adobe-target-connection) (Adobe Experience League)
-- [Manage flicker for personalized experiences using the Web SDK](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/personalization/manage-flicker) (Adobe Experience League)
+- [Manage flicker for personalized experiences using the Web SDK](https://experienceleague.adobe.com/en/docs/experience-platform/collection/use-cases/personalization/manage-flicker) (Adobe Experience League)
 - [A/B testing best practices for Search](https://developers.google.com/search/docs/crawling-indexing/website-testing) (Google Search Central)

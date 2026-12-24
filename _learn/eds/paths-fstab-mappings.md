@@ -10,7 +10,7 @@ prereq: "Lesson 3, The code repository, the GitHub app and the content source."
 terms:
   - { t: "Mountpoint", d: "A line in the old fstab.yaml that connected a URL path prefix on your site to a folder in a content source such as Google Drive or SharePoint. Today the content source is a setting in the configuration service." }
   - { t: "Path mapping", d: "A rule, used with AEM authoring, that says which content path in AEM becomes which URL on the site." }
-  - { t: "Folder mapping", d: "A rule that lets one page serve content for a whole range of URLs below a folder." }
+  - { t: "Folder mapping", d: "A rule that lets one page serve content for a whole range of URLs below a folder. Adobe has marked it deprecated." }
   - { t: "Configuration Service", d: "An API on admin.hlx.page, with simple screens on tools.aem.live, that stores every site's configuration centrally. It replaced the configuration files in the repository." }
 mistake: "Editing fstab.yaml or paths.json in the repository and expecting the site to change. File-based configuration is no longer supported, so nothing happens and the team loses hours wondering why."
 try_it:
@@ -79,7 +79,9 @@ You will still meet this file in older repositories. It is history: Adobe's depr
 
 When content is authored in AEM, pages live under paths such as `/content/my-site/`. You do not want that in the URL. A **path mapping** says "strip this prefix". In the repoless blog post this looks like `"/content/brand/:/"`, which maps the AEM content root to the site root, and you can also map a configuration page to `/.helix/config.json`. In older setups these rules sat in a `paths.json` file in the repository. Today they are part of the site's configuration in the configuration service.
 
-## Folder mapping: handle with care
+## Folder mapping: deprecated, handle with care
+
+At the time of writing (December 2026), the [aem.live deprecation page](https://www.aem.live/docs/deprecation) lists folder mapping as deprecated. It is a deprecation notice, not a removal date. Adobe says existing projects that use it may need to migrate to a different solution in the future. Do not start new work on it. Plan to move to real content per URL, a custom content source or JSON2HTML.
 
 Sometimes one page has to answer many URLs, say `/orders/123` and `/orders/456`, both served by a page at `/orders/default`. That is **folder mapping**. The docs are blunt: it is recommended only for narrow cases such as authenticated sites, or single-page apps with content that is not meant to be indexed. It creates an effectively infinite URL space that always returns a 200 status. For catalogues you want indexed, prefer real content per URL, a custom content source, or JSON2HTML (covered later in lesson 29).
 

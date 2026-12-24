@@ -137,13 +137,35 @@ const { data } = await resp.json();
 
 Each item in `data` has `path` plus your properties. A listing block loops over it, sorts and builds cards. A sitemap can be built from the same data, which the next lesson covers.
 
+**Watch the row limit.** Adobe's [spreadsheets and JSON documentation](https://www.aem.live/developer/spreadsheets) says that if you pass no `limit`, AEM returns at most 1,000 rows. The same page describes `offset` and `limit` query parameters, and the response includes `total`, the number of rows available. The `fetch('/query-index.json')` above therefore silently stops at 1,000 pages on a larger site. To read everything, page through it:
+
+```js
+async function fetchAll(path, limit = 500) {
+  const rows = [];
+  let offset = 0;
+  let total = Infinity;
+  while (offset < total) {
+    const resp = await fetch(`${path}?offset=${offset}&limit=${limit}`);
+    if (!resp.ok) break;
+    const json = await resp.json();
+    total = json.total;
+    if (!json.data.length) break;
+    rows.push(...json.data);
+    offset += json.data.length;
+  }
+  return rows;
+}
+```
+
+Pick a `limit` that keeps each response a sensible size. Adobe's page also mentions file size limits for very large JSON.
+
 ## What has changed, and what to check
 
-File-based configuration is no longer supported, so `helix-query.yaml` is history. The configuration service is the only place an index is defined. One nuance: at the time of writing (December 2026) the Universal Editor starter, `adobe-rnd/aem-boilerplate-xwalk`, still ships a `helix-query.yaml` in its root. Treat it as a template to copy into the service, not as live configuration. Spreadsheet-based indexes (a `raw_index` sheet) apply only to Google Drive and SharePoint content, and not to Document Authoring or AEM sources. Selector syntax and the exact top-level keys can evolve, so compare with the current [indexing reference](https://www.aem.live/docs/indexing-reference) and the [configuration service setup page](https://www.aem.live/docs/config-service-setup), and build your own config from the helper rather than from memory.
+File-based configuration is no longer supported, so `helix-query.yaml` is history. The configuration service is the only place an index is defined. One nuance: at the time of writing (December 2026) the Universal Editor starter, `adobe-rnd/aem-boilerplate-xwalk`, still ships a `helix-query.yaml` in its root. Treat it as a template to copy into the service, not as live configuration. Spreadsheet-based indexes (a `raw_index` sheet) apply only to Google Drive and SharePoint content, and not to Experience Workspace (formerly Document Authoring) or AEM sources. Selector syntax and the exact top-level keys can evolve, so compare with the current [indexing reference](https://www.aem.live/docs/indexing-reference) and the [configuration service setup page](https://www.aem.live/docs/config-service-setup), and build your own config from the helper rather than from memory.
 
 <details markdown="1">
 <summary>Stretch question: why index at all instead of crawling pages from the browser?</summary>
 
-A browser would have to fetch every page to read its title, which is slow and wasteful. The index does that work once, on publish, and serves one small JSON file. It is the same reason a database has an index: pay the cost when writing, so reading is cheap. Large lists need paging, so check the current docs for how to fetch pages of results.
+A browser would have to fetch every page to read its title, which is slow and wasteful. The index does that work once, on publish, and serves one small JSON file. It is the same reason a database has an index: pay the cost when writing, so reading is cheap. Large lists need paging: the index returns at most 1,000 rows unless you pass `offset` and `limit`, as shown above.
 
 </details>

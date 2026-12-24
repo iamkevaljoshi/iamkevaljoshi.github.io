@@ -67,6 +67,8 @@ An author's question is simple: "What do I type to get a page like that?" On EDS
 
 Use real headings (Heading 1, Heading 2), paragraphs, lists, links and images. These become semantic HTML.
 
+**Buttons need formatting.** In the current boilerplate, a link on its own line becomes a button only if you format it. A **bold** link becomes a primary button, an *italic* link becomes a secondary button, and a link that is both bold and italic becomes an accent (high-impact) button. A plain link on its own line stays an ordinary link. Older projects, from before `aem.js` 3.0.0 (19 February 2026), may have different rules, so ask your developer which convention your site uses.
+
 To split the page into **sections**, add a horizontal rule: type `---` on its own line in Word or Google Docs, or use **Insert, Horizontal line** in Google Docs. Sections often become full-width bands with their own background, but that is the developer's decision.
 
 ## Blocks are tables
