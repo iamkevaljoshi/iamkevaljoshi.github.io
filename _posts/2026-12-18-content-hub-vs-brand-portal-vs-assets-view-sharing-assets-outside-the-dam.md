@@ -3,7 +3,7 @@ layout: post
 title: "Content Hub vs Brand Portal vs Assets view: how to share assets outside the DAM"
 seo_title: "Content Hub vs Brand Portal vs Assets View: Sharing AEM Assets"
 description: "How to share AEM Assets with agencies, partners and the public in 2026: Content Hub, Assets view links, Brand Portal and delivery URLs, with licence caps."
-ai_summary: "AEM Assets offers several ways to get assets to people outside the DAM, and they suit different audiences. Assets view share links give external recipients a preview and download with no sign-in, with a default expiry of two weeks. Content Hub is a self-service portal in which all approved assets appear in a flat hierarchy; it supports onboarded users, private and public share links with expiry (public links typically 24 hours to one week), password protection and revocation by administrators, AI Search and a copy-delivery-URL action. Its licence includes a cap on Content Hub Limited users (250 for Assets Ultimate and Assets as a Cloud Service, 50 for Assets Prime), and it has documented limits: nested collections appear as a single flat list, collections have no custom cover images and download reports are obtained through Adobe Support. Adobe describes Content Hub as the next evolution of Brand Portal. Websites and apps should use delivery URLs from Dynamic Media or OpenAPI delivery rather than share links. I could not find a published Brand Portal end date, so confirm the timeline with Adobe."
+ai_summary: "AEM Assets offers several ways to get assets to people outside the DAM, and they suit different audiences. Assets view share links give external recipients a preview and download with no sign-in, with a default expiry of two weeks. Content Hub is a self-service portal in which all approved assets appear in a flat hierarchy; it supports onboarded users, private and public share links with expiry (public links typically 24 hours to one week), password protection and revocation by administrators, AI Search and a copy-delivery-URL action. Since November 2026 it also has Download & Link Sharing Insights (generally available) and an Insights dashboard tab for Content Hub. Its licence includes a cap on Content Hub Limited users (250 for Assets Ultimate and Assets as a Cloud Service, 50 for Assets Prime), and it has documented limits: nested collections appear as a single flat list, and collections have no custom cover images. Adobe's knowledge base article (October 2026) said download reports had to be requested from Adobe Support, but Content Hub now lists Download & Link Sharing Insights as generally available from November 2026. Adobe describes Content Hub as the next evolution of Brand Portal, and states that Brand Portal is in maintenance mode. Websites and apps should use delivery URLs from Dynamic Media or OpenAPI delivery rather than share links. I could not find a published Brand Portal end date, so confirm the timeline with Adobe."
 date: 2026-12-18 10:00:00 +0530
 category: aem-assets
 tags: [AEM Assets, Content Hub, Brand Portal, Assets view, DAM, Asset Sharing, Governance]
@@ -28,10 +28,10 @@ This post compares them by audience, sets out the limits Adobe documents, covers
 
 - **Decide by audience.** A one-off recipient, an ongoing partner, a broad short-lived distribution and a website are four different problems.
 - **Assets view share links** are the simplest option for a one-off recipient. They need no sign-in, and the default expiry is two weeks.
-- **Content Hub is the strategic portal.** All approved assets appear in a flat, searchable hierarchy, with private and public links, expiry, password protection and revocation, and AI Search.
+- **Content Hub is the strategic portal.** All approved assets appear in a flat, searchable hierarchy, with private and public links, expiry, password protection and revocation, and AI Search (limited availability in 2026.9, generally available in 2026.10).
 - **Content Hub has a licence cap on its Limited users:** 250 for Assets Ultimate and Assets as a Cloud Service, 50 for Assets Prime. Check how many partners you really have.
-- **Know its documented limits.** Nested collections become one flat list, there are no custom collection cover images, and download reports come from Adobe Support, not a self-service report.
-- **Brand Portal:** Adobe describes Content Hub as its next evolution, free to Assets as a Cloud Service customers, with migration support. I could not find a published end date, so get the timeline in writing.
+- **Know its documented limits.** Nested collections become one flat list, there are no custom collection cover images, and the October 2026 knowledge base article says download reports come from Adobe Support. Since November 2026, Download & Link Sharing Insights and the Insights dashboard give you a self-service view (see below).
+- **Brand Portal is in maintenance mode.** Adobe says all new product innovation is on Content Hub, which it describes as the next evolution of Brand Portal, free to Assets as a Cloud Service customers, with migration support. I could not find a published end date, so get the timeline in writing.
 - **Do not share links to feed a website.** Use delivery URLs from Dynamic Media or the OpenAPI delivery, with proper caching and governance.
 - **Approval is your gate.** Only approved assets appear in Content Hub, so your approval workflow is also your external-sharing control.
 
@@ -51,11 +51,17 @@ Content Hub is a component of AEM Assets as a Cloud Service that provides self-s
 
 What it gives you, from Adobe's documentation:
 
-- **Search and discovery.** Metadata drives search. AI Search, added in the 2026.9 release, understands intent and supports multilingual queries. Administrators can switch between AI Search and keyword search. For how metadata quality affects it, see [AI metadata in AEM Assets]({{ '/blog/2026/12/ai-metadata-aem-assets-brand-aware-metadata-smart-tags-content-hub/' | relative_url }}).
+- **Search and discovery.** Metadata drives search. AI Search was limited availability in the 2026.9 release and generally available from October 2026 (2026.10). It understands intent and supports multilingual queries. Administrators can switch between AI Search and keyword search. For how metadata quality affects it, see [AI metadata in AEM Assets]({{ '/blog/2026/12/ai-metadata-aem-assets-brand-aware-metadata-smart-tags-content-hub/' | relative_url }}).
 - **Sharing.** Users can share assets or whole collections by generating a link. There are **private links** (recipient needs access) and **public links** (anyone with the link, no sign-in). Public links carry their own expiry, typically from 24 hours to a week. Administrators can manage shared links with password protection, expiration and revocation. Shared links can be updated by adding or removing assets and collections.
-- **Collections and Smart Collections.** Collections group assets. Smart Collections, new in 2026.9, store the search criteria rather than the assets, so newly approved matching assets appear automatically.
+- **Collections and Smart Collections.** Collections group assets. Smart Collections (limited availability in 2026.9, generally available in October 2026) store the search criteria rather than the assets, so newly approved matching assets appear automatically.
 - **Delivery URLs.** Users can now copy an asset's delivery URL from its properties, to embed approved assets in websites, apps and other systems.
 - **Download experience.** Multiple renditions can be downloaded in a flat folder layout.
+- **Enhanced public link sharing and governance** (generally available, November 2026). Adobe's What's new page lists it under that name. As I read it, one link can cover many assets and collections and be updated later, with branding and governance controls.
+- **Upload to a specific DAM folder** (generally available, December 2026).
+- **Dynamic renditions on the fly** from search (generally available, August 2026).
+- **Self-serve governance (ABAC)** using the CX Co-Worker (generally available, April 2026).
+- **Download & Link Sharing Insights** (generally available, November 2026): see the reporting section below.
+- **Multi-portal Content Hub** and the **Assets Sourcing Portal** appear under the beta features in the current release notes (22 December 2026). Multi-portal is meant to give each brand or business unit its own portal experience. That weakens the "one flat portal" argument for multi-brand estates, but it is beta, so do not plan a contract around it yet.
 - **Light editing and variations.** Non-creative users can edit existing content, build on-brand variants from approved templates, and use Adobe Firefly generative capabilities.
 
 Adobe's public positioning, in its "Content Hub vs Brand Portal" session: Content Hub is the next evolution of Brand Portal, free to all Assets as a Cloud Service customers, with attribute-based access control and improved sharing.
@@ -64,7 +70,7 @@ Adobe's public positioning, in its "Content Hub vs Brand Portal" session: Conten
 
 Brand Portal is the older, separate service that lets administrators publish assets from AEM Assets to a portal and share them with internal users and external partners and vendors. Its share-link feature has its own settings: the default link expiry is seven days, and an option controls whether recipients can download the original file.
 
-As I understand it, its main characteristic is a **separate publishing step**: assets are published to Brand Portal, so there is a second set of access control to maintain. Content Hub removes that step by showing approved assets automatically.
+Adobe's Brand Portal What's new page (updated 9 October 2026) says: "Brand Portal is in maintenance mode", and that all new product innovations are available on Content Hub. In practice, expect fixes but no new features. As I understand it, its main characteristic is a **separate publishing step**: assets are published to Brand Portal, so there is a second set of access control to maintain. Content Hub removes that step by showing approved assets automatically.
 
 ### 4. Delivery URLs for sites and apps
 
@@ -92,7 +98,7 @@ Adobe publishes a knowledge-base article on Content Hub features, limitations an
 | **Collections** | Approved assets appear in a flat hierarchy. **Nested collections appear as a single-level list**, not as drillable parent and child containers |
 | **Portal header** | Administrators can define several top-level custom links. **No multi-level dropdown menus**; many links may collapse into an overflow menu |
 | **Collection cover images** | Not supported. Tiles show member-asset thumbnails only |
-| **Download reporting** | No built-in self-service report. Download events (user ID, asset, timestamp) are captured, and **you export them by contacting Adobe Support** |
+| **Download reporting** | The October 2026 article says there is no self-service report and that you export download events by contacting Adobe Support. **Since November 2026**, Content Hub has Download & Link Sharing Insights (generally available), and the Insights dashboard has a Discovery & Share (Content Hub) tab with downloads, link sharing, search effectiveness and adoption. Its Downloads and Adoption logs show the latest 100 entries and can be downloaded as CSV. Check whether this meets your partner-reporting needs, because I could not confirm that it replaces a full per-user, per-asset export |
 | **Tags and search** | Group and find by product or campaign tags. Metadata drives search, not file size or other physical attributes. There is no page entity to bind assets as in some custom portals |
 
 Three implications.
@@ -101,7 +107,7 @@ Three implications.
 
 **Flat is a feature and a limit.** Teams that built deep, meaningful folder trees for partners often find the flat catalogue uncomfortable at first. The fix is metadata and collections, not folders: the quality of tags and fields becomes the navigation. That is another reason to invest in [metadata design]({{ '/learn/assets/metadata-schemas/' | relative_url }}) first.
 
-**Reporting is a process question.** If your partner agreements require download reporting, plan how you will request exports, how often, and who owns the report. It is not a dashboard you can open on demand.
+**Reporting is partly solved, partly a process question.** At the time of writing (December 2026), Adobe's documentation lists Download & Link Sharing Insights and a Content Hub tab in the Insights dashboard. If your partner agreements require download reporting, test that those views give the detail you owe (per user, per asset, a date range). If they do not, agree an export process, how often, and who owns the report.
 
 ## Governance: approval, expiry and revocation
 
@@ -119,7 +125,7 @@ Sharing multiplies the cost of mistakes. A wrong asset on an internal share is e
 
 ## Moving from Brand Portal
 
-Adobe's public message is clear: Content Hub is the next evolution of Brand Portal, it is available at no additional charge to Assets as a Cloud Service customers, and engineering support is available for migration. I could not find a published Brand Portal end-of-support date in the sources I reviewed. That matters, because it decides urgency. Ask your Adobe account team for the written support timeline for your contract, and put it in the plan.
+Adobe's public message is clear: Content Hub is the next evolution of Brand Portal, it is available at no additional charge to Assets as a Cloud Service customers, and Adobe supports the migration. Brand Portal itself is in maintenance mode. On the route, Adobe's sources differ. The Content Hub FAQ (updated 9 November 2026) says Adobe manages the migration and tells you to contact the Content Hub team, with both portals running side by side until you approve decommissioning. Earlier guidance said to raise a support ticket. Use the newer FAQ route first and fall back to a ticket if needed. I could not find a published Brand Portal end-of-support date in the sources I reviewed. That matters, because it decides urgency. Ask your Adobe account team for the written support timeline for your contract, and put it in the plan.
 
 A migration is a small programme, not a toggle. The questions I work through with clients:
 
@@ -159,7 +165,7 @@ Notice the last row. It is the most common mistake: a marketer copies a share li
 | Many occasional external recipients | Content Hub links with expiry, or a curated collection |
 | A short, broad distribution | Content Hub public link with a short expiry, revoked after |
 | A website, email or app displays it | Delivery URL from Dynamic Media or OpenAPI delivery |
-| Partner agreements need download reports | Content Hub with a documented export process through Adobe Support |
+| Partner agreements need download reports | Content Hub with Download & Link Sharing Insights and the Insights dashboard, plus a documented export process for anything they do not cover |
 | You run Brand Portal today | Plan a Content Hub migration and confirm the timeline in writing |
 | Assets have licence or embargo limits | Rights and expiry metadata, plus governed delivery |
 
@@ -170,7 +176,7 @@ Notice the last row. It is the most common mistake: a marketer copies a share li
 - **Onboarding everyone.** Count the cap, and use links for occasional recipients.
 - **No link review.** Public links accumulate. Review and revoke on a schedule.
 - **Rebuilding the folder tree for partners.** Flat is a feature. Put the effort into metadata and collections.
-- **Assuming reporting exists.** Agree the export process before a partner asks.
+- **Assuming reporting covers your contract.** Test the Insights views against your partner agreements before a partner asks.
 - **Delaying the Brand Portal decision.** Without a written timeline you are guessing at urgency.
 
 ## For AEM teams
@@ -188,7 +194,11 @@ If you are planning an asset-sharing model or a Brand Portal migration and want 
 - [How to share links to assets (Assets view)](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/assets-view/share-links-for-assets-view) (Adobe Experience League)
 - [Share assets and collections in Content Hub](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/share-assets-content-hub) (Adobe Experience League)
 - [Content Hub overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/product-overview) (Adobe Experience League)
-- [What's new in Content Hub](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/whats-new) (Adobe Experience League)
+- [What's new in Content Hub](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/whats-new) (Adobe Experience League, updated 15 December 2026)
+- [Content Hub frequently asked questions](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/frequently-asked-questions-content-hub) (Adobe Experience League, updated 9 November 2026)
+- [What's new in Brand Portal](https://experienceleague.adobe.com/en/docs/experience-manager-brand-portal/using/introduction/whats-new) (Adobe Experience League, updated 9 October 2026)
+- [Insights dashboard](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/assets-view/aem-assets-activation-report) (Adobe Experience League, updated 9 December 2026)
+- [Current release notes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current) (Adobe Experience League, beta features list)
 - [AEM Content Hub features, limitations and migration considerations](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-43344) (Adobe knowledge base, updated 7 October 2026)
 - [Content Hub vs. Brand Portal](https://experienceleague.adobe.com/en/on-demand-events/content-hub-versus-brand-portal) (Adobe Experience League on-demand session)
 - [Share assets as a link in Brand Portal](https://experienceleague.adobe.com/en/docs/experience-manager-brand-portal/using/share/brand-portal-link-share) (Adobe Experience League)
