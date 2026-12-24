@@ -122,7 +122,7 @@ The items are grouped by area, roughly in the order I review them. Most apply to
 ### Integrations (37–38)
 
 - **37. Every integration is pointed at production:** forms to CRM, search indexes, commerce, DAM connections, translation, identity. Test each with a real transaction and confirm it arrives at the other end.
-- **38. Third-party allowlists include the new platform.** Systems that restrict inbound calls by IP or hostname need AEMaaCS egress details (or your dedicated egress IP, if you have advanced networking) before launch, not after.
+- **38. Third-party allowlists include the new platform.** Systems that restrict inbound calls by IP or hostname need AEMaaCS egress details (or your dedicated egress IP, if you have advanced networking) before launch, not after. Adobe announced new Adobe-managed CDN egress IP addresses from 11 January 2027, 00:00 UTC. If your allowlist does not include them, valid CDN traffic may be rejected. Use the [Fastly public IP list](https://api.fastly.com/public-ip-list), which already includes the new ranges (AEM as a Cloud Service 2026.11.0 release notes), and watch it for changes.
 {: .checklist}
 
 ### Monitoring and logging (39–40)

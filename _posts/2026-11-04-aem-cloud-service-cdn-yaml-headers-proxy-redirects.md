@@ -471,7 +471,7 @@ Check the forwarded path in the backend's access log on a dev environment before
 
 ### Proxy caveats
 
-- **IP allowlisting at the backend is hard.** CDN egress IPs are shared and can change. Adobe documents the limits. A shared-secret header from `headers` is usually more practical.
+- **IP allowlisting at the backend is hard.** CDN egress IPs are shared and can change. For example, Adobe announced new Adobe-managed CDN egress IPs from 11 January 2027, 00:00 UTC (2026.11.0 release notes), and backends that allowlist by IP need every range on [Fastly's public IP list](https://api.fastly.com/public-ip-list). Adobe documents the limits. A shared-secret header from `headers` is usually more practical.
 - **Caching follows the backend's headers.** A third-party app that sends `Cache-Control: public, max-age=3600` on personalised pages will be cached at the CDN. Use `skipCache: true` unless you trust its headers.
 - **Cookies don't cross by default.** That's safe, and it's also the most common reason a proxied login "doesn't work".
 - **Each origin is now part of your availability.** Set timeouts, monitor it, and use [custom error pages](#custom-error-pages) for the failure case.
