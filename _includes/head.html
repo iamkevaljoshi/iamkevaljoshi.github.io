@@ -1,14 +1,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{%- if jekyll.environment == "production" %}
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QFGR90RDWQ"></script>
+{%- if jekyll.environment == "production" and page.layout != "tool" %}
+<!-- Google Analytics 4, consent-gated. Consent Mode v2 defaults are all denied. gtag.js itself is only
+     downloaded by assets/js/consent.js after the visitor accepts (and never with GPC or Do Not Track).
+     Tool pages (layout: tool) carry no analytics at all. -->
 <script>
+  window.kjGAId = 'G-QFGR90RDWQ';
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QFGR90RDWQ');
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  gtag('set', 'ads_data_redaction', true);
 </script>
 {%- endif %}
 {%- assign p = site.data.profile -%}

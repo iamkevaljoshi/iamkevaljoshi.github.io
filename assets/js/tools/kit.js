@@ -33,6 +33,38 @@
     set: function (k, v) { try { if (v == null || v === '') localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
   };
 
+  /* API keys: kept in sessionStorage (gone when the tab closes) unless the visitor ticks the opt-in
+     "stored unencrypted in this browser" box, which uses localStorage. */
+  var keyStore = {
+    get: function (k) {
+      try { var s = sessionStorage.getItem(k); if (s) return { value: s, remembered: false }; } catch (e) { /* ignore */ }
+      try { var l = localStorage.getItem(k); if (l) return { value: l, remembered: true }; } catch (e) { /* ignore */ }
+      return { value: '', remembered: false };
+    },
+    set: function (k, v, remember) {
+      try { localStorage.removeItem(k); } catch (e) { /* ignore */ }
+      try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ }
+      if (!v) return;
+      try { (remember ? localStorage : sessionStorage).setItem(k, v); } catch (e) { /* storage unavailable */ }
+    }
+  };
+
+  /* Shareable state lives in the URL fragment (#url=...), which browsers never send to a server.
+     Old ?name=value links are read once and the query string is stripped straight away. */
+  function readShared() {
+    var out = {};
+    var q = new URLSearchParams(location.search), f = new URLSearchParams(location.hash.replace(/^#/, ''));
+    q.forEach(function (v, k) { out[k] = v; });
+    f.forEach(function (v, k) { out[k] = v; });
+    if (location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ } }
+    return out;
+  }
+  function writeShared(obj) {
+    var p = new URLSearchParams();
+    Object.keys(obj).forEach(function (k) { if (obj[k]) p.set(k, obj[k]); });
+    try { history.replaceState(null, '', location.pathname + '#' + p.toString()); } catch (e) { /* ignore */ }
+  }
+
   /* ---------- fetching ---------- */
   function fetchT(url, opts, ms) {
     var ctl = new AbortController();
@@ -268,11 +300,11 @@
 
   /* ---------- shared form bits ---------- */
   function setupKey(form) {
-    var k = store.get(KEY_STORE);
-    if (k && form.elements.auKey) { form.elements.auKey.value = k; form.elements.auRemember.checked = true; }
+    var k = keyStore.get(KEY_STORE);
+    if (k.value && form.elements.auKey) { form.elements.auKey.value = k.value; form.elements.auRemember.checked = k.remembered; }
   }
   function persistKey(form) {
-    if (form.elements.auKey) store.set(KEY_STORE, form.elements.auRemember.checked ? form.elements.auKey.value.trim() : '');
+    if (form.elements.auKey) keyStore.set(KEY_STORE, form.elements.auKey.value.trim(), form.elements.auRemember.checked);
   }
   function normaliseUrl(v) {
     v = (v || '').trim();
@@ -282,7 +314,7 @@
   }
 
   window.KJTools = {
-    h: h, add: add, norm: norm, words: words, store: store, fetchT: fetchT, jina: jina,
+    h: h, add: add, norm: norm, words: words, store: store, keyStore: keyStore, readShared: readShared, writeShared: writeShared, fetchT: fetchT, jina: jina,
     parseRobots: parseRobots, isAllowed: isAllowed, rulesFor: rulesFor,
     parse: parse, jsonLd: jsonLd, visibleText: visibleText, meta: meta, sameSite: sameSite,
     score: score, ring: ring, renderAudit: renderAudit, steps: steps, setupKey: setupKey, persistKey: persistKey, normaliseUrl: normaliseUrl

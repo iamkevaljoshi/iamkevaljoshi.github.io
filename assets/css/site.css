@@ -937,3 +937,22 @@ body::before,body::after{content:none;animation:none}
 .ln-nav span{font-size:.8rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:560px){.ln-nav{grid-template-columns:1fr}.ln-nav .ln-next{text-align:left;align-items:flex-start}}
 @media print{.ln-copy,.ln-complete,.ln-nav,.ln-check-btn{display:none}}
+
+/* ---- Consent banner and footer privacy button (assets/js/consent.js) ---- */
+.foot-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.foot-btn:hover{color:var(--ink)}
+.kj-consent{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:70;max-width:36rem;margin:0 auto;padding:1.1rem 1.25rem;
+  background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:1rem;box-shadow:0 10px 30px rgb(0 0 0 / .18)}
+.kj-consent h2{margin:0 0 .4rem;font-size:1.1rem}
+.kj-consent p{margin:0 0 .9rem;font-size:1rem;line-height:1.5}
+.kj-consent a{color:var(--accent)}
+.kj-consent-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.kj-consent-btn{flex:1 1 9rem;min-height:2.75rem;padding:.5rem 1rem;font:inherit;font-weight:600;color:var(--ink);background:transparent;
+  border:2px solid var(--ink);border-radius:.6rem;cursor:pointer}
+.kj-consent-btn:hover{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:no-preference){.kj-consent{animation:kj-consent-in .25s ease-out}}
+@keyframes kj-consent-in{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+.plain-table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5;margin:1rem 0}
+.plain-table th,.plain-table td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+.plain-table thead th{border-bottom:2px solid var(--ink)}
+.plain-table code{overflow-wrap:anywhere}

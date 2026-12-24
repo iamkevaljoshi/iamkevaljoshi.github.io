@@ -12,6 +12,10 @@
       <a href="{{ '/about/' | relative_url }}">About</a>
       <a href="{{ '/contact/' | relative_url }}">Contact</a>
       <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+      <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+      {%- if jekyll.environment == "production" and page.layout != "tool" %}
+      <button type="button" class="foot-btn" data-consent-open>Privacy settings</button>
+      {%- endif %}
     </nav>
     <span class="foot-links">
       <a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>

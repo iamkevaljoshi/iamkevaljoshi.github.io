@@ -418,8 +418,8 @@
 
   /* ---------- form ---------- */
   K.setupKey(form);
-  var qs = new URLSearchParams(location.search);
-  if (qs.get('url')) form.elements.axUrl.value = qs.get('url');
+  var shared = K.readShared();   // reads #url= (and old ?url= links, which it strips)
+  if (shared.url) form.elements.axUrl.value = shared.url;
   window.addEventListener('resize', function () { if (frame && !stage.hidden && frame._vp) fitPreview(frame._vp, parseInt(frame.style.height, 10)); });
 
   var running = false;
@@ -433,7 +433,7 @@
     if (!url && !paste) { err.textContent = 'Enter a page URL, or paste HTML under Settings.'; return; }
     if (url) el.axUrl.value = url;
     K.persistKey(form);
-    if (url && !paste) history.replaceState(null, '', '?url=' + encodeURIComponent(url));
+    if (url && !paste) K.writeShared({ url: url });
     var vp = VIEWPORTS[el.axViewport.value] || VIEWPORTS.desktop;
     var std = STANDARDS[el.axStandard.value] || STANDARDS.wcag22aa;
     var tags = std.tags.concat(el.axBest.checked ? ['best-practice'] : []);

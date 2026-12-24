@@ -1,0 +1,77 @@
+---
+layout: page
+title: Privacy
+heading: Privacy
+seo_title: "Privacy – what this site collects and stores"
+permalink: /privacy/
+eyebrow: Privacy
+lede: What this site collects, what your browser stores, which other companies it contacts, and how to switch it all off. Last updated 24 December 2026.
+description: Plain-English privacy page for iamkevaljoshi.github.io. Google Analytics only with your consent, what is stored in your browser, third-party requests made by the tools, and how to reset.
+---
+{%- assign p = site.data.profile -%}
+<div class="prose">
+<h2>The short version</h2>
+<ul>
+  <li>There are no accounts, no forms and no advertising on this site.</li>
+  <li>Google Analytics 4 runs on the main pages only if you accept it. If your browser sends a Global Privacy Control or Do Not Track signal, it stays off and you are not asked.</li>
+  <li>The tool pages (under <a href="{{ '/tools/' | relative_url }}">Tools</a>) do not use Google Analytics at all.</li>
+  <li>Personalisation and learning progress are kept on your device only. You can erase them below.</li>
+</ul>
+
+<h2 id="analytics">Analytics (Google Analytics 4)</h2>
+<p>I use Google Analytics 4 to see which pages are read. It is off until you choose. Until you accept, the Google Analytics script is not downloaded, so nothing is sent to Google for analytics. If you accept, the page loads Google's script, which sets cookies named <code>_ga</code> and <code>_ga_*</code> and sends page views, the page address and basic device and approximate location data to Google.</p>
+<ul>
+  <li>The site sets Google Consent Mode v2 to "denied" for analytics storage, ad storage, ad user data and ad personalisation. Only analytics storage is ever granted, and only if you accept. Advertising features and Google signals are not used.</li>
+  <li>Your choice is saved in your browser under the key <code>kj-consent</code>. Choose "Privacy settings" in the footer to change it. Rejecting removes the Google cookies from this site.</li>
+  <li>If your browser sends <code>Sec-GPC: 1</code> (Global Privacy Control) or Do Not Track, the site treats that as "reject": no banner, no analytics, and an earlier "accept" is overridden.</li>
+  <li>If you accept, the site may also send an event to Google Analytics saying which personalised welcome message was shown, or that a quick link was used. These events carry no page history.</li>
+</ul>
+<p>Google acts as a processor for this data. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</p>
+
+<h2 id="third-parties">Other companies this site contacts</h2>
+<p>Every page loads the fonts from Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>) when it loads. Google therefore sees your IP address and browser details. I plan to host the fonts on this site instead, and will update this page when I do.</p>
+<p>These services are contacted only when you use the tool named, and only for the reason given. None is contacted just by opening a tool page, except where stated.</p>
+<ul>
+  <li><strong>Jina Reader</strong> (<code>r.jina.ai</code>): when you run the SEO audit, GEO audit, accessibility checker, web page comparison or AEM migration estimator, or the robots.txt and sitemap checkers' fetch option. The address you enter is sent to Jina to fetch the page. If you enter a Jina API key, it is sent too. See <a href="https://jina.ai/legal/" target="_blank" rel="noopener">Jina's terms</a>.</li>
+  <li><strong>Microlink</strong> (<code>api.microlink.io</code>): in the web page comparison only, as a fallback if Jina cannot produce a screenshot. The page address is sent.</li>
+  <li><strong>Google PageSpeed Insights</strong> (<code>www.googleapis.com</code>): in the SEO audit, only if you add your own key. The page address and your key are sent.</li>
+  <li><strong>Anthropic</strong> (<code>api.anthropic.com</code>) and <strong>Google Gemini</strong> (<code>generativelanguage.googleapis.com</code>): in the token counter, only when you click Count on a Claude or Gemini row. Your text and your key are sent straight from your browser to them.</li>
+  <li><strong>jsDelivr</strong> (<code>cdn.jsdelivr.net</code>): the web page comparison tool loads a text-comparison library from it when the page opens. The "How AI answers" tool loads the model runtime from it only if you choose to run the model live.</li>
+  <li><strong>Hugging Face</strong> (<code>huggingface.co</code>): the "How AI answers" tool downloads model files (about 270 MB) from it only if you choose to run the model live. Your prompt stays in your browser.</li>
+</ul>
+<p>The other tools (for example the image optimiser, PDF accessibility checker, token views, log analysers, builders and validators) run entirely in your browser. What you paste or open in them is not sent anywhere. Each tool page says if it does anything different.</p>
+
+<h2 id="storage">What your browser stores</h2>
+<p>This site sets no first-party cookies. It uses your browser's local storage (kept until you clear it) and session storage (cleared when you close the tab). Nothing here is sent to me.</p>
+<table class="plain-table">
+  <thead><tr><th scope="col">Key</th><th scope="col">What it holds</th><th scope="col">How long</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>kj-theme</code></th><td>Light or dark theme choice.</td><td>Until cleared</td></tr>
+    <tr><th scope="row"><code>kj-consent</code></th><td>Your analytics choice (granted or denied).</td><td>Until cleared</td></tr>
+    <tr><th scope="row"><code>kj-p13n</code></th><td>Personalisation: visit count, time spent per section, titles, reading depth and topics of posts you read. Used only to adapt the home page for you. Not created when GPC or Do Not Track is on.</td><td>Until cleared</td></tr>
+    <tr><th scope="row"><code>kj-learn-v1</code></th><td>Your progress and quiz answers in the Learn section.</td><td>Until cleared</td></tr>
+    <tr><th scope="row"><code>kj-tok-v1</code></th><td>Token counter: custom models, edited prices and viewer choice.</td><td>Until cleared</td></tr>
+    <tr><th scope="row"><code>kj-tok-keys-v1</code></th><td>Token counter: your Anthropic and Gemini keys. Kept in session storage by default. Saved in local storage, unencrypted, only if you tick "Stored unencrypted in this browser".</td><td>Tab, or until cleared</td></tr>
+    <tr><th scope="row"><code>kj-pc-jina-key</code></th><td>Your Jina API key, shared by the audit and comparison tools. Session storage by default. Local storage, unencrypted, only if you opt in.</td><td>Tab, or until cleared</td></tr>
+    <tr><th scope="row"><code>kj-seo-psi-key</code></th><td>Your PageSpeed key, same rule as above.</td><td>Tab, or until cleared</td></tr>
+    <tr><th scope="row"><code>kj-pc-prefs</code></th><td>Web page comparison settings (not the addresses).</td><td>Until cleared</td></tr>
+    <tr><th scope="row"><code>kj-bb-v1</code></th><td>Your last design in the EDS block builder.</td><td>Until cleared</td></tr>
+    <tr><th scope="row"><code>kj-me-rates-v1</code></th><td>Effort rates you edited in the AEM migration estimator.</td><td>Until cleared</td></tr>
+    <tr><th scope="row"><code>kj-a11y-manual:&lt;address&gt;</code></th><td>Ticks on the manual checklist in the accessibility checker, stored under the address you audited. The address stays in your browser.</td><td>Until cleared</td></tr>
+  </tbody>
+</table>
+<p>Tool pages can put a web address in the part after <code>#</code> (for example <code>#url=https://example.com</code>) so you can share a result link. Browsers do not send that part to any server. Older links that used <code>?url=</code> are still read, and the address is removed from the address bar straight away.</p>
+
+<h2 id="reset">Reset</h2>
+<p>These buttons only act on this browser. Nothing is sent anywhere.</p>
+<p>
+  <button type="button" class="btn ghost" data-reset="mine" aria-describedby="resetStatus">Reset personalisation and progress</button>
+  <button type="button" class="btn ghost" data-reset="all" aria-describedby="resetStatus">Clear everything this site stored</button>
+</p>
+<p id="resetStatus" role="status" class="muted"></p>
+<p>The first button removes <code>kj-p13n</code> and <code>kj-learn-v1</code>. The second removes every <code>kj-</code> item in local and session storage, including your theme, your analytics choice, tool settings and any saved keys. You can also clear site data from your browser settings.</p>
+
+<h2 id="contact">Contact</h2>
+<p>For questions or to ask about data, use the <a href="{{ '/contact/' | relative_url }}">contact page</a>. {% if p.reply_time != "" %}I usually reply within {{ p.reply_time }}.{% endif %}</p>
+<p class="muted">Last updated 24 December 2026.</p>
+</div>

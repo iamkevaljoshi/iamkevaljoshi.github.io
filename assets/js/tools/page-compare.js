@@ -72,6 +72,21 @@
     set: function (k, v) { try { if (v == null || v === '') localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
   };
 
+  /* API key: sessionStorage by default; localStorage only when the visitor opts in to "stored unencrypted" */
+  var keyStore = {
+    get: function (k) {
+      try { var s = sessionStorage.getItem(k); if (s) return { value: s, remembered: false }; } catch (e) { /* ignore */ }
+      try { var l = localStorage.getItem(k); if (l) return { value: l, remembered: true }; } catch (e) { /* ignore */ }
+      return { value: '', remembered: false };
+    },
+    set: function (k, v, remember) {
+      try { localStorage.removeItem(k); } catch (e) { /* ignore */ }
+      try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ }
+      if (!v) return;
+      try { (remember ? localStorage : sessionStorage).setItem(k, v); } catch (e) { /* storage unavailable */ }
+    }
+  };
+
   function dice(a, b) {
     if (!a.length && !b.length) return 1;
     var m = new Map(), common = 0;
@@ -859,17 +874,21 @@
       var el = form.elements[id]; if (!el || !(id in prefs)) return;
       if (el.type === 'checkbox') el.checked = !!prefs[id]; else el.value = prefs[id];
     });
-    var key = store.get(KEY_STORE);
-    if (key) { form.elements.pcKey.value = key; form.elements.pcRemember.checked = true; }
-    var qs = new URLSearchParams(location.search);
-    if (qs.get('src')) form.elements.pcSrc.value = qs.get('src');
-    if (qs.get('dst')) form.elements.pcDst.value = qs.get('dst');
+    var key = keyStore.get(KEY_STORE);
+    if (key.value) { form.elements.pcKey.value = key.value; form.elements.pcRemember.checked = key.remembered; }
+    // shareable state is in the fragment (#src=...&dst=...); old ?src&dst links are read once, then the query string is stripped
+    var qs = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var old = new URLSearchParams(location.search);
+    var src0 = qs.get('src') || old.get('src'), dst0 = qs.get('dst') || old.get('dst');
+    if (src0) form.elements.pcSrc.value = src0;
+    if (dst0) form.elements.pcDst.value = dst0;
+    if (location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ } }
   }
   function persist() {
     var prefs = {};
     fields.forEach(function (id) { var el = form.elements[id]; if (el) prefs[id] = el.type === 'checkbox' ? el.checked : el.value; });
     store.set(PREF_STORE, JSON.stringify(prefs));
-    store.set(KEY_STORE, form.elements.pcRemember.checked ? form.elements.pcKey.value.trim() : '');
+    keyStore.set(KEY_STORE, form.elements.pcKey.value.trim(), form.elements.pcRemember.checked);
   }
   restore();
 
@@ -899,7 +918,7 @@
     if (!/^[\x20-\x7e]*$/.test(el.pcIgnore.value)) { err.textContent = 'Ignore elements can only contain plain ASCII characters.'; return; }
     if (typeof Diff === 'undefined') { err.textContent = 'The diff library failed to load. Check your connection and reload the page.'; return; }
     persist();
-    if (src && dst) history.replaceState(null, '', '?src=' + encodeURIComponent(src) + '&dst=' + encodeURIComponent(dst));
+    if (src && dst) history.replaceState(null, '', location.pathname + '#src=' + encodeURIComponent(src) + '&dst=' + encodeURIComponent(dst));
 
     running = true;
     var btn = $('pcGo');

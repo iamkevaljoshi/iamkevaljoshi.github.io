@@ -1,5 +1,6 @@
-/* First-party, on-device personalisation. Nothing leaves the browser except an
-   optional GA4 event naming which variant was shown (no page history, no IDs).
+/* First-party, on-device personalisation. Nothing leaves the browser, except that, only if the visitor
+   accepted analytics (kj-consent = granted), an event naming which variant was shown is sent to GA4
+   (no page history, no IDs).
    Stored under one localStorage key; visitors can reset it from the welcome toast. */
 (function () {
   var KEY = 'kj-p13n', SESSION_GAP = 30 * 60 * 1000, MIN_INTEREST = 20, HOLDOUT = 0.1;
@@ -9,7 +10,8 @@
 
   function load() { try { return JSON.parse(ls.getItem(KEY)) || null; } catch (e) { return null; } }
   function save(s) { try { ls.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
-  function track(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params); }
+  function consented() { try { return ls.getItem('kj-consent') === 'granted'; } catch (e) { return false; } }
+  function track(name, params) { if (typeof window.gtag === 'function' && consented()) window.gtag('event', name, params); }
 
   var now = Date.now();
   var s = load() || { v: 1, sessions: 0, first: now, last: 0, prev: 0, pages: {}, tags: {}, posts: {}, holdout: Math.random() < HOLDOUT };
@@ -144,7 +146,7 @@
   t.className = 'p13n-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
   t.innerHTML = '<p class="p13n-msg"></p>' +
     (cta ? '<a class="btn solid p13n-cta" data-track="p13n-' + variant + '"></a>' : '') +
-    '<details class="p13n-why"><summary>Why am I seeing this?</summary><p>It’s based on pages you viewed on this device. Nothing is sent anywhere. <a href="#" data-p13n-reset>Reset</a></p></details>' +
+    '<details class="p13n-why"><summary>Why am I seeing this?</summary><p>It’s based on pages you viewed on this device, and the history stays on this device. <a href="#" data-p13n-reset>Reset</a> · <a href="/privacy/">Privacy</a></p></details>' +
     '<button class="p13n-close" type="button" aria-label="Dismiss">×</button>';
   t.querySelector('.p13n-msg').textContent = msg;
   if (cta) { var c = t.querySelector('.p13n-cta'); c.textContent = cta.text; c.href = cta.href; }

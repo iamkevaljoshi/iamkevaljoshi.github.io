@@ -25,10 +25,18 @@
   var put = function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } };
   function loadPrefs() {
     var p = get(PREF); if (p) { S.custom = p.custom || []; S.prices = p.prices || {}; S.viewer = p.viewer || 'o200k'; }
-    var k = get(KEYS); if (k) { S.keys = { claude: k.claude || '', gemini: k.gemini || '' }; S.remember = true; }
+    // keys live in sessionStorage (gone when the tab closes); localStorage only if the visitor opted in earlier
+    var sk = null; try { sk = JSON.parse(sessionStorage.getItem(KEYS) || 'null'); } catch (e) { /* ignore */ }
+    var k = get(KEYS);
+    if (k) { S.keys = { claude: k.claude || '', gemini: k.gemini || '' }; S.remember = true; }
+    else if (sk) { S.keys = { claude: sk.claude || '', gemini: sk.gemini || '' }; S.remember = false; }
   }
   function savePrefs() { put(PREF, { custom: S.custom, prices: S.prices, viewer: S.viewer }); }
-  function saveKeys() { put(KEYS, S.remember ? S.keys : null); }
+  function saveKeys() {
+    var any = S.keys.claude || S.keys.gemini;
+    put(KEYS, S.remember && any ? S.keys : null);
+    try { if (!S.remember && any) sessionStorage.setItem(KEYS, JSON.stringify(S.keys)); else sessionStorage.removeItem(KEYS); } catch (e) { /* storage unavailable */ }
+  }
 
   /* ---------- rows ---------- */
   function rows() {
@@ -245,7 +253,7 @@
     var sample = h('select', { 'aria-label': 'Load a sample' }, h('option', { value: '', text: 'Load a sample…' }), T.SAMPLES.map(function (s) { return h('option', { value: s.id, text: s.name }); }));
     sample.addEventListener('change', function () { if (sample.value) loadSample(sample.value); sample.value = ''; });
     var clear = h('button', { type: 'button', class: 'btn ghost pc-sm', text: 'Clear', onclick: function () { els.text.value = els.en.value = S.text = S.en = ''; S.results = {}; refresh(); } });
-    var input = h('div', { class: 'pc-form' }, h('label', { class: 'pc-field' }, h('span', null, 'Your text', h('small', { text: 'Counting happens in your browser. Nothing is sent anywhere unless you click Count on a Claude or Gemini row.' })), els.text),
+    var input = h('div', { class: 'pc-form' }, h('label', { class: 'pc-field' }, h('span', null, 'Your text', h('small', { text: 'Counting happens in your browser. Your text is sent only if you click Count on a Claude or Gemini row, and then only to Anthropic or Google.' })), els.text),
       h('div', { class: 'kt-row' }, sample, clear), els.enBox);
 
     els.stats = h('div', { class: 'tk-stats' });
@@ -274,7 +282,7 @@
     var keys = h('details', { class: 'pc-adv tk-keys' }, h('summary', { text: 'API keys for exact Claude and Gemini counts' }),
       h('p', { class: 'muted', text: 'Anthropic and Google do not publish their current tokenizers, so the only exact count is theirs. Add your own key and click Count. The text is sent straight from your browser to Anthropic or Google, never through this site. Use a key that is limited in scope and spend, because a key typed into any web page is only as safe as that page and your browser.' }),
       h('div', { class: 'kt-grid' }, h('label', { class: 'pc-field' }, h('span', { text: 'Anthropic API key' }), ck), h('label', { class: 'pc-field' }, h('span', { text: 'Gemini API key' }), gk)),
-      h('label', { class: 'pc-check', style: 'margin-top:.75rem' }, rem, 'Remember on this device (stored unencrypted in this browser)'));
+      h('label', { class: 'pc-check', style: 'margin-top:.75rem' }, rem, 'Stored unencrypted in this browser (off by default: keys are otherwise kept only until you close this tab)'));
 
     /* viewer */
     var vsel = h('select', { 'aria-label': 'Tokenizer for the token view' }, LOCAL.map(function (r) { return h('option', { value: r.key, text: r.name, selected: r.key === S.viewer }); }));

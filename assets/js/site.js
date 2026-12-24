@@ -275,7 +275,8 @@ document.querySelectorAll('.prose img[src$=".svg"]').forEach(function (img) {
 /* GA4 events for quick links, so their engagement can be measured */
 document.addEventListener('click', function (e) {
   var a = e.target.closest('[data-track]');
-  if (a && typeof window.gtag === 'function') {
+  var ok = false; try { ok = localStorage.getItem('kj-consent') === 'granted'; } catch (err) { /* ignore */ }
+  if (a && ok && typeof window.gtag === 'function') {
     window.gtag('event', 'select_content', { content_type: 'quick_link', item_id: a.dataset.track, link_url: a.href });
   }
 });

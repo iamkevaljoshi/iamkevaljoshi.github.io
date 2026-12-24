@@ -415,11 +415,11 @@
   }
 
   /* ---------- run ---------- */
-  var psiKey = K.store.get(PSI_STORE);
-  if (psiKey) { form.elements.auPsi.value = psiKey; form.elements.auRemember.checked = true; }
+  var psiKey = K.keyStore.get(PSI_STORE);
+  if (psiKey.value) { form.elements.auPsi.value = psiKey.value; form.elements.auRemember.checked = psiKey.remembered; }
   K.setupKey(form);
-  var qs = new URLSearchParams(location.search);
-  if (qs.get('url')) form.elements.auUrl.value = qs.get('url');
+  var shared = K.readShared();   // reads #url= (and old ?url= links, which it strips)
+  if (shared.url) form.elements.auUrl.value = shared.url;
 
   var running = false;
   form.addEventListener('submit', async function (e) {
@@ -431,8 +431,8 @@
     if (!url) { err.textContent = 'Enter a valid web address, such as https://www.example.com/.'; return; }
     form.elements.auUrl.value = url;
     K.persistKey(form);
-    K.store.set(PSI_STORE, form.elements.auRemember.checked ? form.elements.auPsi.value.trim() : '');
-    history.replaceState(null, '', '?url=' + encodeURIComponent(url));
+    K.keyStore.set(PSI_STORE, form.elements.auPsi.value.trim(), form.elements.auRemember.checked);
+    K.writeShared({ url: url });
     running = true;
     var btn = document.getElementById('auGo');
     btn.disabled = true; btn.textContent = 'Auditing…';

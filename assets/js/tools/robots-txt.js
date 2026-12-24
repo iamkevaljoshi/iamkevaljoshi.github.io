@@ -259,7 +259,7 @@
       var u; try { u = new URL(site); } catch (e) { status.textContent = 'That isn\'t a valid address.'; return; }
       var target = u.origin + '/robots.txt';
       status.textContent = 'Fetching ' + target + '…'; fetchBtn.disabled = true;
-      K.jina(target, 'text', { key: K.store && K.store.get('kj-pc-jina-key') }).then(function (r) {
+      K.jina(target, 'text', { key: K.keyStore && K.keyStore.get('kj-pc-jina-key').value }).then(function (r) {
         fetchBtn.disabled = false;
         if (!r.ok) { status.textContent = 'Could not fetch ' + target + (r.status ? ' (HTTP ' + r.status + ')' : '') + '. ' + (r.status === 404 ? 'No robots.txt: crawlers treat that as "allow everything".' : (r.error || 'Paste the file instead.')); return; }
         if (r.servedHtml && /^\s*</.test(r.body || '')) { status.textContent = target + ' returned an HTML page, not a robots.txt file.'; }

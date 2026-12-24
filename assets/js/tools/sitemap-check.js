@@ -322,7 +322,7 @@
       if (!v) { status.textContent = 'Enter the sitemap URL first.'; return; }
       if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
       status.textContent = 'Fetching ' + v + '…'; fetchBtn.disabled = true;
-      K.jina(v, 'text', { key: K.store && K.store.get('kj-pc-jina-key') }).then(function (r) {
+      K.jina(v, 'text', { key: K.keyStore && K.keyStore.get('kj-pc-jina-key').value }).then(function (r) {
         fetchBtn.disabled = false;
         if (!r.ok) { status.textContent = 'Could not fetch ' + v + (r.status ? ' (HTTP ' + r.status + ')' : '') + '. ' + (r.error || 'Download the file and upload it instead.'); return; }
         if (r.servedHtml && !/^\s*(<\?xml|<urlset|<sitemapindex|https?:\/\/)/i.test(r.body || '')) status.textContent = v + ' returned an HTML page, not a sitemap. Check the URL.';

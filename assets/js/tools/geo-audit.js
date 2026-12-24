@@ -303,8 +303,8 @@
 
   /* ---------- run ---------- */
   K.setupKey(form);
-  var qs = new URLSearchParams(location.search);
-  if (qs.get('url')) form.elements.auUrl.value = qs.get('url');
+  var shared = K.readShared();   // reads #url= (and old ?url= links, which it strips)
+  if (shared.url) form.elements.auUrl.value = shared.url;
 
   var running = false;
   form.addEventListener('submit', async function (e) {
@@ -316,7 +316,7 @@
     if (!url) { err.textContent = 'Enter a valid web address, such as https://www.example.com/.'; return; }
     form.elements.auUrl.value = url;
     K.persistKey(form);
-    history.replaceState(null, '', '?url=' + encodeURIComponent(url));
+    K.writeShared({ url: url });
     running = true;
     var btn = document.getElementById('auGo');
     btn.disabled = true; btn.textContent = 'Auditing…';
