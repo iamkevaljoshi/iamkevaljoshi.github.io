@@ -3,31 +3,15 @@ layout: null
 sitemap: false
 ---
 # Search engines and AI assistants are welcome to index and cite this site.
+# No named groups, so every crawler (search, AI search and user-triggered fetchers) follows the rules below.
 User-agent: *
 Allow: /
+# Content Signals (Cloudflare's vocabulary): search index, AI answers, AI training.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
+# AI training preference (IETF AIPREF usage token). Allow is the default; stated here on purpose.
+# Documented by Anthropic (from 30 Oct 2026) and Bing (from 1 Feb 2027). To opt out of training, change to: Disallow: /
+User-agent: __usage_ai-training
 Allow: /
 
 Sitemap: {{ '/sitemap.xml' | absolute_url }}

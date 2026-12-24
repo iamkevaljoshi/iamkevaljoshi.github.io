@@ -3,7 +3,7 @@ layout: post
 title: "llms.txt, AI crawlers and robots.txt: what to allow in 2026"
 seo_title: "AI Crawlers, robots.txt and llms.txt: What to Allow in 2026"
 description: "Which AI crawlers to allow or block in 2026: search bots, user-triggered fetchers and training bots, three robots.txt templates, llms.txt facts and checks."
-ai_summary: "AI bots fall into three groups: search bots that decide whether you can be cited, user-triggered fetchers acting for a person, and training crawlers. Blocking training crawlers keeps you out of future models without removing you from AI answers, while blocking search bots does. The post gives three robots.txt templates, explains Google's and Bing's newer AI controls, warns about CDN and WAF defaults, and puts llms.txt in perspective."
+ai_summary: "AI bots fall into three groups: search bots that decide whether you can be cited, user-triggered fetchers acting for a person, and training crawlers. Blocking training crawlers keeps you out of future models without removing you from AI answers, while blocking search bots does. The post gives three robots.txt templates, explains Google's and Bing's newer AI controls (including the AI-training preference and Bing's March 2027 deadline), covers Content Signals, warns about CDN and WAF defaults, and puts llms.txt in perspective."
 date: 2026-11-03 17:40:00 +0530
 category: seo-ai-search
 tags: [GEO, AI Search, robots.txt, llms.txt]
@@ -26,6 +26,7 @@ This post is the decision guide I use with clients. It groups the crawlers by wh
 
 ## TL;DR
 
+- **The AI-training preference is arriving.** Anthropic has honoured `__usage_ai-training` since 30 October 2026, Bing starts on 1 February 2027 (publish by 1 March 2027 if you rely on `noarchive`), and Google says early 2027.
 - **Classify before you block.** AI bots fall into three groups: search and answer index bots (they decide whether you can be cited), user-triggered fetchers (they fetch a page because a person asked) and training crawlers (they decide whether future models learn from you).
 - **Blocking a training crawler doesn't remove you from AI answers; blocking a search bot does.** OpenAI, Anthropic, Perplexity, Apple and others now separate these, so you can opt out of training and stay visible.
 - **Several user-triggered fetchers say robots.txt may not apply** (OpenAI's ChatGPT-User, Perplexity-User, Google's user-triggered fetchers, Meta-ExternalFetcher). Your WAF is the real control for them, and it's also what most often blocks them by accident.
@@ -53,7 +54,7 @@ Crawler names and policies change every few months, so this is based on each ven
 
 | User agent / token | Vendor | Group | robots.txt | What blocking does |
 |---|---|---|---|---|
-| `OAI-SearchBot` | OpenAI | Search | Honoured | Removed from ChatGPT search answers |
+| `OAI-SearchBot` | OpenAI | Search | Honoured | Removed from ChatGPT search answers (may still appear as a navigational link) |
 | `ChatGPT-User` | OpenAI | User-triggered | "May not apply" | Limited effect; use WAF if you must |
 | `GPTBot` | OpenAI | Training | Honoured | Opts out of training only |
 | `Claude-SearchBot` | Anthropic | Search | Honoured | Less visible in Claude search results |
@@ -77,7 +78,7 @@ OpenAI documents three main agents and is explicit that **"each setting is indep
 
 ### Anthropic
 
-Anthropic runs the same three-way split: **ClaudeBot** for training, **Claude-SearchBot** for search quality, and **Claude-User** for user-initiated fetches. Unlike OpenAI and Perplexity, Anthropic says its bots honour robots.txt, and that disabling Claude-User stops retrieval of your content for user queries, which may reduce your visibility in user-directed web search. It also supports the non-standard `Crawl-delay` directive.
+Anthropic runs the same three-way split: **ClaudeBot** for training, **Claude-SearchBot** for search quality, and **Claude-User** for user-initiated fetches. Unlike OpenAI and Perplexity, Anthropic says its bots honour robots.txt, and that disabling Claude-User stops retrieval of your content for user queries, which may reduce your visibility in user-directed web search. It also supports the non-standard `Crawl-delay` directive. Since 30 October 2026 Anthropic also recognises the general AI-training preference signal (`User-agent: __usage_ai-training`), rolling it out across its services over time. If your robots.txt names ClaudeBot, Anthropic follows that rule even if the general setting says something different.
 
 ### Perplexity
 
@@ -97,6 +98,17 @@ The practical trade-off people miss: blocking Google-Extended also opts you out 
 ### Microsoft Bing and Copilot
 
 Bingbot feeds both Bing and Copilot, so there's no separate Copilot crawler to block. Until now, Bing used the `noarchive` and `nocache` meta tags to limit use in Copilot answers. On 30 October 2026 Microsoft announced replacements: an **AI Training** preference (based on the AIPREF syntax, settable in robots.txt or per page) and a page-level **AI Grounding** preference, with `Allow`, `DisallowExtended` (Microsoft's own experiences only) and `Disallow`. Microsoft says it starts honouring them on 1 February 2027, and after 1 March 2027 `noarchive` and `nocache` no longer count as training or grounding preferences. If you rely on those tags today, put this on your roadmap now.
+
+**If you use `noarchive` or `nocache` today, there is a transition step.** Per Microsoft's post, temporary grounding preferences opened in Bing Webmaster Tools on 15 December 2026, and only for sites that were using NoArchive or NoCache on that date. The dates to know:
+
+| Date | What happens |
+|---|---|
+| 15 Dec 2026 | Temporary grounding preferences open in Bing Webmaster Tools |
+| 1 Feb 2027 | The new preferences take effect as pages are crawled |
+| 1 Mar 2027 | Deadline to publish your preferences. Pages without a grounding preference default to Allow until they are recrawled |
+| 30 Sep 2027 | The temporary Webmaster Tools preferences expire, or earlier once a page is recrawled and its new preference is found |
+
+There is no temporary training setting in Webmaster Tools, so publish the training preference in robots.txt (or per page) by 1 March 2027. There is also no site-wide grounding preference in robots.txt; grounding is set per page with the meta tag or `X-Robots-Tag` shown below. Check the Microsoft post for current wording, because the details may change.
 
 ### Apple, Meta, Amazon, Common Crawl and the rest
 
@@ -177,13 +189,25 @@ The Search Console control is new: Google says it rolled out to all websites wor
 </div>
 ```
 
-For Bing and Copilot, use `noarchive` and `nocache` until early 2027, then the new page-level preferences:
+For Bing and Copilot, use `noarchive` and `nocache` until 1 February 2027, then the new page-level preferences (see the transition dates above):
 
 ```html
 <meta name="Bingbot" content="ai-grounding:disallowextended">
 ```
 
 `disallowextended` keeps your content available to Microsoft's own experiences such as Copilot while excluding third-party grounding services. Use `ai-grounding:disallow` to opt out completely. Every one of these controls reduces your presence in AI answers. Use them for content you need to protect, not as a default.
+
+### Content Signals, the other robots.txt vocabulary
+
+Cloudflare publishes a separate vocabulary called Content Signals. It is one extra line inside a normal group:
+
+```text
+User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+```
+
+The three signals are `search` (building a search index), `ai-input` (feeding content into AI models for real-time answers) and `ai-train` (training or fine-tuning models). Cloudflare's own managed robots.txt uses `search=yes, ai-train=no`. Leaving a signal out means you have not expressed a preference, not that you have none. Two cautions. First, Cloudflare describes the signals as a policy that categorises uses; it is not an access rule, and I could not find a list of crawlers that commit to honouring it. Second, it is a different mechanism from the `__usage_ai-training` token that Anthropic and Bing document, so they do not replace each other. If you want a belt-and-braces opt-out, publish both. Crawlers that do not understand the line ignore it.
 
 ## Three robots.txt templates
 
@@ -230,7 +254,7 @@ User-agent: CCBot
 User-agent: Bytespider
 Disallow: /
 
-# AIPREF training preference: Bing from Feb 2027, Google planned for early 2027
+# AIPREF training preference: Anthropic since Oct 2026, Bing from 1 Feb 2027, Google planned for early 2027
 User-agent: __usage_ai-training
 Disallow: /
 
@@ -393,6 +417,7 @@ If you'd like a second pair of eyes on your crawler policy or CDN bot rules, esp
 - [Perplexity crawlers](https://docs.perplexity.ai/guides/bots) (Perplexity)
 - [Perplexity is using stealth, undeclared crawlers to evade website no-crawl directives](https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/) (Cloudflare, 2025)
 - [Your content, your choice: clearer preferences for training and grounding](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/) (Microsoft Bing, 2026)
+- [Content Signals Policy](https://blog.cloudflare.com/content-signals-policy/) and [managed robots.txt](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) (Cloudflare)
 - [Have it both ways: stay discoverable in search while disallowing AI training](https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers/) (Cloudflare, 2026)
 - [The /llms.txt file](https://llmstxt.org/) (llmstxt.org)
 - [Google says llms.txt comparable to keywords meta tag](https://www.searchenginejournal.com/google-says-llms-txt-comparable-to-keywords-meta-tag/544804/) (Search Engine Journal)
