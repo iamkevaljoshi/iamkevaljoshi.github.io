@@ -117,7 +117,8 @@ SELECT * FROM person WHERE middle_name IS NULL;
 -- PostgreSQL: 'Smith' || NULL = NULL
 SELECT first_name || ' ' || middle_name || ' ' || last_name FROM person;
 
--- Portable alternative: concat() ignores NULLs in PostgreSQL
+-- PostgreSQL alternative (Oracle has no CONCAT_WS): concat_ws() skips NULLs
+-- but not empty strings, so an unconverted '' still gives a double space
 SELECT concat_ws(' ', first_name, middle_name, last_name) FROM person;
 ```
 
@@ -142,7 +143,7 @@ An Oracle `DATE` stores date and time to the second. A PostgreSQL `date` stores 
 
 | Oracle | PostgreSQL |
 |---|---|
-| `SYSDATE` | `LOCALTIMESTAMP(0)` or `clock_timestamp()` (note `now()` is the transaction start time) |
+| `SYSDATE` | `statement_timestamp()::timestamp(0)` (closest match), or `clock_timestamp()::timestamp(0)` for the time of each call. `now()` and `LOCALTIMESTAMP` are both fixed at the start of the transaction |
 | `date_col + 1` | `date_col + interval '1 day'` |
 | `TRUNC(date_col)` | `date_trunc('day', date_col)` |
 | `TO_DATE('2026-11-15 10:30', 'YYYY-MM-DD HH24:MI')` | `to_timestamp(...)`; `to_date` drops the time |

@@ -102,13 +102,25 @@ MySQL's PITR is a physical or logical full backup plus the **binary log** replay
 - **Logical backups:** `mysqldump`, or the faster, parallel MySQL Shell dump and load utilities. `mysqlpump` was deprecated in 8.0 and removed in 8.4, so remove it from old scripts.
 - **Binary logs:** keep `log_bin` on, use row-based logging and GTIDs, and copy binlogs off the server continuously. Their retention on the server (`binlog_expire_logs_seconds`) isn't a backup policy.
 
-A binlog replay after restoring the last full backup looks like this:
+After restoring the last full backup, replay the binary logs from the position the backup recorded, up to just before the bad statement. [MySQL's point-in-time recovery procedure](https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery-positions.html) works like this:
+
+1. **Find the start position** in the backup's own metadata: the binlog file and position (or GTID set) saved with the backup. Percona XtraBackup writes them to `xtrabackup_binlog_info`, and MySQL Enterprise Backup saves them in the backup. Don't use position 4, which is the start of the file and would re-apply events the backup already contains.
+2. **Find the stop position.** Search a short time window of the log for the bad statement, then take the `# at` position just before it.
+3. **Replay with positions,** not times. MySQL warns that using datetimes to define the range to apply carries a higher risk of missing events.
 
 ```bash
-# Find the position of the bad statement first, then replay up to it
-mysqlbinlog --start-position=4 --stop-datetime="2026-11-14 10:41:00" \
+# 1. Locate the bad statement (a datetime window is fine for searching)
+mysqlbinlog --start-datetime="2026-11-14 10:35:00" --stop-datetime="2026-11-14 10:45:00" \
+  --verbose binlog.000413 | grep -C 15 "DROP TABLE"
+#    ...the event is preceded by "# at 98231", so that is the stop position
+
+# 2. Replay from the backup's recorded coordinates to just before it.
+#    --start-position applies to the first file named, --stop-position to the last.
+mysqlbinlog --start-position=157 --stop-position=98231 \
   binlog.000412 binlog.000413 | mysql -u root -p
 ```
+
+The numbers above are examples. If the backup recorded a GTID set instead, use `--exclude-gtids='<uuid>:1-<n>'` for the transactions the backup already contains, and `--exclude-gtids` again to skip the bad transaction. If you must use `--stop-datetime`, remember that [`mysqlbinlog` interprets it in the local time zone of the machine where you run it](https://dev.mysql.com/doc/refman/8.4/en/mysqlbinlog.html), which may differ from the server's. Rehearse the whole procedure on a scratch server before you need it.
 
 ## Oracle: RMAN
 
