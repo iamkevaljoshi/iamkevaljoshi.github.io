@@ -165,7 +165,7 @@ The practical rule:
 |---|---|---|
 | Written once, read often (events, snapshots, payloads) | Excellent | Excellent |
 | Small documents, occasional updates | Excellent | Excellent |
-| Large documents, frequent small patches | Painful: write amplification, bloat | Good, if documents stay bounded |
+| Large documents, frequent small patches | Painful: write amplification, bloat (PostgreSQL 19's `REPACK (CONCURRENTLY)` can reclaim the space online) | Good, if documents stay bounded |
 | Counters and hot fields inside documents | Move them to columns | Natural with `$inc` |
 
 If you're on PostgreSQL and hit this, the fix is usually to pull the hot fields out of the document into columns or a child table, which is what you should have done anyway.
@@ -206,7 +206,7 @@ Two points need care.
 
 **Licensing.** MongoDB Community Server has been under the Server Side Public License since 2018. That's fine for using MongoDB inside your own application, but it's not an OSI-approved open source licence, and some organisations' legal teams have rules about it. PostgreSQL's licence raises no such questions. Check with your legal team before you assume either way.
 
-**"Compatible" isn't "the same".** Several services and projects speak the MongoDB wire protocol on other engines. Amazon DocumentDB is AWS's own implementation. Microsoft's open-source [DocumentDB](https://github.com/microsoft/documentdb) is a PostgreSQL extension that adds BSON support and powers Azure Cosmos DB for MongoDB vCore; it moved to the Linux Foundation in 2025, and FerretDB 2.x uses it to offer a MongoDB-compatible front end on PostgreSQL. These are interesting options for teams that want MongoDB's API on a PostgreSQL base, but test your actual queries and drivers: feature coverage differs between them and MongoDB itself.
+**"Compatible" isn't "the same".** Several services and projects speak the MongoDB wire protocol on other engines. Amazon DocumentDB is AWS's own implementation. Microsoft's open-source [DocumentDB](https://github.com/microsoft/documentdb) is a PostgreSQL extension that adds BSON support and is the open-source project that Microsoft's managed Azure DocumentDB service is associated with (Microsoft renamed the vCore-based Azure Cosmos DB for MongoDB to Azure DocumentDB at general availability in November 2025; the project's README doesn't mention Azure, so check Microsoft's documentation for how closely the two match); it moved to the Linux Foundation in 2025, and FerretDB 2.x uses it to offer a MongoDB-compatible front end on PostgreSQL. These are interesting options for teams that want MongoDB's API on a PostgreSQL base, but test your actual queries and drivers: feature coverage differs between them and MongoDB itself.
 
 If your plan includes semantic search over content, both sides have credible answers. I compare `pgvector`, Atlas Vector Search and dedicated vector databases in [vector search for RAG over CMS content]({{ '/blog/2026/11/vector-search-pgvector-vs-mongodb-atlas-vs-vector-database/' | relative_url }}).
 

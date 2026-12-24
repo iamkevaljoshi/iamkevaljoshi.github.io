@@ -88,6 +88,8 @@ pgbackrest --stanza=orders --delta \
 
 Since PostgreSQL 17, core PostgreSQL also supports **incremental base backups**: `pg_basebackup --incremental` with WAL summarisation enabled, and [`pg_combinebackup`](https://www.postgresql.org/docs/current/app-pgcombinebackup.html) to rebuild a full backup from the chain. It's useful when you don't want an external tool, but the dedicated tools are still more complete.
 
+Check your major version too. PostgreSQL 14 reached end of life on 12 November 2026 ([versioning policy](https://www.postgresql.org/support/versioning/)), so a restore test that lands on a 14 instance is testing an unsupported release. If you are on 14 or older, plan the upgrade, and note that managed services may charge for extended support.
+
 Things to get right:
 
 - **Monitor the archiver.** If archiving fails, WAL piles up in `pg_wal` until the disk fills, and your RPO silently grows. Alert on `pg_stat_archiver.failed_count` and on the age of the last archived WAL.
@@ -124,7 +126,7 @@ The numbers above are examples. If the backup recorded a GTID set instead, use `
 
 ## Oracle: RMAN
 
-Oracle's backup story is the most mature of the four, and most of it runs through **Recovery Manager (RMAN)**. The [Backup and Recovery User's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/19/bradv/index.html) is long but worth reading. The essentials:
+Oracle's backup story is the most mature of the four, and most of it runs through **Recovery Manager (RMAN)**. The [Backup and Recovery User's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/index.html) is long but worth reading. The essentials:
 
 - **Run in `ARCHIVELOG` mode.** Without it, you can only restore to the last full backup.
 - **Incremental level 0 and level 1 backups.** Level 0 is the baseline; level 1 captures changed blocks. **Block change tracking** (Enterprise Edition) makes level 1 backups read only changed blocks instead of scanning every datafile.
@@ -274,7 +276,7 @@ Want a second pair of eyes on a backup and DR design? [Get in touch](/contact/).
 - [pgBackRest](https://pgbackrest.org/) (pgBackRest)
 - [Point-in-time (incremental) recovery](https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html) (MySQL 8.4 Reference Manual)
 - [Percona XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup) (Percona)
-- [Backup and Recovery User's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/19/bradv/index.html) (Oracle Database 19c)
+- [Backup and Recovery User's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/index.html) (Oracle AI Database 26ai)
 - [Backup methods for a self-managed deployment](https://www.mongodb.com/docs/manual/core/backups/) (MongoDB)
 - [Atlas cloud backups](https://www.mongodb.com/docs/atlas/backup/cloud-backup/overview/) (MongoDB Atlas)
 - [Backup and restore in AEM 6.5](https://experienceleague.adobe.com/en/docs/experience-manager-65/content/sites/administering/operations/backup-and-restore) (Adobe Experience League)

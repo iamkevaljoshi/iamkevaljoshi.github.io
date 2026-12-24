@@ -50,7 +50,7 @@ And the "SQL" side has moved too:
 
 - **PostgreSQL** has had `jsonb` with GIN indexing since 9.4, and MySQL has a native `JSON` type. A flexible attribute bag is no longer a reason to leave a relational database.
 - **MongoDB** has supported multi-document transactions since 4.0 on replica sets and 4.2 on sharded clusters. Its default write concern has been `majority` since 5.0 for most deployments.
-- **Distributed SQL** databases such as Google Spanner, CockroachDB and YugabyteDB offer SQL and transactions across many nodes.
+- **Distributed SQL** databases such as Google Spanner, CockroachDB, YugabyteDB and Amazon Aurora DSQL (generally available since May 2025) offer SQL and transactions across many nodes.
 
 So when someone says "we need NoSQL because we need scale", or "we need SQL because we need transactions", they're usually repeating a trade-off from 2012. The useful question is narrower: **what does this workload need, and which engine provides it with the least effort and risk?**
 
@@ -113,7 +113,7 @@ When you hit them, the options are:
 | **Partitioning in one database** (Postgres declarative partitioning, MySQL partitioning) | Manageability of large tables | Partition-key design |
 | **Sharded document store** (MongoDB sharding) | Reads and writes, built in | Shard-key choice is critical and hard to change |
 | **Wide-column store** (Cassandra) | Very high writes, multi-region | Query-specific data models; eventual consistency by default |
-| **Distributed SQL** (Spanner, CockroachDB, YugabyteDB) | Reads and writes with SQL and transactions | Latency on cross-node transactions; cost; newer operating knowledge |
+| **Distributed SQL** (Spanner, CockroachDB, YugabyteDB, Aurora DSQL) | Reads and writes with SQL and transactions | Latency on cross-node transactions; cost; newer operating knowledge |
 | **Application-level sharding** of a relational database | Anything | You own the routing, rebalancing and cross-shard queries forever |
 
 The honest advice: **design so you could scale later, but don't pay for it now.** Choose keys that would make good shard keys, keep transactions inside one aggregate where you can, and keep analytics off the transactional database. That keeps all the options in the table open.
@@ -173,7 +173,7 @@ The JCR is technically "NoSQL": a hierarchical content repository, stored by Oak
 
 **A mobile app's user state across devices.** Profile, settings, saved items and progress, always read and written by user ID, with very spiky traffic. Access patterns are few and known. Recommendation: **a document or key-value store** (DynamoDB or MongoDB Atlas), with the item for a user designed around its reads. Strict cross-user transactions aren't needed. Pay-per-request pricing suits the spikes.
 
-**A booking platform for appointments.** Double-booking must be impossible; staff, rooms and customers relate in many ways; operations teams need flexible reporting. Recommendation: **a relational database**, with the "no overlapping bookings" invariant enforced in the database (PostgreSQL's exclusion constraints on time ranges do exactly this). A document store would push that invariant into application code, where race conditions live.
+**A booking platform for appointments.** Double-booking must be impossible; staff, rooms and customers relate in many ways; operations teams need flexible reporting. Recommendation: **a relational database**, with the "no overlapping bookings" invariant enforced in the database (PostgreSQL's exclusion constraints on time ranges do exactly this, and PostgreSQL 18 added a more direct form: temporal `PRIMARY KEY` and `UNIQUE` constraints with `WITHOUT OVERLAPS`, plus `PERIOD` foreign keys). A document store would push that invariant into application code, where race conditions live.
 
 ## Polyglot persistence: useful, but not free
 
@@ -190,7 +190,7 @@ My rule: **one primary system of record per bounded context**, plus specialised 
 | Document store for highly relational data | Joins and integrity rebuilt in application code | Relational, or reshape the domain into true aggregates |
 | Relational schema for data that's always read as a blob | Ten-table joins to render one object | `jsonb` column, or a document store |
 | Using the search engine as the system of record | Data loss on re-index; no transactions | Feed search from the database |
-| Ignoring read-your-writes with replicas | Users don't see their own changes | Primary reads for the writer, briefly |
+| Ignoring read-your-writes with replicas | Users don't see their own changes | Primary reads for the writer, briefly; on PostgreSQL 19, a standby session can `WAIT FOR LSN` until it has replayed the write |
 | Adding a database per feature | Operational sprawl; sync bugs | One system of record per context |
 | Not counting team experience | Slow incidents, poor modelling | Treat learning as a cost in the decision |
 | Self-hosting by default | Backups, failover and upgrades become a side job | Managed service unless there's a reason not to |
@@ -211,4 +211,7 @@ If you're choosing a database for a new platform, or untangling one chosen for t
 - [MongoDB: default write concern](https://www.mongodb.com/docs/manual/reference/write-concern/) (MongoDB documentation)
 - [Amazon DynamoDB: data modelling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html) (AWS documentation)
 - [Apache Cassandra: data modelling](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/index.html) (Apache Cassandra documentation)
+- [PostgreSQL 18 release notes: temporal constraints](https://www.postgresql.org/docs/18/release-18.html) (PostgreSQL documentation)
+- [PostgreSQL 19 released](https://www.postgresql.org/about/news/postgresql-19-released-3449/) (PostgreSQL Global Development Group)
+- [Amazon Aurora DSQL is now generally available](https://aws.amazon.com/about-aws/whats-new/2025/05/amazon-aurora-dsql-generally-available) (AWS)
 - [PostgreSQL: exclusion constraints](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-EXCLUSION) (PostgreSQL documentation)

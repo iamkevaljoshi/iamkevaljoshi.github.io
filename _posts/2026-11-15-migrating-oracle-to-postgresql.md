@@ -157,10 +157,13 @@ Decide time zones at the same time. Oracle estates often store local time in `DA
 `seq.NEXTVAL` becomes `nextval('seq')`, and triggers that populate keys from sequences can often be replaced with identity columns. The cutover gotcha is that **sequences must be reset after the data load**, or the first insert in production fails with a duplicate key:
 
 ```sql
-SELECT setval('orders_id_seq', (SELECT max(id) FROM orders));
+SELECT setval(pg_get_serial_sequence('orders', 'id'),
+              coalesce(max(id), 1),
+              max(id) IS NOT NULL)
+FROM orders;
 ```
 
-Script this for every sequence, and run it again after the final CDC sync.
+`pg_get_serial_sequence` finds the sequence behind an identity or serial column, so you don't hard-code its name. The three-argument form matters on an empty table: `max(id)` is `NULL`, so `setval` is told to treat the value as not yet used and the next `nextval` returns 1. Script this for every sequence, and run it again after the final CDC sync. If you are on PostgreSQL 19 and replicating logically, you can also publish sequences with `CREATE PUBLICATION ... FOR ALL SEQUENCES`, which reduces the manual reset step (PostgreSQL 19 release announcement, November 2026). Still check the values after the final sync.
 
 ### 5. PL/SQL to PL/pgSQL
 
@@ -196,7 +199,7 @@ Oracle folds unquoted identifiers to upper case; PostgreSQL folds them to lower 
 
 ### 8. Hints and plans
 
-PostgreSQL ignores Oracle hints (`/*+ INDEX(...) */`), and core PostgreSQL has no hint system. The `pg_hint_plan` extension exists, but I treat hints as a last resort. Most hinted Oracle queries perform well on PostgreSQL with correct indexes and fresh statistics. The ones that don't are your performance test cases. My [query plans post]({{ '/blog/2026/11/reading-query-plans-postgresql-mysql-oracle-mongodb/' | relative_url }}) covers reading `EXPLAIN ANALYZE` next to `DBMS_XPLAN`.
+PostgreSQL ignores Oracle hints (`/*+ INDEX(...) */`), and core PostgreSQL has no hint system. The `pg_hint_plan` extension exists, and PostgreSQL 19 (November 2026) adds the contrib extensions `pg_plan_advice` and `pg_stash_advice`, which can stabilise a plan and apply advice by query identifier without changing the application. I still treat hints as a last resort. Most hinted Oracle queries perform well on PostgreSQL with correct indexes and fresh statistics. The ones that don't are your performance test cases. My [query plans post]({{ '/blog/2026/11/reading-query-plans-postgresql-mysql-oracle-mongodb/' | relative_url }}) covers reading `EXPLAIN ANALYZE` next to `DBMS_XPLAN`.
 
 ### Smaller syntax differences
 
@@ -250,7 +253,7 @@ A cutover runbook I'd expect to see, rehearsed at least twice against production
 1. **T-minus days:** CDC running, lag monitored, final validation run green, rollback plan signed off.
 2. **Freeze:** stop application writes to Oracle; let CDC drain to zero lag.
 3. **Validate:** final counts and checksums on critical tables.
-4. **Reset sequences** from the maximum key values.
+4. **Reset sequences** from the maximum key values (or, on PostgreSQL 19, check the replicated sequence values).
 5. **Switch** application connection strings and pools, and restart services.
 6. **Smoke test** critical journeys with real users or synthetic checks.
 7. **Fallback window:** keep Oracle intact, and if possible run reverse replication from PostgreSQL to Oracle, so you can switch back without data loss.
@@ -294,6 +297,7 @@ If you're assessing an Oracle exit, or need to work out what a database migratio
 - [Ora2Pg documentation](https://ora2pg.darold.net/documentation.html) (Ora2Pg project)
 - [Oracle to PostgreSQL conversion settings](https://docs.aws.amazon.com/dms/latest/userguide/schema-conversion-oracle-postgresql.html) and [converting database objects with generative AI](https://docs.aws.amazon.com/dms/latest/userguide/schema-conversion-convert.databaseobjects.html) (AWS DMS documentation)
 - [Conversion workspaces for Oracle to AlloyDB](https://docs.cloud.google.com/database-migration/docs/oracle-to-alloydb/about-conversion-ws) (Google Cloud documentation)
+- [PostgreSQL 19 released](https://www.postgresql.org/about/news/postgresql-19-released-3449/) (PostgreSQL Global Development Group)
 - [orafce](https://github.com/orafce/orafce) (GitHub)
 - [pgTAP](https://pgtap.org/) (pgTAP project)
 - [SQL connections using JDBC DataSourcePool](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/networking/examples/sql-datasourcepool) (Adobe Experience League)

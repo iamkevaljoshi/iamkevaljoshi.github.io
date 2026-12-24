@@ -13,7 +13,7 @@ tags: [Query Optimisation, PostgreSQL, MySQL, Oracle, MongoDB, AEM]
 
 The trouble is that each engine prints its plan differently: an indented tree in PostgreSQL, a table or tree in MySQL, a numbered grid in Oracle, a JSON document in MongoDB, and a single line of text in Oak. Once you know they're all answering the same questions, switching between them gets much easier.
 
-This post reads plans for the same kind of query across PostgreSQL, MySQL 8, Oracle, MongoDB and Oak. It's part of a database series; the companion piece on [indexing across engines]({{ '/blog/2026/11/database-indexing-postgresql-mysql-oracle-mongodb-oak/' | relative_url }}) covers the fixes you'll usually apply once a plan has told you what's wrong.
+This post reads plans for the same kind of query across PostgreSQL, MySQL 8.4 and 9.7, Oracle, MongoDB and Oak. It's part of a database series; the companion piece on [indexing across engines]({{ '/blog/2026/11/database-indexing-postgresql-mysql-oracle-mongodb-oak/' | relative_url }}) covers the fixes you'll usually apply once a plan has told you what's wrong.
 
 <nav class="toc" aria-label="Contents" markdown="1">
 **Contents**
@@ -26,7 +26,7 @@ This post reads plans for the same kind of query across PostgreSQL, MySQL 8, Ora
 
 ## TL;DR
 
-- **Always get the actual plan, not just the estimate.** `EXPLAIN ANALYZE` (PostgreSQL, MySQL 8), `DBMS_XPLAN.DISPLAY_CURSOR` with `ALLSTATS LAST` (Oracle), `explain("executionStats")` (MongoDB), and Explain Query with execution in AEM.
+- **Always get the actual plan, not just the estimate.** `EXPLAIN ANALYZE` (PostgreSQL, MySQL 8.4 and 9.7), `DBMS_XPLAN.DISPLAY_CURSOR` with `ALLSTATS LAST` (Oracle), `explain("executionStats")` (MongoDB), and Explain Query with execution in AEM.
 - **The most useful single check is estimated rows against actual rows.** A large gap means the optimiser was guessing, and a bad plan usually follows from a bad guess.
 - **Then look at the access path:** full scan or index, and whether filters are applied in the index or after fetching rows.
 - **Then look for the expensive operators:** sorts that spill, hash joins with many batches, nested loops with huge loop counts, `Using temporary; Using filesort`, `SORT` stages and Oak traversal.
@@ -60,7 +60,7 @@ LIMIT  20;
 
 ### Getting the plan
 
-`EXPLAIN` shows the estimated plan. `EXPLAIN ANALYZE` runs the statement and adds actual timings and row counts. Since PostgreSQL 18, the [documentation](https://www.postgresql.org/docs/current/using-explain.html) notes that "the `ANALYZE` option implicitly enables the `BUFFERS` option"; on older versions, ask for it explicitly with `EXPLAIN (ANALYZE, BUFFERS)`.
+`EXPLAIN` shows the estimated plan. `EXPLAIN ANALYZE` runs the statement and adds actual timings and row counts. Since PostgreSQL 18, the [documentation](https://www.postgresql.org/docs/current/using-explain.html) notes that "the `ANALYZE` option implicitly enables the `BUFFERS` option"; on older versions, ask for it explicitly with `EXPLAIN (ANALYZE, BUFFERS)`. PostgreSQL 19 (November 2026) adds an `IO` option, `EXPLAIN (ANALYZE, IO)`, which reports prefetch and asynchronous I/O activity for the scan nodes that support it. It also turns JIT off by default, so JIT timing lines appear in fewer plans than before.
 
 ```sql
 EXPLAIN (ANALYZE, BUFFERS)
@@ -102,7 +102,7 @@ Execution Time: 0.127 ms
 - `EXPLAIN ANALYZE` on `INSERT`, `UPDATE` or `DELETE` really changes data. Run it inside `BEGIN; ... ROLLBACK;`.
 - For production, the [`auto_explain`](https://www.postgresql.org/docs/current/auto-explain.html) module logs plans of slow statements automatically, and `pg_stat_statements` tells you which statements are worth examining in the first place.
 
-## MySQL 8: EXPLAIN, FORMAT=TREE and EXPLAIN ANALYZE
+## MySQL 8.4 and 9.7: EXPLAIN, FORMAT=TREE and EXPLAIN ANALYZE
 
 ### The traditional table
 
@@ -130,6 +130,8 @@ Here, `Using filesort` with a `ref` on `idx_customer` tells me the index finds t
 ### FORMAT=TREE and EXPLAIN ANALYZE
 
 `EXPLAIN FORMAT=TREE` shows the iterator tree MySQL actually executes, and `EXPLAIN ANALYZE` (MySQL 8.0.18 and later) runs the query and adds actuals. The [MySQL 8.4 manual](https://dev.mysql.com/doc/refman/8.4/en/explain.html) states that `EXPLAIN ANALYZE` "always uses the `TREE` output format", and reports for each iterator the estimated cost and rows, the time to first row, time per loop, rows returned and number of loops.
+
+MySQL 8.0 reached end of life in April 2026, so 8.4 and 9.7 are the long-term support lines to read plans on. MySQL 9.7 also brings the Hypergraph optimizer to Community Edition (enabled with `SET optimizer_switch='hypergraph_optimizer=on'`, per Percona's write-up). It can choose different join orders for multi-table joins, so compare `EXPLAIN FORMAT=TREE` output before and after you switch it on. I have not re-run the examples below under it.
 
 ```text
 -> Limit: 20 row(s)  (cost=45.3 rows=20) (actual time=0.95..0.97 rows=20 loops=1)
@@ -305,7 +307,7 @@ Oak's plan is far less detailed than PostgreSQL's or Oracle's, with no per-opera
 
 ## The translation table
 
-| Concept | PostgreSQL | MySQL 8 | Oracle | MongoDB | Oak |
+| Concept | PostgreSQL | MySQL 8.4 / 9.7 | Oracle | MongoDB | Oak |
 |---|---|---|---|---|---|
 | Estimated plan | `EXPLAIN` | `EXPLAIN` / `FORMAT=TREE` | `EXPLAIN PLAN` + `DISPLAY` | `explain("queryPlanner")` | Explain Query (no execution) |
 | Actual plan | `EXPLAIN ANALYZE` | `EXPLAIN ANALYZE` | `DISPLAY_CURSOR(..., 'ALLSTATS LAST')` | `explain("executionStats")` | Explain Query with execution |
@@ -355,6 +357,8 @@ If you have slow queries on PostgreSQL, MySQL, Oracle or MongoDB, or an AEM plat
 - [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) (PostgreSQL documentation)
 - [auto_explain](https://www.postgresql.org/docs/current/auto-explain.html) (PostgreSQL documentation)
 - [EXPLAIN statement](https://dev.mysql.com/doc/refman/8.4/en/explain.html) (MySQL 8.4 Reference Manual)
-- [DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html) (Oracle Database PL/SQL Packages and Types Reference)
+- [DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/26/arpls/DBMS_XPLAN.html) (Oracle AI Database PL/SQL Packages and Types Reference)
+- [PostgreSQL 19 released](https://www.postgresql.org/about/news/postgresql-19-released-3449/) (PostgreSQL Global Development Group)
+- [Inside MySQL 9.7 LTS](https://www.percona.com/blog/inside-mysql-9-7-lts-features/) (Percona)
 - [Explain results](https://www.mongodb.com/docs/manual/reference/explain-results/) (MongoDB)
 - [Query and indexing best practices](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/operations/query-and-indexing-best-practices) (Adobe Experience League)

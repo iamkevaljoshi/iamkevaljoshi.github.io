@@ -36,7 +36,7 @@ This is the comparison I use when a client asks me to pick one for a new system,
 | Dimension | MySQL | PostgreSQL | Oracle Database |
 |---|---|---|---|
 | Licence | GPLv2 Community; commercial Enterprise Edition | [PostgreSQL Licence](https://www.postgresql.org/about/licence/) (permissive, BSD-style) | Commercial, per processor or named user; SE2 and EE |
-| Current releases (Nov 2026) | 8.4 LTS, 9.7 LTS; calendar-versioned innovation releases | 18 stable; 19 scheduled for release this month | AI Database 26ai (long-term release replacing 23ai) |
+| Current releases (Nov 2026) | 8.4 LTS, 9.7 LTS; innovation releases now use calendar versions (26.7, 26.10) | 19 (released 19 Nov 2026); 18, 17, 16 and 15 still supported | AI Database 26ai (long-term release replacing 23ai) |
 | SQL depth | Good since 8.0 (CTEs, window functions, CHECK) | Excellent; standards-leaning, rich types | Excellent; decades of proprietary extensions |
 | Procedural code | Stored procedures, limited | PL/pgSQL plus other languages | PL/SQL, packages, the most mature |
 | Extensibility | Storage engines, plugins | Extensions are the killer feature | Options and packs (paid) |
@@ -56,7 +56,7 @@ PostgreSQL ships under the PostgreSQL Licence, a short permissive licence simila
 
 ### MySQL
 
-MySQL Community Server is GPLv2. For internal use and for SaaS that's rarely an issue. It becomes one if you **distribute** software that embeds MySQL, which is why Oracle sells a commercial licence. Oracle also keeps some features in **MySQL Enterprise Edition** (thread pool, audit, firewall, enterprise backup, and in 9.7, dynamic data masking). With the [9.7 LTS release in April 2026](https://blogs.oracle.com/mysql/mysql-9-7-0-lts-is-now-available-expanded-community-capabilities-and-dynamic-data-masking-for-enterprise), Oracle moved several capabilities into Community, so check the current split rather than relying on what you knew in the 5.7 days.
+MySQL Community Server is GPLv2. For internal use and for SaaS that's rarely an issue. It becomes one if you **distribute** software that embeds MySQL, which is why Oracle sells a commercial licence. Oracle also keeps some features in **MySQL Enterprise Edition** (thread pool, audit, firewall, enterprise backup, and in 9.7, dynamic data masking). With the [9.7 LTS release in April 2026](https://blogs.oracle.com/mysql/mysql-9-7-0-lts-is-now-available-expanded-community-capabilities-and-dynamic-data-masking-for-enterprise), Oracle moved several capabilities into Community, so check the current split rather than relying on what you knew in the 5.7 days. Per Oracle's and Percona's write-ups, the Hypergraph optimizer and DML on JSON Duality Views are two examples now available in Community Edition; confirm the full list in the release notes.
 
 ### Oracle Database
 
@@ -94,9 +94,9 @@ All three engines do joins, foreign keys, triggers, views, window functions and 
 - **Rich indexing.** Partial, expression, covering (`INCLUDE`), GIN, GiST, BRIN, and since PostgreSQL 18, B-tree skip scan. I go through these in the [indexing post]({{ '/blog/2026/11/database-indexing-postgresql-mysql-oracle-mongodb-oak/' | relative_url }}).
 - **JSONB with real indexing.** Good enough that many teams don't need a separate document database. See [Postgres JSONB vs MongoDB]({{ '/blog/2026/11/postgres-jsonb-vs-mongodb/' | relative_url }}).
 - **Transactional DDL.** `CREATE TABLE`, `ALTER TABLE` and index changes can be rolled back with the rest of a migration. If a Flyway or Liquibase script fails half-way, you don't end up with a half-migrated schema.
-- **Steady release cadence.** One major release a year. [PostgreSQL 18](https://www.postgresql.org/about/news/postgresql-18-released-3142/) (September 2025) added an asynchronous I/O subsystem, `uuidv7()`, virtual generated columns by default and OAuth authentication. PostgreSQL 19 is in release candidate and scheduled for general availability later this month.
+- **Steady release cadence.** One major release a year, each supported for five years. [PostgreSQL 18](https://www.postgresql.org/about/news/postgresql-18-released-3142/) (September 2025) added an asynchronous I/O subsystem, `uuidv7()`, virtual generated columns by default and OAuth authentication. [PostgreSQL 19](https://www.postgresql.org/about/news/postgresql-19-released-3449/) (19 November 2026) adds `REPACK (CONCURRENTLY)` to reclaim table bloat without blocking reads or writes, the `pg_plan_advice` and `pg_stash_advice` extensions, `WAIT FOR LSN` for read-your-writes on standbys, logical replication of sequences, and turns JIT off by default.
 
-The weak spots are real too. MVCC leaves dead row versions in the table, so **vacuum** needs monitoring and tuning. Each connection is an operating system process, so you need a **connection pooler** such as PgBouncer at scale (my [connection pooling post]({{ '/blog/2026/11/database-connection-pooling-hikaricp-pgbouncer/' | relative_url }}) covers sizing). There are no optimizer hints in core, which frustrates DBAs coming from Oracle.
+The weak spots are real too. MVCC leaves dead row versions in the table, so **vacuum** needs monitoring and tuning. Each connection is an operating system process, so you need a **connection pooler** such as PgBouncer at scale (my [connection pooling post]({{ '/blog/2026/11/database-connection-pooling-hikaricp-pgbouncer/' | relative_url }}) covers sizing). Core has no optimizer hints, which frustrates DBAs coming from Oracle. The third-party `pg_hint_plan` extension fills the gap, and PostgreSQL 19 now ships the contrib extension `pg_plan_advice` (with `pg_stash_advice`) for stabilising plan choices. It is an extension rather than SQL syntax, but it changes the argument.
 
 ### Where MySQL holds its own
 
@@ -106,7 +106,7 @@ The weak spots are real too. MVCC leaves dead row versions in the table, so **va
 
 The gaps: DDL isn't transactional (each DDL statement commits implicitly), there are no partial indexes, and the extension ecosystem is thin by comparison. The default **Repeatable Read** isolation behaves differently from what most developers expect, which I unpack in the [transactions and isolation post]({{ '/blog/2026/11/transactions-isolation-levels-mvcc-in-practice/' | relative_url }}).
 
-The version picture also needs attention. MySQL 8.0 reached end of life in April 2026. The supported long-term lines are 8.4 and 9.7, and Oracle has moved later innovation releases to calendar versions. If you're on 8.0 on a managed service, check whether you're now paying extended-support fees.
+The version picture also needs attention. MySQL 8.0 reached end of life in April 2026. The supported long-term lines are 8.4 and 9.7, and Oracle has moved later innovation releases to calendar versions (26.7 and 26.10 at the time of writing, December 2026, per [Percona's explainer](https://www.percona.com/blog/meet-mysql-26-7-a-new-versioning-era-begins/)). If you're on 8.0 on a managed service, check whether you're now paying extended-support fees.
 
 ### Where Oracle is still ahead
 
@@ -120,7 +120,7 @@ The version picture also needs attention. MySQL 8.0 reached end of life in April
 
 | Task | MySQL | PostgreSQL | Oracle |
 |---|---|---|---|
-| Major upgrades | In-place within LTS lines; test carefully between them | `pg_upgrade` or logical replication; yearly cadence | Release updates quarterly; upgrades are projects |
+| Major upgrades | In-place within LTS lines; test carefully between them | `pg_upgrade` or logical replication (PostgreSQL 19 can replicate sequences, which removes a manual cutover step); yearly cadence | Release updates quarterly; upgrades are projects |
 | Housekeeping | Purge of undo history; watch long transactions | Vacuum and autovacuum tuning; bloat | Undo retention, statistics jobs, space management |
 | Connection handling | Threads; pool anyway | Processes; PgBouncer or a managed pooler | Dedicated or shared server; connection pools |
 | Backup and PITR | Binlog-based; XtraBackup or MySQL Enterprise Backup | WAL archiving; pgBackRest, Barman | RMAN, mature and comprehensive |
@@ -179,6 +179,7 @@ If none of those apply, the honest answer is usually PostgreSQL. If you're in th
 | Choosing on a vendor benchmark | Wrong engine for your access patterns; the bottleneck turns out to be the schema | Prototype your top five queries on realistic data |
 | Assuming Oracle Diagnostics and Tuning Packs are included | Audit finding for AWR or SQL Tuning Advisor usage | Set `CONTROL_MANAGEMENT_PACK_ACCESS` to match your licences |
 | Moving Oracle to a hyperscaler without recounting licences | Licence requirement goes up under vCPU rules | Model licences against Oracle's cloud policy before migrating |
+| Staying on PostgreSQL 14 or earlier | PostgreSQL 14 reached end of life on 12 November 2026, so no more security fixes | Plan the upgrade to a supported major version; check your managed service's extended-support pricing |
 | Staying on MySQL 8.0 | No community fixes; extended-support fees on managed services | Upgrade to 8.4 or 9.7 LTS, test in staging first |
 | Running PostgreSQL without vacuum monitoring | Table bloat, slow queries, in the worst case transaction ID wraparound | Monitor dead tuples and oldest transaction age; tune autovacuum |
 | Opening a Postgres connection per request at scale | Memory pressure, `too many connections` | PgBouncer or a managed pooler; size the app pool properly |
@@ -197,6 +198,9 @@ If you're weighing a database decision alongside an AEM programme, or trying to 
 - [PostgreSQL Licence](https://www.postgresql.org/about/licence/) (PostgreSQL Global Development Group)
 - [PostgreSQL 18 released](https://www.postgresql.org/about/news/postgresql-18-released-3142/) (PostgreSQL Global Development Group)
 - [MySQL 9.7.0 LTS is now available](https://blogs.oracle.com/mysql/mysql-9-7-0-lts-is-now-available-expanded-community-capabilities-and-dynamic-data-masking-for-enterprise) (Oracle MySQL blog)
+- [PostgreSQL 19 released](https://www.postgresql.org/about/news/postgresql-19-released-3449/) (PostgreSQL Global Development Group)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (PostgreSQL Global Development Group)
+- [Meet MySQL 26.7](https://www.percona.com/blog/meet-mysql-26-7-a-new-versioning-era-begins/) (Percona)
 - [MySQL release model](https://dev.mysql.com/doc/refman/9.7/en/mysql-releases.html) (MySQL Reference Manual)
 - [Oracle AI Database 26ai](https://www.oracle.com/database/ai-native-database-26ai/) (Oracle)
 - [Licensing Oracle Software in the Cloud Computing Environment](https://www.oracle.com/a/ocom/docs/cloud-licensing.pdf) (Oracle)
