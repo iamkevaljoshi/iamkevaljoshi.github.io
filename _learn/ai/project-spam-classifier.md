@@ -1,6 +1,6 @@
 ---
 title: "Project: build and evaluate a spam classifier"
-description: "Train a spam classifier on 5,171 distinct real text messages, beat a do-nothing baseline, pick a threshold from the cost of each mistake, and write a model card."
+description: "Train a spam filter on 5,171 distinct real text messages, beat a do-nothing baseline, pick a threshold from the cost of each mistake, and write a model card."
 track: ai
 level: 2
 order: 12
