@@ -41,8 +41,8 @@ I'm not a lawyer, and you should get legal advice for your markets. But the dire
 | Jurisdiction | Instrument | Technical baseline | Status |
 |---|---|---|---|
 | **EU** | European Accessibility Act (Directive 2019/882) | EN 301 549 | Applies to in-scope products and services since **28 June 2025**. Covers e-commerce, consumer banking, e-books, electronic communications, some transport services and more. Microenterprises providing services are exempt. |
-| **EU** | EN 301 549 **V3.2.1** | WCAG **2.1** AA | The version currently cited for presumption of conformity |
-| **EU** | EN 301 549 **V4.1.1** | WCAG **2.2** AA | Published **2 September 2026**; not yet cited in the Official Journal, so V3.2.1 remains the legal reference for now |
+| **EU** | EN 301 549 **V3.2.1** | WCAG **2.1** AA | Cited under the Web Accessibility Directive (public sector). No edition is cited under the EAA yet, so no presumption of conformity is available there |
+| **EU** | EN 301 549 **V4.1.1** | WCAG **2.2** AA | Published **2 September 2026**; not cited in the Official Journal under the EAA as of 24 December 2026 (ETSI's target is 22 January 2027, as summarised by usableaccess.io), so there is no EAA presumption of conformity from either edition yet |
 | **US** | ADA Title II rule (state and local government) | WCAG **2.1** AA | An interim final rule in April 2026 moved compliance to **26 April 2027** (populations of 50,000+) and **26 April 2028** (smaller entities and special districts). The technical standard didn't change. |
 | **India** | RPwD Act 2016, IS 17802, GIGW 3.0 | WCAG **2.1** AA | GIGW 3.0 applies to government websites and apps; IS 17802 is the national ICT accessibility standard aligned with WCAG 2.1 and EN 301 549 |
 

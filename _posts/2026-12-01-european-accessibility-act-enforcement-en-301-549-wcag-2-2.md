@@ -3,7 +3,7 @@ layout: post
 title: "The European Accessibility Act after 18 months: real enforcement, EN 301 549 V4.1.1 and the move to WCAG 2.2"
 seo_title: "EAA Enforcement 2026: EN 301 549 V4.1.1 and WCAG 2.2"
 description: "What European Accessibility Act enforcement looks like in late 2026: the Carrefour court order, regulator findings, EN 301 549 V4.1.1 and a WCAG 2.2 plan."
-ai_summary: "The European Accessibility Act (Directive 2019/882) has applied since 28 June 2025, and by late 2026 enforcement is real but patchy. All 27 Member States have notified transposition measures; there is no EU-wide enforcement dataset and the first Commission report is not due until 28 June 2030. The first notable private-sector case is the Caen court's 4 June 2026 interim order against Carrefour France: comply with the accessibility rules or pay 500 euros a day starting six months later, plus 10,000 euros in provisional damages. The Dutch regulator ACM reported in March 2026 that 61 percent of the largest online stores were not accessible. EN 301 549 V4.1.1, published in September 2026, moves the EU standard from WCAG 2.1 to WCAG 2.2 and is expected, but not yet confirmed, to be cited in the Official Journal around 16 December 2026. Teams on AEM and Edge Delivery Services should audit against WCAG 2.2 AA now, close six new criteria, keep an evidence register and publish an accessibility statement."
+ai_summary: "The European Accessibility Act (Directive 2019/882) has applied since 28 June 2025, and by late 2026 enforcement is real but patchy. All 27 Member States have notified transposition measures; there is no EU-wide enforcement dataset and the first Commission report is not due until 28 June 2030. The first notable private-sector case is the Caen court's 4 June 2026 interim order against Carrefour France: comply with the accessibility rules or pay 500 euros a day starting six months later, plus 10,000 euros that secondary sources describe as provisional damages. The Dutch regulator ACM reported in March 2026 that 61 percent of the largest online stores were not accessible, and on 15 December 2026 reported that an intervention with ten large webshops had fixed 98.4 percent of the problems found. EN 301 549 V4.1.1, published in September 2026, moves the EU standard from WCAG 2.1 to WCAG 2.2. At the time of writing (24 December 2026) it is not cited in the Official Journal under the EAA; ETSI's target for citation is 22 January 2027, which has moved twice. Teams on AEM and Edge Delivery Services should audit against WCAG 2.2 AA now, close six new criteria, keep an evidence register and publish an accessibility statement."
 date: 2026-12-01 10:00:00 +0530
 category: digital-experience
 tags: [Accessibility, EAA, WCAG 2.2, EN 301 549, Compliance, AEM, Edge Delivery Services]
@@ -11,7 +11,7 @@ tags: [Accessibility, EAA, WCAG 2.2, EN 301 549, Compliance, AEM, Edge Delivery 
 
 Eighteen months after the European Accessibility Act (EAA) started to apply, the question I hear from clients has changed. In mid-2025 it was "does this apply to us?" Now it is "are we actually going to be sued, and what exactly should we have on file when someone asks?"
 
-The honest answer sits between the vendor marketing, which treats every site as a lawsuit waiting to happen, and the shrug that says nobody has been fined, so nothing needs doing. There is now a court order against a large retailer, a regulator report with an uncomfortable headline number, a new version of the technical standard and a date in December that could change what "compliant" means on paper.
+The honest answer sits between the vendor marketing, which treats every site as a lawsuit waiting to happen, and the shrug that says nobody has been fined, so nothing needs doing. There is now a court order against a large retailer, a regulator report with an uncomfortable headline number, a new version of the technical standard and an expected citation of the new standard that has slipped into 2027 and could change what "compliant" means on paper.
 
 This post sets out what has really happened, what has not, what the move from WCAG 2.1 to WCAG 2.2 means in practice and what I would do on an AEM or Edge Delivery Services programme this quarter. For the component-level fixes themselves, I already wrote [Accessibility on AEM: fix the component, not the page]({{ '/blog/2026/11/accessibility-on-aem-fix-the-component-not-the-page/' | relative_url }}); this post does not repeat them.
 
@@ -27,9 +27,9 @@ This post sets out what has really happened, what has not, what the move from WC
 ## TL;DR
 
 - **The law applies, enforcement is uneven.** The rules have applied since 28 June 2025. All 27 Member States have notified national measures, but each country enforces through its own authorities, and there is no EU-wide enforcement dataset. The first Commission report on the Directive is not due until 28 June 2030.
-- **There is a real court order.** On 4 June 2026 the Caen court ordered Carrefour France to bring its e-commerce site and app into line with the French accessibility rules, with a **500 euro per day** penalty starting six months later (about 4 December 2026), plus 10,000 euros in provisional damages. It refused to suspend the site.
+- **There is a real court order.** On 4 June 2026 the Caen court ordered Carrefour France to bring its e-commerce site and app into line with the French accessibility rules, with a **500 euro per day** penalty starting six months later (about 4 December 2026), plus 10,000 euros that secondary sources describe as provisional damages. It refused to suspend the site.
 - **Regulators are measuring.** The Dutch authority ACM reported in March 2026 that 61% of the largest online stores it tested were not digitally accessible, and said it may take enforcement action.
-- **The standard is moving to WCAG 2.2.** EN 301 549 V4.1.1 was published in September 2026. It has not yet been cited in the Official Journal under the EAA; Ireland's National Disability Authority expects that on **16 December 2026**. Until it is cited, treat any "presumption of conformity" claim with care.
+- **The standard is moving to WCAG 2.2.** EN 301 549 V4.1.1 was published in September 2026. It has not been cited in the Official Journal under the EAA as of 24 December 2026. ETSI's work-programme target for citation is now **22 January 2027**, after earlier targets of 30 November and 16 December 2026, and the Commission has published no date. Until it is cited, treat any "presumption of conformity" claim with care.
 - **The delta is six criteria.** Against WCAG 2.1 AA, WCAG 2.2 adds six Level A and AA criteria (and drops 4.1.1 Parsing). They mostly hit sticky headers, small tap targets, drag interactions, repeated form entry, help links and login.
 - **Evidence beats effort.** If a regulator or a claimant's lawyer asks, a dated audit, a defect register and a published accessibility statement are worth more than a promise to fix everything.
 - **Do now:** test against WCAG 2.2 AA, fix the six new criteria at component level, check vendor conformance reports for the right product and version, and start a quarterly evidence cycle.
@@ -54,22 +54,22 @@ On 4 June 2026 the Tribunal judiciaire de Caen, sitting as an urgent-application
 - Under the French consumer code, a site or app that meets EN 301 549 is presumed accessible, and by the same logic one that does not is presumed not to meet the requirements.
 - Carrefour did not dispute that its own declaration showed conformity of 71.21% against the French RGAA reference. Audits had found 19 points of non-conformity.
 - The court found a manifestly unlawful disturbance and ordered compliance under a penalty of **500 euros per day, starting six months after the order**, which is about 4 December 2026.
-- It awarded the associations 10,000 euros in provisional damages for moral harm and 3,000 euros in costs.
+- Secondary reports say it awarded the associations 10,000 euros (described variously as provisional damages and damages for moral harm) and 3,000 euros in costs. I could not read the order itself, so treat the amounts and their label as reported, not confirmed.
 - It rejected the request to suspend the site and app as disproportionate.
 
 Three lessons. A self-declared partial conformity score is not a defence, it can be evidence against you. The remedy is time-boxed: courts give a runway, then a daily cost. And the claimants here were associations, not individuals, which means a single well-organised complaint can cover a whole site.
 
-This was an interim order, not a final ruling on the merits. A tracker I use for cross-checking also records that a court in Lille declined interim relief in a similar case against another retailer on 5 May 2026, so outcomes differ by case.
+This was an interim order, not a final ruling on the merits. On 5 May 2026 the Tribunal judiciaire de Lille dismissed the same associations' interim claim against Auchan E-Commerce France (RG 25/01796). As reported, that ruling turned on a revenue threshold (Auchan's online revenue was below the 250 million euro level the court applied), not on a finding that the site was accessible. The associations dispute that reading. Outcomes therefore differ by case.
 
 ### The Dutch regulator's sweep
 
-On 24 March 2026 the Dutch market authority ACM published results of its tests of about 100 of the largest online stores and some telecom and energy providers. Its headline: 61% of the largest online stores were not digitally accessible. It warned that companies that do not improve risk enforcement action. As of 28 November 2026 I could not find a published retest result or sanction, so treat the follow-up as pending.
+On 24 March 2026 the Dutch market authority ACM published results of its tests of about 100 of the largest online stores and some telecom and energy providers. Its headline: 61% of the largest online stores were not digitally accessible. It warned that companies that do not improve risk enforcement action. On 15 December 2026 ACM published the results of a follow-up: it had run an intervention from March 2026 with ten large webshops that had serious problems (Intergamma, Coolblue, MediaMarkt, Picnic, PLUS, Crisp, Jumbo, Domino's Pizza, Wehkamp and Belsimpel). The webshops averaged 37 problems each. ACM reports that 76.3% were fixed after 12 weeks and 98.4% after about 20 weeks. Seven webshops were fully fixed and three had one open point each, with a commitment to finish by the end of 2026. I found no published sanction. ACM also says it will hold a meeting for companies before summer 2027 and publish further studies.
 
 ### What has not happened
 
 - **No EU-wide dataset.** Article 33 sets the first Commission report for 28 June 2030, so any "X% of sites comply" figure is a sample from one country or one vendor.
 - **No business fine I could trace.** As of late November 2026, the tracker I cross-checked found no monetary fine issued by a national regulator on a business under an EAA law. That means none was found, not that none exists. Penalty levels do exist: Germany's national law, for example, provides for administrative fines up to 100,000 euros.
-- **Enforcement against states, not businesses, at EU level.** On 19 March 2026 the Court of Justice, in Case C-646/24, found that Bulgaria had failed to transpose and notify the Directive on time and ordered it to pay the Commission a lump sum of 1.5 million euros. The Commission's infringement register shows 13 cases still open at the end of November 2026, mostly about transposition gaps.
+- **Enforcement against states, not businesses, at EU level.** The Commission has taken infringement action over late transposition. For example, in Case C-646/24 it sued Bulgaria in the Court of Justice (action lodged 4 October 2024, notice in the Official Journal on 9 December 2024). I have not confirmed a judgment in that case. The Commission's infringement register showed 13 cases still open at the end of November 2026, per the tracker I cross-checked, mostly about transposition gaps.
 
 So: litigation by associations is the live risk, regulator sweeps are the next one, and fines on businesses are still mostly ahead. Planning for "nothing will happen" is a bet on the slowest of three enforcement routes.
 
@@ -77,14 +77,16 @@ So: litigation by associations is the live risk, regulator sweeps are the next o
 
 EN 301 549 is the European standard for ICT accessibility. Under the EAA, conforming to a harmonised standard whose reference is published in the Official Journal gives a **presumption of conformity** with the corresponding requirements. That presumption lasts only while the reference stays on the published list.
 
-Where things stand as of 30 November 2026:
+Where things stand as of 24 December 2026:
 
 | Question | Answer |
 |---|---|
 | What is cited under the Web Accessibility Directive (public sector)? | V3.2.1, based on WCAG 2.1 |
-| Is any edition cited under the EAA yet? | Not that I can confirm; the tracker I cross-checked says none |
+| Is any edition cited under the EAA yet? | No. As summarised by usableaccess.io on 23 December 2026, neither V3.2.1 nor V4.1.1 is cited under the EAA, so there is no presumption of conformity yet |
 | What is V4.1.1? | The edition published in September 2026, with the web requirements based on WCAG 2.2 Level AA and an annex mapping the standard to the EAA |
-| When is citation expected? | Ireland's National Disability Authority expects 16 December 2026; treat as an expectation, not a fact |
+| When is citation expected? | ETSI's work-programme target is 22 January 2027 (as summarised by usableaccess.io, quoting ETSI work item 64282). That target has moved twice, from 30 November and then 16 December 2026. The Commission has published no date, so treat it as an expectation, not a fact |
+| Which dates are in the standard itself? | National publication (DOP) 31 May 2027 and withdrawal of conflicting national standards (DOW) 31 May 2028. These are standardisation dates, not citation dates, and create no presumption of conformity |
+| What about WCAG 3? | It is still a draft. W3C says WCAG 3 will not supersede WCAG 2, and regulations reference WCAG 2.x |
 | What should I write in an accessibility statement? | State which edition and WCAG version you tested against, and do not claim a presumption of conformity until a citation exists |
 
 Two practical consequences. First, if you were audited against V3.2.1, you were measured against WCAG 2.1. Once V4.1.1 is the cited reference, the benchmark becomes WCAG 2.2, and the gap is real work. Second, the safe position today is to **test against WCAG 2.2 AA and say so**. It also satisfies 2.1 AA, so you are covered whichever edition a regulator or court uses.
@@ -205,7 +207,7 @@ Accessibility regresses when teams ship. Add the checks to your definition of do
 - **Publishing a percentage with no plan.** A declared conformity score without a fix list is evidence of known non-compliance.
 - **Auditing once.** An audit is a snapshot. Without a cadence, the next release breaks it.
 - **Ignoring the third-party layer.** Consent banners, chat widgets, payment forms and login providers are the usual source of 2.4.11 and 3.3.8 failures.
-- **Quoting 2025 guidance in 2026.** Much written about "EN 301 549 V3.2.1 is the reference" will be out of date once V4.1.1 is cited.
+- **Quoting 2025 guidance in 2026.** Much written about "EN 301 549 V3.2.1 is the reference" will be out of date once V4.1.1 is cited. V3.2.1 is cited under the Web Accessibility Directive for public sector sites, not under the EAA.
 - **Assuming the CMS vendor carries the risk.** The service provider carries it; the vendor's report is one input.
 
 ## For AEM teams
@@ -227,7 +229,11 @@ If you want a second pair of eyes on an accessibility plan for an AEM estate, [g
 ### References
 
 - [Directive (EU) 2019/882 on the accessibility requirements for products and services](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882) (EUR-Lex)
-- [Case C-646/24, Commission v Bulgaria: judgment of 19 March 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024CJ0646) (EUR-Lex, Court of Justice of the EU)
+- [Case C-646/24, Commission v Bulgaria: notice of the action lodged 4 October 2024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024CN0646) (EUR-Lex, Court of Justice of the EU)
+- [Tien grote webwinkels verbeteren toegankelijkheid](https://www.acm.nl/nl/publicaties/tien-grote-webwinkels-verbeteren-toegankelijkheid) (ACM, 15 December 2026, in Dutch)
+- [EN 301 549 and EAA citation status](https://usableaccess.io/en-301-549-eaa-citation-status.html) (usableaccess.io; secondary source, status as of 23 December 2026, quoting ETSI work item 64282)
+- [WCAG 3 Introduction](https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro/) (W3C Web Accessibility Initiative)
+- [Tribunal judiciaire de Lille, order of 5 May 2026 (Auchan)](https://www.village-justice.com/articles/urgent-decision-lille-mai-2026-apidv-droit-pluriel-auchan-commerce,57342.html) (Village de la justice; secondary commentary)
 - [Tribunal judiciaire de Caen, order of 4 June 2026, RG 25/00691](https://www.courdecassation.fr/decision/6a21de72cdc6046d472e5ac7) (Cour de cassation)
 - [European Accessibility Act Tracker 2026: transposition and enforcement](https://accessibility.build/research/european-accessibility-act) (accessibility.build; secondary source, reviewed 28 November 2026, used to cross-check the ACM, Lille and infringement-register details)
 - [EN 301 549 v4.1.1 and WCAG 2.2: what changes for the EAA](https://accessibility.build/blog/en-301-549-v4-1-1-wcag-2-2-eaa) (accessibility.build; secondary source for the expected citation date)
