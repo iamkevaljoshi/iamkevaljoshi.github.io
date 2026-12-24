@@ -1,0 +1,64 @@
+# =============================================================================
+# GitHub Pages deploy from Actions (option B, decision D2)
+#
+# DO NOT ENABLE THIS WORKFLOW YET. The owner must first:
+#   1. Go to Settings > Pages > Build and deployment > Source and choose
+#      "GitHub Actions" (today it is "Deploy from a branch").
+#   2. Push this file with a token that has the `workflow` scope, or paste it
+#      in through the GitHub web UI. A token without `workflow` scope is
+#      rejected when the push touches .github/workflows.
+#   3. Run it once with "Run workflow" (workflow_dispatch) and check the deploy.
+# Rollback: set Settings > Pages > Source back to "Deploy from a branch".
+#
+# Why: GitHub Pages "branch" builds do not rebuild on a schedule, so posts dated
+# in the future (future: false) never appear by themselves. The daily cron below
+# rebuilds the site so a post dated 10:00 +0530 (04:30 UTC) goes live that day.
+#
+# actions/jekyll-build-pages uses the GitHub Pages gem set (Jekyll 3.10 with
+# jekyll-feed and jekyll-sitemap), so the output matches the current site.
+# A link-check step is added by a later plan item, not here.
+# =============================================================================
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "35 4 * * *" # 04:35 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Run unit tests
+        run: node --test tests/*.test.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
