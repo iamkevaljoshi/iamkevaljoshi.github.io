@@ -3,7 +3,7 @@ layout: post
 title: "Making your AEM site agent-ready: structured content, Schema.org, NLWeb and WebMCP"
 seo_title: "Agent-Ready AEM Sites: Structured Content, NLWeb and WebMCP"
 description: "How to prepare an AEM or Edge Delivery Services site for AI agents that query and act, not just read: structured content, Schema.org, NLWeb, MCP, WebMCP and security."
-ai_summary: "AI search cites pages; AI agents query sites and take actions. For AEM teams the durable preparation is unglamorous: structured content in Content Fragments, accurate Schema.org JSON-LD, semantic and accessible HTML, stable URLs, and forms that work without JavaScript tricks. On top of that sit emerging protocols with very different maturity: MCP is widely supported, NLWeb is an open-source reference implementation from Microsoft, WebMCP is a draft W3C community group report in a Chrome origin trial, and A2A is for agent-to-agent systems rather than websites. The post separates what to do now, next and what to watch, and covers prompt injection, rate limits and measuring agent traffic."
+ai_summary: "AI search cites pages; AI agents query sites and take actions. For AEM teams the durable preparation is unglamorous: structured content in Content Fragments, accurate Schema.org JSON-LD, semantic and accessible HTML, stable URLs, and forms that work without JavaScript tricks. On top of that sit emerging protocols with very different maturity: MCP is widely supported, NLWeb is an open-source reference implementation announced by Microsoft (now hosted in the independent nlweb-ai GitHub organisation), WebMCP is a draft W3C community group report whose spec covers an imperative JavaScript API while declarative form attributes are a Chrome origin-trial feature, and A2A is for agent-to-agent systems rather than websites. The post separates what to do now, next and what to watch, and covers prompt injection, rate limits and measuring agent traffic."
 date: 2026-11-12 12:00:00 +0530
 category: ai
 tags: [AI agents, Structured content, Schema.org, NLWeb, WebMCP, MCP, AEM as a Cloud Service, Edge Delivery Services]
@@ -28,8 +28,8 @@ This post is my architect's view of what that means for an AEM or Edge Delivery 
 
 - **Agents move from citing to querying to acting.** Each step needs more from your site: readable pages, then structured answers, then actions with clear inputs and outcomes.
 - **MCP is the real, widely supported layer** for connecting AI applications to tools and data. It matters to websites mainly through the protocols built on it.
-- **NLWeb** (Microsoft, announced May 2025) turns Schema.org and RSS data you already publish into a natural-language endpoint, and every instance is also an MCP server. It's an open-source reference implementation with proof-of-concept sample code, not a product.
-- **WebMCP** lets a page expose "tools" to agents in the browser, either with JavaScript (`document.modelContext.registerTool`) or declaratively with `toolname` and `tooldescription` attributes on forms. It's a **draft W3C community group report** and a Chrome origin trial. Experiment, don't depend on it.
+- **NLWeb** (announced by Microsoft in May 2025, repository now under the `nlweb-ai` organisation) turns Schema.org and RSS data you already publish into a natural-language endpoint, and every instance is also an MCP server. It's an open-source reference implementation with proof-of-concept sample code, not a product.
+- **WebMCP** lets a page expose "tools" to agents in the browser. The current draft specifies a JavaScript (imperative) API, and Chrome has an origin-trial declarative form API (`toolname` and `tooldescription` attributes) that is not in the spec draft. The imperative entry point has already moved between objects. It's a **draft W3C community group report** and a Chrome origin trial. Experiment, don't depend on it.
 - **A2A** is for agents talking to agents, not for websites. **AGENTS.md** is for coding agents in your repository, not for visitors.
 - **For AEM, the durable preparation is structured content:** Content Fragments with good models, delivered through the Content Fragment Delivery OpenAPI or GraphQL persisted queries, plus accurate Schema.org JSON-LD on every important page.
 - **Semantic, accessible HTML is agent-readable HTML.** Labelled forms, real buttons and clear headings help screen readers and agents for the same reasons.
@@ -51,13 +51,13 @@ Most organisations should be solid at level one, preparing level two, and experi
 
 ## The protocol landscape, honestly labelled
 
-Every vendor deck now has a slide with these acronyms. Here's what each one is and how much weight I'd put on it in November 2026.
+Every vendor deck now has a slide with these acronyms. Here's what each one is and how much weight I'd put on it at the time of writing (December 2026).
 
 | Standard | What it is | Who's behind it | Status | Relevance to your website |
 |---|---|---|---|---|
-| **MCP** (Model Context Protocol) | Open protocol for connecting AI applications to data sources and tools | Open source; supported by Claude, ChatGPT, VS Code, Cursor and many others | **Real and widely adopted** | Indirect: the transport that NLWeb and WebMCP build on or map to, and how you'd expose a content API to agents |
-| **NLWeb** | Open protocols and a reference implementation that turn Schema.org and RSS data into a natural-language "ask" interface returning Schema.org JSON | Microsoft; created by R.V. Guha (creator of RSS and Schema.org) | **Early:** sample code is described as proof of concept | Medium: a way to let agents query your content, built on data you should publish anyway |
-| **WebMCP** | Browser API for pages to expose tools to agents: imperative (`registerTool`) and declarative (form attributes) | Google and Microsoft, via the W3C Web Machine Learning Community Group | **Pre-standard:** draft community group report; Chrome origin trial | High in future, low today: the most direct route to reliable agent actions on your pages |
+| **MCP** (Model Context Protocol) | Open protocol for connecting AI applications to data sources and tools | Open source; supported by Claude, ChatGPT, VS Code, Cursor and many others | **Real and widely adopted** | Indirect: NLWeb instances are MCP servers, WebMCP borrows MCP's tool model (it is a browser API, not an MCP transport), and MCP is how you'd expose a content API to agents |
+| **NLWeb** | Open protocols and a reference implementation that turn Schema.org and RSS data into a natural-language "ask" interface returning Schema.org JSON | Announced by Microsoft; created by R.V. Guha (co-creator of RSS and a founder of Schema.org). The repository now lives in the `nlweb-ai` GitHub organisation | **Early:** sample code is described as proof of concept. Check the repository's recent activity before you commit | Medium: a way to let agents query your content, built on data you should publish anyway |
+| **WebMCP** | Browser API for pages to expose tools to agents: imperative (`registerTool`) in the spec draft, plus declarative form attributes in Chrome's origin trial | Google and Microsoft, via the W3C Web Machine Learning Community Group | **Pre-standard:** draft community group report; Chrome origin trial for the declarative API | High in future, low today: the most direct route to reliable agent actions on your pages |
 | **A2A** (Agent2Agent) | Protocol for agents to coordinate with other agents | Announced by Google in April 2025; donated to the Linux Foundation in June 2025 | **Real, different problem** | Low for websites; relevant if you build agents for customer service or operations |
 | **AGENTS.md** | A file in a repository that tells AI coding agents how to work on the project | Open convention; adopted by Adobe for AEM and EDS projects | **Real** | None for visitors; useful for your developers |
 | **llms.txt** | A Markdown file listing the content you'd like language models to read | Community proposal | **Inconsistent support** | Covered in my [llms.txt post]({{ '/blog/2026/11/llms-txt-ai-crawlers-robots-txt-what-to-allow/' | relative_url }}) |
@@ -66,22 +66,22 @@ Two things stand out. First, **none of the website-specific standards is finishe
 
 ### MCP in one paragraph
 
-The [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) is an open standard for connecting AI applications to external systems. Its own documentation compares it to a USB-C port for AI. An MCP server exposes tools, resources and prompts; a client such as Claude or ChatGPT connects to it. For a website owner, MCP matters in two ways: it's how you'd offer a structured content or search API to agents, and it's the model that NLWeb instances and WebMCP tools map onto.
+The [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) is an open standard for connecting AI applications to external systems. Its own documentation compares it to a USB-C port for AI. An MCP server exposes tools, resources and prompts; a client such as Claude or ChatGPT connects to it. For a website owner, MCP matters in two ways: it's how you'd offer a structured content or search API to agents, NLWeb instances are MCP servers, and WebMCP borrows MCP's tool model for in-page tools (it is a browser API and does not use MCP's transport).
 
 ### NLWeb
 
 [NLWeb](https://news.microsoft.com/source/features/company-news/introducing-nlweb-bringing-conversational-interfaces-directly-to-the-web/) was announced by Microsoft on 19 May 2025. The idea is simple and, for AEM teams, encouraging: it uses the **Schema.org and RSS data sites already publish**, loads it into a vector store, and answers natural-language questions through an `ask` method that returns Schema.org-shaped JSON. Microsoft's announcement says "every NLWeb instance is also a Model Context Protocol (MCP) server", so agents can query it without custom integration.
 
-The [GitHub repository](https://github.com/nlweb-ai/NLWeb) is honest about maturity: it calls itself a reference implementation, describes its samples as proof-of-concept, and lists cloud deployment options as "coming soon". Early adopters named in the announcement include Shopify, Tripadvisor, Eventbrite and O'Reilly Media.
+The [GitHub repository](https://github.com/nlweb-ai/NLWeb) now sits in the independent `nlweb-ai` organisation (the old Microsoft path redirects to it), so check its recent commit history before you rely on it. It is honest about maturity: it calls itself a reference implementation, describes its samples as proof-of-concept, and lists cloud deployment options as "coming soon". Early adopters named in the announcement include Shopify, Tripadvisor, Eventbrite and O'Reilly Media.
 
 My take: **don't deploy NLWeb because of NLWeb. Publish excellent Schema.org data, because NLWeb, search engines and AI answers all use it.** If a client has a large catalogue or content library and wants a conversational search pilot, NLWeb is a reasonable open-source starting point to evaluate alongside commercial site-search products.
 
 ### WebMCP
 
-[WebMCP](https://webmachinelearning.github.io/webmcp/) is the one to watch for actions. Edited by engineers from Microsoft and Google, it's published as a **Draft Community Group Report** by the W3C Web Machine Learning Community Group, which means it isn't on the W3C Recommendation track yet. It defines two approaches:
+[WebMCP](https://webmachinelearning.github.io/webmcp/) is the one to watch for actions. Edited by engineers from Microsoft and Google, it's published as a **Draft Community Group Report** by the W3C Web Machine Learning Community Group, which means it isn't on the W3C Recommendation track yet. The pieces are at different stages:
 
-- **Imperative:** JavaScript registers tools on `document.modelContext` with a name, description, input schema and a function to run. Early previews used `navigator.modelContext`; the current draft uses `document.modelContext`, which tells you how much the API is still moving.
-- **Declarative:** Chrome's [declarative API](https://developer.chrome.com/docs/ai/webmcp/declarative-api) turns an ordinary HTML form into a tool with two attributes:
+- **Imperative (in the spec draft):** JavaScript registers tools with a name, description, input schema and a function to run. The registration point has moved. Early previews used `navigator.modelContext`. Chrome's imperative documentation (updated 26 November 2026) still shows `document.modelContext.registerTool`. The spec draft I read in December 2026 defines `registerTool` on a `ToolManager` interface reached through `window.toolManager`. That is a good illustration of how much the API is still moving, so don't write production code against any of these names.
+- **Declarative (Chrome origin trial, outside the spec):** the current draft describes only the imperative API, and the spec repository's commit history shows the declarative API being removed in October 2026. Chrome's [declarative API](https://developer.chrome.com/docs/ai/webmcp/declarative-api) is documented as an origin trial. It turns an ordinary HTML form into a tool with two attributes:
 
 ```html
 <form toolname="requestCallback"
@@ -107,7 +107,7 @@ My take: **don't deploy NLWeb because of NLWeb. Publish excellent Schema.org dat
 
 The form uses `method="post"` on purpose. A form without a method sends a GET request, which would put the name and phone number in the URL, the CDN logs and your analytics. The `action` points at a dedicated endpoint (a servlet, or the endpoint of your forms solution), not at a `/content/...` page path, which Dispatcher filters normally block. `/bin/bank/callback` is an illustrative path, and you must allow it explicitly in the Dispatcher filters. The endpoint must validate every field on the server, because an agent-filled form is still untrusted input, and it should check a CSRF token (the hidden field above is a placeholder for whatever mechanism your platform uses) and rate-limit requests. The WebMCP attributes only describe the form to an agent. They don't replace any of that.
 
-When an agent invokes the tool, Chrome focuses the form and fills it in, visibly. Unless the form has `toolautosubmit`, **the user still presses submit.** Browsers that don't support WebMCP ignore the attributes and the form works as normal. Chrome describes the declarative API as being in an origin trial and "under active discussion".
+When an agent invokes the tool, Chrome focuses the form and fills it in, visibly. Unless the form has `toolautosubmit`, **the user still presses submit.** Browsers that don't support WebMCP ignore the attributes and the form works as normal. Chrome describes the declarative API as being in an origin trial and "under active discussion", and because it is no longer in the spec draft, treat it as a Chrome-specific feature for now.
 
 The declarative design is good news for AEM teams. It means **well-built forms with proper labels are most of the work**, and the attributes can be added from a component's dialog or block configuration later.
 
@@ -150,7 +150,7 @@ Generate it from the same source as the visible content. On AEM Sites, a page co
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FinancialProduct",
+  "@type": "DepositAccount",
   "name": "Everyday Saver",
   "url": "https://www.example.com/en/savings/everyday-saver",
   "description": "Instant-access savings with no monthly fee.",
@@ -164,9 +164,9 @@ Generate it from the same source as the visible content. On AEM Sites, a page co
 Rules I hold teams to:
 
 - **Only mark up what's visible on the page.** Hidden or contradictory markup erodes trust with search engines, and agents acting on it will make mistakes in your name.
-- **Use the most specific type** that fits (`Product`, `Offer`, `Event`, `LocalBusiness`, `FAQPage`, `HowTo`, `FinancialProduct`), with prices, currencies, availability and opening hours as structured values.
+- **Use the most specific type** that fits (`Product`, `Offer`, `Event`, `LocalBusiness`, `DepositAccount` for a savings account, and so on). `FAQPage` and `HowTo` are valid Schema.org types, but Google reduced or removed their rich results in 2023, so mark them up for clarity, not for a search feature,, with prices, currencies, availability and opening hours as structured values.
 - **Generate, don't hand-write.** JSON-LD typed into a rich-text field goes stale on the next price change.
-- **Validate in the pipeline.** Run the Schema.org validator or Google's Rich Results Test on key templates as part of release checks.
+- **Validate in the pipeline.** Run the Schema Markup Validator (validator.schema.org) on key templates as part of release checks. Google's Rich Results Test only covers types that produce Google rich results, so it will not validate a type such as `DepositAccount`.
 
 ### 3. Semantic, accessible HTML is agent-readable HTML
 
@@ -184,7 +184,7 @@ Before any WebMCP attribute, review your key journeys as if a careful assistant 
 
 - **Can the form be completed in one place,** with clear required fields and formats, or does it depend on hover menus, drag-and-drop or multi-step JavaScript widgets?
 - **Is the outcome explicit?** A confirmation message and reference number, not just a page change.
-- **Are consequential actions confirmable?** Payment, cancellation and data changes should require a clear human confirmation step, which is also what WebMCP's security section expects.
+- **Are consequential actions confirmable?** Payment, cancellation and data changes should require a clear human confirmation step, and WebMCP's draft offers an advisory annotation for this: a tool can mark its effects as "consequential" (the `effectHint` annotation in the draft I read; I have seen the same idea called `consequentialHint` elsewhere, so check the current name). It is a hint that helps an agent decide when to ask the user first, not a rule that forces confirmation.
 - **Do errors say what to fix** in text next to the field?
 
 AEM Forms and EDS forms can meet all of these. The ones that don't are usually the same ones with poor accessibility and conversion rates.
@@ -246,7 +246,7 @@ You can't manage what you can't see, and most analytics tools don't count agents
 1. Move the facts that matter into Content Fragment Models if they aren't already.
 2. Offer a read-only, cached content API for them, and decide whether to wrap it as an MCP server for partners or assistants.
 3. Pilot conversational search over that data, evaluating NLWeb alongside your current site-search vendor.
-4. Add `toolname` and `tooldescription` to one or two low-risk forms (a newsletter, a call-back request) behind a feature flag, and measure agent-invoked submissions.
+4. Add `toolname` and `tooldescription` to one or two low-risk forms (a newsletter, a call-back request) behind a feature flag, and measure agent-invoked submissions. This depends on Chrome's origin trial, so expect to revisit it.
 
 **Watch (don't build on yet).**
 
@@ -290,9 +290,10 @@ If you're planning an agent-readiness review for an AEM or Edge Delivery Service
 - [Introducing NLWeb: Bringing conversational interfaces directly to the web](https://news.microsoft.com/source/features/company-news/introducing-nlweb-bringing-conversational-interfaces-directly-to-the-web/) (Microsoft, 19 May 2025)
 - [NLWeb repository](https://github.com/nlweb-ai/NLWeb) (GitHub)
 - [WebMCP, Draft Community Group Report](https://webmachinelearning.github.io/webmcp/) (W3C Web Machine Learning Community Group)
-- [WebMCP declarative API](https://developer.chrome.com/docs/ai/webmcp/declarative-api) (Chrome for Developers)
+- [WebMCP declarative API](https://developer.chrome.com/docs/ai/webmcp/declarative-api) and [imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api) (Chrome for Developers)
+- [DepositAccount](https://schema.org/DepositAccount) and [Schema Markup Validator](https://validator.schema.org/) (Schema.org)
 - [WebMCP updates, clarifications and next steps](https://patrickbrosset.com/articles/2026-02-23-webmcp-updates-clarifications-and-next-steps/) (Patrick Brosset, February 2026)
 - [Google Cloud donates A2A to the Linux Foundation](https://developers.googleblog.com/en/google-cloud-donates-a2a-to-linux-foundation/) (Google Developers Blog)
 - [AEM APIs for structured content delivery and management](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/headless/apis-headless-and-content-fragments) (Adobe Experience League)
 - [AEM GraphQL API for use with Content Fragments](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/headless/graphql-api/content-fragments) (Adobe Experience League)
-- [Schema.org](https://schema.org/) and [Rich Results Test](https://search.google.com/test/rich-results) (Google)
+- [Rich Results Test](https://search.google.com/test/rich-results) (Google)
