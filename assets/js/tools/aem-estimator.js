@@ -31,7 +31,7 @@
       why: 'Split mutable and immutable content (/apps vs /conf, /var, /content); usually solved with scripts.' },
     { id: 'indexes', name: 'Oak index definitions', match: [['OID', '*'], ['DOPI', '*']], per: 1, cap: 30, bulk: 0.5, flat: 0, why: 'Convert to compatible, versioned custom indexes deployed as code.' },
     { id: 'reverse', name: 'Reverse replication', match: [['REP', 'reverse.replication']], per: 5, cap: 5, bulk: 2, flat: 0, why: 'Not supported on AEMaaCS: redesign (for example user-generated content via an external store).' },
-    { id: 'replication', name: 'Replication agents', match: [['REP', '*']], per: 1, cap: 15, bulk: 0.5, flat: 0, why: 'Custom agents and modified defaults are replaced by Sling Content Distribution.' },
+    { id: 'replication', name: 'Replication agents', match: [['REP', '*']], per: 1, cap: 15, bulk: 0.5, flat: 0, why: 'Custom agents and modified defaults are replaced by Sling Content Distribution. Code that calls the Replicator API usually stays, but needs service-user auth and correct agent selection.' },
     { id: 'workflows', name: 'Asset workflows and processing', match: [['WRK', '*']], per: 2, cap: 20, bulk: 1, flat: 0, why: 'Move to asset microservices, processing profiles and post-processing workflows.' },
     { id: 'apis', name: 'Incompatible APIs and changed code', match: [['OU', '*'], ['OCU', '*'], ['NCC', '*'], ['NBCC', '*'], ['IOI', '*']], per: 0.75, cap: 60, bulk: 0.3, flat: 0, why: 'Replace removed or internal APIs and re-test.' },
     { id: 'guidelines', name: 'Developer guideline fixes', match: [['DG', '*']], per: 0.5, cap: 60, bulk: 0.2, flat: 0, why: 'Schedulers, resource resolvers, long-running jobs and similar patterns.' },
