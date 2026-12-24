@@ -24,7 +24,7 @@ That has created a new acronym, **GEO (generative engine optimization)**, and a 
 
 ## TL;DR
 
-- **Search behaviour has shifted.** In the US, 68% of Google searches ended without a click in early 2026. When an AI Overview appears, click-through drops sharply. ChatGPT alone has around 900 million weekly users.
+- **Search behaviour has shifted.** In the US, 68% of Google searches ended without a click in early 2026. When an AI Overview appears, click-through drops sharply. ChatGPT alone reported around 900 million weekly users in February 2026.
 - **GEO is not a replacement for SEO.** AI answers are built by retrieving pages from a search index and summarising them, so if you aren't crawlable, indexable and trusted, you aren't in the answer.
 - **GEO adds four things on top of SEO:** making content reachable by AI crawlers that don't run JavaScript, writing passages an AI can lift cleanly, building trust signals beyond your own site, and measuring citations instead of only rankings.
 - **Ignore the hacks.** llms.txt, "chunking" content for AI and mass-producing pages for every possible prompt won't help you in Google, and some of it can hurt.
@@ -111,29 +111,21 @@ I use a simple four-layer model in audits. Work from the bottom up: a brilliant 
 
 ### Layer 1: Accessible (can AI systems reach it?)
 
-**Decide your AI crawler policy deliberately.** Each vendor separates crawlers by purpose: some collect training data, some power live search answers, some fetch a page because a user asked. Blocking a search or answer crawler removes you from that assistant's answers. Blocking a training crawler is a business and legal decision, not an SEO one. A starting point:
+**Decide your AI crawler policy deliberately.** Each vendor separates crawlers by purpose: some collect training data, some power live search answers, some fetch a page because a user asked. Blocking a search or answer crawler removes you from that assistant's answers. Blocking a training crawler is a business and legal decision, not an SEO one. A starting point (Template A from the {% include post-link.html url="/blog/2026/11/llms-txt-ai-crawlers-robots-txt-what-to-allow/" text="llms.txt and robots.txt post" %}; it has no named groups, so every bot follows the `*` rules and your private paths stay private):
 
 ```text
-# Live search and answer crawlers: allow if you want to be cited
-User-agent: OAI-SearchBot
+# Template A: maximum AI visibility
+# No named groups, so every bot follows these rules.
+User-agent: *
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /internal-search
 Allow: /
 
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-# Training crawlers: a business decision (allow or disallow deliberately)
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
+Sitemap: https://www.example.com/sitemap.xml
 ```
+
+If you want AI search citations but not training, use Template B in that post. Do not add named groups with only `Allow: /`: a crawler obeys only its own group, so it would ignore your `*` disallow rules.
 
 Crawler names and purposes change, so check each vendor's current documentation before you ship. Also check your **CDN and WAF**: "block AI bots" toggles and bot-management rules often override robots.txt without anyone in marketing knowing.
 
@@ -212,7 +204,7 @@ This blog is mostly about AEM, so a short platform note.
 
 **Govern robots.txt, sitemaps and metadata per site.** On multi-site setups these live in the Configuration Service per site, which I covered in the [repoless post](/blog/2026/10/aem-eds-repoless-one-codebase-many-sites/). Review AI crawler rules there, not just in a file in the repo.
 
-**Adobe LLM Optimizer** monitors AI visibility and agent traffic, and its "Optimize at Edge" feature can serve pre-rendered, enriched HTML to AI user agents at the CDN without changing your CMS. It's useful for JavaScript-heavy pages you can't quickly re-platform. Keep one principle in mind: what AI agents receive should say the same thing as what humans see. Pre-rendering the same content is fine; telling agents something your visitors can't verify is a trust risk.
+**Adobe Brand Visibility** (formerly LLM Optimizer; Adobe's release notes list general availability on 4 August 2026) monitors AI visibility and agent traffic, and its "Optimize at Edge" feature can serve pre-rendered, enriched HTML to AI user agents at the CDN without changing your CMS. It's useful for JavaScript-heavy pages you can't quickly re-platform. Adobe's documentation says Optimize at Edge serves optimised HTML only to AI agents, and that it can insert content opportunities such as summaries and FAQs into what those agents retrieve. Human visitors and search crawlers get the original page. That is exactly where the trust risk sits: what AI agents receive should say the same thing as what humans see. Pre-rendering the same content is fine; telling agents something your visitors can't see or verify is not.
 
 ## What not to do
 
@@ -260,4 +252,4 @@ If you're working through what this means for an enterprise platform, especially
 - [Investigating click behaviors on Google search result pages that produce an AI Overview](https://arxiv.org/abs/2608.04831) (Chapekis, Lieb, Shah and Smith, IC2S2 2026)
 - [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) (Aggarwal et al., KDD 2024)
 - [The rise of the AI crawler](https://vercel.com/blog/the-rise-of-the-ai-crawler) (Vercel)
-- [Adobe LLM Optimizer: Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview) (Experience League)
+- [Adobe Brand Visibility: Optimize at Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview) (Experience League)

@@ -165,8 +165,8 @@ Google's Core Web Vitals targets are:
 | Metric | Measures | Good |
 |---|---|---|
 | **LCP** (Largest Contentful Paint) | Loading speed of the main content | 2.5 s or less |
-| **INP** (Interaction to Next Paint) | Responsiveness to taps, clicks and keys | under 200 ms |
-| **CLS** (Cumulative Layout Shift) | Visual stability | under 0.1 |
+| **INP** (Interaction to Next Paint) | Responsiveness to taps, clicks and keys | 200 ms or less |
+| **CLS** (Cumulative Layout Shift) | Visual stability | 0.1 or less |
 
 Google's wording is careful: good Core Web Vitals and page experience "align with what our core ranking systems seek to reward". In practice they work more like a **tie-breaker** than a trump card. A fast page with weak content won't outrank a slower page that answers the question far better.
 
@@ -261,7 +261,7 @@ Violations can lead to algorithmic demotion or a manual action, visible in Searc
 
 **Experience**
 
-- LCP ≤ 2.5 s, INP < 200 ms, CLS < 0.1 in **field data**.
+- LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 in **field data**.
 - Works well on mobile; HTTPS; no intrusive interstitials.
 {: .checklist}
 
