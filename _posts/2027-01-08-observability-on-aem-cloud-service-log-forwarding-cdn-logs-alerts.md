@@ -3,7 +3,7 @@ layout: post
 title: "Observability on AEM as a Cloud Service: log forwarding, CDN logs, OpenTelemetry and alerts"
 seo_title: "AEM Cloud Service Observability: Logs, CDN Logs, OpenTelemetry"
 description: "How to see what AEM as a Cloud Service is doing: the three log families, log forwarding setup, CDN log fields, the move to OpenTelemetry, and alerts worth having."
-ai_summary: "Observability on AEM as a Cloud Service starts with knowing which layer writes which log. The CDN writes a CDN log with fields such as ttfb, cache status, status code, pop and rules. The Apache and Dispatcher layer, on publish only, writes an httpd access log, an httpd error log and a dispatcher log. AEM itself writes the Java error log, the request log and the access log. Requests answered by the CDN or the Dispatcher cache never reach the logs of the layers behind them. Adobe lets customers forward logs to Amazon S3, Azure Blob Storage, Datadog, Dynatrace, Elasticsearch and OpenSearch, HTTPS, New Relic, Splunk and Sumo Logic by deploying a logForwarding.yaml file through a Cloud Manager config pipeline, with secrets held as Cloud Manager environment variables. Adobe is also replacing the built-in New Relic APM integration with OpenTelemetry, currently in Limited Availability, which sends traces, metrics and WARN-and-above logs over OTLP/HTTPS and is configured with config/otel.yaml. Dispatcher and CDN logs are not sent through OpenTelemetry. The post covers log levels that may be changed, destinations and their gotchas, the CDN log, the OpenTelemetry timeline, built-in Actions Center alerts for traffic filter rules, and a starter set of alerts and dashboards."
+ai_summary: "Observability on AEM as a Cloud Service starts with knowing which layer writes which log. The CDN writes a CDN log with fields such as ttfb, cache status, status code, pop and rules. The Apache and Dispatcher layer, on publish only, writes an httpd access log, an httpd error log and a dispatcher log. AEM itself writes the Java error log, the request log and the access log. Requests answered by the CDN or the Dispatcher cache never reach the logs of the layers behind them. Adobe lets customers forward logs to Amazon S3, Azure Blob Storage, Datadog, Dynatrace, Elasticsearch and OpenSearch, HTTPS, New Relic, Splunk and Sumo Logic by deploying a logForwarding.yaml file through a Cloud Manager config pipeline, with secrets held as Cloud Manager environment variables. Adobe has replaced the built-in New Relic APM integration, which it disabled at the end of November 2026, with OpenTelemetry, currently in Limited Availability, which sends traces, metrics and WARN-and-above logs over OTLP/HTTPS and is configured with config/otel.yaml. Adobe's OpenTelemetry documentation does not list Dispatcher or CDN logs among the signals, and says log forwarding continues as a separate mechanism. The post covers log levels that may be changed, destinations and their gotchas, the CDN log, the OpenTelemetry timeline, built-in Actions Center alerts for traffic filter rules, and a starter set of alerts and dashboards."
 date: 2027-01-08 10:00:00 +0530
 category: aem-cloud-service
 tags: [AEM as a Cloud Service, Observability, Log Forwarding, CDN Logs, OpenTelemetry, Monitoring, Cloud Manager]
@@ -11,7 +11,7 @@ tags: [AEM as a Cloud Service, Observability, Log Forwarding, CDN Logs, OpenTele
 
 When a production page is slow or an editor says "it was working yesterday", the first question is always the same: where do I look? On AEM as a Cloud Service the honest answer is "in one of several places, depending on which layer handled the request", and many teams only discover that when they need the evidence.
 
-This post sets out what Adobe documents about observability on AEM as a Cloud Service: which layer writes which log, what you may and may not change, how log forwarding works, how the CDN log helps, what is happening with application performance monitoring and OpenTelemetry, and which alerts are worth having. Facts are as of 30 November 2026 from Adobe's logging, log forwarding and OpenTelemetry documentation.
+This post sets out what Adobe documents about observability on AEM as a Cloud Service: which layer writes which log, what you may and may not change, how log forwarding works, how the CDN log helps, what is happening with application performance monitoring and OpenTelemetry, and which alerts are worth having. Facts are as of December 2026 from Adobe's logging, log forwarding and OpenTelemetry documentation.
 
 If you want to analyse a CDN log without a logging platform, my [CDN log analyser]({{ '/tools/cdn-log-analyser/' | relative_url }}) works in the browser on exported files.
 
@@ -29,8 +29,8 @@ If you want to analyse a CDN log without a logging platform, my [CDN log analyse
 - **Three families of logs, written by three layers.** The CDN, the Apache and Dispatcher layer (publish only) and AEM itself. A request answered at an outer layer never appears in the logs of the inner ones.
 - **Do not change the defaults.** Adobe asks you not to change the default log level (INFO), the log format or the default log file. Raise the level for your own packages, sparingly.
 - **Forward logs to a platform you own.** Log forwarding is self-service: a `logForwarding.yaml` deployed through a Cloud Manager config pipeline, with secrets as Cloud Manager environment variables.
-- **CDN logs need an explicit decision.** For some destinations they are forwarded only when you turn them on, and they come from Fastly IP ranges, never from your dedicated egress IP.
-- **APM is changing.** Adobe is replacing the built-in New Relic integration with OpenTelemetry. It is in Limited Availability, needs access by email, and carries traces, metrics and WARN-and-above logs. It does not carry Dispatcher or CDN logs.
+- **CDN logs need an explicit decision.** For Amazon S3, Dynatrace and New Relic they are forwarded only when you turn them on, until 26 January 2027, when an enabled `default` block starts forwarding them too. Set `cdn.enabled: false` if you do not want them. They come from Fastly IP ranges, never from your dedicated egress IP.
+- **APM has changed.** Adobe disabled the built-in New Relic integration at the end of November 2026. OpenTelemetry is the replacement. It is in Limited Availability, needs access by email, and carries traces, metrics and WARN-and-above logs. Adobe's documentation does not list Dispatcher or CDN logs among them.
 - **Do not send the same logs twice.** OpenTelemetry logs plus log forwarding to one destination produces duplicates.
 - **Alert on symptoms.** Error rate, origin latency, cache hit ratio and rule matches. Use Adobe's Actions Center alerts for traffic filter rules, and build the rest in your logging platform.
 
@@ -88,7 +88,7 @@ Adobe supports forwarding AEM logs (including Apache and Dispatcher) and CDN log
 | Splunk | Yes | Yes | Beta |
 | Sumo Logic | Yes | Yes | No |
 
-You forward logs to a platform you have licensed or host. Sandbox program environments are not supported.
+You forward logs to a platform you have licensed or host. Adobe's log forwarding documentation describes dev, stage and production environments and RDEs. I could not find a statement on sandbox programs either way, so confirm with Adobe before relying on it there.
 
 ### The setup
 
@@ -99,7 +99,7 @@ You forward logs to a platform you have licensed or host. Sandbox program enviro
 
 ### Gotchas worth knowing before you ship
 
-- **CDN logs and cost.** For most destinations an enabled `default` block forwards both AEM and CDN logs. For Amazon S3, Dynatrace and New Relic, CDN logs are forwarded only when the `cdn` block sets `enabled: true`. Adobe notes the explicit setting exists so existing configurations do not suddenly incur ingestion costs. CDN logs can be large, so estimate volume first.
+- **CDN logs and cost.** For most destinations an enabled `default` block forwards both AEM and CDN logs. For Amazon S3, Dynatrace and New Relic, CDN log forwarding is in beta and, at the time of writing (December 2026), CDN logs are forwarded only when the `cdn` block sets `enabled: true` and Adobe has given you beta access. **This changes on Tuesday 26 January 2027:** Adobe says no access request is needed from then, and an enabled `default` block also forwards CDN logs to these three. If you do not want them, set `cdn.enabled: false` for that destination explicitly before that date and run the config pipeline. These vendors bill by ingested volume, and CDN logs can be large, so estimate volume first.
 - **Advanced networking applies to AEM logs only.** You can send AEM and Dispatcher logs from a dedicated egress IP with `aem.advancedNetworking`. **CDN logs are sent directly from Fastly and never use your dedicated egress IP**, so a destination with an IP allow list needs Fastly's published ranges. Log forwarding does not work over advanced networking VPN connections.
 - **Non-standard ports** need advanced networking and the port stated in the YAML. The default is 443.
 - **Splunk sourcetype values** are `aemaccess`, `aemerror`, `aemrequest`, `aemdispatcher`, `aemhttpdaccess`, `aemhttpderror` and `aemcdn`. A firewall that terminates connections with invalid Splunk tokens can break Fastly's initial validation step.
@@ -134,9 +134,9 @@ The CDN log contains client IP addresses and user agents. Treat it as personal d
 
 ## Application performance monitoring and OpenTelemetry
 
-This is the part most likely to catch teams out in the coming weeks.
+This is the part that caught teams out at the end of 2026.
 
-**The change.** Adobe is replacing the APM integration built into AEM as a Cloud Service with OpenTelemetry, an open standard for traces, metrics and logs. Today's built-in integration is managed by Adobe (New Relic). Under the new model you bring your own APM endpoint.
+**The change.** Adobe replaced the APM integration built into AEM as a Cloud Service (New Relic, managed by Adobe) with OpenTelemetry, an open standard for traces, metrics and logs. Under the new model you bring your own APM endpoint.
 
 **Status.** Limited Availability. You request access by email to Adobe with your program and environment IDs. It works on production, stage and development environments. It is not available for RDEs, sandboxes or HIPAA-scoped environments.
 
@@ -145,14 +145,14 @@ This is the part most likely to catch teams out in the coming weeks.
 - **Traces**, including inbound HTTP request spans, servlet and outbound HTTP and JDBC spans, and AEM framework spans for Sling request processing, component and HTL rendering and JCR queries.
 - **Metrics** with standard names such as `jvm.memory.used`, `jvm.gc.duration`, `jvm.thread.count` and `http.server.request.duration`, plus AEM metrics under the `aem.` prefix that are being rolled out.
 - **Logs** at WARN level and above, optional and independent of traces and metrics, carrying the trace and span ids of the request that produced them, so you can jump from an error to its trace.
-- **Not sent:** Dispatcher logs and CDN logs. Those still go through log forwarding.
+- **Dispatcher and CDN logs:** Adobe's OpenTelemetry page does not list them among the signals, and says log forwarding continues as a separate mechanism. So treat log forwarding as the route for those logs.
 
 **Configuration.** Add `config/otel.yaml` to the config pipeline repository with `kind: "Otel"`, the environment types, your provider `type`, the OTLP/HTTPS `endpoint` and the auth header. The credential lives in a secret environment variable named `OTEL_CUSTOMER_AUTH`. The pipeline validates the configuration and sends one test span named `otel-config-operator-validator`, which you can ignore.
 
-**Dates and conflicts to check now.**
+**Dates and conflicts.**
 
-- Once Adobe enables OpenTelemetry on an environment, the built-in New Relic integration **stops sending data** from it. The two cannot run together.
-- Adobe's FAQ says you can move back to New Relic **until the end of November 2026**, and that after that Adobe will move from its built-in APM solution to OpenTelemetry as its permanent solution. If you rely on the built-in integration, treat the deadline as now.
+- When Adobe enabled OpenTelemetry on an environment, the built-in New Relic integration stopped sending data from it. The two cannot run together.
+- Adobe's release notes (2026.11.0) say the built-in New Relic APM integration was to be disabled at the end of November 2026, and that moving to OpenTelemetry is mandatory for organisations that used it. Adobe's OpenTelemetry page gave a move-back window until the end of November 2026. That window has closed, so OpenTelemetry is the only path. If you had not moved, check your APM data now.
 - Dynatrace OneAgent, if installed, takes precedence and the pipeline rejects the OpenTelemetry configuration. You can remove OneAgent and still use Dynatrace as the OpenTelemetry destination.
 - **If you send OpenTelemetry logs and forward logs to the same destination, you get duplicates.** Pick one path per destination.
 
@@ -204,12 +204,12 @@ Add environment type and tier as filters. The `aem_env_type` and `aem_tier` fiel
 - **Forgetting CDN logs come from Fastly.** IP allow lists and dedicated egress do not apply.
 - **Forwarding everything without a budget.** Estimate ingestion first.
 - **Enabling both OpenTelemetry logs and log forwarding.** Duplicates and cost.
-- **Not noticing the APM change.** If you use the built-in New Relic integration, plan the move now.
+- **Not noticing the APM change.** The built-in New Relic integration was switched off at the end of November 2026. If your APM data stopped, request OpenTelemetry access.
 - **Treating the once-a-day alert as monitoring.**
 
 ## For AEM teams
 
-Do these in order: forward the AEM and Dispatcher logs, decide about CDN logs with a volume estimate, build the edge health dashboard, set three symptom alerts, and decide your OpenTelemetry position before the built-in APM integration is gone. Write the whole setup into your runbook, including who owns the platform and who can change the pipeline.
+Do these in order: forward the AEM and Dispatcher logs, decide about CDN logs with a volume estimate, build the edge health dashboard, set three symptom alerts, and get your OpenTelemetry position settled now that the built-in APM integration is gone. Write the whole setup into your runbook, including who owns the platform and who can change the pipeline.
 
 ## Closing thought
 
