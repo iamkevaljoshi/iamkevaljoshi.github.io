@@ -110,18 +110,18 @@ The EU AI Act is binding law in the European Union, with fines, and it can apply
 
 | Tier | Meaning | Examples |
 |---|---|---|
-| Unacceptable | Prohibited | Social scoring by public authorities, manipulative techniques that cause harm, certain biometric uses |
+| Unacceptable | Prohibited | Social scoring (by public or private actors), manipulative techniques that cause harm, certain biometric uses |
 | High-risk | Strict duties: risk management, data governance, documentation, logging, human oversight, accuracy and robustness | AI in hiring, credit, education, essential services, safety components of regulated products |
 | Limited | Transparency duties | Chatbots must disclose they are AI, labelling of synthetic content |
 | Minimal | Largely unregulated | Spam filters, most game AI |
 
 General-purpose AI models (the foundation models behind chat assistants) have their own obligations, with extra duties for those posing systemic risk.
 
-**Timeline, at the time of writing (December 2026):** the Act entered into force in August 2024, prohibitions applied from February 2025, and general-purpose model obligations from August 2025. The original date for most high-risk duties was August 2026, but a 2026 package called the Digital Omnibus on AI, politically agreed in May 2026, postpones them to 2 December 2027 for stand-alone high-risk uses and 2 August 2028 for those built into regulated products. I could confirm the political agreement but not the final adoption from primary sources, so check the Official Journal and the European Commission's pages for the dates now in force.
+**Timeline, at the time of writing (December 2026):** the Act entered into force in August 2024, prohibitions applied from February 2025, and general-purpose model obligations from August 2025. The original date for most high-risk duties was August 2026. The Digital Omnibus on AI, [Regulation (EU) 2026/1744](http://data.europa.eu/eli/reg/2026/1744/oj), was published in the Official Journal on 24 July 2026 and entered into force on 27 July 2026. It moves the high-risk duties to 2 December 2027 for stand-alone high-risk uses (Annex III) and 2 August 2028 for those built into regulated products (Annex I). It did not postpone the transparency duties in Article 50, which apply from 2 August 2026. Providers of generative systems already on the market before that date have until 2 December 2026 to add machine-readable marking of synthetic content. The Omnibus also adds two new prohibitions, on AI systems that generate intimate or sexually explicit images of identifiable people without their consent, which apply from 2 December 2026. Dates can still change, so check the Official Journal and the European Commission's AI Act pages for what is in force when you read this.
 
 ## Beyond the EU
 
-- **United States.** No single federal AI law. At the time of writing (December 2026) a patchwork of state laws applies, for example California's SB 53 on frontier-model transparency and Colorado's AI Act on high-risk decisions (whose start date has itself been delayed). A December 2025 federal executive order sought to challenge or discourage some state rules. The picture is moving, so verify it.
+- **United States.** No single federal AI law. At the time of writing (December 2026) a patchwork of state laws applies, for example California's SB 53 on frontier-model transparency and Colorado, whose 2024 AI Act was replaced in May 2026 by [SB 26-189](https://leg.colorado.gov/bills/sb26-189), a narrower law on automated decision-making technology in consequential decisions, with main duties such as developer documentation starting on 1 January 2027. A December 2025 federal executive order sought to challenge or discourage some state rules. The picture is moving, so verify it.
 - **India.** In November 2025 the Ministry of Electronics and Information Technology (MeitY) published India AI Governance Guidelines. They are principle-based and sector-agnostic, built around seven principles (often called "sutras"), favour innovation, and lean on existing laws and sector regulators rather than a new AI statute. India's data protection law also applies to personal data used in AI.
 - **Elsewhere.** Many countries have their own approaches, from binding rules to voluntary standards.
 

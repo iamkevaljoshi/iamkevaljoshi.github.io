@@ -64,7 +64,7 @@ go_deeper:
 ---
 ## The brief
 
-**Larkspur Insurance** (fictional) sells home and travel insurance to about 400,000 customers. Its contact centre answers roughly 2,000 policy questions a day by phone and chat: "Am I covered for water damage from a burst pipe?", "What is my excess?", "How do I add my daughter as a named driver on the travel policy?" Agents search PDFs of policy wording and the customer's record. Average handling time is eight minutes, and answers sometimes differ between agents.
+**Larkspur Insurance** (fictional) sells home and travel insurance to about 400,000 customers. Its contact centre answers roughly 2,000 policy questions a day by phone and chat: "Am I covered for water damage from a burst pipe?", "What is my excess?", "How do I add my daughter to the family travel policy?" Agents search PDFs of policy wording and the customer's record. Average handling time is eight minutes, and answers sometimes differ between agents.
 
 The leadership team wants a **policy-question assistant**: customers ask in chat, it answers with citations to the wording, and hands over to a person when unsure. It must never change a policy, and a wrong answer about coverage can be costly, because a customer may rely on it when deciding whether to claim.
 
@@ -139,7 +139,7 @@ Stage it: **shadow mode** (the assistant answers silently, agents compare), then
 
 ## 8. Risk and regulatory note
 
-Write half a page covering: privacy and data protection (what personal data goes to the model vendor, retention, region); consumer-protection duties and the requirement to disclose that the customer is talking to an AI; whether answers could be treated as advice; human oversight; and how complaints are handled. Place the system in the EU AI Act tiers if relevant (lesson 48): a chatbot is typically a transparency case, while decisions about claims or pricing for insurance can fall into higher-risk uses. Say what you would ask a lawyer. This is a design exercise, not legal advice.
+Write half a page covering: privacy and data protection (what personal data goes to the model vendor, retention, region); consumer-protection duties and the requirement to disclose that the customer is talking to an AI; whether answers could be treated as advice; human oversight; and how complaints are handled. Place the system in the EU AI Act tiers if relevant (lesson 48): a chatbot is typically a transparency case (Article 50). Annex III lists AI used for risk assessment and pricing in life and health insurance as high-risk. Larkspur sells home and travel cover, which that entry does not list, and an assistant that only answers policy questions makes no such decision, so it is not high-risk on that ground. If Larkspur later adds health or life cover, or lets the assistant influence pricing, re-check. National insurance and consumer-protection rules still apply, and so does the GDPR: Article 22 limits decisions based solely on automated processing that significantly affect a person, which is another reason the assistant must never decide claims. Say what you would ask a lawyer. This is a design exercise, not legal advice.
 
 ## What good looks like
 
