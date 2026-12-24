@@ -73,7 +73,7 @@ Start `aem up` from the project root, and keep it running. It serves your local 
 
 | Hero (dark, centered) | |
 |---|---|
-| ![Mountain at dawn](hero.jpg) | |
+| `![Mountain at dawn](hero.jpg)` | |
 | # Walk more | |
 | Short trails near you. | |
 
@@ -95,8 +95,8 @@ The variants are optional. `Hero`, `Hero (dark)` and `Hero (centered)` must all 
 
 | Cards | |
 |---|---|
-| ![Mountain](m.jpg) | **Trails** Short walks near you. |
-| ![Lake](l.jpg) | **Water** Swim spots, mapped. |
+| `![Mountain](m.jpg)` | **Trails** Short walks near you. |
+| `![Lake](l.jpg)` | **Water** Swim spots, mapped. |
 
 **Decoration.** Use the pattern from lesson 8: create a `ul`, move each row into an `li`, label the image and body cells, replace each picture with `createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])` and use `block.replaceChildren(ul)`.
 

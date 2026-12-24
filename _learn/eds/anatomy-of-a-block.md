@@ -74,8 +74,8 @@ Take this authored table:
 
 | Cards | |
 |---|---|
-| ![Mountain](mountain.jpg) | **Trails** Short walks near you. |
-| ![Lake](lake.jpg) | **Water** Swim spots, mapped. |
+| `![Mountain](mountain.jpg)` | **Trails** Short walks near you. |
+| `![Lake](lake.jpg)` | **Water** Swim spots, mapped. |
 
 The service turns it into plain HTML. Each table row becomes a `div`, and each cell becomes a `div` inside it:
 
