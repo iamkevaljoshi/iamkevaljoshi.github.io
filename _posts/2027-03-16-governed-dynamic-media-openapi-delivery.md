@@ -5,7 +5,7 @@ seo_title: "Governed Dynamic Media OpenAPI Delivery"
 description: "Separate Content Hub ABAC from Dynamic Media delivery restrictions and test access, expiry and caching."
 ai_summary: "Content Hub ABAC and Dynamic Media with OpenAPI restricted delivery are distinct controls. Adobe documents IMS users and groups, scheduled asset activation, bearer-token and specific secure-cookie delivery flows. Verify entitlement, cache behavior, alternate URLs and revocation end to end."
 date: 2027-03-16 10:00:00 +0530
-category: aem
+category: aem-assets
 tags: [AEM Assets, Dynamic Media, Security, Governance, CDN]
 ---
 
@@ -27,7 +27,7 @@ The [DAM governance model]({{ '/blog/2027/01/designing-dam-governance-model-aem-
 - **Dynamic Media with OpenAPI restricted delivery** documents restrictions for selected Adobe IMS users or groups and scheduled activation.
 - Token and secure-cookie flows have different prerequisites. The documented cookie integration is for specific AEM Publish/Preview setups, not a generic promise for every site.
 - Treat the URL, downstream caches, alternate copies and already-downloaded files as separate risks.
-- Verify current entitlement, availability and configuration with Adobe before relying on the feature.
+- At the time of writing (December 2026), Adobe's release notes (2026.9.0 to 2026.12.0) list Secure Delivery with Attribute-based Access Control in Dynamic Media with OpenAPI as **Limited Availability**, and the Dynamic Media Prime and Ultimate page lists secure delivery of assets as an **Ultimate** capability. Enabling it goes through Adobe Enterprise Support. Verify current entitlement, availability and configuration with Adobe before relying on the feature.
 
 ![Asset access is governed separately at library, delivery and downstream cache boundaries.]({{ '/assets/img/blog/governed-dynamic-media-openapi-delivery/01-governance-boundaries.svg' | relative_url }}){: width="1200" height="420" loading="lazy" decoding="async"}
 
@@ -40,7 +40,7 @@ The [DAM governance model]({{ '/blog/2027/01/designing-dam-governance-model-aem-
 | Asset on/off time | Schedule activation or deactivation of delivery | Previously downloaded copies can be recalled |
 | Downstream cache and consumer | Deliver content to users and applications | A shared cache always enforces the original access decision |
 
-[Adobe's ABAC documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/attribute-based-access-control) describes Content Hub specifically. [Restricted delivery documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/restrict-assets-delivery) describes the separate Dynamic Media mechanism. The documentation reviewed in December 2026 says IMS restriction setup is not self-service and directs customers to Enterprise Support. Recheck availability and entitlement before publication and implementation.
+[Adobe's ABAC documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/attribute-based-access-control) describes Content Hub specifically. [Restricted delivery documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/restrict-assets-delivery) describes the separate Dynamic Media mechanism. The documentation reviewed in December 2026 says IMS restriction setup is not self-service and directs customers to Enterprise Support. The release notes say that users outside the permitted list receive a 404 and the asset is not delivered. They list the feature as Limited Availability, and the [Dynamic Media Prime and Ultimate page](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dm-prime-ultimate) (updated 29 September 2026) lists secure delivery of assets under Ultimate. Recheck availability and entitlement before implementation, because limited availability features can change status between releases.
 
 ## Map the delivery flow
 
@@ -70,4 +70,6 @@ For help designing an asset-governance implementation, [get in touch]({{ '/conta
 
 - [Restrict delivery of assets](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/restrict-assets-delivery) (Adobe Experience League)
 - [Content Hub attribute-based access control](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/attribute-based-access-control) (Adobe Experience League)
+- [Current release notes for Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current) (Adobe Experience League, 2026.12.0, Limited Availability features)
+- [Dynamic Media Prime and Ultimate](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dm-prime-ultimate) (Adobe Experience League)
 - [Dynamic Media with OpenAPI overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/dynamic-media-open-apis-overview) (Adobe Experience League)

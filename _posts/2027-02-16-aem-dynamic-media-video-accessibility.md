@@ -29,7 +29,7 @@ The [AEM image optimisation guide]({{ '/blog/2026/11/image-optimisation-on-aem-d
 - **Generate or upload captions, then review them.** Check speech, speaker changes, meaningful sounds, timing and each translation.
 - **Audio description is not another subtitle.** If the normal audio does not convey important visual information, plan a suitable described version or track.
 - **An approved file is not a passed accessibility test.** Check the published player, selectors, keyboard behavior and assistive-technology experience.
-- **Interactive video adds another interface.** Product links, panels and dialogs need accessible names, focus handling and a usable alternative.
+- **Interactive video adds another interface.** Product links, panels and dialogs need accessible names, focus handling and a usable alternative. Video Interactivity in OpenAPI delivery is beta (December 2026); the branded video viewer is generally available.
 - **Scope the legal obligation with counsel.** The European Accessibility Act covers specified products and services; WCAG testing does not by itself determine legal compliance.
 - **Keep a release record.** Capture the video version, languages, track versions, review results and owners so updates can be rechecked.
 
@@ -49,7 +49,7 @@ The separate [multiple audio and caption tracks guide](https://experienceleague.
 | Describe visual information | Label an uploaded track as audio description | A description that actually communicates the necessary visual information |
 | Add interactive product links | Dynamic Media also documents an [interactive video workflow](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/interactive-videos) | Accessibility of the specific viewer, embedding, links and any resulting dialogs |
 
-The interactive-video documentation and the OpenAPI track documentation describe different workflows. Do not assume that a viewer or interactive feature from one workflow automatically supports every feature in the other. Verify the supported combination and licence in your environment.
+The interactive-video documentation and the OpenAPI track documentation describe different workflows, and Video Interactivity in OpenAPI is a third, beta, option. Do not assume that a viewer or interactive feature from one workflow automatically supports every feature in the other. Verify the supported combination and licence in your environment.
 
 ## Generated captions are a first draft
 
@@ -66,10 +66,11 @@ For **WCAG 2.2** testing, distinguish the requirements rather than calling every
 | Criterion | Level | What to check |
 |---|---|---|
 | [1.2.2 Captions (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html) | A | Captions for prerecorded audio in synchronized media, subject to the clearly labelled media-alternative-for-text exception |
+| [1.2.3 Audio Description or Media Alternative (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded.html) | A | An alternative for time-based media, or audio description, for prerecorded video content in synchronized media, subject to the clearly labelled alternative-for-text exception |
 | [1.2.4 Captions (Live)](https://www.w3.org/WAI/WCAG22/Understanding/captions-live.html) | AA | Captions for live audio in synchronized media within the criterion's scope |
 | [1.2.5 Audio Description (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html) | AA | Audio description for important visual information not already conveyed by the main audio |
 
-W3C explains that an additional audio description is not necessary when the existing audio already conveys all important visual information. Otherwise, a translated dialogue track or a text transcript alone is not automatically equivalent to the audio description required by 1.2.5. Assess the content and the applicable exceptions against the actual criteria.
+At Level A, criterion 1.2.3 lets you meet the need with either audio description or a media alternative such as a full text transcript. At Level AA, 1.2.5 asks for audio description itself, so a transcript alone does not meet it. W3C explains that an additional audio description is not necessary when the existing audio already conveys all important visual information. Otherwise, a translated dialogue track or a text transcript alone is not automatically equivalent to the audio description required by 1.2.5. Assess the content and the applicable exceptions against the actual criteria.
 
 For example, a product demonstration may show a button label and a warning without speaking either. Captions of the dialogue will not communicate those visual details to someone who cannot see the video. An accessible production plan either makes the original narration convey that information or provides an appropriate described version; the team then tests how a viewer finds and uses it.
 
@@ -87,6 +88,8 @@ Test the actual published page, including its embed, surrounding content and any
 Adobe's [Dynamic Media accessibility documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/accessibility-dm) describes supported accessibility features, including authoring controls and caption delivery. Test the viewer and version you actually deploy; authoring keyboard support does not by itself prove public playback controls or a custom embed are accessible.
 
 ## Interactive video is a separate user journey
+
+There are now two Adobe routes, with different statuses. The established one is the classic [interactive video workflow](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/interactive-videos). The newer one is **Video Interactivity** in Dynamic Media with OpenAPI capabilities, which the release notes (2026.12.0, updated 22 December 2026) list under beta features. It lets authors add chapters and text, image and card overlays, and plays them in the new Video Viewer. Because it is beta, check the terms and availability for your environment before you plan a launch around it. Separately, the **branded video viewer and customizable presets** were listed as generally available in the 2026.10.0 notes (29 October 2026). Neither status tells you whether the player meets WCAG, so the tests below still apply.
 
 Adobe documents interactive videos with time-linked product or information thumbnails. An interactive panel can be valuable, but it creates additional questions: can someone reach each link by keyboard, understand its name and destination, and use it without reacting to a fleeting timed cue? If a link opens a quick-view dialog, test focus movement, the close control and return of focus.
 
@@ -123,6 +126,7 @@ An accessible video is a maintained content product, not just a file with a capt
 - [Generate and translate captions in Dynamic Media with OpenAPI capabilities](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/generate-translate-captions) (Adobe Experience League, 29 October 2026)
 - [Multi Audio and Multi Captions in Dynamic Media with OpenAPI capabilities Videos](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/multi-audio-multi-caption) (Adobe Experience League, 29 October 2026)
 - [Interactive Videos](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/interactive-videos) (Adobe Experience League)
+- [Current release notes, 2026.12.0](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current) and [2026.10.0 release notes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-10-0) (Adobe Experience League)
 - [Accessibility in Dynamic Media](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/accessibility-dm) (Adobe Experience League)
-- [WCAG 2.2: Captions (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html), [Captions (Live)](https://www.w3.org/WAI/WCAG22/Understanding/captions-live.html) and [Audio Description (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html) (W3C)
+- [WCAG 2.2: Captions (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html), [Audio Description or Media Alternative (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded.html), [Captions (Live)](https://www.w3.org/WAI/WCAG22/Understanding/captions-live.html) and [Audio Description (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html) (W3C)
 - [European Accessibility Act](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en) (European Commission)

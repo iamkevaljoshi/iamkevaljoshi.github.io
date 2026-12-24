@@ -5,7 +5,7 @@ seo_title: "AEM Forms vs EDS Forms: How to Choose"
 description: "Compare AEM Adaptive Forms, Edge Delivery forms and external form services on submissions, accessibility, licensing and residency."
 ai_summary: "The form choice spans authoring, rendering and submission, not just page speed. Compare Adaptive Forms core components, Edge Delivery forms and external services by supported integrations, licence, accessibility, data residency and operational controls."
 date: 2027-03-17 10:00:00 +0530
-category: aem
+category: aem-cloud-service
 tags: [AEM Forms, Edge Delivery Services, Accessibility, Privacy]
 ---
 
