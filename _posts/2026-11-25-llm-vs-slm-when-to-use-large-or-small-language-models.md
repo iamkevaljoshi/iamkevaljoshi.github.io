@@ -3,7 +3,7 @@ layout: post
 title: "LLM vs SLM: when a small language model is the better architecture"
 seo_title: "LLM vs SLM: When to Use a Small Language Model (2026)"
 description: "Large vs small language models in 2026: what counts as an SLM, where small models match frontier ones, where they fail, real cost maths, and the routing patterns that combine both."
-ai_summary: "There is no official parameter cut-off between a large language model (LLM) and a small language model (SLM); a practical definition is a model that fits on a consumer device or a single GPU and serves one user fast enough, which in 2026 usually means under about 10 billion parameters. Small models such as Phi-4-mini, Gemma 4 E2B/E4B and Qwen3.5 0.8B to 9B now match much larger models on narrow, well-specified tasks like classification, extraction, structured output, tool calls and summarising supplied text, and they run on phones, laptops and in the browser. They remain weak on world knowledge (Qwen3.5 4B and 9B answered under 15 percent of AA-Omniscience knowledge questions correctly and guessed wrongly instead of declining on 80 to 82 percent of the rest), long multi-step reasoning, open-ended agentic planning and non-English languages. The post explains the memory and cost maths, shows a 40x price gap between hosted small and large tiers, and recommends architectures that combine both: routing or cascades, a large planner with small executors, RAG with a small model, distilling a small model from large-model logs, and on-device first with cloud fallback."
+ai_summary: "There is no official parameter cut-off between a large language model (LLM) and a small language model (SLM); a practical definition is a model that fits on a consumer device or a single GPU and serves one user fast enough, which in 2026 usually means under about 10 billion parameters. Small models such as Phi-4-mini, Gemma 4 E2B/E4B and Qwen3.5 0.8B to 9B now match much larger models on narrow, well-specified tasks like classification, extraction, structured output, tool calls and summarising supplied text, and they run on phones, laptops and in the browser. They remain weak on world knowledge (Qwen3.5 4B and 9B answered under 15 percent of AA-Omniscience knowledge questions correctly and guessed wrongly instead of declining on 80 to 82 percent of the rest), long multi-step reasoning, open-ended agentic planning and non-English languages. The post explains the memory and cost maths, shows a 40x price gap between hosted small and large tiers (list prices as of December 2026), and recommends architectures that combine both: routing or cascades, a large planner with small executors, RAG with a small model, distilling a small model from large-model logs, and on-device first with cloud fallback."
 date: 2026-11-25 10:00:00 +0530
 category: ai
 tags: [LLM, SLM, Generative AI, AI Architecture, On-device AI, Cost Optimisation]
@@ -30,7 +30,7 @@ This post explains what actually separates the two, where small models genuinely
 - **Small models are now good at narrow tasks:** classification, extraction, routing, structured JSON, tool calls, summarising text you give them. On these, a fine-tuned 3–9B model often matches a frontier model.
 - **Small models are still weak at knowing things.** Parameters store facts. In Artificial Analysis's knowledge test, Qwen3.5 4B and 9B got under 15% right, and on 80–82% of the rest they guessed wrongly instead of saying they didn't know. Never use an SLM as an encyclopaedia; give it the facts (RAG).
 - **They are also weaker at long reasoning, open-ended agent planning and non-English languages.** Phi-4-mini scores 49.3 on multilingual MMLU against GPT-4o-mini's 72.9.
-- **The price gap is large.** On Anthropic's current list prices, the small tier (Claude Haiku 5.5) is 40× cheaper per token than Claude Opus 5.5. Self-hosted or on-device, the marginal cost per request is close to zero.
+- **The price gap is large.** On Anthropic's list prices as of December 2026, the small tier (Claude Haiku 5.5) is 40× cheaper per token than Claude Opus 5.6. Both models think by default, so measure real output tokens before you trust any estimate. Self-hosted or on-device, the marginal cost per request is close to zero.
 - **Watch the hidden costs:** small reasoning models can be very verbose, fine-tuning needs data and evaluation, and self-hosting needs people to run it.
 - **Default architecture:** route or cascade. Send each request to the smallest model that passes your evaluation for that task, and escalate the rest.
 
@@ -64,12 +64,13 @@ Small models moved fast this year. These are the families I would shortlist toda
 | [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct) (Microsoft) | 3.8B | 128K | MIT | Strong maths for its size (88.6 GSM8K); model card warns it can't store much factual knowledge |
 | Llama 3.2 (Meta) | 1B, 3B | 128K | Llama community licence | Older, but the most widely supported in runtimes and tooling |
 | SmolLM2 (Hugging Face) | 135M, 360M, 1.7B | 8K | Apache 2.0 | Small enough to run in a browser tab; my [How an AI model answers]({{ '/tools/how-ai-answers/' | relative_url }}) tool runs it live |
+| [SmolLM3](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) (Hugging Face) | 3B | 64K (up to 128K with YaRN) | Apache 2.0 | Newer successor; six languages natively (English, French, Spanish, German, Italian, Portuguese), per its model card |
 
 Small models also now ship inside platforms, so you may already have one without hosting anything:
 
-- **Apple** gives every app access to its on-device foundation model, free and offline, through the Foundation Models framework. The third-generation family, announced in June 2026, has a 3B dense model and the 20B sparse model above on device, with larger models on Private Cloud Compute.
+- **Apple** gives apps access to its on-device foundation model, free and offline, through the Foundation Models framework. The third-generation family, announced in June 2026, has a 3B dense model on device and a 20B sparse model that Apple says is unlocked by its most capable Apple silicon, so not every device runs it. Larger server models run on Private Cloud Compute. Apple's announcement page does not say which third-generation models the framework exposes to apps, so check the framework documentation for the models available on your target devices.
 - **Android** exposes Gemini Nano through the AICore system service.
-- **Chrome** ships built-in AI APIs. The [Summarizer, Translator and Language Detector APIs](https://developer.chrome.com/docs/ai/built-in-apis) are stable from Chrome 138, and the Prompt API is rolling out.
+- **Chrome** ships built-in AI APIs. The [Summarizer, Translator and Language Detector APIs](https://developer.chrome.com/docs/ai/built-in-apis) are stable from Chrome 138 on desktop (at the time of writing, December 2026). The Prompt API has been stable on the web since Chrome 148. Translator reached Android in Chrome 161 and Language Detector in Chrome 157. Writer, Rewriter and Proofreader were still in trial.
 
 ## Where small models match large ones
 
@@ -114,19 +115,26 @@ Small models are tuned hard on public benchmarks. A model that matches a 70B mod
 
 ### Hosted APIs: the small tier is much cheaper
 
-Most providers sell a small, fast tier next to their large one. On Anthropic's current list prices:
+Most providers sell a small, fast tier next to their large one. These are Anthropic's list prices as of December 2026, from its [pricing page](https://platform.claude.com/docs/en/about-claude/pricing). Check that page for today's numbers:
 
 | Model | Input, per million tokens | Output, per million tokens |
 |---|---|---|
 | Claude Haiku 5.5 (prompts up to 100K tokens) | $0.10 | $0.50 |
-| Claude Opus 5.5 | $4.00 | $20.00 |
+| Claude Opus 5.6 | $4.00 | $20.00 |
 
-Take a support team that classifies **one million tickets a month**, with roughly 800 input tokens and 50 output tokens per ticket:
+Take a support team that classifies **one million tickets a month**, with roughly 800 input tokens and 50 output tokens per ticket. This first calculation assumes the lowest effort setting and almost no thinking. Haiku 5.5 allows thinking to be turned off at `high` effort or below; Opus 5.6 does not allow it to be turned off at any effort level, and its default effort is `medium`.
 
 - **Haiku 5.5:** 800M × $0.10 + 50M × $0.50 = **$105 a month**
-- **Opus 5.5:** 800M × $4 + 50M × $20 = **$4,200 a month**
+- **Opus 5.6:** 800M × $4 + 50M × $20 = **$4,200 a month**
 
-That's the same 40× gap at any volume. For a task where both models score the same on your evaluation, the large model is pure waste. (Vendors don't publish how big their small tiers are, so a hosted "small" model isn't necessarily an SLM in the strict sense. The pricing logic is the same.)
+Thinking tokens are billed as output tokens, so real bills are higher. Suppose each ticket also uses 200 thinking tokens, which is an assumption for illustration, not a measured figure. Then output is 250M tokens a month:
+
+- **Haiku 5.5:** $80 + 250M × $0.50 = **$205 a month**
+- **Opus 5.6:** $3,200 + 250M × $20 = **$8,200 a month**
+
+At 500 thinking tokens per ticket, the totals become $355 and $14,200. Measure the real figure from `usage.output_tokens` (thinking tokens are included in it) on a sample of your own traffic.
+
+The gap stays at 40× at any volume. For a task where both models score the same on your evaluation, the large model is pure waste. (Vendors don't publish how big their small tiers are, so a hosted "small" model isn't necessarily an SLM in the strict sense. The pricing logic is the same.)
 
 ### Self-hosted and on-device: memory is the constraint
 
@@ -168,7 +176,7 @@ The best systems I've seen don't pick one. These patterns, roughly in order of h
 
 A cheap classifier (often itself a small model) decides which model handles each request. Or try the small model first and escalate when its confidence is low, validation fails or the user asks again.
 
-The open-source [RouteLLM](https://lmsys.org/blog/2024-07-01-routellm/) work from LMSYS showed this is effective: a trained router kept 95% of GPT-4's quality on MT Bench while sending only 14–26% of queries to GPT-4, and the project reports cost reductions of up to 85%. Your numbers will differ, but the shape holds: most traffic is easy.
+The open-source [RouteLLM](https://lmsys.org/blog/2024-07-01-routellm/) work from LMSYS showed this is effective: a trained router reached 95% of GPT-4's quality on MT Bench while sending only 14–26% of calls to GPT-4, and the project reports cost reductions of over 85% on MT Bench (45% on MMLU and 35% on GSM8K) compared with using GPT-4 alone. Your numbers will differ, but the shape holds: most traffic is easy.
 
 ### 2. Large planner, small executors
 
@@ -222,7 +230,7 @@ Most of my clients run content platforms, so here's how this maps to that work. 
 
 ## Myths I keep hearing
 
-**"SLMs will replace LLMs."** No. They replace LLMs *for specific tasks*. Gartner's [2025 prediction](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) that organisations will use small task-specific models three times more than general-purpose LLMs by 2027 is about call volume, not about dropping large models. Frontier models keep getting better at exactly the things small models are worst at.
+**"SLMs will replace LLMs."** No. They replace LLMs *for specific tasks*. Gartner's [2025 prediction](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) that organisations will use small task-specific models at least three times more than general-purpose LLMs by 2027 does not say large models will be dropped. I read it as being about usage, but that is my interpretation: Gartner's page would not open for me, so I could not check its wording. Frontier models keep getting better at exactly the things small models are worst at.
 
 **"A small model is just a worse large model."** On a narrow task with good data, a fine-tuned small model is often *better*, as well as faster and cheaper.
 
@@ -252,5 +260,7 @@ If you're designing an AI feature and want a second opinion on which parts need 
 - [RouteLLM: an open-source framework for cost-effective LLM routing](https://lmsys.org/blog/2024-07-01-routellm/) (LMSYS)
 - [Built-in AI APIs](https://developer.chrome.com/docs/ai/built-in-apis) (Chrome for Developers)
 - [Gartner predicts organisations will use small task-specific AI models three times more than general-purpose LLMs by 2027](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) (Gartner)
-- [Claude models and pricing](https://docs.anthropic.com/en/docs/about-claude/models) (Anthropic)
+- [Claude models overview](https://platform.claude.com/docs/en/about-claude/models) and [pricing](https://platform.claude.com/docs/en/about-claude/pricing) (Anthropic)
+- [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) (Anthropic)
+- [SmolLM3-3B model card](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) (Hugging Face)
 
