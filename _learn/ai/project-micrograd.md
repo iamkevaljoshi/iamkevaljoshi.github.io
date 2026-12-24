@@ -13,11 +13,11 @@ terms:
   - { t: "Topological order", d: "An ordering of graph nodes in which every node comes after the nodes it depends on." }
   - { t: "Gradient accumulation (+=)", d: "Adding each path's gradient contribution into a node, because one value can feed several operations." }
   - { t: "XOR", d: "A tiny classification task: output 1 when exactly one of two inputs is 1. No straight line separates its classes." }
-mistake: "Writing self.grad = ... instead of self.grad += ... inside a backward function. It works until a value is used twice, then it silently produces wrong gradients, so only the finite-difference check will catch it."
+mistake: "Writing self.grad = ... instead of self.grad += ... inside a backward function. It works until a value is used twice, then it silently produces wrong gradients. The finite-difference check catches it, but only if the checked loss reuses values, so the check sums over two examples."
 try_it:
   - "Create a file called micrograd.py and paste in the three code parts below in order."
   - "Run python3 micrograd.py. Confirm that the gradient check passes and that the loss falls from about 1 to near 0."
-  - "Break the engine on purpose: change one += in Value.__mul__ to = and rerun. Watch the gradient check fail, then restore it."
+  - "Break the engine on purpose: change `self.grad += other.data * out.grad` in Value.__mul__ to use `=` and rerun. Watch the gradient check fail, then restore it."
   - "Add a new operation to Value (for example exp, with local derivative equal to its own output) and extend the check to cover it."
   - "Change the network from [4, 1] to [2, 1] hidden units, and then to [8, 1]. Which sizes solve XOR reliably across different random seeds?"
   - "Stretch: replace the four XOR points with the two-moons dataset, using sklearn.datasets.make_moons, and train a [8, 8, 1] network."
@@ -212,11 +212,14 @@ First the safety net. For every parameter, `check_gradients` compares your `back
 ```python
 def check_gradients(eps=1e-5):
     """Compare backward() with a finite-difference estimate for every parameter."""
+    random.seed(0)                           # make the check repeatable
     model = MLP(2, [3, 1])
-    x, y = [0.5, -1.0], 1.0
+    # Two examples, summed: every parameter is now used more than once,
+    # which is the situation where += and = give different gradients.
+    data = [([0.5, -1.0], 1.0), ([-0.3, 0.8], -1.0)]
 
     def loss():
-        return (model(x) - y) ** 2
+        return sum((model(x) - y) ** 2 for x, y in data)
 
     model_loss = loss()
     for p in model.parameters():
@@ -261,10 +264,10 @@ if __name__ == "__main__":
     train()
 ```
 
-Run it with `python3 micrograd.py`. The numbers below are from a run on Python 3 with `random.seed(1)`:
+Run it with `python3 micrograd.py`. The numbers below are from a run on Python 3. The check seeds itself with `random.seed(0)` and training uses `random.seed(1)`:
 
 ```text
-gradient check: worst difference 2.59e-11
+gradient check: worst difference 4.40e-11
 parameters: 17
 step   0  loss 1.0045
 step  40  loss 0.6462
@@ -287,7 +290,7 @@ Your exact digits may differ on another Python version or if you change the seed
 
 ## Experiments
 
-1. **Break the engine.** Change `other.grad += ...` to `other.grad = ...` in `__mul__` and rerun. Does the check fail? Then try the XOR demo anyway. Silent gradient bugs are why the check exists.
+1. **Break the engine.** In `__mul__`, change `self.grad += other.data * out.grad` to `self.grad = other.data * out.grad` and rerun. The check should now fail, because the loss sums over two examples and each weight is used twice. Do not change the `other.grad` line: in this network `other` is usually an input constant, so that change goes unnoticed. Then comment out the check and try the XOR demo anyway: the loss wanders around 1 instead of falling to zero. Silent gradient bugs are why the check exists.
 2. **Add `exp`.** Its local derivative is its own output. Write it, then add it to a test expression and check it.
 3. **Change the learning rate** to 1.0, then 0.01, and describe each loss curve using lesson 15's table.
 4. **Two moons (stretch).** `sklearn.datasets.make_moons(n_samples=50, noise=0.1)` returns arrays `X` and `y` with labels 0 and 1. Convert labels with `2 * y - 1`, turn each row of `X` into a list, and use an `MLP(2, [8, 8, 1])`. Pure-Python scalars are slow, so keep the dataset small and expect each run to take a minute or two. Compare the training accuracy with a straight-line baseline from lesson 9.
