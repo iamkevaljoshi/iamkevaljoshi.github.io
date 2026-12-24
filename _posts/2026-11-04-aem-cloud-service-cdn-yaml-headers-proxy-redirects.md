@@ -246,7 +246,7 @@ The visitor's URL doesn't change. AEM receives the rewritten path. That's a rewr
 
 The cache key includes the full query string, so every distinct parameter value is a separate cache object and, on a miss, a separate origin request. Two features help.
 
-**Marketing parameters are already removed.** For environments created in October 2023 or later, the CDN strips parameters matching `^(utm_.*|gclid|gdftrk|_ga|mc_.*|trk_.*|dm_i|_ke|sc_.*|fbclid|msclkid|ttclid)$` before the cache lookup. Analytics still works, because tags read the URL in the browser, which hasn't changed. You can switch it off with `removeMarketingParams: false`. Older environments should check whether they have it, and Adobe recommends a matching `ignoreUrlParams` in Dispatcher either way.
+**Marketing parameters are already removed.** According to Adobe's caching documentation, for environments created in October 2023 or later, the CDN strips parameters matching `^(utm_.*|gclid|gdftrk|_ga|mc_.*|trk_.*|dm_i|_ke|sc_.*|fbclid|msclkid|ttclid)$` before the cache lookup. Analytics still works, because tags read the URL in the browser, which hasn't changed. You can switch it off with `removeMarketingParams: false`. Older environments should check whether they have it, and Adobe recommends a matching `ignoreUrlParams` in Dispatcher either way.
 
 **Strip everything you don't use.** On content pages, I keep an allowlist:
 

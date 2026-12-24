@@ -76,7 +76,7 @@ What I tell teams about it:
 
 - **It's content negotiation, not new markup.** Browsers that accept WebP get WebP; others get the original JPEG or PNG. URLs keep their original extension, which confuses people checking in DevTools. Look at the `Content-Type` response header instead.
 - **It only uses renditions up to 2048 px** and never upscales. Assets without a large enough rendition are served smaller than you expect, so make sure assets have a 2048-pixel rendition and reprocess older ones.
-- **Source limits are 50 MB and 12,000 × 12,000 pixels.**
+- **Source limits are 50 MB and 12k × 12k pixels.** Adobe's core components page (last updated May 2026) says the service works within the size and dimension limits the image service can handle, "currently 50 MB and 12k x 12k".
 - **Only images under `/content/dam`** use it. Images stored under a page fall back to the Adaptive Image Servlet.
 - **Check your Dispatcher filters.** Adobe notes that Dispatcher rules can block the `/adobe` delivery paths. It's the first thing I check when the checkbox "doesn't work".
 - **It's WebP only** in the documentation I could find, with no AVIF and no smart crop. It's also Cloud Service only: AEM 6.5 and the local SDK fall back to the Adaptive Image Servlet.
@@ -119,6 +119,8 @@ Edge Delivery Services handles images on its own. Images added to documents or t
 - a fallback in the original format;
 - default breakpoints of 2000 px for screens 600 px and wider, and 750 px below that;
 - `loading="lazy"` unless the image is marked eager.
+
+It sets only `loading`, `alt` and `src` on the `<img>`. It sets no `width` or `height` (checked against `aem.js` in the boilerplate repository, December 2026).
 
 The boilerplate also loads the first section eagerly and treats its first image as the LCP candidate. Because the media comes from the same origin, there's no extra connection before LCP. That's a large part of why EDS pages can reach a Lighthouse score of 100, as I cover in [keeping Lighthouse at 100 on EDS]({{ '/blog/2026/11/edge-delivery-services-performance-keep-lighthouse-100/' | relative_url }}).
 
@@ -171,7 +173,7 @@ The URL pattern depends on your delivery option; the structure doesn't. For a ca
 
 ### Layout stability
 
-Always output `width` and `height` (or `aspect-ratio`). Core Components and `createOptimizedPicture` handle this for authored images; custom components and blocks are where it gets forgotten.
+Always output `width` and `height` (or `aspect-ratio`). Core Components output dimensions for authored images on AEM Sites. On Edge Delivery Services, `createOptimizedPicture` does not: it sets no `width` or `height`, so a block that replaces the original `<img>` with its result loses any dimensions the server-rendered image had. Copy `width` and `height` from the original `img` onto the new one, or set `aspect-ratio` in CSS. Custom components and blocks are where this gets forgotten.
 
 ### Alt text
 
@@ -215,7 +217,7 @@ Delivery optimisation fixes the bytes on the wire. Governance stops authors crea
 
 Lab tests on a fast laptop flatter everyone. Measure what real visitors experience.
 
-1. **Identify the LCP element.** PageSpeed Insights shows it for the lab run and reports field LCP from the Chrome UX Report (CrUX). On EDS, [Operational Telemetry](https://www.aem.live/docs/rum) records LCP per page view, and the OpTel Explorer lets you filter by page and device.
+1. **Identify the LCP element.** PageSpeed Insights shows it for the lab run and reports field LCP from the Chrome UX Report (CrUX). On EDS, [Operational Telemetry](https://www.aem.live/docs/operational-telemetry) records LCP per page view, and the OpTel Explorer lets you filter by page and device.
 2. **Check what's actually delivered.** In DevTools, look at the hero's `Content-Type` (`image/avif` or `image/webp`), its transfer size, and its natural width compared with its displayed width. A 1920-pixel image in a 390-pixel slot is a `sizes` problem.
 3. **Check the headers.** Dynamic Media sends an `X-Adobe-Smart-Imaging` header; Adobe's FAQ explains how to read it and how to refresh an outdated cached URL with `cache=update`.
 4. **Track the 75th percentile LCP over 28 days,** split by mobile and desktop. That's what Google uses, and what you report to the business.

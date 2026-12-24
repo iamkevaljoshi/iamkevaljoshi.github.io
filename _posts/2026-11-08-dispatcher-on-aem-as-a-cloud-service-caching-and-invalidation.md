@@ -275,7 +275,7 @@ The farm's `ignoreUrlParams` section lists parameters that don't change the resp
 
 The confusing part is that `allow` means "allowed to be ignored". The alternative is to deny everything and allow only the marketing parameters, using the archetype's `marketing_query_parameters.any` (UTM, `gclid`, `fbclid` and others). That's safer if you don't know which parameters your components read.
 
-At the CDN, environments created from October 2023 strip common marketing parameters before the cache lookup (`removeMarketingParams`). Adobe still recommends configuring `ignoreUrlParams` in Dispatcher too, in case that's switched off or your parameters aren't on its list.
+At the CDN, Adobe's caching documentation says environments created in October 2023 or later strip common marketing parameters before the cache lookup (`removeMarketingParams`). Adobe still recommends configuring `ignoreUrlParams` in Dispatcher too, in case that's switched off or your parameters aren't on its list.
 
 ## Filters and security
 

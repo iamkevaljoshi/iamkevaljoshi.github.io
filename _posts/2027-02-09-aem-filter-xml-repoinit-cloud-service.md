@@ -55,7 +55,7 @@ A FileVault `filter.xml` describes the workspace paths covered by a package. A r
 | `replace` | Replaces covered existing content with imported content and can remove covered content absent from the package | Could this remove or overwrite author-managed content? |
 | `merge_properties` | Adds new content without changing existing content | Are existing values intentionally left unchanged? |
 | `update_properties` | Adds and updates content without deleting existing content | Which existing values may be updated by the package? |
-| `merge`, `update` | Older modes, deprecated by FileVault because of inconsistent handling | Does the project's FileVault version and migration plan support a safer alternative? |
+| `merge`, `update` | Older modes, superseded by the two modes above because FileVault says their handling is inconsistent and has many edge cases (the import mode page does not mark them deprecated) | Does the project's FileVault version and migration plan support a safer alternative? |
 
 These are summaries, not substitutes for the [FileVault import mode reference](https://jackrabbit.apache.org/filevault/importmode.html): node types, protected properties and authorizables have edge cases. Verify the FileVault version used by the build and actual package installation behavior. A broad root with `merge_properties` may avoid one deletion scenario, but it does not automatically make the ownership model correct.
 
@@ -66,6 +66,21 @@ Use the [filter.xml validator]({{ '/tools/content-package-filter-validator/' | r
 ## Repoinit defines application prerequisites
 
 Repoinit lets an application define baseline structures, users, service users, groups and ACLs through configuration. Adobe recommends it for mutable content that is logically part of the application. This is useful for a service that needs a narrowly scoped identity and repository permissions without relying on a manual setup step.
+
+A minimal example is an OSGi factory configuration in your configuration package, for example `org.apache.sling.jcr.repoinit.RepositoryInitializer~acme-feed.cfg.json`. The factory PID is `org.apache.sling.jcr.repoinit.RepositoryInitializer` and the `scripts` property holds one repoinit statement per array entry (syntax from the Apache Sling repository initialisation documentation):
+
+```json
+{
+  "scripts": [
+    "create service user acme-feed-reader",
+    "set ACL for acme-feed-reader",
+    "  allow jcr:read on /content/acme",
+    "end"
+  ]
+}
+```
+
+The service user still needs a separate service-user mapping for your bundle and subservice, and the path should be as narrow as the operation allows.
 
 The design is still the team's responsibility:
 
