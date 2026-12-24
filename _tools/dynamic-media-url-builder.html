@@ -7,7 +7,7 @@ summary: 'Build Dynamic Media Classic and OpenAPI image delivery URLs and respon
 category: AEM Assets
 icon: image
 order: 32
-added: 2027-02-02 12:00:00 +0530
+added: 2026-12-05 10:00:00 +0530
 tags: [Dynamic Media, AEM Assets, Images, srcset]
 scripts:
   - src: /assets/js/tools/kit.js
@@ -20,6 +20,8 @@ faq:
     a: 'Generating URLs happens locally. If you choose Preview, your browser requests the image from the delivery host in the URL, disclosing your IP address and the requested URL to that host. Do not preview confidential or signed URLs on a shared device.'
   - q: 'Which URLs are supported?'
     a: 'Paste a complete HTTPS Dynamic Media Classic /is/image/ URL or an OpenAPI /adobe/assets/.../as/... URL copied from your own delivery system. Presets and Smart Crop names must already exist and apply to that asset.'
+  - q: 'Why are the Classic format and quality ignored?'
+    a: 'If your account uses Smart Imaging, it ignores the Classic fmt and qlt commands and chooses the format and compression per request. On OpenAPI, auto-format is on by default and picks the format for you. Set auto-format to false if you need to control it, and use max-quality or quality to control compression. If both quality and max-quality are set, quality wins (Adobe documentation, December 2026).'
   - q: 'Can I use a signed URL?'
     a: 'Changing a signed URL can invalidate its signature. Generate or sign the final URLs using your own delivery workflow. The tool does not generate signatures or validate access permissions.'
   - q: 'Does srcset guarantee the requested widths?'
@@ -34,12 +36,15 @@ faq:
       <label class="pc-field"><span>Height in pixels <small>Optional; review the resulting aspect ratio.</small></span><input name="height" type="number" min="1" step="1"></label>
       <label class="pc-field"><span>Quality <small>1–100; optional.</small></span><input name="quality" type="number" min="1" max="100" step="1"></label>
       <label class="pc-field"><span>Classic format <small>OpenAPI uses the extension in the pasted URL.</small></span><select name="format"><option value="">Unchanged</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
-      <label class="pc-field"><span>Preset name <small>Must already exist in your delivery system.</small></span><input name="preset" spellcheck="false"></label>
+      <label class="pc-field"><span>Preset name <small>Must already exist in your delivery system. Spaces are allowed and are encoded as %20.</small></span><input name="preset" spellcheck="false"></label>
       <label class="pc-field"><span>OpenAPI Smart Crop profile <small>Optional; must already exist and apply to the asset.</small></span><input name="crop" spellcheck="false"></label>
+      <label class="pc-field"><span>OpenAPI max quality <small>1–100; optional. Delivers the best quality up to this cap, adjusted to network speed. Ignored if you set Quality.</small></span><input name="maxQuality" type="number" min="1" max="100" step="1"></label>
+      <label class="pc-field"><span>OpenAPI auto-format <small>On by default: the service picks the format and ignores the requested one.</small></span><select name="autoFormat"><option value="">Unchanged (on)</option><option value="false">Off (auto-format=false)</option></select></label>
       <label class="pc-field"><span>srcset widths <small>Comma-separated pixels, for example 320, 640, 1280. Leave empty to omit srcset.</small></span><input name="widths" value="320, 640, 1280"></label>
     </div>
     <div class="kt-row"><button type="submit" class="btn solid">Build URLs</button></div>
   </form>
+  <p class="muted kt-hint">Smart Imaging accounts ignore the Classic <code>fmt</code> and <code>qlt</code> modifiers (Adobe describes them as not supported with Smart Imaging), so the Classic Format and Quality fields may have no effect there. Adobe's OpenAPI page says to turn auto-format off and then specify the format you need, but it does not name the parameter, so this tool does not add one. Check Adobe's documentation for your delivery type.</p>
   <div id="dmOut" hidden aria-live="polite"></div>
   <p class="muted kt-hint">Reference: <a href="https://experienceleague.adobe.com/en/docs/dynamic-media-classic/using/image-sizing/linking-urls-web-application">Classic URLs and presets</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/optimize-images-using-dynamic-media-with-openapi-capabilities">OpenAPI image optimization</a>.</p>
 </div>

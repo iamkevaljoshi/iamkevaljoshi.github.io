@@ -84,7 +84,7 @@
         if (serverDemand > ideal) findings.push({ level: 'info', rule: 'Queueing in PgBouncer', message: 'Transaction demand of about ' + serverDemand + ' is above the formula value of ' + ideal + ', so the tool caps server connections at ' + target + ' and lets clients queue in PgBouncer, which is cheaper than contention in Postgres.' });
         if (mode === 'transaction') findings.push({ level: 'info', rule: 'Transaction mode limits', message: 'Transaction pooling does not support SET or RESET, LISTEN, WITH HOLD cursors, PREPARE or DEALLOCATE, session-level advisory locks, or PRESERVE and DELETE ROWS temp tables (PgBouncer feature map).' });
         else findings.push({ level: 'warn', rule: 'Statement mode', message: 'Statement mode disallows multi-statement transactions. Use it only for autocommit workloads.' });
-        if (o.prepared) findings.push({ level: 'warn', rule: 'Prepared statements', message: 'Protocol-level prepared statements need max_prepared_statements set to a non-zero value in transaction mode. SQL-level PREPARE and DEALLOCATE do not work in transaction mode.' });
+        if (o.prepared) findings.push({ level: 'warn', rule: 'Prepared statements', message: 'Protocol-level prepared statement support is on by default since PgBouncer 1.24 (max_prepared_statements defaults to 200). On 1.21 to 1.23, set max_prepared_statements to a non-zero value yourself in transaction mode. SQL-level PREPARE and DEALLOCATE do not work in transaction mode.' });
       }
       if (target > budget) findings.push({ level: 'error', rule: 'Server connections exceed the budget', message: 'PgBouncer would open ' + target + ' server connections but only ' + budget + ' slots are free.' });
       if (pairs > budget) findings.push({ level: 'error', rule: 'Too many pools', message: pairs + ' user and database pairs cannot each have a server connection within ' + budget + ' free slots.' });
@@ -127,7 +127,7 @@
       ini = ['[pgbouncer]', 'pool_mode = ' + pgb.poolMode, 'max_client_conn = ' + pgb.maxClientConn,
         'default_pool_size = ' + pgb.defaultPoolSize, 'max_db_connections = ' + pgb.maxDbConnections,
         '; reserve_pool_size is 0 (off) by default. Add some if short bursts must not wait.'];
-      if (o.prepared && pgb.poolMode === 'transaction') ini.push('max_prepared_statements = 100 ; example value: any non-zero value enables tracking of protocol-level prepared statements');
+      if (o.prepared && pgb.poolMode === 'transaction') ini.push('max_prepared_statements = 200 ; the default since PgBouncer 1.24. Set it explicitly on 1.21 to 1.23, where it is 0 (off) by default');
       ini.push('; Each client and server connection uses a file descriptor, so check ulimit -n.');
     }
     var pgSide = ['# PostgreSQL side (values to check, not to copy)',
@@ -347,7 +347,7 @@
     { id: 'nvl', kind: 'auto', re: /\bNVL\s*\(/gi, title: 'NVL', pg: 'COALESCE', src: SRC_WIKI, to: function () { return { to: 'COALESCE(', note: 'Result types are resolved differently when the two arguments differ in type. Test numeric and string mixes.' }; } },
     { id: 'dual', kind: 'auto', re: /\s+FROM\s+DUAL\b/gi, title: 'FROM DUAL', pg: '(remove)', src: SRC_WIKI, to: function () { return { to: '' }; } },
     { id: 'seq', kind: 'auto', re: /\b([A-Za-z_][\w$#]*(?:\.[A-Za-z_][\w$#]*)?)\.(NEXTVAL|CURRVAL)\b/gi, title: 'sequence.NEXTVAL and CURRVAL', pg: "nextval('seq') and currval('seq')", src: SRC_WIKI, to: function (m) { return { to: (/^n/i.test(m[2]) ? 'nextval' : 'currval') + "('" + m[1] + "')", note: /^c/i.test(m[2]) ? 'currval only works after nextval in the same session.' : null }; } },
-    { id: 'sysguid', kind: 'auto', re: /\bSYS_GUID\s*\(\s*\)/gi, title: 'SYS_GUID()', pg: 'gen_random_uuid()', src: SRC_ORA2PG, to: function () { return { to: 'gen_random_uuid()', note: 'Returns a uuid, not RAW(16). Make sure the column type matches.' }; } },
+    { id: 'sysguid', kind: 'auto', re: /\bSYS_GUID\s*\(\s*\)/gi, title: 'SYS_GUID()', pg: 'gen_random_uuid()', src: SRC_ORA2PG, to: function () { return { to: 'gen_random_uuid()', note: 'Returns a uuid, not RAW(16). Make sure the column type matches. On PostgreSQL 18 and later, uuidv7() gives time-ordered UUIDs, which avoid the random inserts that gen_random_uuid() causes in a B-tree primary key index.' }; } },
     { id: 'minus', kind: 'auto', re: /\bMINUS\b/gi, title: 'MINUS', pg: 'EXCEPT', src: SRC_PG, to: function () { return { to: 'EXCEPT' }; } },
 
     { id: 'integer-type', kind: 'semantic', re: COL('(?:INTEGER|INT|SMALLINT)'), title: 'INTEGER, INT and SMALLINT columns', pg: 'check the range', src: SRC_ORA, note: 'In Oracle these are aliases for NUMBER(38), so they hold far larger values than the 32-bit and 16-bit PostgreSQL types. Check the real range before mapping.' },
@@ -439,7 +439,7 @@
       }
     });
     mk.hints.forEach(function (idx) {
-      var g = groups.hint || (groups.hint = { id: 'hint', kind: 'review', title: 'Optimizer hints', pg: '(remove, or use pg_hint_plan)', src: SRC_PG, note: 'PostgreSQL ignores a comment that starts with /*+ and has no hints in core. The pg_hint_plan extension adds them.', count: 0, hits: [] });
+      var g = groups.hint || (groups.hint = { id: 'hint', kind: 'review', title: 'Optimizer hints', pg: '(remove, or use pg_hint_plan or, on PostgreSQL 19, pg_plan_advice)', src: SRC_PG, note: 'PostgreSQL ignores a comment that starts with /*+ and has no hints in core. The pg_hint_plan extension adds them. PostgreSQL 19 also adds the pg_plan_advice extension (a plan-advice mini-language) and the companion pg_stash_advice, which applies stored advice by query identifier.', count: 0, hits: [] });
       g.count++; if (g.hits.length < 50) g.hits.push({ line: lineOf(idx), text: src.slice(idx, idx + 60).replace(/\s+/g, ' '), to: null });
     });
     edits.sort(function (a, b) { return a.start - b.start || (b.end - b.start) - (a.end - a.start) || a.ord - b.ord; });

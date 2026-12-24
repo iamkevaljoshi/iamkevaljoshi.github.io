@@ -8,7 +8,7 @@
       try {
         var e = form.elements, result = root.KJDynamicMedia.build({
           mode: e.mode.value, url: e.url.value.trim(), width: e.width.value, height: e.height.value,
-          quality: e.quality.value, format: e.format.value, preset: e.preset.value, crop: e.crop.value, widths: e.widths.value
+          quality: e.quality.value, format: e.format.value, preset: e.preset.value, crop: e.crop.value, maxQuality: e.maxQuality.value, autoFormat: e.autoFormat.value, widths: e.widths.value
         });
         out.appendChild(A.codeBlock('Delivery URL', result.url, 'dynamic-media-url.txt'));
         if (result.srcset) out.appendChild(A.codeBlock('srcset candidates', result.srcset, 'dynamic-media-srcset.txt', 'Check the delivered dimensions and supply a sizes attribute appropriate to your layout.'));

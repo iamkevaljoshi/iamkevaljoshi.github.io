@@ -15,7 +15,10 @@
     if (url.search) throw new Error('Paste a base URL without query parameters. Existing modifiers or signatures cannot be safely merged.');
     var w = number(options.width, 'Width', 100000), ht = number(options.height, 'Height', 100000), q = number(options.quality, 'Quality', 100);
     var preset = (options.preset || '').trim(), crop = (options.crop || '').trim();
-    if (preset && !/^[A-Za-z0-9_.-]+$/.test(preset)) throw new Error('Use only letters, numbers, underscores, dots or hyphens in the preset name.');
+    if (preset && !/^[A-Za-z0-9_. -]+$/.test(preset)) throw new Error('Use only letters, numbers, spaces, underscores, dots or hyphens in the preset name.');
+    var maxQ = number(options.maxQuality, 'Max quality', 100), autoFormatOff = options.autoFormat === 'false';
+    if (options.autoFormat && options.autoFormat !== 'false') throw new Error('Auto-format can only be left unchanged or set to false.');
+    if (options.mode === 'classic' && (maxQ || autoFormatOff)) throw new Error('Max quality and auto-format are OpenAPI options. Classic uses qlt and fmt.');
     if (crop && !/^[A-Za-z0-9_.-]+$/.test(crop)) throw new Error('Use only letters, numbers, underscores, dots or hyphens in the Smart Crop name.');
     if (crop && options.mode === 'classic') throw new Error('The Smart Crop profile field supports OpenAPI only. Use the already-cropped Classic asset URL instead.');
     if (options.format && (options.mode !== 'classic' || !['jpeg', 'png', 'webp'].includes(options.format))) throw new Error('Choose a supported Classic format or leave format unchanged for OpenAPI.');
@@ -31,12 +34,14 @@
     }
     function render(width) {
       var u = new URL(url.href), params = [];
-      if (options.mode === 'classic' && preset) params.push('$' + preset + '$');
+      if (options.mode === 'classic' && preset) params.push('$' + encodeURIComponent(preset) + '$');
       if (options.mode === 'openapi' && preset) params.push('preset=' + encodeURIComponent(preset));
       if (crop) params.push('smartcrop=' + encodeURIComponent(crop));
       if (width) params.push((options.mode === 'classic' ? 'wid' : 'width') + '=' + width);
       if (ht) params.push((options.mode === 'classic' ? 'hei' : 'height') + '=' + ht);
       if (q) params.push((options.mode === 'classic' ? 'qlt' : 'quality') + '=' + q);
+      if (maxQ) params.push('max-quality=' + maxQ);
+      if (autoFormatOff) params.push('auto-format=false');
       if (options.format) params.push('fmt=' + encodeURIComponent(options.format));
       return u.href + (params.length ? '?' + params.join('&') : '');
     }

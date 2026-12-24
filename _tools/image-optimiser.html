@@ -24,7 +24,7 @@ faq:
   - q: Does it keep EXIF and location data?
     a: "No. Re-encoding removes metadata such as camera details and GPS location, which is good for privacy and file size. The image is rotated correctly first, so photos from phones don't end up sideways. If you need to keep copyright metadata, add it back in your digital asset manager."
   - q: Do I need this on Adobe Experience Manager or Edge Delivery Services?
-    a: "Often less than you'd think. Edge Delivery Services already resizes images from documents and serves them as WebP, and AEM as a Cloud Service can deliver optimised renditions through Dynamic Media or web-optimised image delivery. This tool helps with everything around that: images referenced from code and CSS, assets before they go into the DAM, email and social images, and sites without an image pipeline."
+    a: "Often less than you'd think. Edge Delivery Services already resizes images from documents and serves them as WebP, and AEM as a Cloud Service can deliver optimised renditions through Dynamic Media or web-optimised image delivery. This tool helps with everything around that: images that bypass the DAM (for example images referenced from code and CSS, email and social images), and sites without an image pipeline. For assets you upload to the DAM, upload the highest-quality master and let delivery optimise it, rather than compressing first."
 ---
 <div class="io-tool">
   <label class="io-drop" id="ioDrop" for="ioFile">
