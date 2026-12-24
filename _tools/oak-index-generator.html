@@ -2,7 +2,7 @@
 title: 'Oak index generator'
 seo_title: "AEM Oak Lucene Index Generator (.content.xml and JSON)"
 description: "Free Oak index generator for AEM and AEM as a Cloud Service: describe the properties you query and get a Lucene index definition as .content.xml and JSON, with the right custom naming and a matching JCR-SQL2 query."
-lede: 'Describe the properties you query, and get an Oak Lucene index definition as .content.xml for ui.apps, with the same definition as JSON and a JCR-SQL2 query that uses it. Cloud Service custom naming is built in.'
+lede: 'Describe the properties you query, and get an Oak Lucene index definition as .content.xml for ui.apps, with the same definition as JSON and a JCR-SQL2 query that uses it. The Cloud Service legacy -custom- naming is built in; Simplified Index Management (diff.json) is not generated yet.'
 summary: 'Generate an Oak Lucene index definition for AEM from a list of properties, as .content.xml and JSON, with Cloud Service naming and a sample query.'
 category: Performance
 icon: database
@@ -19,8 +19,10 @@ faq:
     a: 'No. The definition is built in your browser.'
   - q: 'How do I list properties?'
     a: 'One per line: the property name or relative path, then a type (string, long, date, boolean, double, decimal, name or path) and flags. Flags are eq (equality or property index), ordered (for sorting), analyzed (tokenised text), fulltext (include in full-text search, nodeScopeIndex), facet and excerpt. With no flag, eq is assumed. For example: jcr:content/articleDate date ordered.'
-  - q: 'What is the naming rule on AEM as a Cloud Service?'
-    a: 'A custom index is named with a -custom- suffix and a number, such as articleDate-custom-1. To change it later you deploy a new definition with a higher number. Tick the Cloud Service option to apply this. Customising an out-of-the-box index, for example damAssetLucene, means copying its full definition and adding to it, which this tool does not do.'
+  - q: 'Does this tool support Simplified Index Management (diff.json)?'
+    a: 'Not yet. At the time of writing (December 2026), Adobe documents Simplified Index Management as the preferred way to define custom indexes on AEM as a Cloud Service: one diff.json file under _oak_index/diff.index, merged with the latest out-of-the-box index and versioned for you. This tool produces a full index definition in the older format, as .content.xml and as JSON. The JSON panel keeps the XML structure (jcr:primaryType entries and typed values), so it is not a ready-made diff.json. Use it to work out which properties and flags you need, then write the diff.json entry using plain JSON values as in Adobe''s indexing documentation.'
+  - q: 'What is the legacy -custom- naming rule on AEM as a Cloud Service?'
+    a: 'Adobe now calls this legacy index management, for indexes that cannot use includedPaths or that must cover /apps, /libs or /. A fully custom index there needs a short prefix, a name, a version and a -custom- number, for example acme.articles-1-custom-1. The tool only appends -custom- and the number to the name you type, and it removes dots from the name, so rename the folder and node yourself to match Adobe''s pattern. To change an index later you deploy a new definition with a higher number. Customising an out-of-the-box index, for example damAssetLucene, means copying its full definition and adding to it (legacy) or adding it to diff.json (simplified); this tool does neither.'
   - q: 'Why use tags?'
     a: 'With selectionPolicy set to tag, an index is only used by queries that name it with OPTION(INDEX TAG name). This stops the query planner picking it by accident and keeps behaviour predictable.'
   - q: 'Should I always add an index?'
@@ -43,7 +45,7 @@ faq:
         <select name="okAsync"><option value="nrt" selected>async + nrt (near real time)</option><option value="async">async only</option></select>
       </label>
       <div class="pc-field"><span>AEM as a Cloud Service</span>
-        <label class="pc-check"><input type="checkbox" name="okCloud" checked> Name as -custom-</label>
+        <label class="pc-check"><input type="checkbox" name="okCloud" checked> Legacy -custom- naming</label>
         <label class="pc-field pc-inline"><span>Version number</span><input name="okVer" type="number" min="1" value="1" style="width:6rem"></label>
       </div>
     </div>

@@ -28,7 +28,7 @@ This post puts five engines side by side: PostgreSQL, MySQL (InnoDB), Oracle, Mo
 
 - **An index is a sorted copy of some columns with a pointer back to the row.** It speeds up reads that match its order and slows down every write. Each index has to earn its place.
 - **Column order in a composite index is the design.** Put equality columns first, then the sort column, then range columns. MongoDB calls this the **ESR rule** (Equality, Sort, Range); the same logic applies to relational B-trees.
-- **Partial indexes** (Postgres, MongoDB) index only the rows you query. MySQL has no partial indexes; Oracle gets a similar effect from a function-based index that returns `NULL` for rows to skip.
+- **Partial indexes** (Postgres, MongoDB) index only the rows you query. MySQL has no partial indexes; Oracle gets a similar effect from a function-based index that returns `NULL` for rows to skip, and has a separate partial-indexing feature for partitioned tables (`INDEXING PARTIAL`, 12c and later).
 - **Expression indexes** fix "the query uses `LOWER(email)`, the index is on `email`". Postgres, MySQL 8.0.13+ and Oracle all support them; the query must use the same expression.
 - **Covering indexes** let the engine answer from the index alone. Postgres has `INCLUDE`; InnoDB secondary indexes always carry the primary key; Oracle and MySQL cover by adding columns to the key. MongoDB covers when the projection only uses indexed fields.
 - **MongoDB indexes arrays automatically (multikey),** but a compound index can contain at most one array field per document.
@@ -61,7 +61,7 @@ The pointer from index to row differs by engine, and it matters for design:
 | **MongoDB** (WiredTiger) | Collection stored by an internal record id | The record id |
 | **Oak** (Lucene index) | The node store | The node path |
 
-InnoDB has the biggest practical consequence. Every secondary index stores the primary key, so **a long primary key makes every index bigger**, and a random one (such as a version 4 UUID) scatters inserts across the clustered index. I recommend a compact, roughly increasing primary key, and a separate unique column for an external identifier if you need one.
+InnoDB has the biggest practical consequence. Every secondary index stores the primary key, so **a long primary key makes every index bigger**, and a random one (such as a version 4 UUID) scatters inserts across the clustered index. I recommend a compact, roughly increasing primary key, and a separate unique column for an external identifier if you need one. If the identifier has to be a UUID, a time-ordered one avoids most of the scatter: PostgreSQL 18 added `uuidv7()` ([release notes](https://www.postgresql.org/docs/18/release-18.html)), and UUIDv7 values can also be generated in application code for MySQL or Oracle. In InnoDB, still prefer a compact surrogate key as the clustered primary key.
 
 ## Composite indexes and column order
 
@@ -74,7 +74,7 @@ A composite index on `(a, b, c)` is sorted by `a`, then `b` within each `a`, the
 
 It can't efficiently serve `WHERE b = ?` on its own, because `b` values are scattered across every `a`. That's the **leftmost prefix rule**, and it holds in all three relational engines.
 
-There is a modern nuance: **skip scan**. Oracle has had index skip scans for a long time. MySQL 8.0.13 added a skip scan range access method. PostgreSQL 18 added skip scan for multicolumn B-tree indexes; the [release notes](https://www.postgresql.org/docs/current/release-18.html) describe it as allowing those indexes to be used "in more cases". Skip scan helps when the leading column has few distinct values. It doesn't replace a correctly ordered index, and I wouldn't design around it.
+There is a modern nuance: **skip scan**. Oracle has had index skip scans for a long time. MySQL 8.0.13 added a skip scan range access method. PostgreSQL 18 added skip scan for multicolumn B-tree indexes; the [release notes](https://www.postgresql.org/docs/18/release-18.html) describe it as allowing those indexes to be used "in more cases". Skip scan helps when the leading column has few distinct values. It doesn't replace a correctly ordered index, and I wouldn't design around it.
 
 ### Equality, then sort, then range
 
@@ -117,7 +117,7 @@ A partial index contains only the rows that match a condition. If 98% of orders 
 |---|---|---|
 | **PostgreSQL** | Native ([`WHERE` clause](https://www.postgresql.org/docs/current/indexes-partial.html)) | `CREATE INDEX ... ON orders (customer_id, created_at) WHERE status = 'OPEN';` |
 | **MongoDB** | Native ([`partialFilterExpression`](https://www.mongodb.com/docs/manual/core/index-partial/)) | `createIndex({ customerId: 1, createdAt: -1 }, { partialFilterExpression: { status: "OPEN" } })` |
-| **Oracle** | No `WHERE` clause; a B-tree doesn't store entries whose key columns are all `NULL`, so a function-based index that returns `NULL` for other rows has the same effect | `CREATE INDEX ... ON orders (CASE WHEN status = 'OPEN' THEN customer_id END);` |
+| **Oracle** | No `WHERE` clause; a B-tree doesn't store entries whose key columns are all `NULL`, so a function-based index that returns `NULL` for other rows has the same effect. Separately, `INDEXING PARTIAL` (12c and later) skips partitions that have indexing turned off, but not for unique indexes ([concepts guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/partitions-views-and-other-schema-objects.html)) | `CREATE INDEX ... ON orders (CASE WHEN status = 'OPEN' THEN customer_id END);` |
 | **MySQL** | Not supported | Separate table for the hot subset, or accept a full index |
 
 The **query must imply the index condition**: in Postgres, a query on `status = $1` with a bind variable may not match a partial index on `status = 'OPEN'`, because the planner can't prove the parameter will be `'OPEN'` when it builds a generic plan. With Oracle's `CASE` trick, the query must use **the same expression** as the index.
@@ -203,7 +203,7 @@ The **one index per query** rule is the one that catches relational developers. 
 
 The **path restriction** is Oak's equivalent of the leading equality column. Queries should restrict a path, and the index should set `evaluatePathRestrictions = true` so it handles that restriction itself. `includedPaths` behaves like a partial index on a subtree: content outside it isn't indexed at all.
 
-On AEM as a Cloud Service, [custom indexes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/operations/indexing) must be `lucene`, versioned (`acme.articles-1-custom-1`) and are built during the deployment before traffic switches.
+On AEM as a Cloud Service, [custom indexes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/operations/indexing) must be `lucene` and are built during the deployment before traffic switches. At the time of writing (December 2026), Adobe's default is Simplified Index Management: you describe your index, or your additions to a product index such as `damAssetLucene`, in a single `diff.json` under `_oak_index/diff.index`, and the platform merges it with the latest product index and versions it for you. The older approach of hand-versioned definitions named like `acme.articles-1-custom-1` is now called legacy index management, kept for indexes that can't use `includedPaths` or that cover `/apps`, `/libs` or `/`. For page queries, Adobe also points to the product `cqPageContent` index. The [JCR queries post]({{ '/blog/2026/11/jcr-queries-oak-indexes-aem-performance/' | relative_url }}) has a worked `diff.json`.
 
 ## Building indexes without downtime
 
@@ -274,10 +274,10 @@ On mixed estates (an AEM platform with Oak, a commerce database on MySQL or Orac
 - [Partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html) (PostgreSQL documentation)
 - [Indexes on expressions](https://www.postgresql.org/docs/current/indexes-expressional.html) (PostgreSQL documentation)
 - [Index-only scans and covering indexes](https://www.postgresql.org/docs/current/indexes-index-only-scans.html) (PostgreSQL documentation)
-- [PostgreSQL 18 release notes](https://www.postgresql.org/docs/current/release-18.html) (PostgreSQL)
+- [PostgreSQL 18 release notes](https://www.postgresql.org/docs/18/release-18.html) (PostgreSQL)
 - [CREATE INDEX statement](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) (MySQL 8.4 Reference Manual)
 - [Invisible indexes](https://dev.mysql.com/doc/refman/8.4/en/invisible-indexes.html) (MySQL 8.4 Reference Manual)
-- [Indexes and index-organized tables](https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/indexes-and-index-organized-tables.html) (Oracle Database Concepts)
+- [Indexes and index-organized tables](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/indexes-and-index-organized-tables.html) (Oracle Database Concepts)
 - [The ESR (Equality, Sort, Range) guideline](https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/) (MongoDB)
 - [Multikey indexes](https://www.mongodb.com/docs/manual/core/indexes/index-types/index-multikey/) (MongoDB)
 - [Partial indexes](https://www.mongodb.com/docs/manual/core/index-partial/) (MongoDB)

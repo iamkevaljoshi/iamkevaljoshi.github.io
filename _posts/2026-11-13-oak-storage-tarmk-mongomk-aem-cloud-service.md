@@ -80,7 +80,7 @@ The Document Node Store solves a different problem: **several Oak instances shar
 
 Each JCR node becomes a document, keyed by depth and path, in a `nodes` collection (or table). Property values carry the revision that wrote them, and revisions include the writing instance's cluster ID. The coordination is the interesting part:
 
-- **Leases.** Each instance renews a lease every ten seconds, set to expire two minutes ahead. If an instance stops renewing, another runs recovery for it; since Oak 1.10, an instance that loses its lease stops accessing the store.
+- **Leases.** Each instance renews a lease every ten seconds, set to expire two minutes ahead. If an instance stops renewing, another runs recovery for it; an instance that loses its lease must stop using the store. Since Oak 1.10 the default `STRICT` lease mode rejects access as soon as the instance sees an expired lease, where the older `LENIENT` mode was more forgiving ([Oak documentation](https://jackrabbit.apache.org/oak/docs/nodestore/documentmk.html)).
 - **Background reads.** Each instance checks the root document for other instances' changes about once a second. A save on author A appears on author B after a short delay: **eventual consistency between cluster members**.
 - **Caching.** Every uncached read is a network round trip, so Oak's in-memory and persistent caches matter far more than on TarMK.
 
@@ -139,12 +139,12 @@ Offline compaction is still useful after a big content clean-up or before a migr
 ```bash
 # AEM stopped, backup taken first
 # Optional: remove unreferenced checkpoints (Adobe suggests this only above ~100 checkpoints)
-java -jar oak-run-1.22.x.jar checkpoints crx-quickstart/repository/segmentstore rm-unreferenced
+java -jar oak-run-<your Oak version>.jar checkpoints crx-quickstart/repository/segmentstore rm-unreferenced
 # Compact
-java -Dsun.arch.data.model=32 -jar oak-run-1.22.x.jar compact crx-quickstart/repository/segmentstore
+java -Dsun.arch.data.model=32 -jar oak-run-<your Oak version>.jar compact crx-quickstart/repository/segmentstore
 ```
 
-The `oak-run` version must match the major and minor version of your instance's Oak core. A mismatched `oak-run` is a reliable way to turn a maintenance window into an incident. Check the Oak version in the Web Console, then download the matching jar.
+The `oak-run` version must match the major and minor version of your instance's Oak core. A mismatched `oak-run` is a reliable way to turn a maintenance window into an incident. Check the Oak version in the Web Console, then download the matching jar. As examples, AEM 6.5 with its service packs ran on Oak 1.22.x, so the jar would be `oak-run-1.22.x.jar`. AEM 6.5 LTS is built on Oak 1.68.x (per Adobe's [6.5 LTS release notes](https://experienceleague.adobe.com/en/docs/experience-manager-65-lts/content/release-notes/service-pack/ga)), so it needs a 1.68.x jar. I could not confirm from Adobe's pages where the LTS-matched `oak-run` is published, so check Adobe's Software Distribution portal and the release notes for your service pack before you rely on a jar.
 
 ### MongoMK: revision garbage collection
 
@@ -227,7 +227,7 @@ Before the first Content Transfer Tool extraction, I run revision cleanup (or of
 | Treating the JCR as a high-write database | Revision churn, bloated repository, slow queries and replication | Move high-write data to a real database (see below) |
 | No version purge on AEMaaCS | Version storage grows for years; slower operations and migrations | Declare `versionPurge` in `mt.yaml` and deploy it |
 
-The sixth row deserves its own post, and it has one: [when AEM content belongs outside the JCR]({{ '/blog/2026/11/when-aem-content-belongs-outside-the-jcr/' | relative_url }}).
+The fifth row deserves its own post, and it has one: [when AEM content belongs outside the JCR]({{ '/blog/2026/11/when-aem-content-belongs-outside-the-jcr/' | relative_url }}).
 
 ## What I'd recommend
 
