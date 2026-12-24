@@ -1,0 +1,39 @@
+---
+title: 'AEM Java 25 and deprecated API readiness checker'
+seo_title: "AEM Java 25 and Deprecated API Checker"
+description: "Paste mvn dependency:tree, pom.xml or imports to flag deprecated AEM Cloud Service Java packages, check the Java version file and see the 2027 dates."
+lede: 'Paste the output of mvn dependency:tree, your pom.xml or a list of Java imports. The checker flags the packages Adobe has deprecated for AEM as a Cloud Service, checks your .cloudmanager/java-version value and compiler settings, and shows the 2027 timeline with both sets of dates Adobe has published. Everything runs in your browser.'
+summary: 'Flag deprecated AEM Cloud Service Java packages and check Java 25 readiness from pasted Maven output or imports.'
+category: AEM
+icon: shield
+order: 41
+added: 2026-12-24 09:00:00 +0530
+tags: [AEM, Cloud Service, Java 25, Cloud Manager, Maven, Deprecated APIs]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/aem-kit.js
+  - src: /assets/js/tools/java25.js
+  - src: /assets/js/tools/java25-ui.js
+styles: [/assets/css/tools.css]
+faq:
+  - q: 'Is my code or pom.xml uploaded?'
+    a: 'No. Everything runs in your browser and nothing is uploaded or stored. Remove credentials, repository URLs and customer names from a pom.xml before pasting it into any tool.'
+  - q: 'How current is the package list?'
+    a: 'The list and dates were checked against Adobe''s Deprecated and Removed Features and APIs page on 24 December 2026. Adobe has moved these dates before, so re-check the page before you plan a release around them.'
+  - q: 'Why does the timeline show two removal dates?'
+    a: 'Adobe''s 2026.11.0 release notes give 31 March 2027. The deprecation page, updated on 15 December 2026, gives 30 March 2027 for the SDK. The tool shows both and you should plan against the earlier one.'
+  - q: 'Does a clean result mean my project is ready?'
+    a: 'No. The tool matches text and a short list of Maven coordinates. It cannot see transitive dependencies you did not paste, classes inside compiled jars or code that loads classes by name. Use the Cloud Manager Code Quality report and a build against the latest SDK as the final check.'
+  - q: 'What is the size limit?'
+    a: 'Each box accepts up to 200 KB of text. For a large multi-module project, paste one module at a time.'
+---
+<div class="kt-tool">
+  <script type="application/json" id="j25Data">{{ site.data['deprecated-java-apis'] | jsonify }}</script>
+  <form id="j25Form" class="pc-form" novalidate>
+    <label class="pc-field"><span>mvn dependency:tree output, pom.xml or Java imports <small>Up to 200 KB. Remove secrets and customer names.</small></span><textarea name="text" rows="14" spellcheck="false"></textarea></label>
+    <label class="pc-field"><span>Contents of .cloudmanager/java-version <small>Optional. Just the number, for example 21.</small></span><input name="javaVersion" type="text" autocomplete="off" spellcheck="false"></label>
+    <div class="kt-row"><button type="submit" class="btn solid">Check readiness</button></div>
+  </form>
+  <div id="j25Out" hidden aria-live="polite"></div>
+  <p class="muted kt-hint">As of 24 December 2026. Sources: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/deprecated-removed-features">Deprecated and Removed Features and APIs</a>, <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current">current release notes</a> and the <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/create-application-project/build-environment-details">build environment page</a>. Dates change: re-check them before you plan.</p>
+</div>

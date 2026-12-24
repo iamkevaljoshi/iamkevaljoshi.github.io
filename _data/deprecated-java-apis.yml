@@ -1,0 +1,44 @@
+# Deprecated Java API packages on AEM as a Cloud Service, used by the Java 25 readiness tool.
+# Re-verify against Adobe's page before changing dates. Source rows are quoted as Adobe lists them.
+verified: 2026-12-24
+source: https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/deprecated-removed-features
+source_label: "Deprecated and Removed Features and APIs (Experience League, page updated 15 December 2026)"
+release_notes_source: https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0
+note: "A prefix matches the package and everything below it. Adobe lists some rows with many sub-packages; the tool matches on the prefix. The opennlp row is listed by Adobe as opennlp.tools.chunker and 18 sub-packages, so the tool treats opennlp.tools as the prefix: confirm against Adobe's page."
+# Two published date sets for the nine packages below. They disagree, so the tool shows both.
+dates:
+  release_notes_2026_11:
+    label: "2026.11.0 release notes"
+    removal: 2027-03-31
+  deprecation_page:
+    label: "Deprecated and Removed Features page (updated 15 Dec 2026), also the 2026.12.0 notes"
+    sdk_removal: 2027-03-30
+    cloud_manager_pause: 2027-04-27
+    cloud_manager_fail: 2027-06-15
+    new_releases_removal: 2027-10-18
+java_runtime:
+  sdk_supports_java_25: 2026-10-29
+  opt_in_available: 2026-11-20
+  lower_environments: "January to April 2027"
+  all_environments: "May 2027"
+advice: "Adobe's guidance is to stop using the deprecated API. Where you need the functionality, replace it with a supported API or embed the library you need inside your own bundle. Check Adobe's page for the replacement it names for each package."
+packages:
+  - { prefix: "org.bson", artifacts: ["org.mongodb:bson"], note: "MongoDB BSON classes (Adobe lists 12 sub-packages)" }
+  - { prefix: "com.github.jknack.handlebars", artifacts: ["com.github.jknack:handlebars"], note: "Handlebars template engine" }
+  - { prefix: "org.apache.jackrabbit.webdav.client.methods", artifacts: ["org.apache.jackrabbit:jackrabbit-webdav"], note: "Jackrabbit WebDAV client methods" }
+  - { prefix: "com.day.cq.xss", note: "AEM XSS API (including com.day.cq.xss.taglib)" }
+  - { prefix: "com.day.cq.wcm.commons.utils", note: "WCM commons utility classes" }
+  - { prefix: "org.apache.tika", artifacts: ["org.apache.tika:*"], note: "Apache Tika content detection and extraction" }
+  - { prefix: "org.apache.commons.fileupload", artifacts: ["commons-fileupload:commons-fileupload"], note: "Commons FileUpload" }
+  - { prefix: "opennlp.tools", artifacts: ["org.apache.opennlp:*"], note: "Apache OpenNLP" }
+  - { prefix: "com.day.cq.commons.predicate", note: "Predicate helper classes" }
+# The earlier set. Pipelines that use these have failed at Code Quality since 14 April 2026.
+# Only the families named in this site's own verified post are listed. Not a complete list.
+first_set:
+  verified_note: "Examples named in the 2026.9.0 notes and in this site's Cloud Manager post. Not a full list of the fourteen packages; check Adobe's page."
+  packages:
+    - { prefix: "com.google.common", artifacts: ["com.google.guava:guava"], note: "Guava" }
+    - { prefix: "org.apache.log4j", artifacts: ["log4j:log4j"], note: "log4j 1.x" }
+    - { prefix: "ch.qos.logback", artifacts: ["ch.qos.logback:*"], note: "Logback" }
+    - { prefix: "org.eclipse.jetty", artifacts: ["org.eclipse.jetty:*"], note: "Jetty" }
+    - { prefix: "com.mongodb", artifacts: ["org.mongodb:mongodb-driver*", "org.mongodb:mongo-java-driver"], note: "MongoDB driver" }

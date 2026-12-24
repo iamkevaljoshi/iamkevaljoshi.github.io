@@ -4,7 +4,7 @@ aem:
   title: "AEM as a Cloud Service: zero to hero"
   short: "AEM as a Cloud Service"
   icon: cloud
-  lede: "A guided path from 'what is AEM?' to planning a migration. Forty short lessons, a quiz after each one and a small project at the end of every level."
+  lede: "A guided path from 'what is AEM?' to planning a migration. Forty-one short lessons, a quiz after each one and a small project at the end of every level."
   audience: "Developers, architects, testers and delivery leads who are new to AEM, or who use it daily and want the mental models behind it."
   outcome: "You can explain how AEM as a Cloud Service works end to end, build and deploy components, tune delivery, and plan a migration."
   levels:
@@ -55,6 +55,7 @@ aem:
     - { order: 38, level: 6, slug: migration-playbook-cutover, title: "The migration playbook and cutover", minutes: 10 }
     - { order: 39, level: 6, slug: go-live-checklist, title: "The go-live checklist", minutes: 9 }
     - { order: 40, level: 6, slug: capstone-plan-a-migration, title: "Capstone: plan a migration end to end", minutes: 30, kind: project }
+    - { order: 41, level: 5, slug: java-25-and-deprecated-apis, title: "Preparing code for Java 25 and the deprecated API removal", minutes: 10 }
 eds:
   title: "Edge Delivery Services: zero to hero"
   short: "Edge Delivery Services"
