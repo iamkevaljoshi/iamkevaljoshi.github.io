@@ -1,6 +1,7 @@
 ---
 title: "Third-party scripts without breaking performance"
-description: "Why analytics, consent, chat and tag managers hurt Edge Delivery Services pages, and how delayed loading, consent gating and facades keep them off the critical path."
+seo_title: "Third-party scripts without breaking performance"
+description: "Why analytics, consent, chat and tag managers slow Edge Delivery Services pages and how delayed loading, consent gating and facades contain the cost."
 track: eds
 level: 3
 order: 17

@@ -1,5 +1,6 @@
 ---
 title: "Reasoning models: reinforcement learning and test-time compute"
+seo_title: "Reasoning models: RL and test-time compute"
 description: "How models learn to think before answering: chain of thought, reinforcement learning with verifiable rewards, GRPO and spending more compute at inference time."
 track: ai
 level: 6

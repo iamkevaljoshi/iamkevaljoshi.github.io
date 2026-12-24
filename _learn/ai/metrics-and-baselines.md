@@ -1,5 +1,6 @@
 ---
 title: "Metrics that don't lie, and baselines that are hard to beat"
+seo_title: "Metrics that don't lie, and baselines that are hard to beat"
 description: "Why accuracy misleads on imbalanced data, how precision, recall, F1 and ROC-AUC fix that, how to pick a threshold by cost, and which baselines to beat first."
 track: ai
 level: 2

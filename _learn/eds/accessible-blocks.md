@@ -1,6 +1,6 @@
 ---
 title: "Accessibility in blocks"
-description: "Build accessible Edge Delivery Services blocks: semantic elements, keyboard operation, visible focus, alt text and reduced motion, with a details-based accordion."
+description: "Build accessible Edge Delivery Services blocks: semantic elements, keyboard use, visible focus, alt text and reduced motion, with a details-based accordion."
 track: eds
 level: 2
 order: 13

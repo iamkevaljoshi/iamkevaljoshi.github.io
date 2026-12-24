@@ -1,6 +1,7 @@
 ---
 title: "Project: harden and tune a Dispatcher configuration"
-description: "A hands-on project: start from the Dispatcher SDK defaults, run a security probe on the filters, fix the findings, add caching rules and validate the configuration."
+seo_title: "Project: harden and tune a Dispatcher configuration"
+description: "A hands-on project: start from the Dispatcher SDK defaults, probe the filters for gaps, fix the findings, add caching rules and validate the configuration."
 track: aem
 level: 4
 order: 28

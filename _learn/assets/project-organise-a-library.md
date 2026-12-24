@@ -1,6 +1,6 @@
 ---
 title: "Project: organise a small asset library"
-description: "A hands-on project: design a folder structure and naming rule for a fictional brand with three regions and two product lines, then test it against 20 sample files."
+description: "A hands-on project: design a folder structure and naming rule for a fictional brand with three regions and two product lines, then test it on 20 sample files."
 track: assets
 level: 1
 order: 6

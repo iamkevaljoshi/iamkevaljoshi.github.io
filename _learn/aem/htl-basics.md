@@ -1,5 +1,6 @@
 ---
 title: "HTL basics: writing markup that is secure by default"
+seo_title: "HTL basics: writing markup that is secure by default"
 description: "Learn HTL, the templating language AEM components use: expressions, automatic escaping, data-sly blocks, and why logic belongs in Java instead."
 track: aem
 level: 2

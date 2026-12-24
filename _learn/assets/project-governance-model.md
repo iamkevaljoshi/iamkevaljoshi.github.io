@@ -1,6 +1,6 @@
 ---
 title: "Project: design a governance model"
-description: "A paper project: design roles, folder permissions, an approval flow, an expiry policy and a clean-up routine for a fictional company with 8 brands and 3 agencies."
+description: "A paper project: design roles, folder permissions, an approval flow, an expiry policy and a clean-up routine for a fictional firm with 8 brands and 3 agencies."
 track: assets
 level: 5
 order: 31

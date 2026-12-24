@@ -1,6 +1,6 @@
 ---
 title: "Multi-language sites"
-description: "How to structure a multi-language Edge Delivery Services site with language folders, per-language indexes and sitemaps, hreflang, and placeholders in a locales root."
+description: "How to structure a multi-language Edge Delivery Services site: language folders, per-language indexes and sitemaps, hreflang, and locale placeholders."
 track: eds
 level: 4
 order: 23

@@ -1,5 +1,6 @@
 ---
 title: "Client libraries: delivering CSS and JavaScript"
+seo_title: "Client libraries: delivering CSS and JavaScript"
 description: "How AEM bundles CSS and JavaScript into client libraries, why they are served through /etc.clientlibs, and how the archetype's ui.frontend feeds them."
 track: aem
 level: 2

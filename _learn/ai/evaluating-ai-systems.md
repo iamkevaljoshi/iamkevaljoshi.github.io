@@ -1,5 +1,6 @@
 ---
 title: "Evaluating AI: benchmarks, eval sets and LLM-as-judge"
+seo_title: "Evaluating AI: benchmarks, eval sets and LLM-as-judge"
 description: "How to tell whether an AI feature actually works: read public benchmarks with suspicion, build your own eval set, and use LLM judges without fooling yourself."
 track: ai
 level: 8

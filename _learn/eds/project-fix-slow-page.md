@@ -1,6 +1,6 @@
 ---
 title: "Project: audit a slow page and fix it"
-description: "A hands-on project: diagnose a deliberately slow Edge Delivery Services page with PageSpeed Insights, fix four problems in boilerplate-style code, and re-measure."
+description: "A hands-on project: diagnose a deliberately slow Edge Delivery Services page with PageSpeed Insights, fix four problems in boilerplate code and re-measure."
 track: eds
 level: 3
 order: 19

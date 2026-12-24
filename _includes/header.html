@@ -28,8 +28,8 @@
 <dialog class="search-dlg" id="searchDlg" aria-label="Search the site">
   <form method="dialog" class="search-box" role="search" onsubmit="return false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-    <input id="searchInput" type="search" placeholder="Search posts, AEM topics, certifications…" autocomplete="off" spellcheck="false"
-      role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" aria-label="Search the site" placeholder="Search posts, AEM topics, certifications…" autocomplete="off" spellcheck="false"
+      role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <button type="button" class="search-close" id="searchClose" aria-label="Close search">Esc</button>
   </form>
   <ul class="search-results" id="searchResults" role="listbox" aria-label="Results"></ul>

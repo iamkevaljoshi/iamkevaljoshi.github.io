@@ -202,10 +202,11 @@ document.querySelectorAll('.prose img[src$=".svg"]').forEach(function (img) {
   }
   function render() {
     var q = input.value.trim(), terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!data) { list.innerHTML = '<li class="search-empty">Loading…</li>'; return; }
+    if (!data) { list.innerHTML = '<li class="search-empty">Loading…</li>'; input.setAttribute('aria-expanded', 'false'); return; }
     results = q ? search(q) : data.filter(function (r) { return r.s === 'Page' || r.s === 'Blog post'; });
     active = results.length ? 0 : -1;
     if (!results.length) {
+      input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
       list.innerHTML = '<li class="search-empty">No results for “' + esc(q) + '”. Try “AEM”, “Edge Delivery”, “migration” or “certification”.</li>';
       return;
     }
@@ -215,6 +216,7 @@ document.querySelectorAll('.prose img[src$=".svg"]').forEach(function (img) {
         '<span class="sr-title">' + mark(r.t, terms) + '</span>' +
         (q && r.x ? '<span class="sr-text">' + mark(snippet(r.x, terms), terms) + '</span>' : '') + '</a></li>';
     }).join('');
+    input.setAttribute('aria-expanded', 'true');
     input.setAttribute('aria-activedescendant', 'sr0');
   }
   function move(d) {
@@ -231,7 +233,7 @@ document.querySelectorAll('.prose img[src$=".svg"]').forEach(function (img) {
     dlg.showModal(); input.value = ''; render(); input.focus();
     load().then(render);
   }
-  function close() { if (dlg.open) dlg.close(); }
+  function close() { if (dlg.open) dlg.close(); input.setAttribute('aria-expanded', 'false'); }
 
   btn.addEventListener('click', open);
   document.getElementById('searchClose').addEventListener('click', close);
@@ -250,7 +252,7 @@ document.querySelectorAll('.prose img[src$=".svg"]').forEach(function (img) {
   });
   btn.addEventListener('pointerenter', load, { once: true });   // warm the index on hover
 
-  // ?q=term opens search pre-filled (shareable searches, SearchAction target)
+  // ?q=term opens search pre-filled (shareable searches)
   var qp = new URLSearchParams(location.search).get('q');
   if (qp) { open(); input.value = qp; load().then(render); }
 })();

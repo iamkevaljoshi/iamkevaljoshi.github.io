@@ -1,5 +1,6 @@
 ---
 title: "How machines learn: supervised, unsupervised and reinforcement learning"
+seo_title: "How machines learn: supervised, unsupervised and RL"
 description: "The main ways a machine learns: supervised, unsupervised, self-supervised and reinforcement learning, with a table that maps real problems to the right type."
 track: ai
 level: 1

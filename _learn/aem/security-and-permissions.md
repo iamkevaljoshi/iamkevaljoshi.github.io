@@ -1,6 +1,6 @@
 ---
 title: "Security and permissions"
-description: "How AEM as a Cloud Service decides who can do what: users, groups, JCR ACLs, service users, Adobe IMS sign-in, and why Dispatcher and the CDN are the front line."
+description: "How AEM as a Cloud Service decides who can do what: users, groups, JCR ACLs, service users, Adobe IMS sign-in, and why Dispatcher and the CDN come first."
 track: aem
 level: 5
 order: 33

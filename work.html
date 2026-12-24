@@ -2,11 +2,11 @@
 layout: page
 title: Work
 heading: How I can help
-seo_title: "AEM Architecture Services and Case Studies – Keval Joshi"
+seo_title: "AEM Architecture Services · Keval Joshi"
 permalink: /work/
 eyebrow: Work
 lede: "I help enterprise teams plan, build and run Adobe Experience Manager platforms, from Cloud Service migrations to independent architecture reviews."
-description: "AEM architecture services and case studies by Keval Joshi, Solutions Architect in Mumbai: AEM as a Cloud Service migration, platform builds, integration architecture and architecture reviews."
+description: "AEM architecture services from Keval Joshi, Solutions Architect in Mumbai: AEM as a Cloud Service migration, platform builds, integration architecture and reviews."
 ---
 {%- assign p = site.data.profile -%}
 {%- assign cases = site.work | where_exp: "c", "c.draft != true" -%}
@@ -19,11 +19,9 @@ description: "AEM architecture services and case studies by Keval Joshi, Solutio
 </div>
 <p class="cta-row" style="margin-top:2rem"><a class="btn solid" href="{{ '/contact/' | relative_url }}" data-track="work-contact">Discuss a project</a><a class="btn ghost" href="{{ '/blog/' | relative_url }}">See how I think: the blog</a></p>
 
-<h2 class="sub">Case studies</h2>
 {%- if cases.size > 0 %}
+<h2 class="sub">Selected work</h2>
 <div class="case-list">
   {%- for c in cases %}{% include case-card.html case=c %}{% endfor %}
 </div>
-{%- else %}
-<p class="muted">Detailed case studies are being written up. Most of my work is under client confidentiality, so they will be anonymised by industry. In the meantime, my <a href="{{ '/blog/' | relative_url }}" style="color:var(--accent)">articles</a> show how I approach the same problems, and I'm happy to talk through relevant examples on a call.</p>
 {%- endif %}

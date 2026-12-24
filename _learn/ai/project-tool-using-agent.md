@@ -1,5 +1,6 @@
 ---
 title: "Project: build a tool-using agent and a small MCP server"
+seo_title: "Project: a tool-using agent and a small MCP server"
 description: "Write an agent loop in Python with a calculator and a file-search tool, run it on a local model with Ollama, then expose the search tool as an MCP server."
 track: ai
 level: 7

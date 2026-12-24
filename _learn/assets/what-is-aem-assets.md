@@ -1,6 +1,6 @@
 ---
 title: "What a DAM is, and what AEM Assets adds"
-description: "What a digital asset management system is, the problems it solves, and what AEM Assets as a Cloud Service adds on top: metadata, renditions, governance and delivery."
+description: "What a digital asset management system is, the problems it solves, and what AEM Assets as a Cloud Service adds: metadata, renditions, governance and delivery."
 track: assets
 level: 1
 order: 1

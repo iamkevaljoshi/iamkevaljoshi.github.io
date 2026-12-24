@@ -19,9 +19,15 @@ sitemap: false
   {"t": {{ t.title | jsonify }}, "u": "{{ t.url | relative_url }}", "s": "Tool", "g": {{ t.tags | join: ' ' | jsonify }}, "x": {{ t.description | append: ' ' | append: t.summary | jsonify }}},
 {%- endfor %}
   {"t": "Learn", "u": "{{ '/learn/' | relative_url }}", "s": "Page", "x": "Free guided zero-to-hero courses on AEM as a Cloud Service, AEM Assets, Edge Delivery Services and artificial intelligence, with hands-on tasks and quizzes."},
+{%- assign course_pages = site.pages | where: "layout", "course" | sort: "url" %}
+{%- for cp in course_pages %}
+  {%- assign ct = site.data.courses[cp.track] %}
+  {"t": {{ ct.title | jsonify }}, "u": "{{ cp.url | relative_url }}", "s": "Course", "g": {{ cp.track | append: ' learn course lessons' | jsonify }}, "x": {{ ct.lede | append: ' ' | append: ct.audience | append: ' ' | append: ct.outcome | normalize_whitespace | jsonify }}},
+{%- endfor %}
 {%- for l in site.learn %}
   {"t": {{ l.title | jsonify }}, "u": "{{ l.url | relative_url }}", "s": "Lesson", "g": {{ l.track | append: ' learn lesson' | jsonify }}, "x": {{ l.description | default: l.outcome | jsonify }}},
 {%- endfor %}
+  {"t": "Sitemap", "u": "{{ '/sitemap/' | relative_url }}", "s": "Page", "x": "A list of every page on the site: pages, blog categories, tools, courses and lessons."},
   {"t": "Contact", "u": "{{ '/contact/' | relative_url }}", "s": "Page", "x": {{ 'Email ' | append: p.email | append: ', LinkedIn, GitHub. Based in ' | append: p.location | jsonify }}},
 {%- for post in site.posts %}
   {"t": {{ post.title | jsonify }}, "u": "{{ post.url | relative_url }}", "s": "Blog post", "g": {{ post.tags | join: ' ' | jsonify }}, "x": {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | jsonify }}},
@@ -29,7 +35,7 @@ sitemap: false
   {%- for part in parts offset: 1 %}
     {%- assign id = part | split: '"' | first -%}
     {%- assign head = part | split: '</h2>' | first | remove_first: id | remove_first: '">' | strip_html | strip -%}
-    {%- assign body = part | split: '</h2>' | last | strip_html | normalize_whitespace -%}
+    {%- assign body = part | split: '</h2>' | last | strip_html | normalize_whitespace | truncatewords: 300, '…' -%}
   {"t": {{ head | jsonify }}, "u": "{{ post.url | relative_url }}#{{ id }}", "s": {{ post.title | truncate: 48 | jsonify }}, "g": {{ post.tags | join: ' ' | jsonify }}, "x": {{ body | jsonify }}},
   {%- endfor %}
 {%- endfor %}

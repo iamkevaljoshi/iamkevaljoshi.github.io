@@ -99,21 +99,4 @@ layout: default
     </nav>
   </div>
 </section>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LearningResource",
-  "name": {{ page.title | jsonify }},
-  "description": {{ page.description | default: page.outcome | jsonify }},
-  "url": "{{ page.url | absolute_url }}",
-  "learningResourceType": "{% if page.kind == 'project' %}Exercise{% else %}Lesson{% endif %}",
-  "educationalLevel": "{% if page.level <= 2 %}Beginner{% elsif page.level <= 4 %}Intermediate{% else %}Advanced{% endif %}",
-  "teaches": {{ page.outcome | jsonify }},
-  "timeRequired": "PT{{ page.minutes }}M",
-  "inLanguage": "{{ site.lang }}",
-  "isAccessibleForFree": true,
-  "isPartOf": { "@type": "Course", "name": {{ track.title | jsonify }}, "url": "{{ '/learn/' | append: page.track | append: '/' | absolute_url }}" },
-  "author": { "@type": "Person", "name": {{ p.name | jsonify }}, "url": "{{ '/about/' | absolute_url }}" }
-}
-</script>
-<script src="{{ '/assets/js/learn.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/learn.js' | relative_url }}?v={% include asset-ver.html %}" defer></script>

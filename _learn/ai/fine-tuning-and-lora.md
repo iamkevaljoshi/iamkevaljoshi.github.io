@@ -1,5 +1,6 @@
 ---
 title: "Prompt, retrieve or fine-tune? LoRA and when to train"
+seo_title: "Prompt, retrieve or fine-tune? LoRA and when to train"
 description: "A decision ladder for prompting, retrieval and fine-tuning, plus how LoRA and QLoRA train a tiny fraction of the weights, with the parameter and memory maths."
 track: ai
 level: 6

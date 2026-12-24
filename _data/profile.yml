@@ -1,8 +1,6 @@
 # ---------------------------------------------------------------------
 # Edit this file to change the content of every page.
-# Anything in [square brackets] is a placeholder: replace it with your own.
 # ---------------------------------------------------------------------
-# Placeholders in [square brackets] are hidden on the live site until you replace them.
 name: Keval Joshi
 title: Solutions Architect
 specialty: Adobe Experience Manager (AEM)
@@ -23,7 +21,7 @@ testimonials: []
 #  - quote: "Keval turned a risky migration into a predictable plan…"
 #    name: "Jane Doe"
 #    role: "Head of Digital, Example Corp"
-employer: { name: "DEPT®", url: "https://www.deptagency.com" }
+employer: { name: "DEPT®", url: "https://www.dept.global/" }
 
 # One sentence that search and AI engines can quote verbatim. Keep it factual.
 summary: "Keval Joshi is a Mumbai-based Solutions Architect at DEPT® with 12+ years in software engineering, specialising in enterprise Adobe Experience Manager (AEM) platforms, AEM as a Cloud Service migrations and digital experience architecture. He is an Adobe-certified AEM Architect and AEM as a Cloud Service Migration Expert."
@@ -59,7 +57,6 @@ knows_about:
 about:
   - "Most of my career has been spent on enterprise web and CMS platforms built on Adobe Experience Manager: first as an engineer, then as an architect at Tekno Point, and now at DEPT®, where I translate business requirements into technical architecture, implementation plans and integration designs for enterprise clients."
   - "I work with stakeholders and engineering teams to frame the problem, weigh options openly, and document decisions so they outlast the project. I favour pragmatic designs: the simplest architecture that meets the quality attributes that matter."
-  - "[One sentence on what you are focused on now, or what you are looking for next.]"
 
 facts:
   - { label: "Based in", value: "Mumbai, India" }
@@ -98,16 +95,13 @@ experience:
     role: Solutions Architect
     org: "DEPT® · Mumbai, India"
     summary: "Design and deliver scalable digital platform solutions for enterprise clients. Translate business requirements into technical architecture and implementation plans. Platform focus: Adobe Experience Manager (AEM)."
-    points:
-      - "[Add a measurable outcome, e.g. cut page load time by 40% across the platform.]"
-      - "[Add an architecture you led, e.g. designed the integration layer connecting X, Y and Z.]"
+    points: []
   - from: "Mar 2019"
     to: "May 2024"
     role: Software Solutions Architect
     org: Tekno Point
     summary: "Architected and implemented enterprise web and CMS solutions using Adobe Experience Manager and related technologies."
-    points:
-      - "[Add a measurable outcome.]"
+    points: []
   - from: "Aug 2018"
     to: "Mar 2019"
     role: Senior Software Engineer
@@ -118,7 +112,6 @@ experience:
     to: "Jul 2018"
     role: Software Engineer
     org: "Datamatics HR & Consultancy Pvt Ltd · Powai"
-    summary: "[Add a line about your work here.]"
     points: []
   - from: "Jul 2014"
     to: "Jun 2015"
@@ -180,7 +173,6 @@ certifications:
     skills: ["Adobe Experience Manager (AEM)"]
     url: ""
   - name: "ITIL V3 Foundation"
-    issuer: "[Issuer]"
     issued: ""
     expires: ""
     credential_id: ""
@@ -189,13 +181,13 @@ certifications:
 
 skills:
   - group: Platforms
-    items: ["Adobe Experience Manager (AEM)", "AEM as a Cloud Service", "[Cloud provider]", "[CI/CD]"]
+    items: ["Adobe Experience Manager (AEM)", "AEM as a Cloud Service"]
   - group: Architecture
-    items: ["Solution design", "Integration patterns", "[Domain-driven design]", "Architecture decision records"]
+    items: ["Solution design", "Integration patterns", "Architecture decision records"]
   - group: Delivery
-    items: ["SAFe Agile", "ITIL", "[Estimation]", "[Mentoring]"]
+    items: ["SAFe Agile", "ITIL"]
   - group: Engineering
-    items: ["[Language]", "[Framework]", "MySQL", "PostgreSQL", "Oracle Database", "MongoDB", "JCR / Apache Jackrabbit Oak", "[Testing]"]
+    items: ["MySQL", "PostgreSQL", "Oracle Database", "MongoDB", "JCR / Apache Jackrabbit Oak"]
 
 # Case studies live in _work/ as Markdown files (one page each). See README.md.
 

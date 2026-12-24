@@ -1,6 +1,6 @@
 ---
 title: "SEO and accessibility on AEM"
-description: "The SEO and accessibility basics an AEM project owns: canonical URLs, sitemaps, robots.txt, hreflang, structured data, semantic HTML and component accessibility."
+description: "The SEO and accessibility basics an AEM project owns: canonical URLs, sitemaps, robots.txt, hreflang, structured data, semantic HTML and accessible components."
 track: aem
 level: 4
 order: 27

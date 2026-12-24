@@ -1,5 +1,6 @@
 ---
 title: "AI security: prompt injection, data leaks and guardrails"
+seo_title: "AI security: prompt injection, data leaks, guardrails"
 description: "Why language models cannot tell instructions from data, how prompt injection works, and the layered defences that limit the damage when it succeeds."
 track: ai
 level: 8

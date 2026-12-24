@@ -10,10 +10,10 @@
 </main>
 {% include footer.html %}
 {% include tabbar.html %}
-<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/p13n.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={% include asset-ver.html %}"></script>
+<script src="{{ '/assets/js/p13n.js' | relative_url }}?v={% include asset-ver.html %}"></script>
 {%- if page.layout != 'tool' %}
-<script src="{{ '/assets/js/consent.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/consent.js' | relative_url }}?v={% include asset-ver.html %}" defer></script>
 {%- endif %}
 </body>
 </html>

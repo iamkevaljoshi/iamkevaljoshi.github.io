@@ -15,7 +15,7 @@ layout: default
     <p class="muted tools-count">{{ cat_posts.size }} {% if cat_posts.size == 1 %}post{% else %}posts{% endif %}</p>
     <div class="posts">
       {%- for post in cat_posts %}
-      {% include post-item.html post=post hide_category=true %}
+      {% include post-item.html post=post hide_category=true heading="h2" %}
       {%- else %}
       <p class="empty">No posts in this category yet.</p>
       {%- endfor %}

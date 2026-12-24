@@ -1,5 +1,6 @@
 ---
 title: "Generative models: autoencoders, GANs and diffusion"
+seo_title: "Generative models: autoencoders, GANs and diffusion"
 description: "How models create new images and other data: autoencoders and VAEs, GANs, and diffusion, plus where autoregressive language models and multimodal models fit."
 track: ai
 level: 4

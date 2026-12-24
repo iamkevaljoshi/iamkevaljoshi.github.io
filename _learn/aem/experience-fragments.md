@@ -1,6 +1,6 @@
 ---
 title: "Experience Fragments"
-description: "Experience Fragments are reusable groups of components and layout, such as headers and banners. Learn variations, how pages reference them and when to choose them."
+description: "Experience Fragments are reusable groups of components and layout, such as headers and banners. Learn variations, how pages reference them and when to use them."
 track: aem
 level: 3
 order: 17

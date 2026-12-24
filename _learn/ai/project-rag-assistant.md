@@ -1,5 +1,6 @@
 ---
 title: "Project: build a RAG assistant over your own documents"
+seo_title: "Project: build a RAG assistant over your own documents"
 description: "Build a free, local RAG assistant: chunk markdown files, embed them with sentence-transformers, search with numpy, answer with citations, and measure recall@3."
 track: ai
 level: 6

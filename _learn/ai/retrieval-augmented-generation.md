@@ -1,5 +1,6 @@
 ---
 title: "Retrieval-augmented generation: chunking, hybrid search and reranking"
+seo_title: "RAG: chunking, hybrid search and reranking"
 description: "How RAG finds the right passages and puts them in the prompt: chunking, embeddings, hybrid keyword and vector search with RRF, reranking and citations."
 track: ai
 level: 6

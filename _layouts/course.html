@@ -46,19 +46,4 @@ layout: default
     {%- endfor %}
   </div>
 </section>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": {{ track.title | jsonify }},
-  "description": {{ track.lede | jsonify }},
-  "url": "{{ page.url | absolute_url }}",
-  "isAccessibleForFree": true,
-  "inLanguage": "{{ site.lang }}",
-  "provider": { "@type": "Person", "name": {{ p.name | jsonify }}, "url": "{{ '/about/' | absolute_url }}" },
-  "educationalLevel": "Beginner to Advanced",
-  "teaches": {{ track.outcome | jsonify }},
-  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT{{ track.lessons.size | times: 10 }}M" }
-}
-</script>
-<script src="{{ '/assets/js/learn.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/learn.js' | relative_url }}?v={% include asset-ver.html %}" defer></script>

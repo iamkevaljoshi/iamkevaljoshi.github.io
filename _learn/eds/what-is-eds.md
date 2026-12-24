@@ -1,6 +1,7 @@
 ---
 title: "What Edge Delivery Services is, and how it differs from AEM as a Cloud Service"
-description: "What AEM Edge Delivery Services is, the problem it solves, how it differs from AEM as a Cloud Service, and when to choose it, with an honest take on Lighthouse 100."
+seo_title: "What Edge Delivery Services is, and how it differs from AEM"
+description: "What AEM Edge Delivery Services is, the problem it solves, how it differs from AEM as a Cloud Service, and when to choose it. Includes a view on Lighthouse 100."
 track: eds
 level: 1
 order: 1

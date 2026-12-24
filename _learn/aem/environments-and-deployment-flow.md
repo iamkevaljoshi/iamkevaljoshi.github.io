@@ -1,6 +1,6 @@
 ---
 title: "Environments and the deployment flow"
-description: "Dev, stage, production and Rapid Development Environments explained: how code moves, why deployments are rolling, and why new code must tolerate the old version."
+description: "Dev, stage, production and Rapid Development Environments explained: how code moves, why deployments are rolling, and why new code must tolerate old code."
 track: aem
 level: 5
 order: 30

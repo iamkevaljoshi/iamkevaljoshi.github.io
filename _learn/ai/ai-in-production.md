@@ -1,5 +1,6 @@
 ---
 title: "AI in production: cost, latency, caching and observability"
+seo_title: "AI in production: cost, latency, caching, observability"
 description: "Estimate what an AI feature costs per day, then cut that bill with caching, batching and routing, and watch it with traces, token counts and user feedback."
 track: ai
 level: 8

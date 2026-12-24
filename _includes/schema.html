@@ -1,11 +1,17 @@
 {%- assign p = site.data.profile -%}
 {%- assign home = '/' | absolute_url -%}
 {%- assign page_url = page.url | absolute_url -%}
+{%- assign sc_full = false -%}
+{%- if page.url == '/' or page.url == '/about/' %}{% assign sc_full = true %}{% endif -%}
+{%- assign sc_track = site.data.courses[page.track] -%}
 {%- capture person_image -%}{% if p.photo != "" %}{{ p.photo | absolute_url }}{% else %}{{ '/assets/img/og.png' | absolute_url }}{% endif %}{%- endcapture -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {%- unless sc_full %}
+    { "@type": "Person", "@id": "{{ home }}#person", "name": {{ p.name | jsonify }}, "url": "{{ home }}", "jobTitle": {{ p.title | jsonify }}, "sameAs": [{{ p.linkedin | jsonify }}, {{ p.github | jsonify }}] },
+    {%- else %}
     {
       "@type": "Person",
       "@id": "{{ home }}#person",
@@ -40,8 +46,8 @@
           "@type": "EducationalOccupationalCredential",
           "name": {{ c.name | jsonify }},
           "credentialCategory": "certification"
-          {%- unless c.issuer contains '[' %},
-          "recognizedBy": { "@type": "Organization", "name": {{ c.issuer | jsonify }} }{% endunless %}
+          {%- if c.issuer %},
+          "recognizedBy": { "@type": "Organization", "name": {{ c.issuer | jsonify }} }{% endif %}
           {%- if c.url != "" %},
           "url": {{ c.url | jsonify }}{% endif %}
         }{% unless forloop.last %},{% endunless %}
@@ -58,6 +64,7 @@
       "alternateName": "DEPT",
       "url": {{ p.employer.url | jsonify }}
     },
+    {%- endunless %}
     {
       "@type": "WebSite",
       "@id": "{{ home }}#website",
@@ -65,8 +72,7 @@
       "name": {{ site.title | jsonify }},
       "description": {{ site.description | jsonify }},
       "inLanguage": "en",
-      "publisher": { "@id": "{{ home }}#person" },
-      "potentialAction": { "@type": "SearchAction", "target": { "@type": "EntryPoint", "urlTemplate": "{{ home }}?q={search_term_string}" }, "query-input": "required name=search_term_string" }
+      "publisher": { "@id": "{{ home }}#person" }
     },
     {%- if page.layout == 'post' %}
     {
@@ -104,6 +110,79 @@
       "inLanguage": "en",
       "isPartOf": { "@id": "{{ home }}#website" }
     },
+    {%- elsif page.layout == 'tool' or page.layout == 'course' or page.layout == 'lesson' %}
+    {
+      "@type": "WebPage",
+      "@id": "{{ page_url }}#webpage",
+      "url": "{{ page_url }}",
+      "name": {{ page.title | jsonify }},
+      "mainEntity": { "@id": "{{ page_url }}#{% if page.layout == 'tool' %}app{% elsif page.layout == 'course' %}course{% else %}lesson{% endif %}" },
+      "breadcrumb": { "@id": "{{ page_url }}#breadcrumb" },
+      "isPartOf": { "@id": "{{ home }}#website" },
+      "inLanguage": "en"
+    },
+    {%- if page.layout == 'tool' %}
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page_url }}#app",
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": "{{ page_url }}",
+      "mainEntityOfPage": { "@id": "{{ page_url }}#webpage" },
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "{{ home }}#person" }{% if page.faq %},
+      "subjectOf": { "@id": "{{ page_url }}#faq" }{% endif %}
+    },
+    {%- if page.faq %}
+    {
+      "@type": "FAQPage",
+      "@id": "{{ page_url }}#faq",
+      "mainEntity": [
+        {%- for f in page.faq %}
+        { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    },
+    {%- endif %}
+    {%- elsif page.layout == 'course' %}
+    {
+      "@type": "Course",
+      "@id": "{{ page_url }}#course",
+      "name": {{ sc_track.title | jsonify }},
+      "description": {{ sc_track.lede | jsonify }},
+      "url": "{{ page_url }}",
+      "mainEntityOfPage": { "@id": "{{ page_url }}#webpage" },
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "provider": { "@id": "{{ home }}#person" },
+      "author": { "@id": "{{ home }}#person" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "Free" },
+      "educationalLevel": "Beginner to Advanced",
+      "teaches": {{ sc_track.outcome | jsonify }},
+      "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT{{ sc_track.lessons.size | times: 10 }}M" }
+    },
+    {%- else %}
+    {
+      "@type": "LearningResource",
+      "@id": "{{ page_url }}#lesson",
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | default: page.outcome | jsonify }},
+      "url": "{{ page_url }}",
+      "mainEntityOfPage": { "@id": "{{ page_url }}#webpage" },
+      "learningResourceType": "{% if page.kind == 'project' %}Exercise{% else %}Lesson{% endif %}",
+      "educationalLevel": "{% if page.level <= 2 %}Beginner{% elsif page.level <= 4 %}Intermediate{% else %}Advanced{% endif %}",
+      "teaches": {{ page.outcome | jsonify }},
+      "timeRequired": "PT{{ page.minutes }}M",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "isPartOf": { "@id": "{{ '/learn/' | append: page.track | append: '/' | absolute_url }}#course" },
+      "author": { "@id": "{{ home }}#person" }
+    },
+    {%- endif %}
     {%- elsif page.url == '/' or page.url == '/about/' %}
     {
       "@type": "ProfilePage",

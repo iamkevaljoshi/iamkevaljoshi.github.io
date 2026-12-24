@@ -1,6 +1,6 @@
 ---
 title: "fstab, paths.json and content mappings"
-description: "How Edge Delivery Services maps a content source to URLs: fstab.yaml mountpoints, AEM path mappings, folder mapping, and why all of it now lives in the configuration service."
+description: "How Edge Delivery Services maps a content source to URLs: fstab.yaml mountpoints, AEM path mappings, folder mapping, and the move to the configuration service."
 track: eds
 level: 4
 order: 20

@@ -1,6 +1,6 @@
 ---
 title: "Project: a blog with an index and a sitemap"
-description: "Build a five-page blog on Edge Delivery Services with an index defined in the configuration service, a listing block reading query-index.json, a generated sitemap and a redirect."
+description: "Build a five-page blog on Edge Delivery Services with an index in the configuration service, a listing block reading query-index.json, a sitemap and a redirect."
 track: eds
 level: 4
 order: 25

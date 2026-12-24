@@ -1,6 +1,6 @@
 ---
 title: "Uploading and ingesting assets"
-description: "The ways to get assets into AEM Assets as a Cloud Service: browser upload, desktop app, upload libraries and bulk import, and what happens after the file arrives."
+description: "The ways to get assets into AEM Assets as a Cloud Service: browser upload, desktop app, upload libraries and bulk import, and what happens once a file arrives."
 track: assets
 level: 1
 order: 4

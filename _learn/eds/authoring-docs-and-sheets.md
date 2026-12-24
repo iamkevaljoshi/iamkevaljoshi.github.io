@@ -1,6 +1,6 @@
 ---
 title: "Authoring in documents and spreadsheets"
-description: "How authors build EDS pages in Word or Google Docs: sections, blocks as tables, the metadata block, spreadsheets as JSON and the Sidekick for preview and publish."
+description: "How authors build EDS pages in Word or Google Docs: sections, blocks as tables, the metadata block, spreadsheets as JSON, and the Sidekick for preview."
 track: eds
 level: 1
 order: 4

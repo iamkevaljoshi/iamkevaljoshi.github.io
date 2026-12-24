@@ -1,5 +1,6 @@
 ---
 title: "Responsible AI and regulation: bias, the EU AI Act and beyond"
+seo_title: "Responsible AI: bias, the EU AI Act and beyond"
 description: "Where bias in AI systems comes from, why fairness metrics conflict, and a plain overview of the EU AI Act, US rules and India's guidelines. Not legal advice."
 track: ai
 level: 8

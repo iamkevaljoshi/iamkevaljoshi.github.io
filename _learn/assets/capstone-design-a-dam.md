@@ -1,6 +1,6 @@
 ---
 title: "Capstone: design a DAM end to end"
-description: "A capstone design project: take a fictional multinational with 1.2 million legacy assets and produce a full AEM Assets design, from metadata model to migration plan."
+description: "A capstone design project: take a fictional multinational with 1.2 million legacy assets and produce a full AEM Assets design, from metadata to migration plan."
 track: assets
 level: 6
 order: 37

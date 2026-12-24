@@ -1,6 +1,6 @@
 ---
 title: "Approvals and review"
-description: "How to design a lightweight approval model for AEM Assets as a Cloud Service: review tasks, approval status in metadata, publish gating and where Workfront fits."
+description: "Design a lightweight approval model for AEM Assets as a Cloud Service: review tasks, approval status in metadata, publish gating and where Workfront fits."
 track: assets
 level: 5
 order: 28

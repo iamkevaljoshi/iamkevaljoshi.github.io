@@ -1,6 +1,6 @@
 ---
 title: "Permissions and access control"
-description: "Who can see, change and publish what in AEM Assets as a Cloud Service: product profiles, groups, folder permissions, inheritance and designing from your folders."
+description: "Who can see, change and publish what in AEM Assets as a Cloud Service: product profiles, groups, folder permissions, inheritance and designing around folders."
 track: assets
 level: 5
 order: 26

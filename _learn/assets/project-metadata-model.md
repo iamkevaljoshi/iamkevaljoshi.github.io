@@ -1,6 +1,6 @@
 ---
 title: "Project: design a metadata model"
-description: "Design a metadata model for a fictional retailer with 200,000 product images and 30,000 campaign assets: fields, tag facets, mappings, owners and a schema layout."
+description: "Design a metadata model for a fictional retailer with 200,000 product images and 30,000 campaign assets: fields, tag facets, mappings, owners and schema layout."
 track: assets
 level: 2
 order: 12

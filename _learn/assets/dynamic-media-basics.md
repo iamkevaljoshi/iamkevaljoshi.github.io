@@ -1,6 +1,6 @@
 ---
 title: "Dynamic Media basics"
-description: "What Dynamic Media is, how image presets, smart crop and URL parameters work, how video is delivered, what it costs you in licence terms, and when it is overkill."
+description: "What Dynamic Media is, how image presets, smart crop and URL parameters work, how video is delivered, what it costs in licence terms, and when it is overkill."
 track: assets
 level: 4
 order: 20

@@ -1,6 +1,6 @@
 ---
 title: "Creative Cloud and Connected Assets"
-description: "How designers use AEM Assets from Photoshop, InDesign and Illustrator, and how Connected Assets lets Sites authors use a remote DAM as the single source of truth."
+description: "How designers use AEM Assets from Photoshop, InDesign and Illustrator, and how Connected Assets lets Sites authors use a remote DAM as the source of truth."
 track: assets
 level: 6
 order: 33

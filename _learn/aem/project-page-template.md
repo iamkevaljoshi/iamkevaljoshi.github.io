@@ -1,5 +1,6 @@
 ---
 title: "Project: build a page template with three components"
+seo_title: "Project: build a page template with three components"
 description: "Build an editable page template with a locked header and a content region that allows three components, then create a page and author content with it."
 track: aem
 level: 2

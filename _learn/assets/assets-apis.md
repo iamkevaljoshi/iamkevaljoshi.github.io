@@ -1,6 +1,6 @@
 ---
 title: "The Assets APIs"
-description: "Which API to use for AEM Assets as a Cloud Service: the Assets HTTP API, the OpenAPI Assets Author API and direct binary upload, with authentication in plain words."
+description: "Which API to use for AEM Assets as a Cloud Service: the Assets HTTP API, the OpenAPI Assets Author API or direct binary upload, explained in plain words."
 track: assets
 level: 6
 order: 32

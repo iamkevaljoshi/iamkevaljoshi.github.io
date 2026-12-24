@@ -1,6 +1,6 @@
 ---
 title: "Metadata, indexing and helix-query.yaml"
-description: "How page and bulk metadata work in Edge Delivery Services, and how an index definition (query.yaml in the configuration service) turns published pages into a queryable query-index.json for lists and sitemaps."
+description: "How page and bulk metadata work in Edge Delivery Services, and how an index definition turns published pages into a query-index.json for lists and sitemaps."
 track: eds
 level: 4
 order: 21

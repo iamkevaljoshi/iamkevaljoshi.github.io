@@ -1,5 +1,6 @@
 ---
 title: "Using assets in Sites and Edge Delivery Services"
+seo_title: "Using assets in Sites and Edge Delivery Services"
 description: "How DAM assets reach pages: the Core Image component, adaptive images, fragments, and images on Edge Delivery Services, with AEM Assets as a possible source."
 track: assets
 level: 4

@@ -1,5 +1,6 @@
 ---
 title: "Images and convolution: CNNs and transfer learning"
+seo_title: "Images and convolution: CNNs and transfer learning"
 description: "How a convolutional network finds edges, shapes and objects with small sliding filters, and how to reuse a pretrained image model for your own task."
 track: ai
 level: 4
