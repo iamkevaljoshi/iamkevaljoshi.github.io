@@ -3,7 +3,7 @@ layout: post
 title: "Coding AEM with AI agents: AGENTS.md, Adobe skills and MCP on AEM as a Cloud Service and Edge Delivery Services"
 seo_title: "Coding AEM with AI Agents: AGENTS.md, Skills and MCP"
 description: "A practical guide to using Claude Code, Cursor, Copilot and Codex on AEM: AGENTS.md, Adobe's agent skills, the AEM and Dispatcher MCP servers, workflows, limits and governance."
-ai_summary: "AI coding agents work well on AEM only when they know which AEM they're in: they routinely confuse the Java, JCR and OSGi stack of AEM as a Cloud Service with the plain HTML, CSS and JavaScript of Edge Delivery Services. Adobe now ships the context to fix that: AGENTS.md in the EDS boilerplate, a generated AGENTS.md for Java projects, agent skills in the adobe/skills repository (create-site, content-driven-development and block tools for EDS; create-component, dispatcher, migration and code-assessment for AEMaaCS), a Quickstart MCP server in the AEM SDK and a Dispatcher MCP server in the Dispatcher SDK. The post explains the setup for each stack, gives sample AGENTS.md outlines, a plan, small diff, verify and review workflow, where agents help and where they quietly break things, and how to govern them in a team."
+ai_summary: "AI coding agents work well on AEM only when they know which AEM they're in: they routinely confuse the Java, JCR and OSGi stack of AEM as a Cloud Service with the plain HTML, CSS and JavaScript of Edge Delivery Services. Adobe now ships the context to fix that: AGENTS.md in the EDS boilerplate, a generated AGENTS.md for Java projects, agent skills in the adobe/skills repository (create-site, content-driven-development and block tools for EDS; create-component, aem-cloud-service-dispatcher, migration and code-assessment for AEMaaCS, with skill names as in the repository in December 2026), a Quickstart MCP server in the AEM SDK and a Dispatcher MCP server in the Dispatcher SDK. The post explains the setup for each stack, gives sample AGENTS.md outlines, a plan, small diff, verify and review workflow, where agents help and where they quietly break things, and how to govern them in a team."
 date: 2026-11-12 11:00:00 +0530
 category: ai
 tags: [AI, AI coding agents, Edge Delivery Services, AEM as a Cloud Service, Developer experience]
@@ -28,8 +28,8 @@ This post is the practical guide I give teams. It covers **what ships today, how
 
 - **Context beats model choice.** An agent that knows your stack, structure and commands outperforms a "smarter" one that doesn't. Agents start every session knowing nothing about your project.
 - **Two AEMs, two setups.** EDS is HTML, CSS and JavaScript with blocks. AEMaaCS is Java, HTL, Sling, OSGi and Dispatcher. Never share one context file across both.
-- **AGENTS.md is the map.** The EDS boilerplate ships one; for Java projects Adobe's `ensure-agents-md` skill generates one from your `pom.xml`. Keep it short, accurate and in version control.
-- **Skills are the procedures.** The [adobe/skills](https://github.com/adobe/skills) repository has plugins for EDS (`create-site`, `content-driven-development`, `page-import`, `block-inventory` and more) and AEMaaCS (`create-component`, `dispatcher`, `migration`, `code-assessment`, workflow and RDE skills).
+- **AGENTS.md is the map.** The EDS boilerplate ships one; for Java projects Adobe's `ensure-agents-md` skill (named `ensure-agents-md-cloud-service` in the repository at the time of writing) generates one from your `pom.xml`. Keep it short, accurate and in version control.
+- **Skills are the procedures.** The [adobe/skills](https://github.com/adobe/skills) repository has plugins for EDS (`create-site`, `content-driven-development`, `page-import`, `block-inventory` and more) and AEMaaCS (`create-component`, `aem-cloud-service-dispatcher`, `migration`, `code-assessment`, plus workflow, RDE and content-distribution skills).
 - **MCP gives agents eyes.** The AEM SDK includes a Quickstart MCP server (logs, bundle diagnosis, request traces). The Dispatcher SDK includes one that validates and traces Dispatcher config.
 - **Workflow matters more than tooling:** plan, small diffs, verify with real tools (linting and PageSpeed for EDS; tests, the SDK and the Dispatcher validator for Java), then human review.
 - **Agents are good at** blocks, CSS, boilerplate and tests. **They're weak at** repository structure, permissions, caching and anything that fails silently. Review those by hand.
@@ -51,7 +51,7 @@ Without context, an agent guesses which column it's in. Adobe adds a nice detail
 
 ![The context layers for AI coding agents on AEM: AGENTS.md as the project map, scoped instruction files, skills as procedures, MCP servers for runtime evidence, and prompts, shown side by side for Edge Delivery Services and AEM as a Cloud Service]({{ '/assets/img/blog/ai-coding-agents-aem/01-context-layers.svg' | relative_url }}){: width="1200" height="640" loading="lazy" decoding="async"}
 
-Adobe's developer guide describes the layers well, and I've adopted its vocabulary:
+[An AEM Champion's guide on Experience League Perspectives](https://experienceleague.adobe.com/en/perspectives/an-aem-developer-s-guide-to-agents-md-skills-and-prompt-libraries) (a community author's article, not Adobe product documentation) describes the layers well, and I've adopted its vocabulary:
 
 - **AGENTS.md** says *what the project is*. It's "a map, not a manual".
 - **Instruction files** hold *scoped rules* for one concern, such as unit testing or dialogs.
@@ -63,7 +63,7 @@ Adobe's developer guide describes the layers well, and I've adopted its vocabula
 
 ### For Edge Delivery Services
 
-The [AEM Boilerplate](https://github.com/adobe/aem-boilerplate) includes an `AGENTS.md` covering project structure, setup commands, coding conventions and block patterns. Claude Code reads `CLAUDE.md` rather than `AGENTS.md`, so aem.live suggests keeping both.
+The [AEM Boilerplate](https://github.com/adobe/aem-boilerplate) includes an `AGENTS.md` covering project structure, setup commands, coding conventions and block patterns. aem.live notes that Claude Code uses `CLAUDE.md` for the same purpose and suggests keeping both. Claude Code's own documentation now says it reads `AGENTS.md` directly when there is no `CLAUDE.md` (from v2.1.277), and reads only `CLAUDE.md` when both exist, unless `CLAUDE.md` imports `@AGENTS.md`.
 
 Adobe's [EDS skills](https://www.aem.live/developer/ai-coding-agents) include:
 
@@ -76,21 +76,21 @@ Adobe's [EDS skills](https://www.aem.live/developer/ai-coding-agents) include:
 | `block-inventory` | Surveys the project's blocks and the Block Collection |
 | `block-collection-and-party` | Finds reference block implementations |
 
-The repository holds more than the page lists. When I checked it, the EDS plugin also contained skills such as `code-review`, `testing-blocks`, `content-modeling`, `ue-component-model` and `figma-to-content`. There's also a separate content operations plugin with skills like `cwv-optimizer`, `structured-data` and `accessibility-fix`. Skills change often, so read the repository rather than any blog post (including this one).
+The repository holds more than the page lists. Two skills on the page, `docs-search` and `block-inventory`, are not folders in the repository when I checked (the repository does have `aem-block-library`). The EDS plugin also contained skills such as `code-review`, `testing-blocks`, `content-modeling`, `ue-component-model` and `figma-to-content`. There's also a separate content operations plugin with skills like `cwv-optimizer`, `structured-data` and `accessibility-fix`. Skills change often, so read the repository rather than any blog post (including this one).
 
-aem.live also lists MCP servers that help on EDS: Context7 for indexed documentation, a Browser MCP for screenshots, and two community servers, the Helix MCP Server and the DA MCP Server, which it marks as **unofficial**. It warns that every MCP server consumes context, so disable the ones you don't use.
+aem.live also lists MCP servers that help on EDS: Context7 for indexed documentation, a Browser MCP for screenshots, the Experience Workspace MCP Server, and the Helix MCP Server, which it marks as **unofficial**. At the time of writing (December 2026) it no longer lists a DA MCP server. It warns that every MCP server consumes context, so disable the ones you don't use.
 
 ### For AEM as a Cloud Service (Java)
 
-Adobe's [Local Development with AI Tools](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/local-development-with-ai-tools) page documents the Java side:
+Adobe's [Local Development with AI Tools](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/local-development-with-ai-tools) page documents the Java side. The page lists `ensure-agents-md`, `dispatcher` and `workflow`. In the adobe/skills repository, at the time of writing (December 2026), those folders are named `ensure-agents-md-cloud-service`, `aem-cloud-service-dispatcher` and `aem-workflow-cloud`, so I use the repository names below. The repository also has `aem-rde` and `content-distribution` skills.
 
 | Skill | What it does |
 |---|---|
-| `ensure-agents-md` | Generates `AGENTS.md` and `CLAUDE.md` from your `pom.xml`, modules and add-ons. Runs once |
+| `ensure-agents-md-cloud-service` | Generates `AGENTS.md` and `CLAUDE.md` from your `pom.xml`, modules and add-ons. Runs once |
 | `create-component` | Scaffolds dialog, HTL, Sling Model, tests and clientlibs |
-| `dispatcher` | Dispatcher and Apache configuration, with sub-skills for authoring, performance, security and incidents |
+| `aem-cloud-service-dispatcher` | Dispatcher and Apache configuration, with sub-skills for authoring, performance, security and incidents |
 | `migration` | Migrates AEM 6.x, AMS or on-premise code, one pattern at a time |
-| `workflow` | Workflow model design, custom steps and debugging |
+| `aem-workflow-cloud` | Workflow model design, custom steps and debugging |
 | `code-assessment` | Finds best-practice and correctness issues and fixes them pattern by pattern; never commits |
 
 Two MCP servers ship with the SDKs:
@@ -104,7 +104,7 @@ Adobe also documents an AEM MCP server connected to Cloud Acceleration Manager f
 
 ### Installing skills
 
-There are several install routes, and the sources differ in the details:
+There are several install routes. These follow aem.live, Experience League and the repository README at the time of writing (December 2026):
 
 ```bash
 # Claude Code (both stacks use the same marketplace)
@@ -114,16 +114,27 @@ There are several install routes, and the sources differ in the details:
 
 # GitHub CLI extension
 gh extension install ai-ecoverse/gh-upskill
-gh upskill adobe/skills --skills-path plugins/aem/edge-delivery-services --all   # as on aem.live
-gh upskill adobe/skills --path plugins/aem/cloud-service --all                  # as on Experience League
+gh upskill adobe/skills --path plugins/aem/edge-delivery-services --all
+gh upskill adobe/skills --path plugins/aem/cloud-service --all
 
 # Vercel skills CLI
 npx skills add https://github.com/adobe/skills/tree/main/plugins/aem/cloud-service --all
 ```
 
-Codex has its own marketplace command, and the repository README says GitHub Copilot CLI reads the same plugin manifests. Note the inconsistency: aem.live uses `--skills-path` and Experience League uses `--path` for `gh upskill`. Adobe's developer guide recommends `.agents/skills/` as the folder for installed skills. Check `gh upskill --help` and the current README before you script this for a team.
+```bash
+# Codex
+codex plugin marketplace add adobe/skills
+
+# GitHub Copilot CLI (from the adobe/skills README)
+copilot plugin marketplace add adobe/skills
+copilot plugin install aem-edge-delivery-services@adobe-skills
+```
+
+aem.live now uses `--path` for `gh upskill`, the same as Experience League. In Codex you then pick the plugin from the `/plugins` list. Check `gh upskill --help` and the current README before you script this for a team.
 
 My rule for teams: **install skills into the repository, not just on one laptop.** Skills installed through a personal plugin marketplace help one developer; skills committed to the repository help everyone and get reviewed like code.
+
+The folder depends on the tool. Claude Code loads project skills from `.claude/skills/` and its documentation does not mention `.agents/skills/`, so skills committed only to `.agents/skills/` are not picked up by Claude Code unless you install them as a plugin. Tools that use `.agents/skills/` need that folder. If your team mixes tools, commit to each folder the tools need, or pin the plugin marketplace in project settings so everyone installs the same set.
 
 ### Connecting the MCP servers (Java)
 
@@ -142,7 +153,7 @@ EDS work is visual, and agents guess at visual output. aem.live recommends scree
 
 ## How I write AGENTS.md
 
-Adobe's guidance is right: AGENTS.md should be short and stable, and it changes when the architecture changes, not every sprint. Generated or boilerplate files are a good start, but they don't know your decisions. These are my outlines, trimmed. They aren't Adobe's templates.
+The Perspectives guide is right: AGENTS.md should be short and stable, and it changes when the architecture changes, not every sprint. Generated or boilerplate files are a good start, but they don't know your decisions. These are my outlines, trimmed. They aren't Adobe's templates.
 
 ### For an Edge Delivery Services project
 
@@ -185,7 +196,7 @@ NOT Edge Delivery Services. Target is AEMaaCS, not AEM 6.5.
 ## Modules
 - core/ — Sling Models, services (OSGi DS annotations only)
 - ui.apps/ — components, HTL, clientlibs (immutable /apps)
-- ui.config/ — OSGi configs per run mode (author, publish, dev, stage, prod only)
+- ui.config/ — OSGi configs per run mode (author, publish, dev, stage, prod, rde, or combinations such as author.dev)
 - ui.content/ — sample content only; never real content
 - dispatcher/ — flexible mode; never edit default_* files
 
@@ -203,7 +214,7 @@ NOT Edge Delivery Services. Target is AEMaaCS, not AEM 6.5.
 - Scoped rules: .agents/instructions/testing.junit5.md, dispatcher.md
 ```
 
-Two habits make these work. First, I put **"NOT the other stack"** in the first lines, because it prevents the most common failure. Second, I link scoped instruction files from AGENTS.md. Adobe's guide notes that deeper files aren't always picked up automatically, so the link is how the agent finds them.
+Two habits make these work. First, I put **"NOT the other stack"** in the first lines, because it prevents the most common failure. Second, I link scoped instruction files from AGENTS.md. The same guide notes that deeper files aren't always picked up automatically, so the link is how the agent finds them.
 
 ## A workflow that keeps agents honest
 
@@ -212,7 +223,7 @@ The tools matter less than the loop around them. This is the loop I use and teac
 ![The agent workflow loop on AEM: plan, then small diffs, then verify with stack-specific checks (lint, Lighthouse and screenshots for Edge Delivery Services; unit tests, the SDK, the Quickstart MCP server and the Dispatcher validator for AEM as a Cloud Service), then human review, then update the context files]({{ '/assets/img/blog/ai-coding-agents-aem/02-agent-workflow.svg' | relative_url }}){: width="1200" height="560" loading="lazy" decoding="async"}
 
 1. **Plan before code.** Ask for a plan: files to touch, the content model or dialog contract, and how it will be verified. Correcting a plan costs seconds; correcting a 600-line diff costs an afternoon.
-2. **Give the contract first.** For a component: the dialog fields, properties and expected HTML. For a block: the content structure authors will create and a screenshot of the design. Adobe's guide recommends the same, plus asking for tests *before* refactoring.
+2. **Give the contract first.** For a component: the dialog fields, properties and expected HTML. For a block: the content structure authors will create and a screenshot of the design. That guide recommends the same, plus asking for tests *before* refactoring.
 3. **Small diffs.** One block, one component, one pattern at a time. Adobe's `migration` and `code-assessment` skills deliberately work one pattern per batch and pause for review, which is a good model to copy.
 4. **Verify with real tools, not the agent's opinion.**
    - EDS: `npm run lint`, the page on localhost with real content, a screenshot comparison, and a Lighthouse or PageSpeed run on the preview URL. I explain the performance budget in [keeping Lighthouse at 100]({{ '/blog/2026/11/edge-delivery-services-performance-keep-lighthouse-100/' | relative_url }}).
@@ -235,7 +246,7 @@ This is my honest split for both stacks.
 | Migrating pages into EDS blocks (with review) | Anything multi-site or repoless that spans projects |
 | Writing documentation and runbooks | Changes that fail silently: resource type resolution, caching, MSM |
 
-The pattern is clear. **Agents are strong where mistakes are loud.** A broken block looks broken, and a failing test fails. **They're weak where mistakes are quiet.** A wrong ACL, an over-broad Dispatcher filter or a cache rule that serves stale prices passes every test and surfaces in production. Adobe's guide makes the same point: don't let the assistant invent OSGi configuration, validate Dispatcher rules with proper tooling, and don't assume resource type resolution is right.
+The pattern is clear. **Agents are strong where mistakes are loud.** A broken block looks broken, and a failing test fails. **They're weak where mistakes are quiet.** A wrong ACL, an over-broad Dispatcher filter or a cache rule that serves stale prices passes every test and surfaces in production. The guide makes the same point: don't let the assistant invent OSGi configuration, validate Dispatcher rules with proper tooling, and don't assume resource type resolution is right.
 
 Two EDS specifics. Agents love adding dependencies and frameworks; EDS projects stay fast precisely because they don't. And agents rarely think about authors. A block that works with the developer's sample content but confuses authors in [Universal Editor or documents]({{ '/blog/2026/11/universal-editor-vs-document-based-authoring/' | relative_url }}) is a failure, even if it scores 100.
 
@@ -246,7 +257,7 @@ On [repoless setups]({{ '/blog/2026/10/aem-eds-repoless-one-codebase-many-sites/
 Treat an agent as a fast, junior contributor with access to your machine. That framing makes most of the rules obvious.
 
 - **Secrets.** Never put credentials in AGENTS.md, skills, prompts or MCP configs that get committed. The SDK's `admin:admin` header is for localhost only. For cloud environments, use Cloud Manager variables and keep agents away from production credentials entirely.
-- **Code only, not content.** Adobe's guidance is to keep the assistant to code and not let it change JCR content or published pages. I agree. Content changes go through authoring and workflow, where people are accountable.
+- **Code only, not content.** The guide's advice is to keep the assistant to code and not let it change JCR content or published pages. I agree. Content changes go through authoring and workflow, where people are accountable.
 - **Prompt injection.** Agents read files, web pages and tool output, and any of them can contain instructions. Be careful with MCP servers you didn't write, especially community servers with write access, and with skills from unknown sources. Review third-party skills like any dependency: read them before you install them.
 - **Least privilege for tools.** Start agents in a mode that asks before running commands or editing files. Allow-list safe commands (lint, tests) rather than granting blanket shell access.
 - **Licences and IP.** Check your client contract and your organisation's AI policy before sending client code to a hosted model. Many enterprises require approved tools, specific data-retention settings or both. Ask; don't assume.
@@ -271,7 +282,7 @@ The teams that get the most from agents aren't the ones with the most tools inst
 Adobe's pages list Claude Code, Cursor, Codex, GitHub Copilot, Gemini and Zed. The skills install into several of them. Pick the one your organisation approves, then invest in context; that matters more than the model.
 
 **Do we need both AGENTS.md and CLAUDE.md?**
-If anyone uses Claude Code, yes, or keep one file and point the other at it. Adobe's `ensure-agents-md` skill creates both for Java projects, and aem.live suggests keeping both for EDS.
+Not strictly. Claude Code reads `AGENTS.md` when there is no `CLAUDE.md` (from v2.1.277). If both files exist, it reads only `CLAUDE.md`, so if you keep a `CLAUDE.md`, make it import `@AGENTS.md`. Adobe's `ensure-agents-md` skill creates both for Java projects, and aem.live still suggests keeping both for EDS.
 
 **Will the `ensure-agents-md` skill overwrite our file?**
 No. Adobe says it runs only when there's no AGENTS.md and never overwrites one. That also means it won't update itself: edit the file when your structure changes.
@@ -280,7 +291,7 @@ No. Adobe says it runs only when there's no AGENTS.md and never overwrites one. 
 Adobe's `migration` skill helps, one pattern at a time, using findings from Cloud Acceleration Manager or a BPA CSV. It speeds up code refactoring; it doesn't remove content migration, integration work or regression testing. Plan the whole migration as you would anyway.
 
 **Are the community MCP servers safe?**
-aem.live labels the Helix and DA MCP servers as unofficial. Review what they can do, prefer read-only use, and don't give any MCP server credentials it doesn't need.
+aem.live labels the Helix MCP server as unofficial, and it does not label the others as official either. Review what they can do, prefer read-only use, and don't give any MCP server credentials it doesn't need.
 
 **Is this useful on AEM 6.5?**
 The repository has a separate `aem-6-5-lts` plugin with replication, workflow, Dispatcher and index skills. The Local Development page targets AEMaaCS specifically, so check the 6.5 plugin's own documentation.
@@ -295,7 +306,8 @@ If you're setting up AI-assisted development on an AEM or Edge Delivery Services
 
 - [AI coding agents](https://www.aem.live/developer/ai-coding-agents) and [AI](https://www.aem.live/ai) (aem.live)
 - [Local Development with AI Tools](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/local-development-with-ai-tools) (Adobe Experience League)
-- [An AEM developer's guide to AGENTS.md, skills and prompt libraries](https://experienceleague.adobe.com/en/perspectives/an-aem-developer-s-guide-to-agents-md-skills-and-prompt-libraries) (Adobe Experience League)
+- [An AEM developer's guide to AGENTS.md, skills and prompt libraries](https://experienceleague.adobe.com/en/perspectives/an-aem-developer-s-guide-to-agents-md-skills-and-prompt-libraries) (community article by an AEM Champion, Experience League Perspectives)
 - [AI-assisted development overview](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/ai/ai-assisted-development/overview) (Adobe Experience League)
 - [AI-Assisted Code Migration to AEM as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/migration-journey/cloud-migration-skill/overview-cloud-migration-skill) (Adobe Experience League)
+- [How Claude remembers your project](https://code.claude.com/docs/en/memory) and [Extend Claude with skills](https://code.claude.com/docs/en/skills) (Claude Code documentation)
 - [adobe/skills](https://github.com/adobe/skills) and [AEM Boilerplate](https://github.com/adobe/aem-boilerplate) (Adobe, GitHub)

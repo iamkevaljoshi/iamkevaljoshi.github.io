@@ -3,13 +3,13 @@ layout: post
 title: "How I build browser-based tools for AEM teams, with AI as a pair programmer"
 seo_title: "Building Browser Tools for AEM Teams with AI: What Worked"
 description: "How I build free, privacy-first browser tools for AEM teams with an AI coding assistant: the architecture, how I research and test, and the bugs AI's first drafts missed."
-ai_summary: "The six tools on this site, from page comparison and SEO, GEO and accessibility audits to an image optimiser and an AEM as a Cloud Service migration estimator, are static pages on GitHub Pages that do all their work in the browser. Files are never uploaded; public pages are fetched through Jina Reader. An AI coding assistant drafted much of the code and research, but testing against real sites, real files, mobile, dark mode and accessibility scans found problems the first drafts missed: a sitemap read that took over five minutes, unreliable component detection, stale auto-filled values, a mobile layout overflow and two Jekyll publishing bugs. The lesson: AI speeds up drafting, but verification, scope and decisions stay with a person."
+ai_summary: "Six of the tools I built first for this site (it now has about 35), from page comparison and SEO, GEO and accessibility audits to an image optimiser and an AEM as a Cloud Service migration estimator, are static pages on GitHub Pages that do all their work in the browser. Files are never uploaded; public pages are fetched through Jina Reader. An AI coding assistant drafted much of the code and research, but testing against real sites, real files, mobile, dark mode and accessibility scans found problems the first drafts missed: a sitemap read that took over five minutes, unreliable component detection, stale auto-filled values, a mobile layout overflow and two Jekyll publishing bugs. The lesson: AI speeds up drafting, but verification, scope and decisions stay with a person."
 date: 2026-11-12 13:00:00 +0530
 category: ai
 tags: [AI, Tools, AEM, Testing, Privacy]
 ---
 
-Over the last few weeks I've added six free tools to this site for AEM and web teams. Two of them, the image optimiser and the AEM as a Cloud Service migration estimator, I built with an AI coding assistant as a pair programmer, from research through to testing on live sites.
+When I wrote this, I had added six free tools to this site for AEM and web teams in a few weeks. The site now has about 35 tools, and the six below are the first ones. Two of them, the image optimiser and the AEM as a Cloud Service migration estimator, I built with an AI coding assistant as a pair programmer, from research through to testing on live sites.
 
 This post is about how that actually went. Not "AI wrote my app in an afternoon", and not "AI is useless". Something more useful: what I let AI do, what I kept for myself, and the specific bugs that only came out when I tested against real sites, real files and a phone-sized screen.
 
@@ -59,7 +59,7 @@ I chose this architecture deliberately, and I'd make the same choice again:
 - **Fetched pages are treated as untrusted.** HTML from other sites is parsed with `DOMParser`, so its scripts never run, and anything from a fetched page is rendered as text.
 - **Third-party code is pinned.** axe-core loads at a fixed version with an integrity hash; the text-diff library loads at a fixed version too.
 
-The one thing a browser can't do on its own is read other websites, because of cross-origin rules. That's what Jina Reader is for. The tools ask it for a page, robots.txt or a sitemap, and it returns the content. A free Jina API key raises the rate limits and lets it render JavaScript-built pages.
+The one thing a browser can't do on its own is read other websites, because of cross-origin rules. That's what Jina Reader is for. The tools ask it for a page, robots.txt or a sitemap, and it returns the content. Jina limits anonymous use to 20 requests a minute, and a free API key raises the rate limits. Rendering JavaScript-built pages is a separate engine option (`X-Engine: browser`), which Jina documents without tying it to a key.
 
 ## How I work with AI on a tool
 
