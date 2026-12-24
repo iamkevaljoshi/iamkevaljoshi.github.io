@@ -54,7 +54,7 @@ quiz:
       - "Return the closest source unchanged"
       - "Say it does not know based on the documents"
     answer: 3
-    why: "An explicit escape hatch reduces invented answers. It is not perfect, so test it with a golden question whose answer is not in your documents."
+    why: "An explicit escape hatch reduces invented answers. It is not perfect, so test it with a question whose answer is not in your documents."
 go_deeper:
   - { title: "Retrieval-augmented generation: chunking, hybrid search and reranking", url: "/learn/ai/retrieval-augmented-generation/", why: "the theory behind each stage you just built" }
   - { title: "Vector search for RAG: pgvector vs MongoDB Atlas vs a vector database", url: "/blog/2026/11/vector-search-pgvector-vs-mongodb-atlas-vs-vector-database/", why: "what to use when numpy is no longer enough" }
@@ -66,7 +66,7 @@ You have a pile of documents and a question you keep asking yourself: "where did
 
 Everything is free and local:
 
-- **Embeddings:** `sentence-transformers` with the `all-MiniLM-L6-v2` model. It downloads once (well under 100 MB) and runs on a CPU.
+- **Embeddings:** `sentence-transformers` with the `all-MiniLM-L6-v2` model. It downloads once (about 90 MB) and runs on a CPU.
 - **Index:** a numpy matrix. For a few thousand chunks you do not need a vector database.
 - **Generator:** a small model served by Ollama on your own machine. A hosted API is optional (the last try-it step).
 
@@ -109,8 +109,11 @@ OLLAMA_MODEL = "llama3.2"   # any model you have pulled with `ollama pull`
 def split_sections(text):
     """Split a markdown file into (heading, body) pairs at '#' headings."""
     sections, heading, lines = [], "", []
+    fence, in_fence = "`" * 3, False
     for line in text.splitlines():
-        if line.startswith("#"):
+        if line.lstrip().startswith(fence):
+            in_fence = not in_fence   # '#' lines inside code fences are not headings
+        if line.startswith("#") and not in_fence:
             if lines:
                 sections.append((heading, "\n".join(lines).strip()))
             heading, lines = line.lstrip("# ").strip(), []
@@ -295,7 +298,7 @@ Create `golden.json` with 10 questions. Each says which file should supply the a
 ]
 ```
 
-Write the questions the way a real user would, not by copying sentences from the documents, or you will only be testing keyword overlap. Include two or three paraphrased questions, one with an exact rare term, and one whose answer is not in your documents at all. For that last one, use it to check the "I don't know" behaviour by hand, since recall@3 cannot score it.
+Write the questions the way a real user would, not by copying sentences from the documents, or you will only be testing keyword overlap. Include two or three paraphrased questions, one with an exact rare term, and one whose answer is not in your documents at all. Keep that last question out of `golden.json`: `recall_at_k` expects every row to have a `source` and a `must_contain`, and a row without them would crash it or count as a guaranteed miss. Put it in a separate list (a `negatives.txt` file is fine) and check the "I don't know" behaviour by hand, since recall@3 cannot score it.
 
 Run:
 

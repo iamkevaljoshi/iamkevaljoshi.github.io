@@ -115,7 +115,7 @@ No. Long thinking helps on hard multi-step problems: maths, planning, debugging,
 
 ## What you control in an API
 
-At the time of writing (December 2026), major providers expose a setting for how much a reasoning-capable model thinks, usually described as an effort or thinking level, and some models decide for themselves how much to think. The names, levels and defaults change from release to release, and some older mechanisms have been changed or deprecated on newer models. So treat the parameter as something to look up in your provider's current documentation, not something to memorise. The concept is stable: a dial from "answer quickly" to "think hard".
+At the time of writing (December 2026), major providers expose a setting for how much a reasoning-capable model thinks, usually described as an effort or thinking level, and some models decide for themselves how much to think. The names, levels and defaults change from release to release, and some older mechanisms have been changed or deprecated on newer models. So treat the parameter as something to look up in your provider's current documentation, not something to memorise. For example, Anthropic's current approach is adaptive thinking, where you set `thinking` to `{"type": "adaptive"}` and steer it with an effort level (`low` to `max`) rather than a fixed token budget; OpenAI's reasoning models take a reasoning-effort setting. The concept is stable: a dial from "answer quickly" to "think hard".
 
 ## The cost of thinking
 

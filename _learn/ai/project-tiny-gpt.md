@@ -1,6 +1,6 @@
 ---
 title: "Project: build and train a tiny GPT"
-description: "Write a character-level GPT in about 120 lines of PyTorch, train it on Tiny Shakespeare on a free Colab CPU, sample at three temperatures and count parameters."
+description: "Write a character-level GPT in about 120 lines of PyTorch, train it on Tiny Shakespeare on a CPU, sample at three temperatures and count parameters."
 track: ai
 level: 5
 order: 31
@@ -65,7 +65,7 @@ go_deeper:
 
 You will build a GPT in miniature. It reads about one million characters of Shakespeare and learns to predict the next character. It will not understand anything. It will learn spelling, spacing, line breaks and the shape of a play, which is the same mechanism a frontier model uses on a vastly larger scale.
 
-This project is based on Andrej Karpathy's **nanoGPT** and his "Let's build GPT" lecture, simplified to a single file. It uses a **character-level** vocabulary of 65 symbols, so there is no tokeniser to train. It runs on a **free Colab CPU runtime**, in a few minutes. A free T4 GPU makes the bigger configuration practical, but is optional.
+This project is based on Andrej Karpathy's **nanoGPT** and his "Let's build GPT" lecture, simplified to a single file. It uses a **character-level** vocabulary of 65 symbols, so there is no tokeniser to train. It runs on a CPU, but not quickly. In a test run of this exact code on an 8-core laptop CPU, 5,000 steps took about 50 minutes and ended with a validation loss of about 1.73. It was not timed on Colab, so expect tens of minutes on a free CPU runtime, and a few minutes on a free T4 GPU. If you are short of time, set `max_iters = 2000`: the same test run reached a validation loss of about 1.88 by step 2,000, still inside the range given below.
 
 Everything here maps to a lesson: embeddings (19), next-token loss (21), attention and the mask (26), the block (27), sampling (28).
 
@@ -77,7 +77,7 @@ In a Colab cell:
 !pip install torch
 ```
 
-Colab usually has PyTorch already, so this will often say "already satisfied". The code downloads the Tiny Shakespeare text itself, from the public char-rnn repository that Karpathy's lecture uses.
+Colab usually has PyTorch already, so this will often say "already satisfied". The code downloads the Tiny Shakespeare text itself, from the public char-rnn repository that Karpathy's lecture uses. On a Mac with a python.org install of Python, if you see a certificate error (`CERTIFICATE_VERIFY_FAILED`), run the "Install Certificates.command" file that came with Python, or download `input.txt` by hand and read it from disk.
 
 ## Step 2: the full code
 

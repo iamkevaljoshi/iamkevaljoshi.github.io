@@ -94,7 +94,7 @@ Chunks that are too big bury the answer in noise and waste tokens. Too small, an
 - Add overlap, so a sentence cut at a boundary appears whole in one chunk.
 - Prepend the document title and heading to every chunk.
 
-Arithmetic for a 1,000-word document with chunks of 200 words and 40 words of overlap: each new chunk advances by 200 - 40 = 160 words, so chunks start at words 0, 160, 320, 480, 640 and 800. That is 6 chunks. Overlap costs you about 25 per cent more stored text here (6 × 200 = 1,200 words stored for 1,000 words of source).
+Arithmetic for a 1,000-word document with chunks of 200 words and 40 words of overlap: each new chunk advances by 200 - 40 = 160 words, so chunks start at words 0, 160, 320, 480, 640 and 800. That is 6 chunks. Overlap costs you about 20 per cent more stored text here (6 × 200 = 1,200 words stored for 1,000 words of source).
 
 ## Vector search and its blind spot
 

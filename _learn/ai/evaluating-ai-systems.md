@@ -57,6 +57,8 @@ quiz:
     why: "Judges have known biases (position, verbosity, self-preference). The only reliable cure is calibrating against human labels. A polite instruction does not remove a bias you have not measured."
 go_deeper:
   - { title: "Your AI product needs evals (Hamel Husain)", url: "https://hamel.dev/blog/posts/evals/", why: "the practical error-analysis-first method this lesson follows" }
+  - { title: "Why OpenAI no longer evaluates SWE-bench Verified", url: "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", why: "a primary-source case study in benchmark contamination" }
+  - { title: "ARC-AGI-3 launch", url: "https://arcprize.org/blog/arc-agi-3-launch", why: "what an interactive reasoning benchmark looks like" }
   - { title: "Prompting and context engineering", url: "/learn/ai/prompting-and-context-engineering/", why: "prompts as code, tested against an eval set" }
   - { title: "Next lesson: AI in production: cost, latency, caching and observability", url: "/learn/ai/ai-in-production/" }
 ---
@@ -71,10 +73,10 @@ Traditional software has unit tests because code is deterministic. AI output is 
 A benchmark is a fixed exam. Models are compared on it, and the scores appear in launch announcements. They are useful for a rough sense of general capability. They are poor evidence for your task, for three reasons.
 
 1. **Saturation.** Once the top models all score in the nineties, the test can no longer separate them. At the time of writing (December 2026), MMLU (a broad multiple-choice knowledge test) is regarded as saturated, and GPQA (graduate-level science questions) is close to it.
-2. **Contamination.** If questions and answers sit on the public web, they can end up in training data. The model then looks clever because it has seen the exam. At the time of writing (December 2026), OpenAI has said it stopped reporting SWE-bench Verified, a coding benchmark, partly for this kind of reason, so treat any single coding score with care.
+2. **Contamination.** If questions and answers sit on the public web, they can end up in training data. The model then looks clever because it has seen the exam. At the time of writing (December 2026), OpenAI said in February 2026 that it had stopped reporting SWE-bench Verified, a coding benchmark, because of contamination and flawed tests, and now recommends SWE-bench Pro instead ([OpenAI's explanation](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)). Treat any single coding score with care.
 3. **Mismatch.** A benchmark measures one task format. Your users write messy, domain-specific questions.
 
-Newer, harder tests keep appearing, for example Humanity's Last Exam (HLE) and the ARC-AGI-3 interactive reasoning benchmark that launched in 2026. Check each one's current status before leaning on it. The pattern is stable even when the names change: a benchmark gets hard, gets saturated, gets contaminated, gets replaced.
+Newer, harder tests keep appearing, for example Humanity's Last Exam (HLE) and the ARC-AGI-3 interactive reasoning benchmark ([launched in March 2026](https://arcprize.org/blog/arc-agi-3-launch)). Check each one's current status before leaning on it. The pattern is stable even when the names change: a benchmark gets hard, gets saturated, gets contaminated, gets replaced.
 
 ## Your own eval set beats the leaderboard
 
@@ -96,7 +98,7 @@ The order matters, and this is the part most teams get backwards:
 
 Judges have well-documented biases: **position bias** (preferring the first of two answers), **verbosity bias** (preferring longer ones) and **self-preference** (favouring text from its own model family). To use one safely, give it a narrow rubric ("Does the answer contain any claim not supported by the passage? Answer yes or no"), prefer yes/no or small scales to 1 to 10, and **calibrate** it: have a person label 50 outputs, then measure how often the judge agrees. If agreement is poor, fix the rubric before you trust the number.
 
-A worked example. You label 100 outputs by hand and your judge agrees with you on 88. Of the 12 disagreements, 10 are outputs the judge passed and you rejected. So the judge is lenient: when it says "pass", it is wrong about one time in ten or so on this sample. A reported 95% pass rate should be read with that in mind. You only learn this by checking.
+A worked example. You label 100 outputs by hand and your judge agrees with you on 88. Of the 12 disagreements, 10 are outputs the judge passed and you rejected. So the judge is lenient. Suppose it passed 90 of the 100 outputs: 10 of those 90 passes were wrong, so when it says "pass", it is wrong about one time in nine on this sample (11 per cent). A reported 95% pass rate should be read with that in mind. You only learn this by checking.
 
 <details markdown="1">
 <summary>Predict first, then reveal: your eval set is 40 rows and the new prompt scores 85% against 80% for the old one. Ship it?</summary>

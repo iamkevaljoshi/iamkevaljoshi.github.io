@@ -54,8 +54,10 @@ quiz:
       - "A fixed test set does not model an attacker who adapts to your defence"
       - "Injection only matters for open models"
     answer: 2
-    why: "Published research found adaptive attackers broke every defence tested. A static list measures yesterday's attacks. Tests are still worth running as regressions, but they do not prove safety."
+    why: "Published research found adaptive attackers bypassed most of the defences tested. A static list measures yesterday's attacks. Tests are still worth running as regressions, but they do not prove safety."
 go_deeper:
+  - { title: "The Attacker Moves Second (arXiv 2510.09023)", url: "https://arxiv.org/abs/2510.09023", why: "the paper that tested twelve published defences with adaptive attacks" }
+  - { title: "OWASP Top 10 for Agentic Applications", url: "https://genai.owasp.org/top-10-for-agentic-applications-2026/", why: "the agent-specific companion list, a closer fit for tool-using agents" }
   - { title: "OWASP Top 10 for LLM applications", url: "https://genai.owasp.org/llm-top-10/", why: "the standard checklist of LLM application risks" }
   - { title: "Simon Willison on prompt injection", url: "https://simonwillison.net/series/prompt-injection/", why: "origin of the term and of the lethal trifecta" }
   - { title: "Letting AI agents query your database safely", url: "/blog/2026/11/letting-ai-agents-query-your-database-safely/", why: "these defences applied to a concrete case" }
@@ -75,7 +77,7 @@ This is **prompt injection**. It is the SQL injection of the language-model era,
 
 ## Why it is not solved
 
-Vendors train models to resist, and detectors catch many attacks. But at the time of writing (December 2026) there is no known method that fully prevents prompt injection. A 2025 paper by researchers from several leading labs and universities tested twelve published defences with adaptive attacks, where the attacker tunes the attack to the defence, and reported breaking all of them. Defences that look strong against fixed attack lists tend to fail against someone who adapts. The safe assumption is therefore: **some injection will succeed. Design so that success does not hurt.**
+Vendors train models to resist, and detectors catch many attacks. But at the time of writing (December 2026) there is no known method that fully prevents prompt injection. A 2025 paper by researchers from several leading labs and universities ("The Attacker Moves Second", [arXiv 2510.09023](https://arxiv.org/abs/2510.09023)) tested twelve published defences with adaptive attacks, where the attacker tunes the attack to the defence. It bypassed most of them, with attack success rates above 90 per cent. Defences that look strong against fixed attack lists tend to fail against someone who adapts. The safe assumption is therefore: **some injection will succeed. Design so that success does not hurt.**
 
 ## The lethal trifecta
 
@@ -114,6 +116,6 @@ Leaks happen without an attacker too. Retrieval (lesson 36) can pull a document 
 
 The supply chain is part of the surface: downloaded model weights, third-party MCP servers (their tool descriptions are text your model will read), agent skills and packages. Treat them like any dependency: pin versions, review what they can access, and prefer a small number from sources you trust.
 
-The OWASP Top 10 for LLM applications is the standard checklist covering these and other risks, and is regularly revised. The [post on letting agents query a database safely](/blog/2026/11/letting-ai-agents-query-your-database-safely/) walks through the layers on a real case.
+The OWASP Top 10 for LLM applications (the 2025 edition lists prompt injection first) is the standard checklist covering these and other risks. OWASP also publishes a Top 10 for Agentic Applications (2026), which fits agents that use tools and MCP servers more closely. The [post on letting agents query a database safely](/blog/2026/11/letting-ai-agents-query-your-database-safely/) walks through the layers on a real case.
 
 Security asks what happens when someone attacks the system. The next lesson asks a deeper question: what if the system, without any attacker, pursues something we did not intend?

@@ -99,10 +99,13 @@ OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
        ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg}
 
 def _eval(node):
-    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
         return node.value
     if isinstance(node, ast.BinOp) and type(node.op) in OPS:
-        return OPS[type(node.op)](_eval(node.left), _eval(node.right))
+        left, right = _eval(node.left), _eval(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > 100:
+            raise ValueError("exponent too large (limit is 100)")   # stops 9**9**9 hanging the process
+        return OPS[type(node.op)](left, right)
     if isinstance(node, ast.UnaryOp) and type(node.op) in OPS:
         return OPS[type(node.op)](_eval(node.operand))
     raise ValueError("only numbers and + - * / ** are allowed")
@@ -258,7 +261,7 @@ Before pointing a real client at it, think about what the server can reach. This
 - You can say, in one sentence each, what the loop, the schema and the guard are for.
 - The MCP server lists `search_notes` in a client and returns lines from your notes.
 
-Stretch ideas: add a `read_file` tool with path checks so it cannot escape `notes/`, write the transcript to a JSON file, or add a human confirmation step before any tool that changes something.
+Stretch ideas: nested powers such as `(9**100)**100` still build very large numbers, so limit the size of the result too (this is the "unbounded consumption" risk from lesson 46). Add a `read_file` tool with path checks so it cannot escape `notes/`, write the transcript to a JSON file, or add a human confirmation step before any tool that changes something.
 
 ## What comes next
 

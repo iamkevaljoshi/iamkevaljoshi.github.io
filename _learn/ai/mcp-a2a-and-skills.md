@@ -56,6 +56,8 @@ quiz:
     why: "An open standard says how to talk, not whether the other side is safe. Server descriptions and results can carry hostile instructions, so apply least privilege and confirmation for side effects (lesson 46)."
 go_deeper:
   - { title: "Model Context Protocol", url: "https://modelcontextprotocol.io", why: "official documentation and the current specification" }
+  - { title: "Agentic AI Foundation", url: "https://aaif.io", why: "the Linux Foundation body that now hosts MCP, A2A, AGENTS.md and Agent Skills among its projects" }
+  - { title: "Agent Skills", url: "https://agentskills.io", why: "the open specification for SKILL.md folders" }
   - { title: "Coding AEM with AI agents: AGENTS.md, skills and MCP", url: "/blog/2026/11/coding-aem-with-ai-agents-agents-md-skills-mcp/", why: "how these pieces fit together in a real developer workflow" }
   - { title: "Agent-ready AEM site: structured content, NLWeb and WebMCP", url: "/blog/2026/11/agent-ready-aem-site-structured-content-nlweb-webmcp/", why: "the website side of the same story" }
   - { title: "Next lesson: Memory, compaction and long-running agents", url: "/learn/ai/memory-and-long-running-agents/" }
@@ -74,7 +76,7 @@ Standards fix this the way a common plug does. If every application speaks one p
 
 ## MCP: tools and data
 
-The **Model Context Protocol (MCP)** is often described as a USB-C port for AI: one connector shape, many devices. It started at Anthropic in late 2024. At the time of writing (December 2026), it is governed as an open standard under the Agentic AI Foundation, part of the Linux Foundation, so it is no longer one company's protocol.
+The **Model Context Protocol (MCP)** is often described as a USB-C port for AI: one connector shape, many devices. It started at Anthropic in late 2024. At the time of writing (December 2026), it is governed as an open standard under the Agentic AI Foundation (AAIF), part of the Linux Foundation, so it is no longer one company's protocol.
 
 It has three roles:
 
@@ -90,15 +92,15 @@ A server offers three kinds of primitive:
 | Resources | The application decides what to attach | A file, a database schema |
 | Prompts | The user picks them | A "review this pull request" template |
 
-Servers can also ask the user a question mid-task, a feature called **elicitation**, and the protocol covers authorisation for remote servers.
+Servers can also ask the user a question mid-task, a feature called **elicitation**, and the protocol covers authorisation for remote servers. (The older client-side features Roots and Sampling are now deprecated, which is one reason this lesson stays on the server side.)
 
 Under the hood, MCP messages are JSON-RPC (a simple JSON request and response format). The tool definitions you saw in lesson 39 are what a server sends when the client asks for its tool list, so tool calling and MCP fit together: MCP is the standard way to get tools in, and your agent loop still does the calling.
 
-Protocol details move quickly. Earlier versions were built around long-lived sessions. At the time of writing (December 2026), the newest specification revision I know of, dated 2026-07-28, moves the base protocol towards being stateless. Treat the details as something to check against the current specification at modelcontextprotocol.io rather than remember.
+Protocol details move quickly. Earlier versions opened every connection with an `initialize` handshake and kept a session. At the time of writing (December 2026), the current specification revision, dated 2026-07-28, is stateless: there is no handshake and no protocol-level session, and each request carries its protocol version and the client's capabilities. Servers must also answer a `server/discover` call that reports their versions and capabilities. Elicitation still exists, but a server now asks for more input by returning an interim "input required" result, and the client retries the request with the answer. Treat the details as something to check against the current specification at modelcontextprotocol.io rather than remember.
 
 ## A2A: agents talking to agents
 
-MCP gives an agent tools. But what if the thing you need is another agent, built by another team, with its own model and its own tools? The **Agent2Agent (A2A)** protocol, introduced by Google in 2025 and now also under the Linux Foundation, standardises this. An agent publishes an "agent card" describing what it can do. Another agent finds it, sends it a task, and follows the task's progress without needing to know how the remote agent works inside. At the time of writing (December 2026), A2A has reached a 1.0 release.
+MCP gives an agent tools. But what if the thing you need is another agent, built by another team, with its own model and its own tools? The **Agent2Agent (A2A)** protocol, introduced by Google in 2025 and now also hosted by the Agentic AI Foundation, standardises this. An agent publishes an "agent card" describing what it can do. Another agent finds it, sends it a task, and follows the task's progress without needing to know how the remote agent works inside. At the time of writing (December 2026), A2A has reached a 1.0 release.
 
 Rule of thumb: if the other side is a function with a clear input and output, use MCP. If it is a collaborator that reasons and may take many steps, consider A2A.
 
@@ -113,7 +115,7 @@ code-review/
   scripts/lint.py # optional scripts the agent can run
 ```
 
-The `SKILL.md` starts with a short name and description. The agent reads only those at first. If a task matches, it loads the full instructions, and reads the other files only if needed. This is context engineering (lesson 35) in practice: the agent carries a few dozen tokens per skill until one is needed, rather than every manual in full. The format is published as an open standard and is supported by several agent products.
+The `SKILL.md` starts with a short name and description. The agent reads only those at first. If a task matches, it loads the full instructions, and reads the other files only if needed. This is context engineering (lesson 35) in practice: the agent carries a few dozen tokens per skill until one is needed, rather than every manual in full. The format is an open standard that Anthropic contributed to the Agentic AI Foundation in October 2026, and many agent products support it.
 
 <details markdown="1">
 <summary>Predict first, then reveal: which layer fits each need?</summary>

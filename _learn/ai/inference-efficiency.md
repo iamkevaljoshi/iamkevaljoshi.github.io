@@ -89,7 +89,7 @@ Take an illustrative 8B-class model: 32 layers, 8 KV heads, head size 128, 16-bi
 | 8,192 tokens | 1.0 GiB |
 | 128,000 tokens | about 15.6 GiB |
 
-Now the important part: this is *per sequence*. Sixteen users at 8,192 tokens each need 16 GiB of cache, as much as the 16 GB weights. At long context, cache is the main cost.
+Now the important part: this is *per sequence*. Sixteen users at 8,192 tokens each need 16 GiB of cache (about 17 GB), roughly the size of the 16 GB weights. At long context, cache is the main cost.
 
 ```python
 def kv_cache_gib(layers, kv_heads, head_dim, tokens, bytes_per_value=2, batch=1):
@@ -101,7 +101,7 @@ print(kv_cache_gib(32, 32, 128, 8192))              # 4.0  (full multi-head)
 print(kv_cache_gib(32, 8, 128, 128_000))            # about 15.6
 ```
 
-**Grouped-query attention (GQA)** shares each key/value head among several query heads. In our example, 32 query heads with 8 KV heads cut the cache to a quarter of full multi-head attention (1 GiB instead of 4 GiB). **Multi-head latent attention (MLA)**, used in the DeepSeek family, goes further by storing a compressed latent vector instead of full keys and values.
+**Grouped-query attention (GQA)** shares each key/value head among several query heads. In our example, 32 query heads with 8 KV heads cut the cache to a quarter of full multi-head attention (1 GiB instead of 4 GiB). **Multi-head latent attention (MLA)**, introduced in DeepSeek-V2 and also used in V3, goes further by storing a compressed latent vector instead of full keys and values. DeepSeek's V4 models moved to other compressed-attention schemes for their one-million-token context, so this area is still changing.
 
 ## Quantisation
 
@@ -121,7 +121,7 @@ A 4-bit 7 to 8B model fits on an ordinary laptop. That is why this is the route 
 
 In a dense model every parameter is used for every token. A **mixture-of-experts (MoE)** model replaces each MLP with many expert MLPs and a small *router* that picks a few experts per token. Total parameters are large, but **active parameters** per token are a fraction.
 
-At the time of writing (December 2026), DeepSeek's V4-Pro is reported as an MoE with about 1.6 trillion total parameters and 49 billion active per token, and other frontier families also use MoE. Check the model card for current figures.
+At the time of writing (December 2026), DeepSeek's V4-Pro model card lists an MoE with 1.6 trillion total parameters and 49 billion active per token (figures for later releases may differ slightly), and other frontier families also use MoE. Check the model card for current figures.
 
 Compute per token follows active parameters, so MoE gives big-model quality at a mid-size model's compute. But all experts must still sit in memory, so MoE saves compute more than memory.
 

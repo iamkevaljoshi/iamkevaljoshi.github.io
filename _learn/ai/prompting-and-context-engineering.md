@@ -91,7 +91,7 @@ Some habits that help:
 
 ## From prompts to context engineering
 
-A single prompt is a one-shot. Real applications run many steps: the model calls tools, reads results, retrieves documents, carries history. At each step something decides what is in the window. That decision is **context engineering**, the term Anthropic used in September 2025 for the shift from "write a good prompt" to "curate the whole token budget".
+A single prompt is a one-shot. Real applications run many steps: the model calls tools, reads results, retrieves documents, carries history. At each step something decides what is in the window. That decision is **context engineering**, a term that spread in mid-2025 and that Anthropic wrote up in September 2025, for the shift from "write a good prompt" to "curate the whole token budget".
 
 Why not just stuff everything in? Three reasons:
 

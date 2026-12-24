@@ -67,7 +67,7 @@ You have three choices for the unit.
 
 | Unit | Vocabulary size | Problem |
 |---|---|---|
-| Characters | Tiny (about 100 to 150,000 with Unicode) | Sequences get very long, so every step is expensive and patterns are hard to see |
+| Characters | Tiny (about 100 for English text, or 256 if you work on bytes) | Sequences get very long, so every step is expensive and patterns are hard to see |
 | Whole words | Huge (hundreds of thousands) | Rare words, names, typos and new words are all "unknown" |
 | **Subwords** | Moderate (tens of thousands to a few hundred thousand) | Frequent words stay whole, rare words split into reusable pieces |
 
@@ -150,7 +150,7 @@ The vocabulary also holds reserved tokens that are not text: an end-of-text mark
 <details markdown="1">
 <summary>Predict first, then reveal: the next merge on "low lower lowest"</summary>
 
-Count pairs in `low lower lowest` (ignore spaces for a moment). `lo` appears three times and `ow` appears three times. Both beat everything else, so the first merge is one of them, and the second merge is almost certainly the other, or `low` as a combination. After a few merges, `low` becomes a single token and `er` and `est` become separate tokens. That is exactly how a word like `lowest` ends up as `low` + `est`: frequent chunks win.
+Count pairs in `low lower lowest` (spaces count as characters, as `list()` keeps them). `lo` appears three times and `ow` appears three times. Both beat everything else, so the first merge is one of them. The code picks `lo` because it appears first, and the next merge is `lo` + `w`, giving `low`. After that, merges follow whatever repeats: ` low` (with its leading space), then ` lowe`. The pieces `er` and `est` occur only once each, so they are never merged. On a corpus this tiny, repeats decide everything. On a large corpus with many words ending in -er and -est, those endings would become tokens, and a word like `lowest` could end up as `low` + `est`. Frequent chunks win.
 
 </details>
 
