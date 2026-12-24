@@ -9,7 +9,7 @@ description: "Keval Joshi is an Adobe-certified AEM Architect and Solutions Arch
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow hero-id"><a href="{{ '/about/' | relative_url }}" data-track="hero-about">{%- if p.photo != "" %}<img src="{{ p.photo | relative_url }}" alt="" width="44" height="44">{% endif %}<span>{{ p.title }} · {{ p.location }}</span></a></p>
+      <p class="eyebrow hero-id"><a href="{{ '/about/' | relative_url }}" data-track="hero-about">{%- if p.photo != "" %}<img src="{{ p.photo | replace: '.jpg', '-96.webp' | relative_url }}" srcset="{{ p.photo | replace: '.jpg', '-96.webp' | relative_url }} 96w, {{ p.photo | replace: '.jpg', '-144.webp' | relative_url }} 144w" sizes="44px" alt="" width="44" height="44">{% endif %}<span>{{ p.title }} · {{ p.location }}</span></a></p>
       <h1 class="hero-name" data-split>{{ p.name }}</h1>
       <p class="tagline">{{ p.tagline | replace: 'Adobe Experience Manager', '<span class="grad-text">Adobe Experience Manager</span>' }}</p>
       <p class="intro">{{ p.intro }}</p>

@@ -70,12 +70,10 @@
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 {% feed_meta %}
 <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | relative_url }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/BricolageGrotesque-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={% include asset-ver.html %}">
 {%- for s in page.styles %}
-<link rel="stylesheet" href="{{ s | relative_url }}">
+<link rel="stylesheet" href="{{ s | relative_url }}?v={% include asset-ver.html %}">
 {%- endfor %}
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('kj-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 {% include schema.html %}
