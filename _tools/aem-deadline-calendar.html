@@ -1,0 +1,54 @@
+---
+title: 'AEM deadline calendar'
+seo_title: "AEM Deadline Calendar for 2027"
+description: "Filter dated AEM Cloud Service, AEM 6.5, accessibility and AI changes for 2027 by category, see days remaining and export them to your calendar."
+lede: 'Every dated change in the site''s fact register in one list: Cloud Service CDN and log changes, Java 25 and deprecated API removals, AEM 6.5 support and compliance dates. Filter by category, see how many days remain and download an .ics file for your own calendar. Everything runs in your browser.'
+summary: 'Filter dated AEM, compliance and AI deadlines, count the days and export them as an .ics calendar file.'
+category: AEM
+icon: calendar
+order: 42
+added: 2026-12-24 12:00:00 +0530
+tags: [AEM, Cloud Service, Deadlines, Calendar, Java 25, Release Notes]
+scripts:
+  - src: /assets/js/tools/kit.js
+  - src: /assets/js/tools/deadlines.js
+  - src: /assets/js/tools/deadlines-ui.js
+styles: [/assets/css/tools.css, /assets/css/tools-deadlines.css]
+faq:
+  - q: 'Where do the dates come from?'
+    a: 'From this site''s register of time-sensitive facts. Each row names its primary source and the date it was verified. Adobe and regulators move dates, so open the source before you plan around one.'
+  - q: 'Why do some rows show a month instead of a day?'
+    a: 'Adobe gives only a month for some changes, such as the Java 25 move in May 2027. Those rows have no day count and are left out of the calendar file, because an all-day entry on the first of the month would be misleading.'
+  - q: 'Is anything uploaded or stored?'
+    a: 'No. The list is built into the page, the day counts use the date on your device and the .ics file is created in your browser.'
+  - q: 'Why are some dates listed twice?'
+    a: 'Where two official pages disagree, both dates are listed. The API removal is 30 March 2027 on Adobe''s deprecation page and 31 March 2027 in the 2026.11.0 release notes. Plan for the earlier date.'
+  - q: 'Which calendar apps can open the .ics file?'
+    a: 'Google Calendar, Apple Calendar and Outlook can all import it. Each event is an all-day entry with the source link in the description. You can add a reminder before you download.'
+---
+{%- assign dl_events = site.data.facts | where_exp: 'f', 'f.event_date' | sort: 'event_date' -%}
+<div class="kt-tool" id="dlTool">
+  <script type="application/json" id="dlData">[{% for f in dl_events %}{"id": {{ f.id | jsonify }}, "date": {{ f.event_date | date: '%Y-%m-%d' | jsonify }}, "title": {{ f.event_title | jsonify }}, "category": {{ f.event_category | jsonify }}, "label": {{ f.event_date_label | jsonify }}, "source": {{ f.source | jsonify }}, "verified": {{ f.as_of | date: '%Y-%m-%d' | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+  <div id="dlControls" class="dl-bar" hidden></div>
+  <p id="dlStatus" class="muted kt-hint" aria-live="polite"></p>
+  <div class="pc-table-wrap">
+    <table class="pc-table">
+      <caption class="sr-only">Dated changes, in date order</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Days</th><th scope="col">Category</th><th scope="col">What changes</th><th scope="col">Source and verified date</th></tr></thead>
+      <tbody>
+        {%- for f in dl_events %}
+        <tr data-id="{{ f.id }}" data-cat="{{ f.event_category }}">
+          <th scope="row">{% if f.event_date_label %}{{ f.event_date_label }}{% else %}{{ f.event_date | date: '%-d %B %Y' }}{% endif %}</th>
+          <td class="dl-days"></td>
+          <td>{{ f.event_category }}</td>
+          <td>{{ f.event_title }}</td>
+          <td>{% if f.source != '' and f.source %}<a href="{{ f.source }}">Source</a>{% else %}No source recorded{% endif %}, verified {{ f.as_of | date: '%-d %B %Y' }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p id="dlEmpty" class="pc-error" hidden>No events match these filters. Clear a category or switch off "Upcoming only".</p>
+  <div id="dlExport" class="dl-export" hidden></div>
+  <p class="muted kt-hint">As of 24 December 2026. Dates come from <code>_data/facts.yml</code>, which also feeds my {% include post-link.html url="/blog/2027/01/aem-as-a-cloud-service-ops-calendar-h1-2027/" text="ops calendar post" date="4 January" %}. Where Adobe's pages disagree both dates are shown. Re-check the source before you plan.</p>
+</div>

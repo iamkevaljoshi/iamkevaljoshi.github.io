@@ -3,6 +3,8 @@
 # Fields: id; claim (what the text says); value (exact string that must appear in each used_in file);
 #   source (primary source URL where one exists); as_of (date last checked); review_by (check again on or before);
 #   kind (deadline, status, price, version, name); used_in (files to re-check when the fact changes).
+# Optional event fields (feed _tools/aem-deadline-calendar.html and the ops calendar post): event_date (YYYY-MM-DD), event_title,
+#   event_category (AEMaaCS, AEM 6.5, EDS, Compliance, AI), event_date_label (set when only a month is known; such events get no day count and no .ics entry).
 # `node scripts/check-facts.mjs` warns (exit 0) when review_by has passed or a file no longer contains the value.
 
 - id: java25-opt-in-variable
@@ -39,6 +41,9 @@
   as_of: 2026-12-24
   review_by: 2027-02-28
   kind: deadline
+  event_date: 2026-04-14
+  event_title: "Pipelines using the first set of deprecated Java APIs start failing code quality"
+  event_category: AEMaaCS
   used_in: ["_learn/aem/cloud-manager-pipelines.md"]
 
 - id: java-api-deprecation-second-set
@@ -48,7 +53,10 @@
   as_of: 2026-12-24
   review_by: 2027-01-31
   kind: deadline
-  used_in: ["_learn/aem/cloud-manager-pipelines.md"]
+  event_date: 2027-03-31
+  event_title: "Removal date for nine deprecated Java packages per the 2026.11.0 release notes (the deprecation page says 30 March)"
+  event_category: AEMaaCS
+  used_in: ["_learn/aem/cloud-manager-pipelines.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: cdn-egress-ips-new
   claim: "New Adobe-managed CDN egress IP addresses from 11 January 2027, 00:00 UTC."
@@ -57,7 +65,10 @@
   as_of: 2026-12-24
   review_by: 2027-01-11
   kind: deadline
-  used_in: ["_posts/2026-11-08-aem-go-live-checklist.md", "_posts/2026-11-04-aem-cloud-service-cdn-yaml-headers-proxy-redirects.md"]
+  event_date: 2027-01-11
+  event_title: "New Adobe-managed CDN egress IP addresses (00:00 UTC)"
+  event_category: AEMaaCS
+  used_in: ["_posts/2026-11-08-aem-go-live-checklist.md", "_posts/2026-11-04-aem-cloud-service-cdn-yaml-headers-proxy-redirects.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: log-forwarding-cdn-default
   claim: "From 26 January 2027 an enabled default log-forwarding block also forwards CDN logs for Amazon S3, Dynatrace and New Relic."
@@ -66,7 +77,10 @@
   as_of: 2026-12-24
   review_by: 2027-01-26
   kind: deadline
-  used_in: ["_posts/2027-01-08-observability-on-aem-cloud-service-log-forwarding-cdn-logs-alerts.md"]
+  event_date: 2027-01-26
+  event_title: "An enabled default log-forwarding block also forwards CDN logs for Amazon S3, Dynatrace and New Relic"
+  event_category: AEMaaCS
+  used_in: ["_posts/2027-01-08-observability-on-aem-cloud-service-log-forwarding-cdn-logs-alerts.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: builtin-apm-disabled
   claim: "Adobe disabled the built-in New Relic APM integration at the end of November 2026; OpenTelemetry replaces it."
@@ -120,7 +134,11 @@
   as_of: 2026-12-24
   review_by: 2027-06-30
   kind: deadline
-  used_in: ["_posts/2026-12-25-aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide.md"]
+  event_date: 2028-02-01
+  event_title: "AEM 6.5 extended support ends for customers with approved extended support (month only; Adobe says February 2028)"
+  event_category: AEM 6.5
+  event_date_label: "February 2028"
+  used_in: ["_posts/2026-12-25-aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: aem65-sp-support-end
   claim: "Each AEM 6.5 service pack is supported for up to 18 months, until 28 February 2027 for the current one."
@@ -129,7 +147,10 @@
   as_of: 2026-12-24
   review_by: 2027-02-28
   kind: deadline
-  used_in: ["_posts/2026-12-25-aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide.md"]
+  event_date: 2027-02-28
+  event_title: "Support for the current AEM 6.5 service pack ends (18 months from release)"
+  event_category: AEM 6.5
+  used_in: ["_posts/2026-12-25-aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: sebi-accessibility-deadline
   claim: "SEBI extended the accessibility audit and remediation deadline to 31 January 2027 (circular of 30 October 2026)."
@@ -138,7 +159,10 @@
   as_of: 2026-12-24
   review_by: 2027-01-24
   kind: deadline
-  used_in: ["_posts/2026-12-11-digital-accessibility-indian-banks-insurers-rbi-sebi-is-17802.md"]
+  event_date: 2027-01-31
+  event_title: "SEBI accessibility audit and remediation deadline for regulated entities"
+  event_category: Compliance
+  used_in: ["_posts/2026-12-11-digital-accessibility-indian-banks-insurers-rbi-sebi-is-17802.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: rbi-circular-pragya-prasun
   claim: "RBI circular RBI/2025-26/74 of 14 August 2025 implements the Supreme Court order of 30 April 2025."
@@ -156,7 +180,10 @@
   as_of: 2026-12-24
   review_by: 2027-01-22
   kind: deadline
-  used_in: ["_posts/2026-12-01-european-accessibility-act-enforcement-en-301-549-wcag-2-2.md"]
+  event_date: 2027-01-22
+  event_title: "ETSI target date for citing EN 301 549 V4.1.1 under the EAA (secondary source, moved twice)"
+  event_category: Compliance
+  used_in: ["_posts/2026-12-01-european-accessibility-act-enforcement-en-301-549-wcag-2-2.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: en301549-v411-published
   claim: "EN 301 549 V4.1.1 (WCAG 2.2) was published on 2 September 2026."
@@ -174,7 +201,10 @@
   as_of: 2026-12-24
   review_by: 2027-05-31
   kind: deadline
-  used_in: ["_posts/2026-12-01-european-accessibility-act-enforcement-en-301-549-wcag-2-2.md"]
+  event_date: 2027-05-31
+  event_title: "National publication date (DOP) of EN 301 549 V4.1.1; not a citation date"
+  event_category: Compliance
+  used_in: ["_posts/2026-12-01-european-accessibility-act-enforcement-en-301-549-wcag-2-2.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: eaa-first-commission-report
   claim: "The first Commission report on the EAA is due on 28 June 2030."
@@ -210,7 +240,10 @@
   as_of: 2026-12-24
   review_by: 2027-03-31
   kind: deadline
-  used_in: ["_learn/ai/responsible-ai-and-regulation.md"]
+  event_date: 2027-12-02
+  event_title: "EU AI Act stand-alone (Annex III) high-risk duties start"
+  event_category: AI
+  used_in: ["_learn/ai/responsible-ai-and-regulation.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: ai-act-high-risk-annex-i
   claim: "High-risk AI duties for systems built into regulated products (Annex I) start on 2 August 2028."
@@ -237,7 +270,10 @@
   as_of: 2026-12-24
   review_by: 2027-01-01
   kind: deadline
-  used_in: ["_learn/ai/responsible-ai-and-regulation.md"]
+  event_date: 2027-01-01
+  event_title: "Main duties under Colorado SB 26-189 start, such as developer documentation"
+  event_category: AI
+  used_in: ["_learn/ai/responsible-ai-and-regulation.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: mcp-spec-revision
   claim: "The current MCP specification revision is dated 2026-07-28 (stateless, no handshake)."
@@ -264,7 +300,10 @@
   as_of: 2026-12-24
   review_by: 2027-02-01
   kind: deadline
-  used_in: ["_posts/2026-11-03-llms-txt-ai-crawlers-robots-txt-what-to-allow.md", "robots.txt"]
+  event_date: 2027-02-01
+  event_title: "Bing starts honouring the AI-training token"
+  event_category: AI
+  used_in: ["_posts/2026-11-03-llms-txt-ai-crawlers-robots-txt-what-to-allow.md", "robots.txt", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: bing-grounding-deadline
   claim: "Deadline to publish Bing grounding preferences: 1 March 2027."
@@ -273,7 +312,10 @@
   as_of: 2026-12-24
   review_by: 2027-03-01
   kind: deadline
-  used_in: ["_posts/2026-11-03-llms-txt-ai-crawlers-robots-txt-what-to-allow.md"]
+  event_date: 2027-03-01
+  event_title: "Deadline to publish Bing grounding preferences"
+  event_category: AI
+  used_in: ["_posts/2026-11-03-llms-txt-ai-crawlers-robots-txt-what-to-allow.md", "_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
 
 - id: faq-rich-results-ended
   claim: "Google stopped showing FAQ rich results on 7 May 2026."
@@ -355,3 +397,89 @@
   review_by: 2027-01-24
   kind: price
   used_in: ["assets/js/tools/tokens.js"]
+
+- id: java-sdk-api-removal
+  claim: "Adobe removes nine deprecated Java API packages from the AEM as a Cloud Service SDK on 30 March 2027; cloud environments are not affected on that day (deprecation page, updated 15 December 2026)."
+  value: "30 March 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/deprecated-removed-features"
+  as_of: 2026-12-24
+  review_by: 2027-02-28
+  kind: deadline
+  event_date: 2027-03-30
+  event_title: "Nine deprecated Java API packages are removed from the AEM Cloud Service SDK (environments are not affected that day)"
+  event_category: AEMaaCS
+  used_in: ["_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
+
+- id: cm-pause-deprecated-apis
+  claim: "Cloud Manager starts pausing deployments that reference the deprecated APIs on 27 April 2027."
+  value: "27 April 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/deprecated-removed-features"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: deadline
+  event_date: 2027-04-27
+  event_title: "Cloud Manager pauses deployments that reference the deprecated Java APIs"
+  event_category: AEMaaCS
+  used_in: ["_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
+
+- id: cm-fail-deprecated-apis
+  claim: "Cloud Manager fails deployments that reference the deprecated APIs from 15 June 2027."
+  value: "15 June 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/deprecated-removed-features"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: deadline
+  event_date: 2027-06-15
+  event_title: "Cloud Manager fails deployments that reference the deprecated Java APIs, so new code cannot reach production"
+  event_category: AEMaaCS
+  used_in: ["_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
+
+- id: new-release-api-removal
+  claim: "The deprecated APIs are removed from new AEM releases on 18 October 2027."
+  value: "18 October 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/deprecated-removed-features"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: deadline
+  event_date: 2027-10-18
+  event_title: "Deprecated Java APIs are removed from new AEM releases"
+  event_category: AEMaaCS
+  used_in: ["_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
+
+- id: java25-lower-environments
+  claim: "Sandboxes and lower environments (RDE, Dev) move to the Java 25 runtime from January to April 2027 (month range, no single day)."
+  value: "January to April 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current"
+  as_of: 2026-12-24
+  review_by: 2027-02-28
+  kind: deadline
+  event_date: 2027-01-01
+  event_title: "Sandboxes and lower environments (RDE, Dev) move to the Java 25 runtime during this period"
+  event_category: AEMaaCS
+  event_date_label: "January to April 2027"
+  used_in: ["_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
+
+- id: java25-all-environments
+  claim: "All environments, including staging and production, move to the Java 25 runtime in May 2027; the Java 21 runtime is decommissioned (month only, no single day)."
+  value: "May 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: deadline
+  event_date: 2027-05-01
+  event_title: "All environments, including staging and production, move to the Java 25 runtime"
+  event_category: AEMaaCS
+  event_date_label: "May 2027"
+  used_in: ["_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
+
+- id: feature-release-2027-1-0
+  claim: "Adobe plans the 2027.1.0 feature release for 28 January 2027; the release notes say CDN log forwarding to Amazon S3, Dynatrace and New Relic becomes generally available then."
+  value: "28 January 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current"
+  as_of: 2026-12-24
+  review_by: 2027-01-28
+  kind: deadline
+  event_date: 2027-01-28
+  event_title: "Planned date of the 2027.1.0 feature release"
+  event_category: AEMaaCS
+  used_in: ["_posts/2027-01-04-aem-as-a-cloud-service-ops-calendar-h1-2027.md"]
