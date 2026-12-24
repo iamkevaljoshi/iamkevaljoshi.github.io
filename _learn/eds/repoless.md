@@ -68,7 +68,7 @@ Think of a franchise. There is one recipe book (the code), and many restaurants 
 
 ## How it works
 
-Repoless is built on the **Configuration Service**, managed through REST calls to `admin.hlx.page`. In the model the author's post describes:
+Repoless is built on the **configuration service**, managed through REST calls to `admin.hlx.page` or the screens on tools.aem.live. In the model the author's post describes:
 
 - the **organisation** is the top container, with the same name as your GitHub org
 - **code** is a repository connected through the AEM Code Sync app
@@ -83,15 +83,15 @@ curl -X PUT https://admin.hlx.page/config/acme/sites/brand-ch.json \
   -H 'content-type: application/json' \
   --data '{
     "code": { "owner": "acme", "repo": "brand-web" },
-    "content": { "source": { "url": "https://content.da.live/acme/brand-ch/" } }
+    "content": { "source": { "url": "https://content.da.live/acme/brand-ch/", "type": "markup" } }
   }'
 ```
 
-The new site appears at a URL of the form `https://main--brand-ch--acme.aem.page`. It shows a 404 until you preview some content. Each site keeps its own content, domain, index, sitemap and redirects. For authoring in AEM there are more steps, with path mappings and a technical account, so follow the current documentation closely.
+The new site appears at a URL of the form `https://main--brand-ch--acme.aem.page`. It shows a 404 until you preview some content. Each site keeps its own content, domain, index, sitemap and redirects. For a simple setup you can also create and edit sites on [tools.aem.live](https://tools.aem.live/) (Site Admin) instead of calling the API. For authoring in AEM there are more steps, with path mappings and a technical account, so follow the current documentation closely.
 
 ## Config becomes data, not files
 
-This is the part people underestimate. Content source, folder mappings, index definitions, sitemap and robots settings move from files in the repo into per-site configuration. Once the service is on, the old files are overridden, so delete them. It also means your configuration needs the same discipline as code: keep the JSON in a repository, review changes, and apply them from a pipeline.
+This is the part people underestimate. Content source, folder mappings, index definitions (`content/query.yaml`), sitemap (`content/sitemap.yaml`) and robots settings live in per-site configuration, not in files in the repo. The old files are no longer read, so delete them. It also means your configuration needs the same discipline as code: keep the JSON in a repository, review changes, and apply them from a pipeline.
 
 ## When it pays off, and when it does not
 
@@ -105,7 +105,7 @@ Every push reaches every site. So test shared changes against several sites, use
 
 ## What to check in the current docs
 
-The endpoints and JSON shapes above come from a blog post and the aem.live configuration service pages. They can change, so confirm them in the current Configuration Service documentation before scripting anything.
+The JSON shapes above follow the aem.live [configuration service setup page](https://www.aem.live/docs/config-service-setup), which also shows how to post `query.yaml` and `sitemap.yaml` per site. Endpoints can change, so confirm them there before scripting anything.
 
 <details markdown="1">
 <summary>Stretch question: why must a repoless site's differences live in configuration?</summary>

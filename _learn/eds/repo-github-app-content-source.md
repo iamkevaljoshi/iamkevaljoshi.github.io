@@ -11,8 +11,8 @@ terms:
   - { t: "aem-boilerplate", d: "Adobe's starter repository on GitHub that you copy as a template to begin a new project." }
   - { t: "AEM Code Sync", d: "A GitHub app that sends code pushed to your repository to the code bus." }
   - { t: "Content source", d: "The place authors write content, such as Google Drive, SharePoint, Document Authoring or AEM authoring." }
-  - { t: "Configuration service", d: "The current way to set a site's content source, managed through the Admin API rather than a file in the repository." }
-  - { t: "fstab.yaml", d: "The older repository file that mounted a content source. It is still supported for existing projects." }
+  - { t: "Configuration service", d: "How every site's settings are stored, including its content source. You change it on tools.aem.live or through the Admin API, not through a file in the repository." }
+  - { t: "fstab.yaml", d: "The old repository file that mounted a content source. File-based configuration is no longer supported, so it is history, apart from the bootstrap copy in the Universal Editor (xwalk) template." }
 mistake: "Putting content in the repository, or code in the content source. They are separate on purpose: Git holds code, the content source holds content, and mixing them breaks the independent workflows."
 try_it:
   - "Open `https://github.com/adobe/aem-boilerplate` and list the top-level folders. Which one holds blocks?"
@@ -43,7 +43,7 @@ quiz:
       - "The older file is now required in every project"
       - "The new project sets its content source in the configuration service instead"
     answer: 3
-    why: "The configuration service is the current way to set the content source, and the boilerplate no longer ships an `fstab.yaml`. The file still works for existing projects, so do not delete it blindly."
+    why: "The configuration service holds the content source for every site, and the standard boilerplate no longer ships an `fstab.yaml`. Adobe lists file-based configuration as no longer supported, so an old `fstab.yaml` is history to migrate away from, not a setting to rely on."
   - q: "Which is NOT true about branches?"
     options:
       - "Each branch gets its own preview and live URLs"
@@ -93,7 +93,9 @@ That is the entire deployment story for code: `git push`. There is no Cloud Mana
 
 Authors need somewhere to write. Current options include Google Drive, Microsoft SharePoint, Document Authoring (da.live) and AEM authoring with the Universal Editor. The tutorial on aem.live uses Document Authoring; check the docs for what your organisation has enabled.
 
-How is the source connected? The current way is the **configuration service**, set through the Admin API. For example, a site's content source is a `url` plus a `type`, such as `https://content.da.live/acme/website/` with type `markup`. Older projects used an `fstab.yaml` file in the repository to mount a source, and that file is still supported for existing projects. Once the configuration service is in use, its settings take priority over `fstab.yaml`.
+How is the source connected? Through the **configuration service**. A site is an org plus a site name, and its content source is a `url` plus a `type`, such as `https://content.da.live/acme/website/` with type `markup`. You set it on [tools.aem.live](https://tools.aem.live/) (the Site Admin tool) or with the Admin API, and the setup flow in the developer tutorial does this for you.
+
+Older projects used an `fstab.yaml` file in the repository to mount a source. Adobe's deprecation page lists file-based configuration as no longer supported, and the boilerplate's own notes call `fstab.yaml` retired. One nuance: at the time of writing (December 2026) the Universal Editor starter, `adobe-rnd/aem-boilerplate-xwalk`, still has an `fstab.yaml` in its root as a bootstrap file. Treat it as a template leftover and keep your real settings in the configuration service.
 
 ## URLs, and branches as environments
 

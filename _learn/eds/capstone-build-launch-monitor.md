@@ -18,7 +18,7 @@ mistake: "Treating launch day as the finish line. Without telemetry and a post-l
 try_it:
   - "Plan: choose a small site (about five pages, such as home, about, a blog index and two posts). List the blocks you need, reusing the Block Collection where you can, and write the metadata each page needs."
   - "Build: create a repository from `aem-boilerplate`, install the AEM Code Sync GitHub app, author the pages, and build or adapt only the blocks you listed. Preview each on `aem.page`."
-  - "Structure: add a `helix-query.yaml` or index configuration for your posts, check `/sitemap.xml`, and add at least two entries to the redirects sheet."
+  - "Structure: add an index definition (`query.yaml`) for your posts in the configuration service, check `/sitemap.xml`, and add at least two entries to the redirects sheet."
   - "Quality: run the accessibility checks (keyboard, headings, alt text, contrast) and Lighthouse on mobile and desktop for the home page and one post. Fix what you find."
   - "Launch: publish on `aem.live`, then walk through the go-live checklist below. If you own a domain, point it through your CDN to the `main` branch origin and test a small publish."
   - "Monitor: open the Operational Telemetry Explorer for your site and note your Core Web Vitals baseline, then repeat after a few days."
@@ -83,9 +83,10 @@ A small plan prevents the common failure of building blocks nobody needs.
 
 Create your repository from the `aem-boilerplate`, install the AEM Code Sync GitHub app and connect your content source (lessons 3 and 6). Author the pages and preview them on `aem.page`. Build your custom blocks with decoration, variants and responsive CSS (lessons 7 to 12).
 
-Then add the structure from level 4:
+Then add the structure from level 4. Save this as `query.yaml` and add it in the Index Admin tool on tools.aem.live, or post it to `content/query.yaml` with the Admin API (lesson 21 shows the curl). Do not commit it as `helix-query.yaml`, because file-based configuration is no longer supported:
 
 ```yaml
+version: 1
 indices:
   blog:
     include:

@@ -1,4 +1,4 @@
-/* Edge Delivery Services helper: helix-query.yaml, helix-sitemap.yaml, redirects and bulk metadata sheets.
+/* Edge Delivery Services helper: query.yaml and sitemap.yaml for the configuration service, redirects and bulk metadata sheets.
    Runs in the browser. Needs redirect-map.js for the redirects tab. */
 (function (root) {
   'use strict';
@@ -27,13 +27,21 @@
   function sitemapYaml(o) {
     return ['sitemaps:', '  default:', '    origin: ' + o.origin, '    source: ' + o.target, '    destination: /sitemap.xml', '    lastmod: YYYY-MM-DD'].join('\n') + '\n';
   }
+  /* Admin API call for the config service. The token is always a placeholder. */
+  function curlCommand(kind, org, site) {
+    var file = kind === 'sitemap' ? 'sitemap' : 'query';
+    return ['curl -X POST https://admin.hlx.page/config/' + (org || '{org}') + '/sites/' + (site || '{site}') + '/content/' + file + '.yaml \\',
+      "  -H 'content-type: text/yaml' \\",
+      "  -H 'x-auth-token: {your-auth-token}' \\",
+      '  --data @' + file + '.yaml'].join('\n') + '\n';
+  }
   function queryChecks(o) {
     var f = [];
     if (!/^\/.+\.json$/.test(o.target)) f.push({ level: 'error', text: 'The target should be a path ending in .json, like /query-index.json.' });
     if (!o.props.length) f.push({ level: 'error', text: 'Pick at least one property.' });
     if (o.props.indexOf('lastModified') < 0) f.push({ level: 'info', text: 'Without lastModified the generated sitemap can\'t carry <lastmod> dates.' });
     if (o.props.indexOf('robots') < 0) f.push({ level: 'info', text: 'Add robots if authors use noindex, so your sitemap can skip those pages.' });
-    f.push({ level: 'info', text: 'Commit helix-query.yaml to the root of your repository. Indexing starts when pages are published.' });
+    f.push({ level: 'info', text: 'Post this to the configuration service (content/query.yaml) or paste it into the Index Admin tool on tools.aem.live. Do not commit helix-query.yaml to the repository: file-based configuration is no longer supported. Pages are indexed when they are published.' });
     return f;
   }
   /* "/blog/** | template=blog; robots=noindex" per line -> TSV */
@@ -57,7 +65,7 @@
     return { tsv: tsv, rows: rows, errors: errors };
   }
 
-  var api = { queryYaml: queryYaml, sitemapYaml: sitemapYaml, queryChecks: queryChecks, metadata: metadata, PROPS: PROPS };
+  var api = { queryYaml: queryYaml, sitemapYaml: sitemapYaml, curlCommand: curlCommand, queryChecks: queryChecks, metadata: metadata, PROPS: PROPS };
   root.KJEds = api;
   if (typeof module !== 'undefined') { global.KJA = global.KJA || require('./aem-kit.js'); module.exports = api; }
   if (typeof document === 'undefined') return;
@@ -84,8 +92,10 @@
         var o = { name: form.elements.edName.value.trim().replace(/[^A-Za-z0-9_-]/g, '') || 'default', include: lines(form.elements.edInclude.value), exclude: lines(form.elements.edExclude.value), target: form.elements.edTarget.value.trim() || '/query-index.json', props: props, origin: form.elements.edOrigin.value.trim().replace(/\/+$/, '') || 'https://www.example.com' };
         out.appendChild(KJA.findings(queryChecks(o)));
         if (!props.length) return;
-        out.appendChild(KJA.codeBlock('helix-query.yaml', queryYaml(o), 'helix-query.yaml', 'Place in the root of your code repository.'));
-        out.appendChild(KJA.codeBlock('helix-sitemap.yaml (optional)', sitemapYaml(o), 'helix-sitemap.yaml', 'Builds /sitemap.xml from the index above. Edit the origin to your live domain.'));
+        out.appendChild(KJA.codeBlock('query.yaml', queryYaml(o), 'query.yaml', 'Post to the configuration service (content/query.yaml), or paste into the Index Admin tool on tools.aem.live.'));
+        out.appendChild(KJA.codeBlock('sitemap.yaml (optional)', sitemapYaml(o), 'sitemap.yaml', 'Builds /sitemap.xml from the index above. Edit the origin to your live domain, then post to content/sitemap.yaml.'));
+        out.appendChild(KJA.codeBlock('curl: post query.yaml', curlCommand('query'), 'post-query.sh', 'Replace {org}, {site} and the token placeholder. Never commit a real token.'));
+        out.appendChild(KJA.codeBlock('curl: post sitemap.yaml', curlCommand('sitemap'), 'post-sitemap.sh', 'Same placeholders as above.'));
       } else if (mode === 'redirects') {
         if (!root.KJRedirects) return;
         var r = root.KJRedirects.build(form.elements.edRedirects.value, { flatten: true, status: 301 });

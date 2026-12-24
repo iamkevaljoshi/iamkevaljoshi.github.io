@@ -73,7 +73,7 @@ Setup screens change, so use `https://www.aem.live/developer/tutorial` as the so
 
 **2. Install AEM Code Sync.** Install the app on the new repository only. Under Repository access, choose **Only select repositories**, select your repo and save. If your GitHub Enterprise uses IP filtering, the tutorial lists an IP to allow.
 
-**3. Connect a content source.** Follow the tutorial's setup to choose where authors write. The tutorial uses Document Authoring (da.live). Google Drive, SharePoint and AEM authoring are also supported. The source is set in the configuration service rather than in a file in the repository, though older projects use `fstab.yaml`. Finish the setup when asked.
+**3. Connect a content source.** Follow the tutorial's setup to choose where authors write. The tutorial uses Document Authoring (da.live). Google Drive, SharePoint and AEM authoring are also supported. The source is stored in the configuration service, which you reach through tools.aem.live or the Admin API. There is no `fstab.yaml` to edit in a current project. Finish the setup when asked.
 
 **4. Install the Sidekick.** Add the AEM Sidekick from the Chrome Web Store and pin it.
 

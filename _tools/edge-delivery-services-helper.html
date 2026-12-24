@@ -1,14 +1,14 @@
 ---
 title: 'Edge Delivery Services config helper'
-seo_title: "Edge Delivery Services Helper: helix-query.yaml, Redirects and Metadata Sheets"
-description: "Free helper for AEM Edge Delivery Services: generate helix-query.yaml and helix-sitemap.yaml, build a validated redirects sheet, and create a bulk metadata sheet, all in your browser."
-lede: 'Generate the configuration an Edge Delivery Services site needs: helix-query.yaml and helix-sitemap.yaml, a validated redirects sheet with chains flattened, and a bulk metadata sheet.'
-summary: 'Generate helix-query.yaml, helix-sitemap.yaml, a validated redirects sheet and a bulk metadata sheet for AEM Edge Delivery Services.'
+seo_title: "Edge Delivery Services Helper: Index and Sitemap Config, Redirects and Metadata Sheets"
+description: "Free helper for AEM Edge Delivery Services: generate query.yaml and sitemap.yaml for the configuration service, build a validated redirects sheet, and create a bulk metadata sheet, all in your browser."
+lede: 'Generate the configuration an Edge Delivery Services site needs: the index (query.yaml) and sitemap (sitemap.yaml) definitions for the configuration service, with ready curl commands, a validated redirects sheet with chains flattened, and a bulk metadata sheet.'
+summary: 'Generate query.yaml and sitemap.yaml for the configuration service, a validated redirects sheet and a bulk metadata sheet for AEM Edge Delivery Services.'
 category: Edge Delivery Services
 icon: bolt
 order: 12
 added: 2026-11-21 14:30:00 +0530
-tags: [EDS, helix-query, Redirects, Metadata]
+tags: [EDS, query.yaml, Redirects, Metadata]
 scripts:
   - src: /assets/js/tools/kit.js
   - src: /assets/js/tools/aem-kit.js
@@ -18,8 +18,10 @@ styles: [/assets/css/tools.css]
 faq:
   - q: 'Is anything uploaded?'
     a: 'No. All three generators run in your browser.'
-  - q: 'What does helix-query.yaml do?'
-    a: 'It defines an index of your published pages: which paths to include, which properties to extract (such as title, description, image and last modified) and where to write the result, usually /query-index.json. That index powers lists, search and the generated sitemap.'
+  - q: 'What does query.yaml do?'
+    a: 'It is the index definition stored in the configuration service. It defines an index of your published pages: which paths to include, which properties to extract (such as title, description, image and last modified) and where to write the result, usually /query-index.json. That index powers lists, search and the generated sitemap.'
+  - q: 'Where do I put the YAML?'
+    a: 'Paste it into the Index Admin tool on tools.aem.live, or post it to the configuration service with the Admin API. The tool prints a curl command with a token placeholder: replace the org, site and token yourself. The old repository files helix-query.yaml and helix-sitemap.yaml are no longer supported.'
   - q: 'How do I use the redirects output?'
     a: 'Create a spreadsheet named redirects at the root of your content with the columns Source and Destination, paste the rows, then preview and publish it. Chains are flattened so each source goes straight to its final destination.'
   - q: 'How does the metadata sheet work?'
