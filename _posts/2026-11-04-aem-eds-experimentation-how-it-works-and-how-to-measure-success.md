@@ -120,7 +120,7 @@ This is the [workflow on aem.live](https://www.aem.live/docs/experimentation):
 1. Pick an experiment ID, ideally your ticket number: `EXP-0042`.
 2. Copy the control document into `/experiments/exp0042/` and edit the copy. Preview and publish it.
 3. Add the experiment rows to the control's metadata block.
-4. Preview the control. Open the experimentation panel from AEM Sidekick (in v2 it's a Sidekick extension, not an in-page overlay) and switch between variants. `?experiment=exp-0042/challenger-1` forces a variant and makes a handy link for reviewers.
+4. Preview the control. Open the experimentation panel from AEM Sidekick (in v2 it's a Sidekick extension, not an in-page overlay) and switch between variants. The button only appears if the Sidekick config registers it (see the checklist below). `?experiment=exp-0042/challenger-1` forces a variant and makes a handy link for reviewers.
 5. Publish the control. The experiment is live.
 
 Add a bulk metadata row for `/experiments/**` with `robots: noindex,nofollow` once, and challengers stay out of search results.
@@ -146,9 +146,9 @@ Adobe's documentation lists the current limits of this guided flow: **A/B tests 
 | Install the plugin with `git subtree` into `plugins/experimentation` | Keeps it updatable with `git subtree pull` |
 | Add `experiment-loader.js`, the `modulepreload`, and the calls in `loadEager` and `loadLazy` | Plugin only loads when needed; decision happens before the first section renders |
 | Set `prodHost` (or `isProd`) | Keeps the simulation UI off production |
-| Register the Sidekick button in `tools/sidekick/config.json` (or via the admin API on newer config setups) | Authors can preview and switch variants |
+| Register the Sidekick button in `tools/sidekick/config.json`. On sites using the newer unified config, Sidekick reads the persisted site config instead, so add a matching `sidekick.plugins` entry there through the admin config API (`PUT` creates a config, `POST` updates an existing one) | Authors can preview and switch variants |
 | Add [aem-rum-conversion](https://github.com/adobe/aem-rum-conversion) | Named conversions instead of "any click" |
-| Raise the sampling rate on pages with experiments | Default sampling is too sparse for most tests |
+| Raise the sampling rate on pages with experiments (`window.SAMPLE_PAGEVIEWS_AT_RATE`, with `nonce="aem"` on the inline script) | Default sampling is too sparse for most tests |
 | Forward `aem:experimentation` to your analytics data layer | Unsampled, cross-page measurement |
 | Wire consent to `updateUserConsent()` if any test requires consent | Declined visitors get the control and send no experiment events |
 | Write audience functions you'll reuse (device, geography, returning visitor) | Authors can target without a developer each time |
@@ -236,17 +236,18 @@ Three practical consequences:
 
 - **Bold changes are cheaper to test.** Halving the MDE roughly quadruples the sample. A new value proposition is testable on far more pages than a button colour.
 - **Convert to calendar time, and round up to whole weeks.** If the page gets 4,000 eligible visitors a day and you need 2 × 8,200, that's about 4 days. Run 7, so every weekday is represented. I don't run tests shorter than one week or longer than about six, because cookie churn, campaigns and seasonality start to dominate.
-- **Account for sampling.** These are the *visitors* the test needs **in the data you analyse**. If you analyse Operational Telemetry at the default 1-in-100 rate, you need 100 times the traffic. That's why the plugin README recommends 1-in-10 sampling on pages with experiments:
+- **Account for sampling.** These are the *visitors* the test needs **in the data you analyse**. If you analyse Operational Telemetry at the default 1-in-100 rate, you need 100 times the traffic. That's why the plugin README recommends 1-in-10 sampling on pages with experiments. The README's own snippet is out of date for current boilerplates, so use this version (checked against `aem.js` and `head.html` in adobe/aem-boilerplate, December 2026):
 
 ```html
 <!-- head.html, before aem.js loads: sample 1 in 10 on pages with experiments -->
-<script>
-  window.RUM_SAMPLING_RATE = document.head.querySelector('[name^="experiment"],[name^="campaign-"],[name^="audience-"]')
-    || [...document.querySelectorAll('.section-metadata div')].some((d) => d.textContent.match(/Experiment|Campaign|Audience/i))
-    ? 10
-    : 100;
+<script nonce="aem">
+  window.SAMPLE_PAGEVIEWS_AT_RATE = document.head.querySelector('meta[name^="experiment"],meta[name^="campaign-"],meta[name^="audience-"]')
+    ? 'high'
+    : 'medium';
 </script>
 ```
+
+Three details matter here. First, current `aem.js` reads `window.SAMPLE_PAGEVIEWS_AT_RATE` (or `?rum=`, `?optel=` or a `data-rate` attribute), not `RUM_SAMPLING_RATE`. The values are `on` (every page view), `high` (1 in 10), `medium` (1 in 100, the default), `low` (1 in 1,000) and `off`. Second, the boilerplate `head.html` sets a Content Security Policy that only allows scripts carrying `nonce="aem"`, so an inline script without it is blocked. Third, since `aem.js` 3.1 section metadata is rendered on the server, so a `.section-metadata` lookup in the browser finds nothing. The experiment, campaign and audience `<meta>` tags in the head are the reliable signal.
 
 Even at 1 in 10, a test needing 8,200 visitors per variant needs 82,000 real visitors per variant to reach that in telemetry. **For most sites, telemetry is the operational view and analytics is the measurement view.**
 
