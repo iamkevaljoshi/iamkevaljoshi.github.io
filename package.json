@@ -1,0 +1,14 @@
+{
+  "name": "iamkevaljoshi-site",
+  "private": true,
+  "description": "Test and check scripts for the Jekyll site. No dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check-all.mjs",
+    "check:front-matter": "node scripts/check-front-matter.mjs",
+    "check:faq": "node scripts/check-tool-faq.mjs",
+    "check:liquid": "node scripts/check-liquid-in-code.mjs",
+    "check:spelling": "node scripts/check-spelling.mjs",
+    "check:links": "node scripts/check-links.mjs"
+  }
+}
