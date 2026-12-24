@@ -3,7 +3,7 @@ layout: post
 title: "AEM vs SitecoreAI (XM Cloud) vs Contentful vs Optimizely: an architect's comparison for 2027"
 seo_title: "AEM vs Sitecore XM Cloud vs Contentful vs Optimizely"
 description: "An architect's comparison of AEM, SitecoreAI (XM Cloud), Contentful and Optimizely CMS 13: architecture, published limits, operating model and a scoring method you can reuse."
-ai_summary: "This post compares four enterprise content platforms as architectures rather than as a ranking: Adobe Experience Manager Sites (including Edge Delivery Services and Content Fragments with GraphQL), SitecoreAI with XM Cloud at its core (Experience Edge GraphQL delivery and Next.js front ends), Contentful (spaces, environments, content types and GraphQL Content API) and Optimizely CMS 13 (built on .NET 10, headless delivery through the mandatory Optimizely Graph). It uses each vendor's own documentation, as of late 2026, to compare authoring, content model, delivery, published limits and operating model, for example Sitecore Experience Edge's 80 uncached requests per second, Contentful's 50 fields per content type and 8 KB GraphQL request size, and Optimizely Graph's default 1,500 requests per 10 seconds. It then sets out a weighted scoring method, a three-year cost model structure, the questions that expose lock-in and the situations where each platform tends to fit. The author's hands-on delivery experience is with AEM, so the other three are described from documentation and should be validated with proofs of concept. The conclusion is that the right platform depends on team skills, existing estate, content and channel complexity and operating capacity, and that the decision should be recorded as scored, evidenced and reversible where possible."
+ai_summary: "This post compares four enterprise content platforms as architectures rather than as a ranking: Adobe Experience Manager Sites (including Edge Delivery Services and Content Fragments with GraphQL), SitecoreAI with XM Cloud at its core (Experience Edge GraphQL delivery and Next.js front ends), Contentful (spaces, environments, content types and GraphQL Content API) and Optimizely CMS 13 (built on .NET 10, headless delivery through the mandatory Optimizely Graph). It uses each vendor's own documentation, as of late 2026, to compare authoring, content model, delivery, published limits and operating model, for example Sitecore Experience Edge's 80 uncached requests per second, Contentful's 50 fields per content type and 8 KB GraphQL request size, and Optimizely Graph's default 1,500 requests per 10 seconds. It then sets out a weighted scoring method, a three-year cost model structure, the questions that expose lock-in and the situations where each platform tends to fit. The author's hands-on delivery experience is with AEM, so the other three are described from documentation and should be validated with proofs of concept. The post also covers Salesforce's completion of its Contentful acquisition on 1 September 2026 and what it means for roadmap and contract questions. The conclusion is that the right platform depends on team skills, existing estate, content and channel complexity and operating capacity, and that the decision should be recorded as scored, evidenced and reversible where possible."
 date: 2026-12-29 10:00:00 +0530
 category: architecture
 tags: [Platform Selection, AEM, Sitecore, Contentful, Optimizely, Headless CMS, Architecture, DXP]
@@ -13,7 +13,7 @@ tags: [Platform Selection, AEM, Sitecore, Contentful, Optimizely, Headless CMS, 
 
 This is an architect's comparison of four platforms I am asked about most: Adobe Experience Manager Sites, SitecoreAI (with XM Cloud at its core), Contentful and Optimizely CMS 13. It is not a ranking. I do not think an honest ranking exists without your requirements.
 
-One disclosure, because it matters. My delivery experience is with AEM. For the other three I have read each vendor's documentation, release notes and limits pages, and I say so where a claim comes from there. Treat my descriptions of them as a researched starting point for your own proof of concept, not as hands-on verdicts. Facts are as of 30 November 2026.
+One disclosure, because it matters. My delivery experience is with AEM. For the other three I have read each vendor's documentation, release notes and limits pages, and I say so where a claim comes from there. Treat my descriptions of them as a researched starting point for your own proof of concept, not as hands-on verdicts. Facts are as of 30 November 2026, except the Contentful ownership note, the analyst note and the Content Fragment composite status, which I rechecked on 24 December 2026.
 
 <nav class="toc" aria-label="Contents" markdown="1">
 **Contents**
@@ -26,7 +26,7 @@ One disclosure, because it matters. My delivery experience is with AEM. For the 
 
 ## TL;DR
 
-- **They are not four versions of one product.** AEM is a full DXP with several delivery modes. SitecoreAI is a SaaS platform whose core is XM Cloud. Contentful is a headless content platform. Optimizely CMS 13 is a .NET system that now delivers through a mandatory headless layer, Optimizely Graph.
+- **They are not four versions of one product.** AEM is a full DXP with several delivery modes. SitecoreAI is a SaaS platform whose core is XM Cloud. Contentful, now owned by Salesforce, is a headless content platform. Optimizely CMS 13 is a .NET system that now delivers through a mandatory headless layer, Optimizely Graph.
 - **Compare by delivery path, not by feature list.** Every vendor can tick "headless", "multi-language" and "AI". What differs is how content gets from the editor to the visitor, and what that path costs and limits.
 - **Published limits show where each platform expects you to design carefully.** Examples: 80 uncached requests per second on Sitecore Experience Edge, 50 fields per content type and an 8 KB GraphQL request on Contentful, and 1,500 requests per 10 seconds on Optimizely Graph by default.
 - **Pricing is rarely public** for the enterprise tiers, so the cost model needs your own volumes and a vendor quote. I give the structure to use.
@@ -54,7 +54,7 @@ A better sequence:
 
 AEM gives you more than one way to deliver the same platform. Adobe's own overview lists Edge Delivery Services (content on Adobe's edge network, authored in Universal Editor or document-based authoring), headless and API-first delivery (JSON over HTTP from AEM Publish, with content authored in the Content Fragment Editor or Universal Editor), and the traditional page-based approach. Adobe says Edge Delivery Services is recommended for new projects, while headless and traditional remain supported.
 
-For structured content, Content Fragment Models define the shape, and the AEM GraphQL API delivers it. Models support nested content and a composite data type for hierarchical data. For the trade-offs between modes, see [Edge Delivery Services vs traditional AEM]({{ '/blog/2026/11/aem-edge-delivery-services-vs-traditional-aemaacs/' | relative_url }}) and [Universal Editor vs document-based authoring]({{ '/blog/2026/11/universal-editor-vs-document-based-authoring/' | relative_url }}).
+For structured content, Content Fragment Models define the shape, and the AEM GraphQL API delivers it. Models support nested content. The 2026.12.0 release notes also list a composite data type for hierarchical data in Content Fragments, which Adobe labels as prerelease at the time of writing (December 2026). For the trade-offs between modes, see [Edge Delivery Services vs traditional AEM]({{ '/blog/2026/11/aem-edge-delivery-services-vs-traditional-aemaacs/' | relative_url }}) and [Universal Editor vs document-based authoring]({{ '/blog/2026/11/universal-editor-vs-document-based-authoring/' | relative_url }}).
 
 What it asks of you: a platform that updates continuously, code that follows the Cloud Service development guidelines, and, in the traditional mode, an engineering team comfortable with Java, OSGi and Dispatcher.
 
@@ -71,6 +71,8 @@ What it asks of you: a JavaScript front-end team, a content tree and template mi
 Contentful's domain model is four entities: user, organisation, space and environment. A space holds content and media and has its own content model. Environments inside a space allow isolated changes, and aliases let you switch the target environment. A content type defines up to **50 fields**, and the technical limits page lists a **GraphQL request size of 8 KB** and a **response size of 7 MB**. The GraphQL Content API describes a query complexity limit, with a default collection limit of 100 and a maximum of 11,000 entities in a request.
 
 Plans meter API calls and asset bandwidth, with overage rules in the service order, so a high-traffic site needs a caching layer you control.
+
+**Ownership has changed.** Salesforce completed its acquisition of Contentful on 1 September 2026. For a buyer this is a vendor-risk item, not a technical one. Roadmap priorities may shift towards Salesforce products such as Agentforce and Data 360, and contract terms, partner programmes and pricing may be reviewed over time. Coverage I read says Contentful continues as a standalone product for now, but that is commentary, not a contractual commitment. Ask for written answers (see the lock-in questions below). Contentful's own post says Gartner's 2026 Magic Quadrant for Digital Experience Platforms, dated 23 November 2026, names it a Leader under the heading "Salesforce (Contentful)". I did not read the full report, so I make no claim here about where any other vendor, including Adobe, is placed.
 
 What it asks of you: you build the website yourself, because Contentful is the content layer. Page building, preview, routing, personalisation, search and forms come from other products, your code or Contentful's own add-ons.
 
@@ -149,8 +151,9 @@ Ask each vendor in writing.
 6. Where is my content stored and processed, and can I choose a region?
 7. What is the support model, and what are response times for a production incident?
 8. Which capabilities in the demo are separate products with separate licences?
+9. If the vendor has been acquired or changes owner, what happens to my roadmap commitments, pricing, support terms and data-processing terms, and can I terminate without penalty on a change of control?
 
-Question 8 saves more money than any negotiating tactic.
+Questions 8 and 9 save more money than any negotiating tactic. Question 9 matters most for Contentful today, because of the Salesforce acquisition, but ask it of every vendor.
 
 ## The proof of concept that matters
 
@@ -193,7 +196,10 @@ If you are running a platform selection and want an independent architect's view
 - [Use retry strategies for requests to Experience Edge](https://doc.sitecore.com/sai/en/developers/content-sdk/20/use-retry-strategies-for-requests-to-experience-edge.html) (Sitecore Documentation)
 - [Sitecore changelog](https://doc.sitecore.com/changelog/sitecoreai) (Sitecore Documentation)
 - [Contentful domain model](https://www.contentful.com/developers/docs/concepts/domain-model/) (Contentful Docs)
-- [Contentful technical limits](https://www.contentful.com/developers/docs/platform/technical-limits/) (Contentful Docs)
+- [Contentful technical limits](https://www.contentful.com/developers/docs/technical-limits/) (Contentful Docs)
+- [Contentful in the 2026 Gartner Magic Quadrant for Digital Experience Platforms](https://www.contentful.com/blog/2026-gartner-magic-quadrant-digital-experience-platform/) (Contentful blog, 2 December 2026; a vendor post, not the Gartner report)
+- [Salesforce signs definitive agreement to acquire Contentful](https://www.salesforce.com/news/stories/salesforce-signs-definitive-agreement-to-acquire-contentful/) (Salesforce newsroom, with an editor's note confirming completion on 1 September 2026)
+- [2026.12.0 release notes for Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current) (Adobe Experience League)
 - [Contentful GraphQL Content API](https://www.contentful.com/developers/docs/references/graphql/) (Contentful Docs)
 - [CMS 13 overview](https://docs.optimizely.com/cms-13/docs) (Optimizely Docs)
 - [Optimizely Graph rate limits](https://docs.optimizely.com/graph/docs/rate-limits) (Optimizely Docs)

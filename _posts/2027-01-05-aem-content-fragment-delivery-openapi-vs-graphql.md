@@ -120,6 +120,8 @@ Whichever API you use, model changes ripple. Some practical rules:
 1. **Treat models as an API.** Add fields freely. Rename or remove them only through a deprecation period.
 2. **Name persisted queries by contract, not by page.** `articles-listing-v1` beats `homepage-query`.
 3. **Publish dependencies together.** Adobe notes that if a model used inside a composite field is not published, the OpenAPI delivery API skips that composite content and logs a warning. Make your publish pipelines include every model referenced.
+
+Composite fields are new. The 2026.12.0 release notes list the Composite data type for Content Fragments as a Sites prerelease feature, so check its status in Adobe's documentation before you build a production model on it.
 4. **Use the JSON Schema endpoint** (OpenAPI) or schema introspection (GraphQL) in tests to catch breaking changes before release.
 5. **Keep a client module.** One file in the front end that knows how to fetch an article, whatever the API underneath. It is the cheapest insurance you can buy.
 

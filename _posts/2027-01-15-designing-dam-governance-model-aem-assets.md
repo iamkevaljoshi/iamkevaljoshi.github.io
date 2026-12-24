@@ -137,6 +137,8 @@ For every expiring asset, define:
 
 Do not treat "approved" as permanent. Approval should say what was approved, by whom, for which channels or territory, and whether it has a review date. The exact status names and workflow are yours to design; ensure that a label alone cannot bypass the actual access and publishing controls.
 
+One emerging option is Adobe's AI-powered DRM service, which extracts usage rights from licence documents into metadata, with confidence scores to support human review. At the time of writing (December 2026), Adobe's 2026.12.0 release notes list it as Limited Availability for selected customers in North America, with general availability planned for January 2027. The 2026.11.0 notes called it Generally Available, so check its status with Adobe before you plan around it. Whatever its status, keep a person responsible for approving every extracted rights value. The service can propose rights metadata; it should not own it.
+
 See Adobe's [digital rights management documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/manage/drm) for the product behavior, then have Legal define the policy. Product behavior is not a substitute for interpreting a contract.
 
 ## Use Insights to answer operational questions
