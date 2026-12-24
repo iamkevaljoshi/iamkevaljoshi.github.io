@@ -3,7 +3,7 @@ layout: post
 title: "Vector search for RAG over CMS content: pgvector vs MongoDB Atlas vs a dedicated vector database"
 seo_title: "pgvector vs MongoDB Atlas vs Vector DB for RAG over CMS"
 description: "Choosing a vector store for RAG over CMS content: pgvector, MongoDB Atlas Vector Search or a dedicated vector DB, plus chunking AEM content and hybrid search."
-ai_summary: "Retrieval-augmented generation over CMS content needs a vector store, but for most enterprise sites the store is the easy part. pgvector adds vector columns, HNSW and IVFFlat indexes and iterative filtered scans to Postgres; MongoDB Atlas Vector Search adds $vectorSearch with pre-filter fields, quantization and native hybrid search; dedicated vector databases earn their place at very large scale or with specialised retrieval needs. The post compares the three, explains dimension and filtering limits, shows how to chunk AEM pages and Content Fragments with metadata, keeps the index in sync with publishing, and recommends hybrid keyword plus vector search with reciprocal rank fusion as the default."
+ai_summary: "Retrieval-augmented generation over CMS content needs a vector store, but for most enterprise sites the store is the easy part. pgvector adds vector columns, HNSW and IVFFlat indexes and iterative filtered scans to Postgres (on by default in pgvector 1.0); MongoDB Atlas Vector Search adds $vectorSearch with pre-filter fields, quantization, a flat index for very selective filters and native hybrid search; dedicated vector databases earn their place at very large scale or with specialised retrieval needs. The post compares the three, explains dimension and filtering limits, shows how to chunk AEM pages and Content Fragments with metadata, keeps the index in sync with publishing, and recommends hybrid keyword plus vector search with reciprocal rank fusion as the default."
 date: 2026-11-15 12:00:00 +0530
 category: databases
 tags: [Vector Search, pgvector, MongoDB, RAG, AEM, PostgreSQL]
@@ -30,7 +30,8 @@ This post compares the three realistic options, pgvector, MongoDB Atlas Vector S
 - **Use pgvector if you run Postgres,** Atlas Vector Search if you run MongoDB Atlas. You get transactions, joins or aggregations, backups and access control you already operate, next to the vectors.
 - **A dedicated vector database earns its place** at hundreds of millions of vectors, with very high query rates, or when you need retrieval features (multi-vector, built-in rerankers, tiered storage) your database lacks.
 - **Watch the limits.** pgvector indexes `vector` columns up to 2,000 dimensions (`halfvec` up to 4,000). Atlas indexes up to 8,192. A 3,072-dimension embedding needs `halfvec` or a reduced dimension in Postgres.
-- **Filtered vector search is the hard part.** Use pgvector 0.8's iterative index scans, or Atlas `filter` fields declared in the index.
+- **Use a current pgvector.** At the time of writing (December 2026), pgvector 1.0 needs PostgreSQL 15 or later, and 0.8.2 or later fixes CVE-2026-3172, a buffer overflow in parallel HNSW index builds.
+- **Filtered vector search is the hard part.** pgvector 1.0 runs iterative index scans for HNSW by default (on 0.8.x you enable them yourself). In MongoDB, declare `filter` fields in the index, and consider a flat index when filters are very selective.
 - **Chunk by component and heading, not by character count,** and carry path, locale, template, tags and permissions as metadata on every chunk.
 - **Hybrid search (keyword plus vector) should be your default.** Product codes, names and acronyms are where pure vector search fails, and they are exactly what people type.
 - **Re-index on publish, not on a nightly crawl,** and delete on unpublish. Stale or withdrawn content in answers is the fastest way to lose trust.
@@ -58,7 +59,7 @@ Raw nearest-neighbour speed isn't on the list. At a few million vectors, every o
 
 ## pgvector: vectors in the database you already run
 
-[pgvector](https://github.com/pgvector/pgvector) is a Postgres extension that adds vector types, distance operators and approximate nearest-neighbour (ANN) indexes. It's available on every major managed Postgres service, so on most projects "adding a vector database" is `CREATE EXTENSION vector`.
+[pgvector](https://github.com/pgvector/pgvector) is a Postgres extension that adds vector types, distance operators and approximate nearest-neighbour (ANN) indexes. It's available on every major managed Postgres service, so on most projects "adding a vector database" is `CREATE EXTENSION vector`. At the time of writing (December 2026) the current release is 1.0 (8 December 2026), which supports PostgreSQL 15 and later. Your managed service may lag behind, so check the version it offers. Use 0.8.2 or later in any case: it fixes [CVE-2026-3172](https://www.postgresql.org/about/news/pgvector-082-released-3245), a buffer overflow in parallel HNSW index builds that the advisory says can leak data from other relations or crash the server.
 
 ### The basics
 
@@ -103,14 +104,38 @@ LIMIT 10;
 
 **HNSW vs IVFFlat.** HNSW gives better recall-for-speed and doesn't need training data, at the cost of slower builds and more memory. IVFFlat builds faster but must be created after the table has data, and its recall drifts as content changes. For CMS content, which changes continuously, I default to HNSW.
 
-**Filtering.** This is the classic pgvector trap. An ANN index returns the nearest *candidates* (40 by default, from `hnsw.ef_search`), and Postgres applies your `WHERE` clause afterwards. If only 2% of chunks are `locale = 'de-ch'`, a filtered query can return three rows instead of ten. pgvector 0.8.0 added **iterative index scans**, which keep scanning the index until enough rows pass the filter:
+**Filtering.** This is the classic pgvector trap. An ANN index returns the nearest *candidates* (40 by default, from `hnsw.ef_search`), and Postgres applies your `WHERE` clause afterwards. If only 2% of chunks are `locale = 'de-ch'`, only about one of the 40 candidates (0.8 on average) matches, so a filtered query can return anywhere from zero to a few rows instead of ten. pgvector 0.8.0 added **iterative index scans**, which keep scanning the index until enough rows pass the filter. From pgvector 1.0 they are **on by default for HNSW**. The source sets the default mode to `strict_order`, although the README and changelog only say "enabled". On 0.8.x you must turn them on yourself:
 
 ```sql
-SET hnsw.iterative_scan = relaxed_order;   -- or strict_order
+SET hnsw.iterative_scan = relaxed_order;   -- or strict_order; needed on 0.8.x, the default in 1.0 is on
 SET hnsw.ef_search = 100;
 ```
 
+The pgvector 1.0 upgrade notes warn that queries with a distance filter in the `WHERE` clause, such as `WHERE embedding <-> $1 < 5 ORDER BY ...`, can get slower. Test those before you upgrade. IVFFlat iterative scans are still opt-in (`ivfflat.iterative_scan`), and its default `probes` is now `sqrt(lists)`.
+
 For a filter that is very selective and always present, such as tenant or site, a **partial index per value** or table partitioning is often better still: each locale or site gets its own small, dense index.
+
+**Memory and quantization.** pgvector has two ways to cut index size. `halfvec` stores 16-bit floats and halves memory, even at 1,536 dimensions. Binary quantization indexes a one-bit-per-dimension copy of each vector and then re-ranks the candidates with the full vectors. Both patterns come from the pgvector README:
+
+```sql
+-- Binary quantization: index the bit version, re-rank with the full vector
+CREATE INDEX ON content_chunk
+  USING hnsw ((binary_quantize(embedding)::bit(1536)) bit_hamming_ops);
+
+SELECT * FROM (
+  SELECT * FROM content_chunk
+  ORDER BY binary_quantize(embedding)::bit(1536) <~> binary_quantize($1::vector(1536))
+  LIMIT 50
+) candidates
+ORDER BY embedding <=> $1
+LIMIT 10;
+
+-- Half precision: index a halfvec expression
+CREATE INDEX ON content_chunk
+  USING hnsw ((embedding::halfvec(1536)) halfvec_cosine_ops);
+```
+
+Measure recall on your own evaluation set before adopting either, because both trade accuracy for memory.
 
 ### When pgvector is the right answer
 
@@ -123,7 +148,9 @@ If you are weighing Postgres against MongoDB more generally, I compare them in [
 
 ## MongoDB Atlas Vector Search
 
-[Atlas Vector Search](https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-overview/) stores embeddings as an array (or BSON binary vector) field in ordinary documents, indexes them with a separate `vectorSearch` index, and queries them with the `$vectorSearch` aggregation stage. The search indexes are maintained by a separate process (`mongot`) alongside the database, so they are eventually consistent with your writes, typically within seconds.
+MongoDB's documentation now calls the product [MongoDB Vector Search](https://www.mongodb.com/docs/vector-search/), because it also runs self-managed and locally. I use "Atlas" below only where something is specific to Atlas.
+
+Atlas Vector Search stores embeddings as an array (or BSON binary vector) field in ordinary documents, indexes them with a separate `vectorSearch` index, and queries them with the `$vectorSearch` aggregation stage. The search indexes are maintained by a separate process (`mongot`) alongside the database, so they are eventually consistent with your writes, typically within seconds.
 
 ### The basics
 
@@ -160,13 +187,17 @@ db.content_chunks.aggregate([
 
 ### What to know before you commit
 
-**Pre-filtering is built in,** but only on fields declared as `filter` in the index (booleans, dates, numbers, strings, ObjectIds, UUIDs and arrays of them). Forget to declare `locale` and the query fails, rather than silently returning too few results. That is better behaviour than a post-filter surprise.
+**Pre-filtering is built in,** but only on fields declared as `filter` in the index (booleans, dates, numbers, strings, ObjectIds, UUIDs and arrays of them). The documentation says a field must be indexed with the `filter` type to be used in a pre-filter. I did not find the exact error text, so test what your cluster does when a filter field is missing. The point stands: filter fields are declared up front, not discovered by a post-filter surprise.
 
 **Dimensions and quantization.** `numDimensions` goes up to 8,192, so large embedding models fit without tricks. Scalar and binary quantization are index options, which cut memory substantially, with binary rescoring against full-precision vectors.
 
-**Hybrid search.** MongoDB added native hybrid search with the `$rankFusion` stage (and later `$scoreFusion`), combining a `$search` (full-text) pipeline and a `$vectorSearch` pipeline. Check the version requirements for your cluster tier in the current docs, because these features moved from preview to general availability at different times.
+**Flat index for selective filters.** The vector field also takes `"indexingMethod": "flat"` (the default is `hnsw`). A flat index does an exhaustive search with 100% recall and builds no graph. MongoDB's documentation suggests it when your pre-filters match fewer than about 5% of documents, for example a multi-tenant workload filtering on `tenantId`. That is the selective-filter case from the pgvector section. Query time grows with the amount of data that passes the filter, so it suits small per-tenant slices. For HNSW you can also tune `hnswOptions` (`maxEdges` and `numEdgeCandidates`), although the documentation recommends the defaults.
 
-**Self-managed.** Search and Vector Search were historically Atlas-only. MongoDB 8.2 brought them to Community Edition and Enterprise Server as a public preview. If you run MongoDB on your own infrastructure, check the feature's current status before you plan production on it.
+**Automated embedding.** The `autoEmbed` index field type lets MongoDB generate embeddings from a text field with Voyage AI models, so you do not run your own embedding step. It needs a Voyage AI API key, and you query it with `$vectorSearch`. Check the current documentation for availability on your deployment and the models offered.
+
+**Hybrid search.** MongoDB's native hybrid search uses the `$rankFusion` stage (reciprocal rank fusion) and the `$scoreFusion` stage (weighted, normalised scores). Each combines a `$search` (full-text) pipeline with a `$vectorSearch` pipeline. Both [went generally available on 30 June 2026](https://www.mongodb.com/products/updates/now-ga-hybrid-search-with-rankfusion-and-scorefusion/). The operator pages say `$rankFusion` needs MongoDB 8.0 or later and `$scoreFusion` needs 8.3 or later. Some MongoDB material gives a different version for `$scoreFusion`, so check the page for your version.
+
+**Self-managed.** Search and Vector Search were historically Atlas-only. For Community Edition they [became generally available on 30 June 2026](https://www.mongodb.com/products/updates/now-ga-mongodb-search-and-vector-search-for-community-edition/). They run in a separate `mongot` process, which is available under the SSPL. Check the MongoDB documentation for the server versions, Enterprise deployment options and licensing that apply to you.
 
 ### When Atlas Vector Search is the right answer
 
@@ -180,7 +211,7 @@ My [MongoDB schema design post]({{ '/blog/2026/11/mongodb-schema-design-for-rela
 
 Pinecone, Qdrant, Weaviate, Milvus and similar products are built for one job; Elasticsearch and OpenSearch sit in between, with mature keyword search plus vector fields. Their advantages:
 
-- **Scale and cost at the top end:** billions of vectors, disk-based or tiered indexes, serverless pricing that scales to zero.
+- **Scale and cost at the top end:** billions of vectors, disk-based or tiered indexes, usage-based serverless pricing, which often comes with a monthly minimum. At the time of writing (December 2026), Pinecone's Standard plan has a $50 monthly minimum and Enterprise $500. Only the free Starter plan and the flat-fee Builder plan avoid a minimum.
 - **Retrieval features:** sparse and dense vectors together, multi-vector (late interaction) models, built-in rerankers, namespaces for multi-tenancy.
 - **Filtering engineered into the index,** rather than bolted on.
 
@@ -200,6 +231,17 @@ And real costs:
 | A proof of concept | Whatever your team can stand up in a day; don't let the POC choose production |
 
 For a typical enterprise website or documentation RAG, I recommend the first three rows far more often than the fourth. The [SQL vs NoSQL post]({{ '/blog/2026/11/sql-vs-nosql-is-the-wrong-question/' | relative_url }}) makes the same argument more generally: decide from access patterns and operations, not category labels.
+
+### Other engines
+
+pgvector and MongoDB are not the only databases with a vector type. If one of these is already your system of record, check it before adding a store:
+
+| Engine | What it offers | Check before you commit |
+|---|---|---|
+| **Oracle** | The `VECTOR` data type and AI Vector Search, with exact and approximate similarity search, in Oracle AI Database 26ai (the feature arrived with 23ai). | Vector index types and parameters, the `COMPATIBLE` setting, and licensing for your edition. |
+| **MySQL** | A `VECTOR` type in recent releases (up to 16,383 dimensions, built with `STRING_TO_VECTOR()`), plus vector functions. | I could not confirm approximate vector indexes in MySQL Community Server. Distance search at scale may depend on MySQL HeatWave, so check the current documentation. |
+
+I have not tested either of these, and the rest of this post compares pgvector and MongoDB.
 
 ## Chunking AEM content
 
@@ -291,7 +333,7 @@ Before comparing engines, build an evaluation set: 50–100 real questions from 
 | Choosing the vector store before designing chunks | Weeks of benchmarks, poor answers anyway | Build the evaluation set and chunker first |
 | Embedding whole pages | One vector averages navigation, hero and five topics | Chunk by component and heading |
 | No locale or site filter | English answers to German questions; one brand's content in another's bot | Metadata on every chunk; filter on every query |
-| pgvector post-filter on a selective filter | Three results instead of ten, silently | Iterative scans, partial indexes or partitions |
+| pgvector post-filter on a selective filter | Zero to a few results instead of ten, silently | Iterative scans (default in 1.0), partial indexes or partitions |
 | 3,072-dimension `vector` column in Postgres | Index creation fails above 2,000 dimensions | `halfvec`, or fewer dimensions from the model |
 | Nightly crawl only | Stale prices, withdrawn pages still quoted | Event-driven upserts and deletes |
 | Vector-only search | Misses SKUs, names, acronyms | Hybrid with RRF, then rerank |
@@ -309,10 +351,15 @@ If you are planning RAG or an AI assistant over AEM content and want a second op
 ### References
 
 - [pgvector](https://github.com/pgvector/pgvector) (GitHub)
-- [MongoDB Vector Search overview](https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-overview/) (MongoDB docs)
-- [How to index fields for vector search](https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-type/) (MongoDB docs)
-- [Native hybrid search with $rankFusion](https://www.mongodb.com/products/updates/public-preview-native-hybrid-search-in-mongodb-atlas-with-rankfusion/) (MongoDB)
-- [MongoDB Search and Vector Search for Community Edition](https://www.mongodb.com/company/blog/product-release-announcements/supercharge-self-managed-apps-search-vector-search-capabilities) (MongoDB)
+- [pgvector changelog](https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md) (GitHub)
+- [pgvector 0.8.2 released](https://www.postgresql.org/about/news/pgvector-082-released-3245) (PostgreSQL news)
+- [MongoDB Vector Search overview](https://www.mongodb.com/docs/vector-search/) (MongoDB docs)
+- [How to index fields for vector search](https://www.mongodb.com/docs/vector-search/indexes/vector-search-type/) (MongoDB docs)
+- [Now GA: hybrid search with $rankFusion and $scoreFusion](https://www.mongodb.com/products/updates/now-ga-hybrid-search-with-rankfusion-and-scorefusion/) (MongoDB)
+- [Now GA: MongoDB Search and Vector Search for Community Edition](https://www.mongodb.com/products/updates/now-ga-mongodb-search-and-vector-search-for-community-edition/) (MongoDB)
+- [Pinecone pricing](https://www.pinecone.io/pricing/) (Pinecone)
+- [Oracle AI Vector Search overview](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/overview-ai-vector-search.html) (Oracle documentation)
+- [MySQL vector data type](https://dev.mysql.com/doc/refman/9.0/en/vector.html) (MySQL documentation)
 - [AEM Eventing](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/aem-eventing/overview) (Adobe Experience League)
 - [Persisted GraphQL queries](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/headless/graphql-api/persisted-queries) (Adobe Experience League)
 - [Full text search in PostgreSQL](https://www.postgresql.org/docs/current/textsearch.html) (PostgreSQL documentation)
