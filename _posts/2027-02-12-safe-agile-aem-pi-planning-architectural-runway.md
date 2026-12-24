@@ -13,6 +13,8 @@ A campaign looks like one feature on a roadmap. Delivering it may require a new 
 
 SAFe can make that work visible, but only if the planning event produces decisions rather than a wall of sticky notes. This is a practical way to apply its planning and architecture concepts to an AEM programme. It is an adaptation for a fictional programme, not an official SAFe implementation guide or a claim that every programme needs the same team structure.
 
+The practices here are those of Core SAFe, the name Scaled Agile now uses for its existing operating model. Scaled Agile also unveiled AI-Native SAFe in June 2026, which was in early access at launch. This post does not cover it, and it does not depend on a particular SAFe version.
+
 For the discovery that precedes a programme plan, see the [solution architect's first two weeks]({{ '/blog/2026/11/solution-architect-first-two-weeks/' | relative_url }}). For the deployment mechanics, see [Cloud Manager pipelines and quality gates]({{ '/blog/2026/11/aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline/' | relative_url }}).
 
 <nav class="toc" aria-label="Contents" markdown="1">
@@ -130,6 +132,7 @@ If you are planning an AEM programme or a shared delivery platform, [get in touc
 ### References
 
 - [SAFe PI Planning Facilitator's Guide](https://framework.scaledagile.com/wp-content/uploads/2026/03/SAFe-PI-Planning-Facilitators-Guide.docx.pdf) (Scaled Agile)
+- [AI-Native SAFe is the operating model for the AI-native organization](https://framework.scaledagile.com/blog/ai-native-safe-is-the-operating-model-for-the-ai-native-organization) (Scaled Agile, June 2026)
 - [How Connecting SAFe Competencies Accelerates Value Realization](https://framework.scaledagile.com/blog/how-connecting-safe-competencies-accelerates-value-realization) (Scaled Agile)
 - [Add a Production Pipeline](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/cicd-pipelines/configuring-production-pipelines) (Adobe Experience League)
 - [Use Config Pipelines](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/operations/config-pipeline) (Adobe Experience League)
