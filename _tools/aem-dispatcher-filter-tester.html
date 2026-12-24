@@ -20,7 +20,7 @@ faq:
   - q: 'How does Dispatcher decide?'
     a: 'Every element in a rule (method, url, path, selectors, extension, suffix, query) has to match for the rule to apply. The last matching rule wins, and a request that matches no rule is allowed. That is why a filter should begin with a deny-everything rule.'
   - q: 'How accurate is this?'
-    a: 'It follows the documented behaviour and is good for reviewing rules and spotting gaps. It is an approximation: it reads values as a glob, or as a regular expression when they contain regex characters such as brackets, pipes or anchors, and it splits URLs into path, selectors, extension and suffix in the common way. Always confirm the final result with the Dispatcher SDK or your real environment.'
+    a: 'It follows the documented behaviour and is good for reviewing rules and spotting gaps. It is an approximation: it reads double-quoted values as globs and single-quoted values as regular expressions, as Adobe documents, and it splits URLs into path, selectors, extension and suffix in the common way. Always confirm the final result with the Dispatcher SDK or your real environment.'
   - q: 'What does the security probe check?'
     a: 'A fixed list of paths that should be blocked on publish, including /system/console, /crx/de, QueryBuilder, the GQL search servlet, infinity and depth -1 JSON dumps, /etc.json, user listings and the /libs login page. It also confirms that a normal page is still allowed. A flagged path means your rules would let that request through to AEM.'
   - q: 'Does it handle $include files?'

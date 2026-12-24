@@ -24,10 +24,10 @@
     return rules;
   }
   function readRule(name, body) {
-    var rule = { name: name, fields: {} }, kv = /\/([A-Za-z]+)\s+(?:"([^"]*)"|'([^']*)')/g, m;
+    var rule = { name: name, fields: {}, quotes: {} }, kv = /\/([A-Za-z]+)\s+(?:"([^"]*)"|'([^']*)')/g, m;
     while ((m = kv.exec(body))) {
       var k = m[1].toLowerCase(), v = m[2] != null ? m[2] : m[3];
-      if (k === 'type') rule.type = v.toLowerCase(); else rule.fields[k] = v;
+      if (k === 'type') rule.type = v.toLowerCase(); else { rule.fields[k] = v; rule.quotes[k] = m[2] != null ? '"' : "'"; }
     }
     return rule;
   }
@@ -44,13 +44,14 @@
     }
     return new RegExp('^' + out + '$');
   }
-  /* Dispatcher 4.2+ reads most values as POSIX regular expressions, while the long-standing defaults
-     also use globs such as "/content/*". A value with regex-only characters is matched as a regex. */
-  function matcher(pattern) {
-    if (/[()|\\^$+]/.test(pattern)) { try { return new RegExp('^(?:' + pattern + ')$'); } catch (e) { /* fall back to glob */ } }
+  /* Adobe's Dispatcher documentation: double quotes "..." hold a simple (glob) pattern, and single
+     quotes '...' hold a POSIX extended regular expression (Dispatcher after 4.2.0). Quote style decides,
+     not the characters in the value. The regex is anchored to the whole element. */
+  function matcher(pattern, quote) {
+    if (quote === "'") { try { return new RegExp('^(?:' + pattern + ')$'); } catch (e) { /* invalid regex: fall back to glob */ } }
     return globToRe(pattern);
   }
-  var glob = function (pattern, value) { return matcher(pattern).test(value); };
+  var glob = function (pattern, value, quote) { return matcher(pattern, quote).test(value); };
 
   /* Split "/content/site/en.model.json/suffix?a=b" into the pieces Dispatcher filters on. */
   function parseRequest(line) {
@@ -75,9 +76,9 @@
     var winner = null, trace = rules.map(function (r) {
       var why = null;
       Object.keys(r.fields).some(function (k) {
-        if (k === 'glob') { if (!globToRe(r.fields.glob).test(req.line)) { why = 'glob'; return true; } return false; }
+        if (k === 'glob') { if (!matcher(r.fields.glob, r.quotes && r.quotes.glob).test(req.line)) { why = 'glob'; return true; } return false; }
         if (!(k in req)) return false;   // fields such as /protocol aren't tested here
-        if (!glob(r.fields[k], req[k])) { why = k; return true; }
+        if (!glob(r.fields[k], req[k], r.quotes && r.quotes[k])) { why = k; return true; }
         return false;
       });
       return { rule: r, matched: !why, failedOn: why };
@@ -116,7 +117,7 @@
   function init() {
     var form = document.getElementById('dtForm'); if (!form) return;
     var out = document.getElementById('dtOut'), h = root.KJTools.h;
-    var sampleRules = '/filter {\n  /0001 { /type "deny"  /url "*" }\n  /0002 { /type "allow" /url "/content/*" /method "GET" }\n  /0003 { /type "allow" /extension "(css|js|png|jpg|svg|woff2)" /path "/etc.clientlibs/*" }\n  /0004 { /type "deny"  /selectors "(feed|rss|pages|languages|blueprint|infinity|tidy)" /extension "(json|xml|html)" }\n  /0005 { /type "deny"  /url "/content/*.infinity.json" }\n}';
+    var sampleRules = '/filter {\n  /0001 { /type "deny"  /url "*" }\n  /0002 { /type "allow" /url "/content/*" /method "GET" }\n  /0003 { /type "allow" /extension \'(css|js|png|jpg|svg|woff2)\' /path "/etc.clientlibs/*" }\n  /0004 { /type "deny"  /selectors \'(feed|rss|pages|languages|blueprint|infinity|tidy)\' /extension \'(json|xml|html)\' }\n  /0005 { /type "deny"  /url "/content/*.infinity.json" }\n}';
     var sampleUrls = 'GET /content/site/en.html\nGET /content/site/en.model.json\nGET /content/site/en.infinity.json\nPOST /content/site/en.html\nGET /etc.clientlibs/site/clientlibs/main.css\nGET /system/console';
     document.getElementById('dtSample').addEventListener('click', function () { form.elements.dtRules.value = sampleRules; form.elements.dtUrls.value = sampleUrls; run(); });
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
