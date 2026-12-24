@@ -77,8 +77,8 @@ AEM Sites as a Cloud Service is licensed largely by **content requests**: HTML a
 
 | Traffic | Billable? | Notes |
 |---|---|---|
-| Well-known search engines, social networks and HTTP libraries tagged by Fastly | **No** | Examples include Googlebot, Bingbot, SemrushBot, AhrefsBot and ClaudeBot |
-| Well-known AI/LLM crawlers tagged by Fastly | **No** | Examples include ChatGPT, Perplexity and Gemini Deep Research |
+| Well-known search engines, social networks and HTTP libraries tagged by Fastly | **No** | Adobe's examples include Googlebot, Bingbot, AhrefsBot and ClaudeBot |
+| Well-known AI/LLM crawlers tagged by Fastly | **No** | Adobe names ChatGPT and Perplexity as examples. An AI agent that uses a generic browser user agent is not recognised and can be counted |
 | AEM's own monitoring and pod warm-up, `/system/probes/health` | No | Use this URL, or `HEAD` requests on Edge Delivery Services, for uptime checks |
 | Redirects (3xx), errors (4xx, 5xx), `/etc.clientlibs/*`, `favicon.ico` | No | Only successful HTML and JSON responses count |
 | **Other automated traffic: unidentified bots, scrapers, monitoring tools not on the list** | **Yes** | Adobe says this is "counted as billable content requests" |
@@ -282,6 +282,8 @@ data:
 ```
 
 Before relying on the `botName` condition, check in your logs how unclassified requests appear: if `bot_name` shows as an empty string rather than missing, use `equals: ''` instead of `exists: false`. Choose the limit from your logs, not from this example: look at the highest legitimate per-IP rate (office networks and corporate proxies can be busy) and set the limit comfortably above it. Remember that rate limits are counted per CDN point of presence, and that Cloud Manager IP allowlists and `allow` rules take precedence over blocks. The [cdn.yaml post]({{ '/blog/2026/11/aem-cloud-service-cdn-yaml-headers-proxy-redirects/' | relative_url }}) covers syntax, evaluation order and the WAF licence.
+
+**Beta, Extended Security only:** Adobe's 2026.11.0 release notes add CAPTCHA challenges for traffic filter rules and WAF flags that log or block by bot type (as of December 2026). They are in beta for Extended Security customers, so treat them as an option to ask Adobe about rather than a default. Adobe's [2026.11.0 release notes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0) describe them.
 
 ### 3. Caching built for crawlers
 

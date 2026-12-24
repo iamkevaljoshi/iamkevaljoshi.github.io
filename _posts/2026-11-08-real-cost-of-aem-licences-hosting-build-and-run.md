@@ -27,7 +27,7 @@ One thing it won't do is quote Adobe prices. Licence pricing is negotiated per c
 ## TL;DR
 
 - **Think in three-year TCO, not licence.** In my experience the licence is often between a quarter and a half of the three-year total. Build, migration and run make up the rest.
-- **AEM Sites as a Cloud Service is licensed mainly by content requests:** HTML and JSON page requests, counted at the edge, in production only. Images, CSS and JavaScript don't count. Bots you don't block and health checks you misconfigure do.
+- **AEM Sites as a Cloud Service is licensed mainly by content requests:** HTML and JSON page requests, counted at the edge, in production only. Images, CSS and JavaScript don't count. Unrecognised bots and agents, and health checks you misconfigure, do.
 - **Add-ons change the number more than people expect:** AEM Assets tiers, Dynamic Media, Forms, Extended Security (WAF) and additional environments are separate line items.
 - **Edge Delivery Services is part of the AEM Sites licence,** and development is free. It usually lowers build and run cost through simpler code, no Dispatcher and faster pages, but it doesn't remove the licence.
 - **Upgrades are continuous on AEMaaCS,** so the expensive upgrade project every few years disappears. You pay for that with continuous regression testing and code quality instead.
@@ -54,7 +54,7 @@ AEM Sites as a Cloud Service is licensed by **content requests per month**. Adob
 |---|---|
 | Successful HTML and JSON responses (HTTP 100–299), served from cache or origin | Images, CSS, JavaScript and other static assets |
 | Requests from HTTP libraries and automation (curl, headless browsers, custom scripts) | Redirects (3xx), 404s and other errors (4xx, 5xx) |
-| Monitoring and uptime tools that aren't on Adobe's exclusion list | Well-known search engine and AI crawlers (Googlebot, Bingbot, ChatGPT, Perplexity and others on Adobe's list) |
+| Monitoring and uptime tools that aren't on Adobe's exclusion list | Well-known search engine and AI crawlers (Googlebot, Bingbot, ChatGPT, Perplexity and others on Adobe's list; unrecognised bots and AI agents with generic user agents are not excluded) |
 | Server-side prefetch requests | DDoS traffic blocked by AEM, `/system/probes/health`, `/etc.clientlibs/*`, `favicon.ico` |
 | Traffic from visitors who block analytics | Same-domain Experience Fragment requests under `/content/experience-fragments/` |
 

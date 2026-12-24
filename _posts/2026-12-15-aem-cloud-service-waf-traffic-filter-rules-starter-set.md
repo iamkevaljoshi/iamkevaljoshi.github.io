@@ -295,6 +295,8 @@ Traffic filter rules are one layer. Treat them as defence in depth, not a replac
 | **ModSecurity at the Apache layer** | Rule-based inspection when you cannot use the licensed WAF | Volumetric traffic; it sits behind the CDN |
 | **AEM and application code** | Authentication, authorisation, input validation | Stopping floods before they cost you |
 
+**Bots, beta features.** CAPTCHA challenges and bot-category WAF flags are in beta, for Extended Security customers only (as of December 2026). Adobe's 2026.11.0 release notes say CAPTCHA challenges can be added to traffic filter rules at the origin, and a new set of WAF flags lets you log or block requests by bot type. To join the beta, the notes give the contact aemcs-waf-adopter@adobe.com. Adobe's main traffic filter page did not yet document them when I last checked, so treat the detail as subject to change.
+
 My [Dispatcher filter tester]({{ '/tools/aem-dispatcher-filter-tester/' | relative_url }}) checks the Dispatcher layer, and the [Dispatcher post]({{ '/blog/2026/11/dispatcher-on-aem-as-a-cloud-service-caching-and-invalidation/' | relative_url }}) explains it. The next post in this series covers {% include post-link.html url="/blog/2027/01/aem-pen-test-findings-and-how-to-fix-them/" text="the pen-test findings I see on every AEM site" date="19 January" %}, most of which the Dispatcher and application layers should catch regardless of the WAF. And the [HTTP header inspector]({{ '/tools/http-header-inspector/' | relative_url }}) checks the response-header side of the same problem.
 
 ## A rollout plan
@@ -333,6 +335,7 @@ If you want a second pair of eyes on your CDN security configuration, [get in to
 
 ### References
 
+- [AEM as a Cloud Service 2026.11.0 release notes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0) (Experience League)
 - [Traffic filter rules including WAF rules](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/security/traffic-filter-rules-including-waf) (Adobe Experience League, updated 27 October 2026)
 - [Configuring traffic at the CDN](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/content-delivery/cdn-configuring-traffic) (Adobe Experience League)
 - [Logging for AEM as a Cloud Service: CDN log](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/logging) (Adobe Experience League)
