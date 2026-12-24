@@ -24,6 +24,19 @@
     var q = QUALITY[quality] || QUALITY.accurate;
     return { device: device === 'webgpu' ? 'webgpu' : 'wasm', dtype: device === 'webgpu' && q.gpuDtype ? q.gpuDtype : q.dtype, approx: q.approx };
   }
+  /* The ONNX Runtime WebAssembly files are vendored in assets/libs/onnxruntime/ (next to transformers/), so no
+     executable code is fetched from a CDN. Safari below 26 without WebGPU needs the plain (non-asyncify) build,
+     the same choice transformers.js makes for its default CDN path. */
+  function setWasmPaths(libUrl) {
+    try {
+      var base = new URL('../onnxruntime/', new URL(libUrl, root.location.href)).href;
+      var ua = (root.navigator && navigator.userAgent) || '', sv = ua.match(/Version\/(\d+)[^]*Safari\//);
+      var plain = !(navigator.gpu) && !!sv && !/Chrome|Chromium|CriOS|Edg\//.test(ua) && +sv[1] < 26;
+      var name = 'ort-wasm-simd-threaded' + (plain ? '' : '.asyncify');
+      var wasm = lib.env && lib.env.backends && lib.env.backends.onnx && lib.env.backends.onnx.wasm;
+      if (wasm) wasm.wasmPaths = { mjs: base + name + '.mjs', wasm: base + name + '.wasm' };
+    } catch (e) { /* keep the library default */ }
+  }
   /* Loads the library, tokenizer and model. onProgress({loaded,total,file}) reports bytes downloaded.
      If the graphics chip cannot run the model, it falls back to the CPU. */
   function load(libUrl, opts, onProgress) {
@@ -42,6 +55,7 @@
     var fromPretrained = function (c) { return lib.AutoModelForCausalLM.from_pretrained(MODEL, { dtype: c.dtype, device: c.device, progress_callback: report }); };
     return import(libUrl).then(function (m) {
       lib = m; lib.env.allowLocalModels = false;
+      setWasmPaths(libUrl);
       return lib.AutoTokenizer.from_pretrained(MODEL, { progress_callback: report });
     }).then(function (t) {
       tokenizer = t;

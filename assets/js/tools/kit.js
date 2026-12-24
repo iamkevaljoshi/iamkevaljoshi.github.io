@@ -4,6 +4,8 @@
 (function () {
   'use strict';
 
+  var ROOT = typeof window !== 'undefined' ? window : globalThis;
+
   var JINA = 'https://r.jina.ai/';
   var KEY_STORE = 'kj-pc-jina-key'; // shared with the page comparison tool
 
@@ -60,6 +62,7 @@
     return out;
   }
   function writeShared(obj) {
+    if (!obj || typeof obj !== 'object') return;   // a string would be read as one key per character
     var p = new URLSearchParams();
     Object.keys(obj).forEach(function (k) { if (obj[k]) p.set(k, obj[k]); });
     try { history.replaceState(null, '', location.pathname + '#' + p.toString()); } catch (e) { /* ignore */ }
@@ -104,63 +107,96 @@
     return { ok: !status || status < 400, status: status, finalUrl: d.finalUrl || d.url || url, body: body, title: d.title || '', servedHtml: format === 'text' && !!norm(d.title), rendered: render };
   }
 
-  /* ---------- robots.txt (RFC 9309) ---------- */
-  var KNOWN = { 'user-agent': 1, allow: 1, disallow: 1, sitemap: 1, 'crawl-delay': 1, host: 1, 'clean-param': 1, 'request-rate': 1, 'visit-time': 1 };
+  /* ---------- robots.txt (RFC 9309) ----------
+     One engine only: robots-txt.js (KJRobotsCheck) does the parsing and matching (longest product token wins,
+     longest matching rule wins, Allow beats Disallow on a tie). This is a thin adapter that keeps the shape
+     the audit tools already use. Pages that call it must load robots-txt.js before the audit script. */
+  function engine() {
+    var e = ROOT.KJRobotsCheck;
+    if (!e) throw new Error('robots-txt.js must be loaded before the robots.txt helpers are used.');
+    return e;
+  }
   function parseRobots(text) {
-    var r = { groups: [], sitemaps: [], unknown: [], invalid: [], orphanRules: 0, crawlDelay: false, looksLikeHtml: /^\s*<(!doctype|html|head|body)/i.test(text || '') };
-    var cur = null, lastWasAgent = false;
-    (text || '').split(/\r\n|\r|\n/).forEach(function (raw, i) {
-      var line = raw.replace(/#.*$/, '').trim();
-      if (!line) return;
-      var m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
-      if (!m) { r.invalid.push({ line: i + 1, text: raw.trim().slice(0, 80) }); return; }
-      var key = m[1].toLowerCase(), val = m[2].trim();
-      if (!KNOWN[key]) { r.unknown.push({ line: i + 1, text: raw.trim().slice(0, 80) }); return; }
-      if (key === 'user-agent') {
-        if (!cur || !lastWasAgent) { cur = { agents: [], rules: [] }; r.groups.push(cur); }
-        cur.agents.push(val.toLowerCase());
-        lastWasAgent = true;
-        return;
-      }
-      lastWasAgent = false;
-      if (key === 'sitemap') { if (val) r.sitemaps.push(val); return; }
-      if (key === 'crawl-delay') { r.crawlDelay = true; return; }
-      if (key === 'allow' || key === 'disallow') {
-        if (!cur) { r.orphanRules++; return; }
-        if (val) cur.rules.push({ allow: key === 'allow', path: val });
-      }
+    var p = engine().parse(text);
+    var r = { groups: [], sitemaps: [], unknown: [], invalid: [], orphanRules: 0, crawlDelay: false, looksLikeHtml: /^\s*<(!doctype|html|head|body)/i.test(text || ''), _parsed: p };
+    r.groups = p.groups.map(function (g) {
+      return { agents: g.agents.map(function (a) { return a.lc; }), rules: g.rules.filter(function (x) { return x.path; }) };
     });
+    p.sitemaps.forEach(function (s) { if (s.url) r.sitemaps.push(s.url); });
+    p.lines.forEach(function (l) {
+      var txt = l.raw.trim().slice(0, 80);
+      if (l.bad === 'nocolon') r.invalid.push({ line: l.line, text: txt });
+      else if (l.unknown || l.typo) r.unknown.push({ line: l.line, text: txt });
+      else if (l.orphan) r.orphanRules++;
+    });
+    p.other.forEach(function (o) { if (o.key === 'crawl-delay') r.crawlDelay = true; });
     return r;
   }
-  /* The group that applies to a crawler: an exact product-token match, then the closest
-     shorter token (googlebot for googlebot-news), then '*'. Matching groups are merged. */
-  function rulesFor(robots, agent) {
-    agent = agent.toLowerCase();
-    var pick = function (test) {
-      var rules = [], found = false;
-      robots.groups.forEach(function (g) { if (g.agents.some(test)) { found = true; rules = rules.concat(g.rules); } });
-      return found ? rules : null;
-    };
-    return pick(function (a) { return a === agent; }) ||
-      pick(function (a) { return a !== '*' && agent.indexOf(a) === 0; }) ||
-      pick(function (a) { return a === '*'; }) || [];
-  }
-  function patternMatches(pattern, path) {
-    var anchored = pattern.slice(-1) === '$';
-    var body = anchored ? pattern.slice(0, -1) : pattern;
-    var re = '^' + body.split('*').map(function (s) { return s.replace(/[.+?^${}()|[\]\\]/g, '\\$&'); }).join('.*') + (anchored ? '$' : '');
-    try { return new RegExp(re).test(path); } catch (e) { return false; }
-  }
+  function rulesFor(robots, agent) { return engine().groupFor(robots._parsed, agent).rules.filter(function (x) { return x.path; }); }
   /* Longest matching rule wins; on a tie, allow wins. No matching rule means allowed. */
   function isAllowed(robots, agent, path) {
-    if (!robots || path === '/robots.txt') return { allowed: true, rule: null };
-    var best = null;
-    rulesFor(robots, agent).forEach(function (rule) {
-      if (!patternMatches(rule.path, path)) return;
-      var len = rule.path.length;
-      if (!best || len > best.path.length || (len === best.path.length && rule.allow && !best.allow)) best = rule;
-    });
-    return { allowed: !best || best.allow, rule: best };
+    if (!robots) return { allowed: true, rule: null };
+    var t = engine().test(robots._parsed, agent, path);
+    return { allowed: t.allowed, rule: t.rule };
+  }
+
+
+  /* ---------- shared helpers: status, copy, download, CSV, scrolling ---------- */
+  var liveEl = null;
+  /* One visually hidden role=status region for the whole page. Screen readers announce each new message. */
+  function status(msg) {
+    if (typeof document === 'undefined') return;
+    if (!liveEl || !liveEl.isConnected) {
+      liveEl = document.createElement('div');
+      liveEl.setAttribute('role', 'status'); liveEl.setAttribute('aria-live', 'polite');
+      liveEl.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0';
+      document.body.appendChild(liveEl);
+    }
+    liveEl.textContent = '';
+    setTimeout(function () { liveEl.textContent = msg; }, 30);
+  }
+  /* Copies text. Resolves true or false. The button shows "Copied" or a failure message (and the source
+     element, if given, is selected so Ctrl+C works), and the result is announced in the live region. */
+  function copy(text, btn, source) {
+    var label = btn ? btn.textContent : '';
+    function done(ok) {
+      var msg = ok ? 'Copied' : 'Copy failed: select the text and press Ctrl+C';
+      if (btn) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, ok ? 1500 : 4000); }
+      if (!ok && source && window.getSelection) { try { var r = document.createRange(); r.selectNodeContents(source); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) { /* ignore */ } }
+      status(ok ? 'Copied to the clipboard' : msg);
+      return ok;
+    }
+    function fallback() {
+      var ta = h('textarea', { 'aria-hidden': 'true', style: 'position:fixed;opacity:0' }), ok = false; ta.value = text;
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return done(ok);
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return done(true); }, fallback);
+    return Promise.resolve(fallback());
+  }
+  /* Saves a Blob or a string as a file. */
+  function download(data, name, type) {
+    var blob = typeof data === 'string' || !data || typeof data.size !== 'number' ? new Blob([String(data == null ? '' : data)], { type: (type || 'text/plain') + ';charset=utf-8' }) : data;
+    var a = h('a', { href: URL.createObjectURL(blob), download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  /* One CSV cell. Quotes when needed (comma or the separator, quote, CR, LF) and, for text that a spreadsheet
+     could run as a formula (leading = + - @ tab or CR), prefixes an apostrophe. Plain numbers are left alone. */
+  function csvCell(v, sep) {
+    sep = sep || ',';
+    if (v == null) return '';
+    var isNum = typeof v === 'number' || typeof v === 'boolean';
+    v = String(v);
+    if (!isNum && /^[=+\-@\t\r]/.test(v) && !/^[+-]?\d+(\.\d+)?$/.test(v)) v = "'" + v;
+    return /["\r\n]/.test(v) || v.indexOf(sep) > -1 ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function csv(rows, sep, eol) { sep = sep || ','; return rows.map(function (r) { return r.map(function (c) { return csvCell(c, sep); }).join(sep); }).join(eol || '\r\n'); }
+  /* 'auto' when the visitor prefers reduced motion, otherwise 'smooth'. CSS media queries do not affect scrolling started from JS. */
+  function scrollBehavior() {
+    try { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; } catch (e) { return 'auto'; }
   }
 
   /* ---------- page parsing ---------- */
@@ -242,11 +278,6 @@
     d.appendChild(h('ul', { class: 'au-checks' }, sorted.map(checkItem)));
     return d;
   }
-  function save(blob, name) {
-    var a = h('a', { href: URL.createObjectURL(blob), download: name });
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-  }
   /* Renders the whole report: overall ring, category bars, top fixes and one card per category. */
   function renderAudit(out, opts) {
     var cats = opts.categories, checks = opts.checks;
@@ -264,7 +295,7 @@
           h('br'), h('span', { text: 'Checked ' + new Date().toLocaleString() }))),
       h('div', { class: 'pc-actions' },
         h('button', { type: 'button', class: 'btn ghost pc-sm', text: 'Download JSON', onclick: function () {
-          save(new Blob([JSON.stringify({ tool: opts.eyebrow, url: opts.url, checkedAt: new Date().toISOString(), score: overall, categories: catScores.map(function (x) { return { id: x.cat.id, title: x.cat.title, score: x.s }; }), checks: checks, extra: opts.extra || null }, null, 2)], { type: 'application/json' }), opts.file);
+          download(new Blob([JSON.stringify({ tool: opts.eyebrow, url: opts.url, checkedAt: new Date().toISOString(), score: overall, categories: catScores.map(function (x) { return { id: x.cat.id, title: x.cat.title, score: x.s }; }), checks: checks, extra: opts.extra || null }, null, 2)], { type: 'application/json' }), opts.file);
         } }),
         h('button', { type: 'button', class: 'btn ghost pc-sm', text: 'Print or save PDF', onclick: function () { out.querySelectorAll('details').forEach(function (d) { d.open = true; }); window.print(); } }))));
     var bars = h('div', { class: 'au-bars' }, catScores.map(function (x) {
@@ -283,7 +314,7 @@
         return h('li', { class: 'au-' + c.status }, h('span', { class: 'au-badge', text: LABEL[c.status] }), ' ', h('strong', { text: c.title }), c.fix ? h('span', { class: 'muted', text: ' ' + c.fix }) : null);
       })) : h('p', { class: 'muted', text: 'Every scored check passed. Review the Info items for further ideas.' })));
     cats.forEach(function (c) { add(out, categoryCard(c, byCat[c.id])); });
-    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    out.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     return overall;
   }
 
@@ -313,10 +344,13 @@
     try { var u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; }
   }
 
-  window.KJTools = {
+  var api = {
     h: h, add: add, norm: norm, words: words, store: store, keyStore: keyStore, readShared: readShared, writeShared: writeShared, fetchT: fetchT, jina: jina,
     parseRobots: parseRobots, isAllowed: isAllowed, rulesFor: rulesFor,
     parse: parse, jsonLd: jsonLd, visibleText: visibleText, meta: meta, sameSite: sameSite,
-    score: score, ring: ring, renderAudit: renderAudit, steps: steps, setupKey: setupKey, persistKey: persistKey, normaliseUrl: normaliseUrl
+    score: score, ring: ring, renderAudit: renderAudit, steps: steps, setupKey: setupKey, persistKey: persistKey, normaliseUrl: normaliseUrl,
+    status: status, copy: copy, download: download, csvCell: csvCell, csv: csv, scrollBehavior: scrollBehavior
   };
+  ROOT.KJTools = api;
+  if (typeof module !== 'undefined') module.exports = api;
 })();

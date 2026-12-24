@@ -123,7 +123,7 @@
           })));
           if (sizes.oversized.length > 100) nOut.appendChild(h('p', { text: 'Showing the first 100 oversized files.' }));
           nOut.appendChild(button('Download oversized files (CSV)', function () {
-            KJA.download(A.toCsv([['path', 'size_bytes']].concat(sizes.oversized.map(function (f) { return [/^[\s]*[=+\-@]/.test(f.path) ? "'" + f.path : f.path, f.size]; }))), 'oversized-files.csv', 'text/csv');
+            KJA.download(A.toCsv([['path', 'size_bytes']].concat(sizes.oversized.map(function (f) { return [f.path, f.size]; }))), 'oversized-files.csv', 'text/csv');
           }));
         }
       } else if (el.acMaxSize.value) nOut.appendChild(h('p', { class: 'muted', text: 'Pasted names have no file sizes. Select a folder to check sizes.' }));

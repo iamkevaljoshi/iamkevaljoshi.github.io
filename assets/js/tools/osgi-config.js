@@ -219,6 +219,7 @@
 
   /* ---------- Cloud Manager commands ---------- */
   function cliCommands(vars) {
+    if (!vars || typeof vars !== 'object') return '';   // vars is { NAME: { secret } }; a string would be read as one name per character
     var names = Object.keys(vars); if (!names.length) return '';
     var secrets = names.filter(function (n) { return vars[n].secret; }), plain = names.filter(function (n) { return !vars[n].secret; });
     var out = ['# Replace <PROGRAM_ID> and <ENVIRONMENT_ID>. Run aio cloudmanager:set-environment-variables --help to confirm the flags for your plugin version.'];

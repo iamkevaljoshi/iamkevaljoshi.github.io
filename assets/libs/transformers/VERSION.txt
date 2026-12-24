@@ -1,3 +1,5 @@
 @huggingface/transformers 4.3.2 (Apache-2.0), unmodified dist/transformers.min.js.
 Source: https://www.npmjs.com/package/@huggingface/transformers
 This file does not include the ONNX Runtime WebAssembly binary. The library downloads it from jsDelivr when a model is loaded.
+
+The ONNX Runtime WebAssembly files are vendored in assets/libs/onnxruntime/ and ai-live.js points wasmPaths there (no jsDelivr download at run time).

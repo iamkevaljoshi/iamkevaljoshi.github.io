@@ -44,48 +44,10 @@
   var form = $('pcForm');
   if (!form) return;
 
-  /* ---------- tiny DOM helper: everything from fetched pages goes in as text ---------- */
-  function h(tag, attrs) {
-    var el = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function (k) {
-      var v = attrs[k];
-      if (v == null || v === false) return;
-      if (k === 'class') el.className = v;
-      else if (k === 'text') el.textContent = v;
-      else if (k.indexOf('on') === 0) el.addEventListener(k.slice(2), v);
-      else el.setAttribute(k, v === true ? '' : v);
-    });
-    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
-    return el;
-  }
-  function add(el, c) {
-    if (c == null || c === false) return;
-    if (Array.isArray(c)) c.forEach(function (x) { add(el, x); });
-    else el.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
-  }
-
-  var norm = function (s) { return (s || '').replace(/\s+/g, ' ').trim(); };
+  /* shared helpers come from kit.js (loaded first by the tool page) */
+  var K = window.KJTools, h = K.h, add = K.add, norm = K.norm, store = K.store, keyStore = K.keyStore, fetchT = K.fetchT;
   var pct = function (v) { return v == null ? '–' : Math.round(v * 100) + '%'; };
   var words = function (s) { return (s || '').toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; };
-  var store = {
-    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { if (v == null || v === '') localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
-  };
-
-  /* API key: sessionStorage by default; localStorage only when the visitor opts in to "stored unencrypted" */
-  var keyStore = {
-    get: function (k) {
-      try { var s = sessionStorage.getItem(k); if (s) return { value: s, remembered: false }; } catch (e) { /* ignore */ }
-      try { var l = localStorage.getItem(k); if (l) return { value: l, remembered: true }; } catch (e) { /* ignore */ }
-      return { value: '', remembered: false };
-    },
-    set: function (k, v, remember) {
-      try { localStorage.removeItem(k); } catch (e) { /* ignore */ }
-      try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ }
-      if (!v) return;
-      try { (remember ? localStorage : sessionStorage).setItem(k, v); } catch (e) { /* storage unavailable */ }
-    }
-  };
 
   function dice(a, b) {
     if (!a.length && !b.length) return 1;
@@ -98,11 +60,6 @@
   function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { return ''; } }
 
   /* ---------- network ---------- */
-  function fetchT(url, opts, ms) {
-    var ctl = new AbortController();
-    var t = setTimeout(function () { ctl.abort(); }, ms);
-    return fetch(url, Object.assign({}, opts, { signal: ctl.signal })).finally(function () { clearTimeout(t); });
-  }
   function httpError(res, who) {
     if (res.status === 429) return new Error(who + ' rate limit reached. Wait a minute, or add a free Jina API key under Advanced options.');
     if (res.status === 401 || res.status === 403) return new Error(who + ' refused the request (' + res.status + '). It may be blocking anonymous requests to this domain: add a free Jina API key under Advanced options, or check the key you entered.');
@@ -718,7 +675,7 @@
           viewer.setAttribute('data-mode', 'diff');
           tabs.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === 2)); });
           var scale = diffImg.clientWidth / v.width;
-          viewer.scrollTo({ top: g.cy0 * scale - 20, behavior: 'smooth' });
+          viewer.scrollTo({ top: g.cy0 * scale - 20, behavior: K.scrollBehavior() });
           viewer.focus({ preventScroll: true });
         } }), ' ', h('span', { class: 'muted', text: g.kind + ' · ' + pct(g.share) + ' of pixels' }));
       })));
@@ -838,7 +795,7 @@
     renderHeadings(r, out);
     renderLinks(r, out);
     r.findings = f;
-    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    out.scrollIntoView({ behavior: K.scrollBehavior(), block: 'start' });
   }
 
   function exportable(r) {
@@ -859,11 +816,7 @@
       imagesWithoutMatchInSource: r.content.images.missing, imagesWithoutMatchInDestination: r.content.images.added
     };
   }
-  function save(blob, name) {
-    var a = h('a', { href: URL.createObjectURL(blob), download: name });
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-  }
+  var save = K.download;
 
   /* ---------- form wiring ---------- */
   var fields = ['pcViewport', 'pcCapture', 'pcSensitivity', 'pcScopeA', 'pcScopeB', 'pcIgnore', 'pcPrefix', 'pcHosts', 'pcNoCache'];

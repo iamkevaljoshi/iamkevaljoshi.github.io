@@ -53,6 +53,7 @@
   /* ---------- CSV ---------- */
   /* Scans with indexOf and slices instead of one character at a time, so a 150,000 row file parses in well under a second. */
   function parseCsv(text, sep) {
+    if (typeof sep !== 'string' || sep.length !== 1) sep = ',';   // the separator is one character; anything else would build a huge regex
     var esc = sep.replace(/[\\\]\[^-]/g, '\\$&'), re = new RegExp('[' + esc + '\\r\\n]', 'g');
     var rows = [], row = [], i = 0, n = text.length, line = 1, rowLine = 1, unbalanced = false, qLine = 0, m, field, end, j, k, buf;
     function pushRow() { rows.push({ cells: row, line: rowLine }); row = []; }
@@ -312,7 +313,8 @@
   }
 
   /* ---------- helpers for the UI ---------- */
-  function csvCell(v, sep) { v = String(v == null ? '' : v); return /["\n\r]/.test(v) || v.indexOf(sep || ',') > -1 ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  /* csvCell (quoting plus the spreadsheet formula guard) lives in kit.js, the shared tool helpers */
+  var csvCell = (typeof KJTools !== 'undefined' ? KJTools : require('./kit.js')).csvCell;
   function toCsv(rows, sep) { return rows.map(function (r) { return r.map(function (c) { return csvCell(c, sep); }).join(sep || ','); }).join('\r\n') + '\r\n'; }
   function buildTemplate(rows) {
     var out = [['assetPath', 'dc:title', 'dc:description', 'cq:tags {{String : MULTI}}']];

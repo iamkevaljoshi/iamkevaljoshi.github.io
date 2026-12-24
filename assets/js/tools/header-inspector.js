@@ -205,8 +205,10 @@
     });
     return { dirs: dirs, dups: dups, order: order };
   }
+  var CSP_MAX_POLICIES = 50, CSP_MAX_CHARS = 200000;
   function analyseCsp(values) {
-    var policies = splitList(values), issues = [], best = null, ok = {};
+    var all = splitList([].concat(values || []).map(function (v) { return String(v).slice(0, CSP_MAX_CHARS); })), issues = [], best = null, ok = {};
+    var capped = all.length > CSP_MAX_POLICIES, policies = capped ? all.slice(0, CSP_MAX_POLICIES) : all;
     policies.forEach(function (p, idx) {
       var tag = policies.length > 1 ? 'Policy ' + (idx + 1) + ': ' : '';
       var cp = parseCsp(p), d = cp.dirs, local = [];
@@ -244,9 +246,10 @@
       var errors = local.filter(function (x) { return x.level === 'error'; }).length, warns = local.filter(function (x) { return x.level === 'warn'; }).length;
       var sc = (errors ? 0 : warns ? 1 : 2);
       if (!best || sc > best.score) best = { score: sc, errors: errors, warns: warns };
-      issues = issues.concat(local);
+      Array.prototype.push.apply(issues, local);
     });
-    return { policies: policies.length, issues: issues, best: best, strongScripts: !!ok.script, frameAncestors: ok.frameAncestors || null, upgrade: !!ok.upgrade };
+    if (capped) issues.push({ level: 'info', text: 'The header lists ' + all.length + ' policies. Only the first ' + CSP_MAX_POLICIES + ' were analysed.' });
+    return { policies: policies.length, total: all.length, capped: capped, issues: issues, best: best, strongScripts: !!ok.script, frameAncestors: ok.frameAncestors || null, upgrade: !!ok.upgrade };
   }
 
   /* ---------- cookies ---------- */

@@ -676,7 +676,11 @@
     for (var i = 0; i < b.length; i++) crc = CRC[(crc ^ b[i]) & 255] ^ (crc >>> 8);
     return (crc ^ 0xFFFFFFFF) >>> 0;
   }
+  /* files: { 'path/name.ext': 'text', ... }. A string or array would be read as one file per character, so it is refused. */
+  var ZIP_MAX_FILES = 2000;
   function zip(files) {
+    if (!files || typeof files !== 'object' || Array.isArray(files)) throw new TypeError('zip() needs an object of file paths and text.');
+    if (Object.keys(files).length > ZIP_MAX_FILES) throw new RangeError('zip() writes at most ' + ZIP_MAX_FILES + ' files.');
     var enc = new TextEncoder(), now = new Date();
     var time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
     var date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();

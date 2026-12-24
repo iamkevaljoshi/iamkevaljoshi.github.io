@@ -1,7 +1,7 @@
 ---
 title: "AEM CDN config validator (cdn.yaml)"
 seo_title: "AEM cdn.yaml Validator: Check CDN Config Before You Deploy"
-description: "Free validator for the AEM as a Cloud Service CDN configuration (cdn.yaml): catches YAML syntax errors and schema mistakes in traffic filters, WAF, rate limits, request and response transformations, origin selectors, redirects, authentication and error pages, with line numbers."
+description: "Free validator for the AEM Cloud Service cdn.yaml: finds YAML and schema errors in traffic filters, WAF, rate limits, redirects and more, with line numbers."
 lede: "Paste your cdn.yaml before you run the config pipeline. It finds YAML syntax errors and checks every rule against Adobe's documented schema for the Adobe-managed (Fastly) CDN, with the line to fix and why."
 summary: "Check an AEMaaCS cdn.yaml for YAML syntax and schema errors in traffic filters, WAF, transformations, origin selectors, redirects and auth before you deploy."
 category: CDN
@@ -10,7 +10,6 @@ order: 17
 added: 2026-11-28 14:00:00 +0530
 tags: [cdn.yaml, AEMaaCS, Fastly, WAF, Config pipeline]
 scripts:
-  - src: /assets/libs/yaml/yaml.min.js
   - src: /assets/js/tools/kit.js
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/cdn-yaml.js

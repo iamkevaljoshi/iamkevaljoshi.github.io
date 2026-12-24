@@ -226,7 +226,7 @@
           h('td', { class: 'tk-num' }, h('strong', { text: String(d.o) }), h('span', { class: 'tk-minibar', style: 'width:' + (d.o / max * 100).toFixed(0) + '%' })),
           h('td', { class: 'tk-num', text: (d.o / en.o).toFixed(1) + '×' }),
           h('td', { class: 'tk-num', text: String(d.c) }), h('td', { class: 'tk-num', text: (d.c / en.c).toFixed(1) + '×' }),
-          h('td', null, h('button', { type: 'button', class: 'pc-link', text: 'Use', onclick: function () { loadSample(d.s.id); window.scrollTo({ top: rootEl.offsetTop, behavior: 'smooth' }); } }))));
+          h('td', null, h('button', { type: 'button', class: 'pc-link', text: 'Use', onclick: function () { loadSample(d.s.id); window.scrollTo({ top: rootEl.offsetTop, behavior: (window.KJTools ? window.KJTools.scrollBehavior() : 'auto') }); } }))));
       });
       box.appendChild(h('div', { class: 'tk-scroll' }, h('table', { class: 'tk-tbl' },
         h('thead', null, h('tr', null, ['Language', 'Script', 'Letters', 'o200k tokens', 'vs English', 'cl100k tokens', 'vs English', ''].map(function (t) { return h('th', { scope: 'col', text: t }); }))), tb)));

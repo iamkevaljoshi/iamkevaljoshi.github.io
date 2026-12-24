@@ -355,7 +355,7 @@
         out.appendChild(list);
       }
       if (r.urls.length) {
-        var csv = 'url,line\n' + r.urls.map(function (u) { return '"' + u.loc.replace(/"/g, '""') + '",' + u.line; }).join('\n');
+        var csv = K.csv([['url', 'line']].concat(r.urls.map(function (u) { return [u.loc, u.line]; })), ',', '\n');
         var b = h('button', { type: 'button', class: 'btn ghost pc-sm', text: 'Download the URL list (CSV)' });
         b.addEventListener('click', function () { KJA.download(csv, 'sitemap-urls.csv', 'text/csv'); });
         out.appendChild(h('div', { class: 'kt-row' }, b));

@@ -1,0 +1,10 @@
+onnxruntime-web 1.31.0-dev.20260914-8d85527a0 (MIT licence, Microsoft), unmodified files from dist/.
+This is the exact version @huggingface/transformers 4.3.2 pins (dependency "onnxruntime-web").
+Source: https://www.npmjs.com/package/onnxruntime-web (SHA-256 checked against cdn.jsdelivr.net for the asyncify pair).
+Files:
+  ort-wasm-simd-threaded.asyncify.mjs   53,057 bytes     default runtime (WebGPU and CPU)
+  ort-wasm-simd-threaded.asyncify.wasm  26,861,777 bytes
+  ort-wasm-simd-threaded.mjs            24,381 bytes     used only by Safari below 26 without WebGPU (CPU only)
+  ort-wasm-simd-threaded.wasm           14,264,838 bytes
+Used by assets/js/tools/ai-live.js, which sets env.backends.onnx.wasm.wasmPaths to this folder.
+Refresh: npm pack onnxruntime-web@<version pinned by transformers>, copy the four files above, update this note.

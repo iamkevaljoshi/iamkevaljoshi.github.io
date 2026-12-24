@@ -473,7 +473,7 @@
   ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('io-over'); }); });
   ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('io-over'); }); });
   drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
-  $('meSample').addEventListener('click', function () { loadBpa(sampleCsv(), 'Sample BPA report (illustrative)'); $('meResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('meSample').addEventListener('click', function () { loadBpa(sampleCsv(), 'Sample BPA report (illustrative)'); $('meResult').scrollIntoView({ behavior: K.scrollBehavior(), block: 'start' }); });
 
   /* site input */
   K.setupKey(siteForm);
@@ -622,7 +622,6 @@
     return h('details', { class: 'pc-card' }, h('summary', null, h('h3', { text: 'Assumptions' })), h('ul', { class: 'me-ul' }, items.map(function (t) { return h('li', { text: t }); })));
   }
   function exportCsv(v, e) {
-    var q = function (s) { s = String(s == null ? '' : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     var rows = [['Section', 'Group', 'Item', 'Driver', 'Person-days']];
     e.dev.forEach(function (r) { rows.push(['Development', r.group, r.name, r.driver, r.pd]); });
     e.qa.forEach(function (r) { rows.push(['QA', r.group, r.name, r.driver, r.pd]); });
@@ -631,9 +630,7 @@
     e.phases.forEach(function (p) { rows.push(['Timeline', p.name, round1(p.start), round1(p.len), '']); });
     rows.push([], ['Inputs', '', '', '', '']);
     Object.keys(v).forEach(function (k) { rows.push(['Inputs', k, String(v[k]), '', '']); });
-    var blob = new Blob([rows.map(function (r) { return r.map(q).join(','); }).join('\n')], { type: 'text/csv' });
-    var a = h('a', { href: URL.createObjectURL(blob), download: 'aemaacs-migration-estimate.csv' });
-    document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    K.download(new Blob([K.csv(rows, ',', '\n')], { type: 'text/csv' }), 'aemaacs-migration-estimate.csv');
   }
 
   /* illustrative sample report so visitors can try the tool */

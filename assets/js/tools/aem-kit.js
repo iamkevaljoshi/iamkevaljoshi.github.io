@@ -4,32 +4,20 @@
   'use strict';
   var h = function () { return root.KJTools.h.apply(null, arguments); };
 
-  function copy(text, btn) {
-    var done = function () { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1500); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); });
-    else fallback();
-    function fallback() {
-      var ta = h('textarea', { 'aria-hidden': 'true', style: 'position:fixed;opacity:0' }); ta.value = text;
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { /* copy unavailable */ }
-      ta.remove();
-    }
-  }
-  function download(text, name, type) {
-    var a = h('a', { href: URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })), download: name });
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-  }
+  /* copy, download and the live status region are shared with kit.js (one implementation, with a failure state) */
+  function copy(text, btn, source) { return root.KJTools.copy(text, btn, source); }
+  function download(text, name, type) { return root.KJTools.download(text, name, type); }
   /* A titled, copyable code block. `name` is the download file name. */
   function codeBlock(title, text, name, hint) {
     var cb = h('button', { type: 'button', class: 'btn ghost pc-sm', text: 'Copy' });
-    cb.addEventListener('click', function () { copy(text, cb); });
+    cb.addEventListener('click', function () { copy(text, cb, pre); });
     var db = h('button', { type: 'button', class: 'btn ghost pc-sm', text: 'Download' });
     db.addEventListener('click', function () { download(text, name); });
+    var pre = h('pre', { class: 'io-code', tabindex: '0' }, h('code', { text: text }));
     return h('div', { class: 'kt-block' },
       h('div', { class: 'kt-block-head' }, h('h3', { text: title }), h('span', { class: 'kt-actions' }, cb, db)),
       hint ? h('p', { class: 'muted kt-hint', text: hint }) : null,
-      h('pre', { class: 'io-code', tabindex: '0' }, h('code', { text: text })));
+      pre);
   }
   /* findings: [{level:'error'|'warn'|'ok'|'info', text, detail}] */
   function findings(list) {
@@ -66,7 +54,7 @@
       ta.focus(); ta.setSelectionRange(start, start + (lines[n - 1] || '').length);
       var lh = parseFloat(getComputedStyle(ta).lineHeight) || 20;
       ta.scrollTop = Math.max(0, (n - 4) * lh); gut.scrollTop = ta.scrollTop;
-      ta.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      ta.scrollIntoView({ block: 'nearest', behavior: root.KJTools.scrollBehavior() });
     }
     refresh();
     return { refresh: refresh, goLine: goLine };

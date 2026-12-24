@@ -5,7 +5,11 @@
    Runs in the browser. Nothing is uploaded. */
 (function (root) {
   'use strict';
-  var Y = root.YAML || (typeof require === 'function' ? require('yaml') : null);
+  /* The yaml library is injected (setYaml or opts.yaml), found on window.YAML, or loaded lazily by the page when the
+     first file is checked. In node it falls back to require('yaml') when that package is installed. */
+  var Y = root.YAML || null;
+  if (!Y && typeof require === 'function') { try { Y = require('yaml'); } catch (e) { Y = null; } }
+  var SCRIPT = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
 
   /* ---------- the documented schema ---------- */
   var KINDS = ['CDN', 'LogForwarding', 'MaintenanceTasks', 'Otel', 'API', 'EdgeFunctions'];
@@ -73,6 +77,7 @@
     var out = { findings: [], stats: { bytes: 0, rules: 0, sections: [] }, order: [], ok: false, kind: null };
     var F = out.findings;
     var add = function (level, line, text, detail, where) { F.push({ level: level, line: line || null, text: text, detail: detail || '', where: where || '' }); };
+    if (opts.yaml) Y = opts.yaml;
     text = String(text == null ? '' : text);
     out.stats.bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(text).length : Buffer.byteLength(text);
     if (!text.trim()) { add('error', null, 'Nothing to check. Paste the contents of your cdn.yaml.'); return out; }
@@ -818,7 +823,7 @@
     ''
   ].join('\n');
 
-  var api = { validate: validate, SAMPLE: SAMPLE, BROKEN: BROKEN, regexProblem: regexProblem };
+  var api = { validate: validate, SAMPLE: SAMPLE, BROKEN: BROKEN, regexProblem: regexProblem, setYaml: function (lib) { Y = lib; } };
   root.KJCdn = api;
   if (typeof module !== 'undefined') module.exports = api;
   if (typeof document === 'undefined') return;
@@ -835,7 +840,23 @@
       KJA.readFile(f).then(function (t) { ta.value = t; gutter(); run(); });
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    /* yaml.min.js (about 100 KB) is only fetched when the first file is checked */
+    var yamlLoad = null;
+    function ensureYaml() {
+      if (Y || root.YAML) { Y = Y || root.YAML; return Promise.resolve(); }
+      if (!yamlLoad) yamlLoad = new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = new URL('../../libs/yaml/yaml.min.js', SCRIPT || location.href).href;
+        sc.onload = function () { Y = root.YAML; Y ? resolve() : reject(new Error('YAML parser missing')); };
+        sc.onerror = function () { yamlLoad = null; reject(new Error('YAML parser failed to load')); };
+        document.head.appendChild(sc);
+      });
+      return yamlLoad;
+    }
     function run() {
+      ensureYaml().then(show, function () { show(); });   // validate() reports a missing parser itself
+    }
+    function show() {
       var r = validate(ta.value, { eds: form.elements.cdEds && form.elements.cdEds.checked });
       out.hidden = false; out.textContent = '';
       var verdict = r.errors ? 'kt-deny' : 'kt-allow';
@@ -860,7 +881,7 @@
           })));
         })));
       }
-      out.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      out.scrollIntoView({ block: 'start', behavior: (root.KJTools ? root.KJTools.scrollBehavior() : 'auto') });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

@@ -222,10 +222,7 @@
 
   /* ---------- export ---------- */
   var baseName = function () { return state.name.replace(/\.pdf$/i, '').replace(/[^A-Za-z0-9._-]+/g, '-').slice(0, 60) || 'document'; };
-  function download(text, name, type) {
-    var a = el('a', { href: URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })), download: name });
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-  }
+  function download(text, name, type) { window.KJTools.download(text, name, type); }
   function evidence(R) {
     var F = R.facts;
     return {
@@ -238,10 +235,9 @@
     };
   }
   function csv(R) {
-    var q = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var rows = [['File', 'SHA-256', 'Category', 'Check', 'Status', 'Summary', 'How to fix', 'WCAG 2.1 SC', 'EN 301 549', 'Matterhorn']];
     R.checks.forEach(function (c) { rows.push([state.name, state.hash, c.cat, c.title, c.status, c.summary, c.fix || '', ((c.refs && c.refs.wcag) || []).join(' '), ((c.refs && c.refs.en) || []).join(' '), ((c.refs && c.refs.matterhorn) || []).join(' ')]); });
     A.MANUAL.forEach(function (m) { rows.push([state.name, state.hash, 'Manual', m.text, state.manual[m.id] ? 'done' : 'not done', '', '', m.ref, '', '']); });
-    return '﻿' + rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
+    return '﻿' + window.KJTools.csv(rows);
   }
 })();

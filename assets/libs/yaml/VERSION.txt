@@ -1,4 +1,5 @@
-yaml 2.8.1 by Eemeli Aro (ISC licence), https://github.com/eemeli/yaml
+yaml 2.9.1 by Eemeli Aro (ISC licence), https://github.com/eemeli/yaml
 Bundled unmodified as an IIFE that sets window.YAML:
   echo "import * as Y from 'yaml'; window.YAML = Y;" > entry.js
   npx esbuild@0.25.10 entry.js --bundle --minify --format=iife --target=es2018 --outfile=yaml.min.js
+Rebuilt on 24 Dec 2026 with the command above from the npm package yaml@2.9.1 (fixes GHSA-48c2-rrv3-qjmp, a stack overflow on deeply nested input in 2.0.0 to 2.8.2).

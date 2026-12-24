@@ -9,18 +9,23 @@
   var nodeName = function (s) { return s.replace(/[^A-Za-z0-9_:-]/g, '_').replace(/^(\d)/, '_$1') || 'prop'; };
 
   /* "jcr:content/cq:lastModified date ordered eq" per line -> [{name,type,flags}] and errors */
+  var MAX_CHARS = 100000, MAX_PROPS = 500, MAX_ERRORS = 20, TYPE_HINT = Object.keys(TYPES).slice(0, 5).join(', ') + '…', FLAG_HINT = Object.keys(FLAGS).join(', ');
   function parseProps(text) {
-    var props = [], errors = [];
-    String(text || '').split(/\r\n|\r|\n/).forEach(function (line, i) {
+    var props = [], errors = [], src = String(text || ''), truncated = src.length > MAX_CHARS;
+    if (truncated) src = src.slice(0, MAX_CHARS);
+    src.split(/\r\n|\r|\n/).forEach(function (line, i) {
       line = line.trim(); if (!line || line.charAt(0) === '#') return;
-      var p = line.split(/[\s,]+/), type = 'String', flags = [];
+      if (props.length >= MAX_PROPS) { if (props.length === MAX_PROPS) { errors.push('Only the first ' + MAX_PROPS + ' properties are read.'); props.length++; } return; }
+      var p = line.split(/[\s,]+/, 12), type = 'String', flags = [];
       p.slice(1).forEach(function (t) {
         var k = t.toLowerCase();
-        if (TYPES[k]) type = TYPES[k]; else if (FLAGS[k]) flags.push(k); else errors.push('Line ' + (i + 1) + ': unknown option "' + t + '". Use a type (' + Object.keys(TYPES).slice(0, 5).join(', ') + '…) or a flag (' + Object.keys(FLAGS).join(', ') + ').');
+        if (TYPES[k]) type = TYPES[k]; else if (FLAGS[k]) flags.push(k); else if (errors.length < MAX_ERRORS) errors.push('Line ' + (i + 1) + ': unknown option "' + String(t).slice(0, 40) + '". Use a type (' + TYPE_HINT + ') or a flag (' + FLAG_HINT + ').');
       });
       if (!flags.length) flags.push('eq');
-      props.push({ name: p[0], type: type, flags: flags });
+      props.push({ name: p[0].slice(0, 200), type: type, flags: flags });
     });
+    if (props.length > MAX_PROPS) props.length = MAX_PROPS;
+    if (truncated) errors.push('The input was cut at ' + MAX_CHARS.toLocaleString('en-GB') + ' characters.');
     return { props: props, errors: errors };
   }
 

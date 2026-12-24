@@ -8,7 +8,7 @@
   if (!K || !form) return;
   var h = K.h, add = K.add, norm = K.norm;
 
-  var AXE = { src: 'https://cdn.jsdelivr.net/npm/axe-core@4.14.0/axe.min.js', integrity: 'sha384-lFUXB8tI4BaTE1bqxH9eeAXON2NH1qsdAhs7S5L++nUNP5QOy+hwr0C3TYEJUEl0' };
+  var AXE = { src: 'https://cdn.jsdelivr.net/npm/axe-core@4.14.1/axe.min.js', integrity: 'sha384-xt1SFg49QaDwsyt0Xfs2XAyBtYPClXl3X2q5OOLeGAUmq9jZTYIMdztpF99WdhiH' };
   var VIEWPORTS = { desktop: { w: 1280, h: 800, label: 'Desktop 1280px' }, mobile: { w: 390, h: 844, label: 'Mobile 390px' } };
   var STANDARDS = {
     wcag22aa: { label: 'WCAG 2.2 AA', tags: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
@@ -193,8 +193,8 @@
     if (!frame) return;
     onHighlight = function (d) {
       if (!d.found || !d.visible) { btn.textContent = d.found ? 'Not visible on screen' : 'Not found'; return; }
-      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      viewport.scrollTo({ top: Math.max(0, d.top * scale - 60), behavior: 'smooth' });
+      stage.scrollIntoView({ behavior: K.scrollBehavior(), block: 'start' });
+      viewport.scrollTo({ top: Math.max(0, d.top * scale - 60), behavior: K.scrollBehavior() });
     };
     frame.contentWindow.postMessage({ type: 'highlight', target: target, nonce: frameNonce }, '*');
   }
@@ -395,7 +395,7 @@
     var passed = h('details', { class: 'pc-card' }, h('summary', null, h('h3', { text: 'Passed rules (' + R.passes.length + ')' })),
       h('ul', { class: 'ax-passed' }, R.passes.map(function (p) { return h('li', null, h('span', { text: p.help }), ' ', h('span', { class: 'muted', text: '(' + plural(p.count, 'element') + ')' })); })));
     add(issues, passed);
-    top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    top.scrollIntoView({ behavior: K.scrollBehavior(), block: 'start' });
   }
 
   function csv(R) {
@@ -407,14 +407,9 @@
     };
     R.violations.forEach(function (r) { push(r, 'Fail'); });
     R.incomplete.forEach(function (r) { push(r, 'Needs review'); });
-    var esc = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    return new Blob(['﻿' + rows.map(function (r) { return r.map(esc).join(','); }).join('\r\n')], { type: 'text/csv' });
+    return new Blob(['﻿' + K.csv(rows)], { type: 'text/csv' });
   }
-  function save(blob, name) {
-    var a = h('a', { href: URL.createObjectURL(blob), download: name });
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-  }
+  var save = K.download;
 
   /* ---------- form ---------- */
   K.setupKey(form);
