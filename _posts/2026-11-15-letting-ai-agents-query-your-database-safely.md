@@ -51,15 +51,15 @@ A database agent almost always has the first. It usually has the second without 
 
 ### Lesson one: "read-only" that wasn't
 
-Anthropic's original reference Postgres MCP server, which was later deprecated and archived, wrapped every query in a read-only transaction. [Datadog Security Labs showed](https://securitylabs.datadoghq.com/articles/mcp-vulnerability-case-study-SQL-injection-in-the-postgresql-mcp-server/) that because it accepted multiple statements, a query starting with `COMMIT;` ended the read-only transaction, and everything after it ran with the full privileges of the connection.
+Anthropic's original reference Postgres MCP server, which was later archived (GitHub, May 2025) and deprecated (July 2025), wrapped every query in a read-only transaction. [Datadog Security Labs showed](https://securitylabs.datadoghq.com/articles/mcp-vulnerability-case-study-SQL-injection-in-the-postgresql-mcp-server/) that because it accepted multiple statements, a query starting with `COMMIT;` ended the read-only transaction, and everything after it ran with the full privileges of the connection.
 
 The lesson isn't "that server had a bug". It's that **read-only enforced in the tool layer is only as strong as the tool's parser**. If the database role could write, the agent could write.
 
 ### Lesson two: the support ticket that read the secrets
 
-In mid-2025, [General Analysis demonstrated](https://generalanalysis.com/blog/supabase-mcp-blog) an attack on a test Supabase project. An attacker filed a support ticket containing instructions addressed to the AI. Later, a developer asked their coding assistant, connected through the Supabase MCP server, to look at open tickets. The assistant read the ticket, followed the embedded instructions, queried a table of integration tokens and wrote them back into the ticket thread, where the attacker could read them.
+In July 2025, [General Analysis demonstrated](https://generalanalysis.com/blog/supabase-mcp-blog) an attack on a test Supabase project. An attacker filed a support ticket containing instructions addressed to the AI. Later, a developer asked their AI assistant in Cursor, connected through the Supabase MCP server, to look at open tickets. The assistant read the ticket, followed the embedded instructions, queried a table of integration tokens and wrote them back into the ticket thread, where the attacker could read them.
 
-All three ingredients were there: the `service_role` key bypassed row-level security, the ticket was untrusted text, and writing to the ticket table was the exfiltration channel. No component was "hacked". Every tool did exactly what it was designed to do.
+All three ingredients were there: the `service_role` access bypassed row-level security, the ticket was untrusted text, and writing to the ticket table was the exfiltration channel. No component was "hacked". Every tool did exactly what it was designed to do.
 
 These two cases shape everything below. **Assume the model will be manipulated, and make the database identity the boundary.**
 
@@ -70,12 +70,13 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) is how most agent
 | Type | Examples | What the agent can do |
 |---|---|---|
 | **Free-form SQL or query tools** | Community Postgres and MySQL servers, vendor servers for Supabase, Neon and others | Run any statement the connection's role permits |
-| **Vendor servers with guardrails** | [MongoDB MCP Server](https://github.com/mongodb-js/mongodb-mcp-server) (read-only mode, disabled tools, document and byte caps, collection-scan rejection) | Run find/aggregate and metadata operations within configured limits |
+| **Vendor servers with guardrails** | [MongoDB MCP Server](https://github.com/mongodb-js/mongodb-mcp-server) (read-only mode, disabled tools, document and byte caps, collection-scan rejection, confirmation prompts for destructive tools) | Run find/aggregate and metadata operations within configured limits |
 | **Curated tool servers** | [MCP Toolbox for Databases](https://github.com/googleapis/mcp-toolbox) (tools defined as parameterised SQL in YAML), your own server | Call named tools with typed parameters; no free SQL |
 
 - **Server flags are defence in depth, not the boundary.** MongoDB's `--readOnly` and `--indexCheck` are useful, but configure the database role as if they didn't exist.
 - **MCP tool annotations** such as `readOnlyHint` are hints for the client, not enforcement.
 - **Pin and review the server you install.** It's code running with your credentials.
+- **Remote MCP servers should authenticate users.** The MCP specification has an optional, OAuth-based authorization scheme for HTTP transports. Local stdio servers are expected to take credentials from the environment instead. Neither replaces a least-privilege database role behind the server.
 
 On AEM projects I see the same pattern with agents that talk to AEM itself, which I cover in [coding AEM with AI agents]({{ '/blog/2026/11/coding-aem-with-ai-agents-agents-md-skills-mcp/' | relative_url }}): a service user with exactly the JCR permissions the task needs is the AEM equivalent of everything in this post. Never `admin`.
 
@@ -86,16 +87,21 @@ Every agent, and ideally every agent use case, gets its own database login. Not 
 That gives you privileges sized to the job, attribution in logs, a kill switch (lock one role without touching anything else) and separate connection limits.
 
 ```sql
--- PostgreSQL
+-- PostgreSQL (run in psql: :'pw' is a psql variable, set with \set pw '...' or psql -v pw=...)
 CREATE ROLE agent_sales_analyst LOGIN PASSWORD :'pw'
   CONNECTION LIMIT 5
   NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
 
-REVOKE ALL ON SCHEMA public FROM agent_sales_analyst;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;   -- default in Postgres 15+, check older versions
+
+-- Functions are executable by PUBLIC by default. Revoke that for functions you own
+-- (check other roles first), then grant EXECUTE only where needed.
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC;
 ```
 
-Use short-lived credentials where your platform supports them (IAM database authentication on the cloud providers, Vault dynamic secrets), and never put the password in a prompt, a skill file or a repository.
+A `REVOKE ALL ON SCHEMA public FROM agent_sales_analyst` line looks protective but does little, because the role gets its `USAGE` on `public` through `PUBLIC`, not through a grant of its own. Either revoke `USAGE` from `PUBLIC` where your application allows it, or accept that the role can see the `public` schema and keep nothing sensitive there. Also note that `pg_catalog` and `information_schema` stay readable, so the agent can list table and column names. That is why the "unusual shapes" check in the prompt injection section includes catalogue sweeps.
+
+Use short-lived credentials where your platform supports them (IAM database authentication on the cloud providers, Vault dynamic secrets), and never put the password in a prompt, a skill file or a repository. PostgreSQL 18 and later can also authenticate with [OAuth 2.0 bearer tokens](https://www.postgresql.org/docs/18/auth-oauth.html), checked by a validator module you configure and mapped to a database role. The token lifetime is set by your identity provider, not by PostgreSQL, so that is where short-lived tokens for an agent identity would come from.
 
 ## Layer 2: read-only by privilege, preferably on a replica
 
@@ -239,7 +245,7 @@ Agents produce cartesian joins, `SELECT *` over hundred-million-row tables and r
 | Limit | PostgreSQL | MySQL | MongoDB |
 |---|---|---|---|
 | Statement time | `statement_timeout` on the role; also enforce in the pooler or driver | `max_execution_time` (SELECT only) | `maxTimeMS` on each operation |
-| Idle transactions | `idle_in_transaction_session_timeout`, `transaction_timeout` (17+) | `wait_timeout` | Session and transaction lifetime limits |
+| Idle transactions or connections | `idle_in_transaction_session_timeout`, `transaction_timeout` (17+) | `wait_timeout` closes idle connections. MySQL has no exact equivalent of an idle-in-transaction timeout | Session and transaction lifetime limits |
 | Rows returned | Wrap queries with `LIMIT` in the tool; cap in the server | Same | MCP server `maxDocumentsPerQuery`, `maxBytesPerQuery` |
 | Connections | `CONNECTION LIMIT` on the role, a separate pool | `MAX_USER_CONNECTIONS` | Separate user and driver pool size |
 
@@ -250,6 +256,8 @@ ALTER ROLE agent_sales_analyst SET work_mem = '16MB';
 ```
 
 A caveat that matters: **role-level settings in Postgres are defaults, not ceilings.** A session can `SET statement_timeout = 0`. That's fine when the agent only calls parameterised tools, but for free-SQL agents add an outer limit the session can't change: a timeout in your MCP server or driver that cancels the query, or a pooler-level query timeout such as PgBouncer's `query_timeout`. Give agents their own pool, as described in [connection pooling with HikariCP and PgBouncer]({{ '/blog/2026/11/database-connection-pooling-hikaricp-pgbouncer/' | relative_url }}), so a burst of agent traffic can't starve the application.
+
+On Oracle, consider SQL Firewall, which is built into Oracle AI Database 26ai (it was introduced with 23ai). It learns the statements a database user normally runs, builds an allow-list and can then log or block anything outside it. That suits an agent with a narrow job. Check the Oracle documentation for your release and licensing before relying on it.
 
 Also cap the result **before** it reaches the model. Ten thousand rows in a context window is expensive, slow, and an easy way to leak far more data than the question needed.
 
@@ -330,7 +338,7 @@ Review the logs regularly at first: they show which views to add and which index
 If an agent must change data, I follow three rules:
 
 1. **No general write tool.** Not `execute_sql` with `INSERT/UPDATE/DELETE`. Instead, narrow tools such as `create_refund_request(order_number, reason)` that validate inputs and write to a staging table or call an API with its own business rules.
-2. **Human approval for anything destructive or irreversible.** Many MCP clients support confirmation prompts; the MongoDB MCP server, for instance, requires confirmation for drops and `delete-many` by default.
+2. **Human approval for anything destructive or irreversible.** Many MCP clients support confirmation prompts. The MongoDB MCP server, for instance, asks for confirmation before drops and `delete-many` by default, but only if the client supports MCP elicitation. If it does not, those tools run without a prompt, so check your client and keep the database role read-only anyway.
 3. **Never on production with a coding assistant.** Development agents get development databases. Copying production into a developer's agent workspace is a data protection incident waiting to happen.
 
 The [transactions and isolation post]({{ '/blog/2026/11/transactions-isolation-levels-mvcc-in-practice/' | relative_url }}) is a useful read before you let anything automated write concurrently with users.
@@ -377,6 +385,9 @@ If you're connecting agents to production data, or to AEM, and want a review of 
 - [Model Context Protocol](https://modelcontextprotocol.io/) (modelcontextprotocol.io)
 - [MongoDB MCP Server](https://github.com/mongodb-js/mongodb-mcp-server) (GitHub)
 - [MCP Toolbox for Databases](https://github.com/googleapis/mcp-toolbox) (GitHub)
+- [MCP authorization specification](https://modelcontextprotocol.io/specification/latest/basic/authorization) (modelcontextprotocol.io)
+- [OAuth authentication in PostgreSQL 18](https://www.postgresql.org/docs/18/auth-oauth.html) (PostgreSQL documentation)
+- [Oracle SQL Firewall User's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlfw/) (Oracle documentation)
 - [Row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) (PostgreSQL documentation)
 - [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html) (PostgreSQL documentation)
 - [Client connection defaults](https://www.postgresql.org/docs/current/runtime-config-client.html) (PostgreSQL documentation)
