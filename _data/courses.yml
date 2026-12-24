@@ -59,7 +59,7 @@ eds:
   title: "Edge Delivery Services: zero to hero"
   short: "Edge Delivery Services"
   icon: bolt
-  lede: "A guided path from your first published page to a launched, monitored site on AEM Edge Delivery Services. Thirty short lessons, a quiz after each one and a project at the end of every level."
+  lede: "A guided path from your first published page to a launched, monitored site on AEM Edge Delivery Services. Thirty-one short lessons, a quiz after each one and a project at the end of every level."
   audience: "Front-end developers, AEM developers, authors and architects who want to build fast sites on Edge Delivery Services."
   outcome: "You can build and publish blocks, keep Lighthouse at 100, structure content and indexes, and launch a real site."
   levels:
@@ -98,7 +98,8 @@ eds:
     - { order: 27, level: 5, slug: forms-dynamic-data, title: "Forms and dynamic data", minutes: 9 }
     - { order: 28, level: 5, slug: experimentation-personalisation, title: "Experimentation and personalisation", minutes: 9 }
     - { order: 29, level: 5, slug: edge-workers-json2html, title: "Edge workers and JSON2HTML", minutes: 10 }
-    - { order: 30, level: 5, slug: capstone-build-launch-monitor, title: "Capstone: build, launch and monitor a small site", minutes: 30, kind: project }
+    - { order: 30, level: 5, slug: coding-eds-with-ai-agents, title: "Coding Edge Delivery Services with AI agents", minutes: 9 }
+    - { order: 31, level: 5, slug: capstone-build-launch-monitor, title: "Capstone: build, launch and monitor a small site", minutes: 30, kind: project }
 assets:
   title: "AEM Assets and the DAM: zero to hero"
   short: "AEM Assets"

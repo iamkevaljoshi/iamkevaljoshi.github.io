@@ -57,7 +57,7 @@ go_deeper:
   - { title: "Edge worker vs JSON2HTML on EDS", url: "/blog/2026/10/aem-eds-edge-worker-vs-json2html/", why: "setup, pros and cons and a decision guide" }
   - { title: "EDS performance: keep Lighthouse at 100", url: "/blog/2026/11/edge-delivery-services-performance-keep-lighthouse-100/", why: "why request-time logic costs speed" }
   - { title: "Personalisation that works", url: "/blog/2026/11/personalisation-why-it-matters-and-how-to-do-it-well/", why: "where personalisation should run" }
-  - { title: "Next lesson: Capstone", url: "/learn/eds/capstone-build-launch-monitor/" }
+  - { title: "Next lesson: Coding Edge Delivery Services with AI agents", url: "/learn/eds/coding-eds-with-ai-agents/" }
 ---
 ## One question decides almost everything
 

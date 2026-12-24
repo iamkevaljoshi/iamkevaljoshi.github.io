@@ -1,9 +1,10 @@
 ---
 title: "Capstone: build, launch and monitor a small site"
+seo_title: "Capstone: build, launch and monitor a small site"
 description: "A hands-on project: plan, build, index, test, launch and monitor a small Edge Delivery Services site, with a clear definition of done to self-assess against."
 track: eds
 level: 5
-order: 30
+order: 31
 minutes: 30
 kind: project
 outcome: "By the end you can take a small site from plan to launch on Edge Delivery Services and show evidence that it is indexed, accessible, fast and monitored."
