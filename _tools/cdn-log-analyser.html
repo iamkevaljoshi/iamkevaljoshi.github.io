@@ -4,7 +4,7 @@ seo_title: "AEM CDN Log Analyser: Cache Hit Ratio, Bots and WAF Rules"
 description: "Free AEM as a Cloud Service CDN log analyser: cache hit ratio, uncached paths, cache busters, bots and WAF matches, with cdn.yaml tips. Runs in your browser."
 lede: 'Load the CDN logs you downloaded from Cloud Manager, or forwarded to a file. The analyser shows your cache hit ratio by content type, the paths that miss the cache, query strings that fragment it, which bots and AI crawlers are calling, the heaviest clients and traffic filter matches, then drafts cdn.yaml rules from what it finds. Large files are read in chunks and never leave your computer.'
 summary: 'Analyse AEM CDN logs for cache misses, bots, AI crawlers and WAF matches, and get cdn.yaml suggestions.'
-category: CDN
+category: Performance and CDN
 icon: cdn
 order: 30
 added: 2026-12-15 12:00:00 +0530
@@ -14,7 +14,7 @@ scripts:
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/cdn-log.js
   - src: /assets/js/tools/cdn-log-ui.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-estimator.css]
 faq:
   - q: 'Is my log uploaded anywhere?'
     a: 'No. Files are read in your browser in 4 MB pieces and analysed on your computer. Nothing is sent to a server, stored or logged. Client IP addresses are masked in the output by default, and you can untick that option if you need them.'

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Content-Security-Policy for tool pages (layout: tool). A meta tag cannot carry frame-ancestors, report-uri or report-to, and cannot be report-only.
+  - script-src has no 'unsafe-inline'. The two hashes cover the theme bootstrap script in head.html and the `onsubmit="return false"` handlers
+    (those need 'unsafe-hashes'). If either text changes, scripts/check-csp-sources.mjs fails until the hash is updated.
+  - 'wasm-unsafe-eval' is for ONNX Runtime (how-ai-answers) and pdf.js. Those libraries are vendored under /assets/libs/.
+  - style-src needs 'unsafe-inline' because the tools set style attributes (bar widths, positions).
+  - connect-src is 'self' plus the hosts in the tool's front matter (connect: [...]). script_src: [...] adds exact script URLs (loaded with SRI).
+  - `csp: false` in front matter switches the policy off. Only accessibility-checker does: it renders the audited page in a sandboxed srcdoc
+    frame, and a srcdoc frame inherits this policy.
+{%- endcomment -%}
+{%- unless page.csp == false -%}
+{%- capture csp_connect %}{% if page.connect %} {{ page.connect | join: ' ' }}{% endif %}{% endcapture -%}
+{%- capture csp_script %}{% if page.script_src %} {{ page.script_src | join: ' ' }}{% endif %}{% endcapture -%}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-9AWkiDTGVHldFlTDYFQI757mZysMCAPqDryGfx+HFj4=' 'unsafe-hashes' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='{{ csp_script }}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'{{ csp_connect }}; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+{%- endunless -%}

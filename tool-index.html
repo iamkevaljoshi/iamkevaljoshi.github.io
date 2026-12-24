@@ -5,13 +5,31 @@ seo_title: "Free Tools for AEM and Web Teams – Keval Joshi"
 permalink: /tools/
 eyebrow: Tools
 lede: Free tools for AEM and web teams. They run in your browser and there's nothing to install. Most never send your input anywhere. A few fetch public pages through third-party services, and each tool page says which. See the <a href="/privacy/">privacy page</a>.
+styles: [/assets/css/tool-index.css]
 description: Free browser-based tools by Keval Joshi for AEM and web teams, including a web page comparison tool for UI and content parity during migrations.
 ---
 {%- assign tool_list = site.tools | sort: 'order' -%}
-<p class="muted tools-count">{{ tool_list.size }} {% if tool_list.size == 1 %}tool{% else %}tools{% endif %} so far</p>
-<div class="tool-list">
+{%- assign cat_order = "AEM|Edge Delivery Services|SEO and GEO|Performance and CDN|Accessibility|AI" | split: "|" -%}
+<p class="muted tools-count" id="toolsCount">{{ tool_list.size }} {% if tool_list.size == 1 %}tool{% else %}tools{% endif %} so far</p>
+<div class="tool-filters" id="toolFilters" hidden>
+  <div class="tool-search">
+    <label for="toolSearch">Search the tools</label>
+    <input type="search" id="toolSearch" autocomplete="off" placeholder="For example robots.txt, dispatcher, CSV">
+  </div>
+  <div class="tool-chips" role="group" aria-label="Filter by category">
+    <button type="button" class="tool-chip" data-cat="" aria-pressed="true">All ({{ tool_list.size }})</button>
+    {%- for c in cat_order %}
+    {%- assign c_tools = tool_list | where: "category", c %}
+    {%- if c_tools.size > 0 %}
+    <button type="button" class="tool-chip" data-cat="{{ c | escape }}" aria-pressed="false">{{ c }} ({{ c_tools.size }})</button>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+  <p class="muted tool-status" id="toolStatus" role="status" aria-live="polite"></p>
+</div>
+<div class="tool-list" id="toolList">
   {%- for t in tool_list %}
-  <a class="tool-card" href="{{ t.url | relative_url }}">
+  <a class="tool-card" href="{{ t.url | relative_url }}" data-cat="{{ t.category | escape }}"{% if t.network %} data-network="true"{% endif %}>
     <span class="shead">
       <span class="sicon" aria-hidden="true">
         {%- case t.icon -%}
@@ -41,8 +59,11 @@ description: Free browser-based tools by Keval Joshi for AEM and web teams, incl
     </span>
     <h2>{{ t.title }}</h2>
     <p>{{ t.summary }}</p>
+    {%- if t.network %}<span class="tool-net" title="This tool sends requests to a third-party service when you run it. The tool page says which.">Needs network</span>{% endif %}
     {%- if t.tags.size > 0 %}<span class="tags">{% for tag in t.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</span>{% endif %}
   </a>
   {%- endfor %}
 </div>
+<p class="tool-empty muted" id="toolEmpty" hidden>No tool matches. Clear the search or choose All.</p>
+<script src="{{ '/assets/js/tool-index.js' | relative_url }}?v={% include asset-ver.html %}" defer></script>
 <p class="tools-more muted">More tools are on the way. Is there one that would save your team time? <a href="{{ '/contact/' | relative_url }}">Tell me about it</a>.</p>

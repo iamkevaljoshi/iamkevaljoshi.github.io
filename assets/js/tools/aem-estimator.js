@@ -599,7 +599,7 @@
     var ticks = h('div', { class: 'me-g-axis', 'aria-hidden': 'true' });
     var step = W > 40 ? 8 : W > 20 ? 4 : 2;
     for (var w = 0; w <= W; w += step) ticks.append(h('span', { style: 'left:' + (w / W * 100) + '%', text: 'W' + w }));
-    g.append(h('div', { class: 'me-g-row me-g-head', role: 'row' }, h('span', { class: 'me-g-label', role: 'columnheader', text: 'Phase' }), h('div', { class: 'me-g-track', role: 'columnheader' }, ticks), h('span', { class: 'me-g-label', role: 'columnheader', text: 'Weeks' })));
+    g.append(h('div', { class: 'me-g-row me-g-head', role: 'row' }, h('span', { class: 'me-g-label', role: 'columnheader', text: 'Phase' }), h('div', { class: 'me-g-track', role: 'columnheader' }, h('span', { class: 'sr-only', text: 'Timeline in weeks' }), ticks), h('span', { class: 'me-g-label', role: 'columnheader', text: 'Weeks' })));
     e.phases.forEach(function (p) {
       var label = 'Weeks ' + (Math.floor(p.start) + 1) + '–' + Math.ceil(p.start + p.len);
       g.append(h('div', { class: 'me-g-row', role: 'row' }, h('span', { class: 'me-g-label', role: 'rowheader', text: p.name }),

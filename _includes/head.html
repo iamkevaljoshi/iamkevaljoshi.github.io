@@ -1,5 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{%- if page.layout == "tool" %}
+{% include tool-csp.html %}
+{%- endif %}
 {%- if jekyll.environment == "production" and page.layout != "tool" %}
 <!-- Google Analytics 4, consent-gated. Consent Mode v2 defaults are all denied. gtag.js itself is only
      downloaded by assets/js/consent.js after the visitor accepts (and never with GPC or Do Not Track).

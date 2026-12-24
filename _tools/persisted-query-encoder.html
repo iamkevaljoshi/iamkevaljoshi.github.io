@@ -4,7 +4,7 @@ seo_title: "AEM Persisted Query URL Encoder and Cache Header Builder"
 description: "Free AEM GraphQL persisted query helper: encode ;variable=value URLs, check existing execute.json URLs, and build cache-control settings."
 lede: 'Build a persisted query request URL for AEM as a Cloud Service with the semicolons, equals signs and slashes encoded the way Adobe documents. Paste an existing URL to see its configuration, query and decoded variables and to catch the usual mistakes, or build the cache-control and surrogate-control settings for a query. Nothing is sent to AEM.'
 summary: 'Encode AEM GraphQL persisted query URLs, check existing ones, and build cache header settings.'
-category: AEM headless
+category: AEM
 icon: bolt
 order: 29
 added: 2026-12-02 09:00:00 +0530
@@ -14,7 +14,7 @@ scripts:
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/pq-url.js
   - src: /assets/js/tools/pq-url-ui.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-estimator.css, /assets/css/tools-database.css]
 faq:
   - q: 'Is anything sent to AEM?'
     a: 'No. The URLs and settings are built and checked in your browser. The tool never calls your AEM instance. Do not paste access tokens or passwords: the cURL examples use a $TOKEN placeholder.'

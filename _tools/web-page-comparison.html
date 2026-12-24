@@ -4,7 +4,7 @@ seo_title: "Web Page Comparison Tool: UI and Content Parity Checker"
 description: "Free tool that compares two URLs visually and by content, then scores UI parity and content parity. Built for website and AEM migration QA."
 lede: Compare a source and a destination page, visually and by content, and get a UI parity and content parity report. Built for migration QA, such as AEM 6.5 to AEM as a Cloud Service or Edge Delivery Services.
 summary: Compare two URLs side by side. Get UI parity and content parity scores, a pixel diff, text and heading changes, missing links and SEO checks.
-category: Migration QA
+category: AEM
 icon: compare
 order: 1
 added: 2026-11-03 10:00:00 +0530
@@ -15,6 +15,9 @@ scripts:
   - src: /assets/js/tools/kit.js
   - src: /assets/js/tools/page-compare.js
 styles: [/assets/css/tools.css]
+network: true
+script_src: ["https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js"]
+connect: ["https://r.jina.ai", "https://api.microlink.io", "https://*.microlink.io", "https://storage.googleapis.com"]
 faq:
   - q: Is my data stored anywhere?
     a: No. The comparison runs in your browser. To read and screenshot the two pages, the URLs are sent to Jina Reader (and, only if its screenshot fails, Microlink). Nothing is saved on this site. Optional settings and an API key you choose to remember stay in your browser's local storage.

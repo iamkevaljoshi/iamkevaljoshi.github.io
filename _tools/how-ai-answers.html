@@ -16,7 +16,10 @@ scripts:
   - src: /assets/js/tools/ai-journey.js
   - src: /assets/js/tools/ai-live.js
   - src: /assets/js/tools/ai-journey-ui.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-estimator.css, /assets/css/tools-block-builder.css, /assets/css/tools-token-counter.css, /assets/css/tools-ai-journey.css]
+network: true
+connect: ["https://huggingface.co", "https://*.huggingface.co", "https://*.hf.co"]
+own_noscript: true
 faq:
   - q: "What does this tool show?"
     a: "The path a prompt takes through a language model, in ten stages: the request an app builds around your prompt, the chat template, tokens, embeddings, the layers, the scores for the next token, sampling, the one-token-at-a-time loop, stopping, and what happens around the model such as tools and billing. Each stage uses your own prompt where it can."

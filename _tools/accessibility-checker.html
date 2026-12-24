@@ -12,7 +12,10 @@ tags: [WCAG 2.2, axe-core, EAA, ADA]
 scripts:
   - src: /assets/js/tools/kit.js
   - src: /assets/js/tools/a11y-audit.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-accessibility.css]
+network: true
+csp: false
+connect: ["https://r.jina.ai"]
 faq:
   - q: Can an automated checker prove my site is accessible?
     a: "No. Automated rules reliably catch issues such as missing alt attributes, low contrast, unlabelled form fields and invalid ARIA. Deque's research found they detect about 57% of issues by volume, but far fewer of the 55 WCAG 2.2 AA success criteria can be fully tested by a machine. Keyboard use, focus order, screen reader experience, meaningful alt text and clear error messages need a human, which is why the report ends with a manual checklist."

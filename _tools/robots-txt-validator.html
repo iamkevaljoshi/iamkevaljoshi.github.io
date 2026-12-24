@@ -4,7 +4,7 @@ seo_title: "robots.txt Validator and Tester for Google and AI Crawlers"
 description: "Free robots.txt validator and tester: find syntax errors, see which group Googlebot, GPTBot, ClaudeBot and others obey, and test any URL against the rules."
 lede: "Paste or fetch a robots.txt to find syntax mistakes, see exactly what Google, Bing and AI crawlers may fetch, and test URLs against the rules. It follows RFC 9309 and Google's matching rules: longest match wins, and Allow wins a tie."
 summary: "Validate robots.txt line by line, see what Google, Bing and AI crawlers may fetch, and test URLs against your rules."
-category: SEO
+category: SEO and GEO
 icon: robot
 order: 18
 added: 2026-11-28 14:00:00 +0530
@@ -13,7 +13,9 @@ scripts:
   - src: /assets/js/tools/kit.js
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/robots-txt.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-estimator.css]
+network: true
+connect: ["https://r.jina.ai"]
 faq:
   - q: "What does it check?"
     a: "Syntax (lines without a colon, typos such as Dissallow, rules before any User-agent, rules that don't start with / or *, full URLs in rules, spaces, misplaced $), unsupported directives (Noindex, and Crawl-delay for Google), sitemap lines (absolute, public host), file size against Google's 500 KiB limit, and behaviour: whether the whole site is blocked, whether specific groups silently drop your * rules, and whether Googlebot can fetch the CSS, JavaScript and images it needs to render pages, including AEM /etc.clientlibs/ and Edge Delivery Services /scripts/ and /blocks/."

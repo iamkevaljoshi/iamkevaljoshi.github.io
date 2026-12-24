@@ -4,7 +4,7 @@ seo_title: "Free SEO Audit Tool: robots.txt, Sitemap and On-Page Checker"
 description: "Free SEO audit for any URL: robots.txt, XML sitemaps, indexability, canonicals, titles, headings, hreflang, structured data and Core Web Vitals."
 lede: A practitioner's SEO audit of any page in about 30 seconds. It checks robots.txt and XML sitemaps, crawling and indexing, on-page content, technical and mobile basics, structured data and, with a free Google key, Core Web Vitals.
 summary: Audit any URL for robots.txt, XML sitemaps, indexability, canonicals, titles, headings, links, hreflang, structured data and Core Web Vitals, with prioritised fixes.
-category: SEO
+category: SEO and GEO
 icon: seo
 order: 2
 added: 2026-11-03 14:00:00 +0530
@@ -14,6 +14,8 @@ scripts:
   - src: /assets/js/tools/robots-txt.js
   - src: /assets/js/tools/seo-audit.js
 styles: [/assets/css/tools.css]
+network: true
+connect: ["https://r.jina.ai", "https://www.googleapis.com"]
 faq:
   - q: What does the SEO audit check?
     a: "About 60 checks in six groups: crawling and indexing (status, HTTPS, redirects, robots rules for Googlebot and Bingbot, noindex, canonicals); robots.txt and XML sitemaps (presence, syntax, size limits, sitemap validity, lastmod and whether the page is listed); on-page content (title, meta description, H1, heading order, depth, JavaScript dependence, images and links); technical and mobile (viewport, language, hreflang, mixed content, favicon, URL hygiene); structured data and Open Graph; and Core Web Vitals."

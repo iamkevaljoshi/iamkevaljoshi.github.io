@@ -4,14 +4,14 @@ seo_title: "Free Image Optimiser: Compress, Resize, WebP and AVIF"
 description: "Free private image optimiser: compress, resize and convert images to WebP, AVIF or JPEG in your browser, with responsive sizes and a ready-to-paste srcset."
 lede: "Compress, resize and convert images to WebP, AVIF or JPEG, right here in your browser. Your images are never uploaded. Get responsive sizes, a before-and-after comparison and HTML you can paste straight into a page."
 summary: "Compress, resize and convert images to WebP, AVIF or JPEG in your browser. Responsive sizes, a before-and-after slider, ZIP download and a ready-made srcset snippet. Nothing is uploaded."
-category: Performance
+category: Performance and CDN
 icon: image
 order: 5
 added: 2026-11-05 12:00:00 +0530
 tags: [WebP, AVIF, Core Web Vitals, Private]
 scripts:
   - src: /assets/js/tools/image-opt.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-image-optimiser.css]
 faq:
   - q: Are my images uploaded anywhere?
     a: "No. Everything happens in your browser using its built-in image encoders. Your files never leave your device, which also means it works for confidential or unreleased images. Nothing is stored after you close the page. The page itself serves its fonts from this site."
@@ -46,7 +46,7 @@ faq:
           <option value="png">PNG (lossless)</option>
         </select>
       </label>
-      <label class="pc-field">
+      <label class="pc-field" for="ioQuality">
         <span>Quality <output name="qOut" for="ioQuality">78</output></span>
         <input id="ioQuality" name="quality" type="range" min="40" max="95" step="1" value="78">
       </label>

@@ -4,7 +4,7 @@ seo_title: "XML Sitemap Validator: Sitemaps, Indexes and hreflang"
 description: "Free XML sitemap validator: check sitemaps, indexes and .gz files for XML errors, bad URLs, lastmod dates, duplicates, hreflang links and robots.txt blocks."
 lede: "Paste, upload or fetch a sitemap to check it against the sitemaps.org protocol and Google's rules. Every problem comes with its line number, including the ones search engines skip without telling you."
 summary: "Validate sitemap.xml, sitemap indexes and sitemap.txt: XML errors, URLs, lastmod, duplicates, hreflang, and URLs blocked by robots.txt."
-category: SEO
+category: SEO and GEO
 icon: sitemap
 order: 19
 added: 2026-11-28 14:00:00 +0530
@@ -14,7 +14,9 @@ scripts:
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/robots-txt.js
   - src: /assets/js/tools/sitemap-check.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-estimator.css]
+network: true
+connect: ["https://r.jina.ai"]
 faq:
   - q: "What does it check?"
     a: "Well-formed XML (including unescaped & characters), the root element and exact namespace, one loc per entry, absolute http(s) URLs under 2,048 characters, the 50,000-URL and 50 MB limits, duplicate and near-duplicate URLs, mixed hosts and protocols, lastmod format and future dates, changefreq and priority values, hreflang codes, self-references and return links, image, video and news required tags, and, for sitemap indexes, that entries are sitemaps rather than pages."

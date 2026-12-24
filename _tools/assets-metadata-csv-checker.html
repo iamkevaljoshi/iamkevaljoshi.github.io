@@ -4,7 +4,7 @@ seo_title: "AEM Assets Bulk Metadata CSV and File Name Checker"
 description: "Free AEM Assets bulk metadata checker: validate your import CSV and check file and folder names for forbidden characters. Runs in your browser."
 lede: 'Check a bulk metadata import CSV before AEM Assets rejects or mis-imports it: header syntax, property types and case, multi value cells, dates, asset paths and batch size. Then check file and folder names and optionally compare selected file sizes with your own limit.'
 summary: 'Validate an AEM Assets metadata import CSV, file names and selected file sizes before upload.'
-category: AEM Assets
+category: AEM
 icon: image
 order: 24
 added: 2026-12-08 12:00:00 +0530
@@ -14,7 +14,7 @@ scripts:
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/assets-csv.js
   - src: /assets/js/tools/assets-csv-ui.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-estimator.css]
 faq:
   - q: 'Is my file uploaded anywhere?'
     a: 'No. The CSV, file names and file sizes are read and checked in your browser. A chosen folder contributes file names, relative paths and sizes, never file contents. Nothing is sent to a server.'

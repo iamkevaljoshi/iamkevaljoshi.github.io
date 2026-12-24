@@ -4,7 +4,7 @@ seo_title: "HTTP Cache and Security Header Inspector (CDN, CSP, HSTS)"
 description: "Free HTTP header inspector: paste curl -I or DevTools headers to see how caching headers behave in CDNs, and grade security headers such as CSP and HSTS."
 lede: 'Paste the response headers from curl -I or your browser DevTools. The inspector explains in plain English how browsers and a CDN will cache the response, checks the security headers and cookies, follows a redirect chain, and writes the fixes as cdn.yaml for AEM as a Cloud Service or as Apache lines for Dispatcher.'
 summary: 'Paste response headers to see how they cache, check CSP, HSTS and cookies, and copy fixes as cdn.yaml or Apache config.'
-category: CDN
+category: Performance and CDN
 icon: cdn
 order: 20
 added: 2026-12-01 12:00:00 +0530
@@ -13,7 +13,7 @@ scripts:
   - src: /assets/js/tools/kit.js
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/header-inspector.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-estimator.css]
 faq:
   - q: 'Is my data sent anywhere?'
     a: 'No. The headers you paste are parsed in your browser and never uploaded or stored. The tool does not fetch your URL either: browsers block cross-origin header reads, so you paste the headers yourself, for example from curl -I https://www.example.com/.'

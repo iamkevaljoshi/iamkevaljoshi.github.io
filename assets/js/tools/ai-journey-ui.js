@@ -10,6 +10,10 @@
     gt: rootEl.getAttribute('data-gt') || '/assets/libs/gpt-tokenizer/',
     tjs: rootEl.getAttribute('data-tjs') || '/assets/libs/transformers/transformers.min.js'
   };
+  /* One persistent polite status region, outside the parts that are re-drawn, for the model download and ready states. */
+  var statusEl = KJTools.h('div', { class: 'sr-only', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+  rootEl.parentNode.insertBefore(statusEl, rootEl);
+  function announce(msg) { statusEl.textContent = msg; }
   var OPTS = { disallowedSpecial: new Set() };
   var SAMPLE_DOC = 'Refund policy: Customers can request a refund within 30 days of purchase. Refunds are paid to the original payment method within 5 to 7 working days.';
   var S = {
@@ -297,10 +301,15 @@
   }
   function startLive() {
     var lv = S.live; lv.state = 'loading'; lv.error = ''; lv.progress = { loaded: 0, total: 0 }; renderScores();
-    var last = 0;
-    L.load(P.tjs, { device: lv.device, quality: lv.quality }, function (e) { lv.progress = e; var now = Date.now(); if (now - last > 250) { last = now; renderScores(); } })
-      .then(function (info) { lv.info = info; lv.state = 'ready'; return runLive(); })
-      .catch(function (e) { lv.state = 'error'; lv.error = 'The model could not be loaded: ' + (e && e.message ? e.message : e) + ' If you are offline or the download is blocked, the examples above still work.'; renderScores(); });
+    var last = 0, said = 0;
+    announce('Downloading the model. This can take a few minutes.');
+    L.load(P.tjs, { device: lv.device, quality: lv.quality }, function (e) {
+      lv.progress = e; var now = Date.now(); if (now - last > 250) { last = now; renderScores(); }
+      var q = e && e.total ? Math.floor(e.loaded / e.total * 4) : 0; /* announce at 25, 50 and 75 percent only */
+      if (q > said && q < 4) { said = q; announce('Model download ' + q * 25 + ' percent.'); }
+    })
+      .then(function (info) { lv.info = info; lv.state = 'ready'; announce('Model ready.'); return runLive(); })
+      .catch(function (e) { lv.state = 'error'; announce('The model could not be loaded.'); lv.error = 'The model could not be loaded: ' + (e && e.message ? e.message : e) + ' If you are offline or the download is blocked, the examples above still work.'; renderScores(); });
   }
   function runLive() {
     var lv = S.live; lv.error = '';

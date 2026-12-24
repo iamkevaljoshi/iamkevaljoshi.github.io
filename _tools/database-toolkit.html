@@ -4,7 +4,7 @@ seo_title: "Database Toolkit: Pool Sizer, EXPLAIN Reader, Oracle to PG"
 description: "Free in-browser database toolkit: size HikariCP and PgBouncer pools, read PostgreSQL EXPLAIN JSON plans, and scan Oracle SQL for PostgreSQL changes."
 lede: 'Three small tools for the database problems I meet most on AEM and Java projects. Work out a connection pool size from your load and your database limits, with the HikariCP and PgBouncer settings to match. Paste an EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) plan to see where the time went and what to fix. Paste Oracle SQL to get a first-draft PostgreSQL version and a list of everything that needs a person.'
 summary: 'Size HikariCP and PgBouncer pools, read PostgreSQL EXPLAIN JSON plans, and scan Oracle SQL for PostgreSQL changes.'
-category: Databases
+category: AEM
 icon: database
 order: 35
 added: 2026-12-02 10:00:00 +0530
@@ -14,7 +14,7 @@ scripts:
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/db-toolkit.js
   - src: /assets/js/tools/db-toolkit-ui.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-estimator.css, /assets/css/tools-database.css]
 faq:
   - q: 'Is anything uploaded?'
     a: 'No. Pool sizes, plans and SQL are analysed in your browser and nothing is sent or stored. Even so, remove literal values, table names or customer data from a plan or script before you paste it anywhere you do not control.'

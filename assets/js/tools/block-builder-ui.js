@@ -8,17 +8,26 @@
 
   var STORE = 'kj-bb-v1';
   var spec, tab = 'dialog', pv = {}, timer = null;
+  /* A spec opened from a share link (#d=...) stays in memory until the visitor changes something, so the block they saved earlier is
+     not overwritten. When they do change it, their saved block is first copied to STORE + '-backup'. */
+  var shared = false, STORE_BACKUP = 'kj-bb-v1-backup';
   var els = {};
 
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   var load = function () {
     var m = /[#&]d=([^&]+)/.exec(location.hash), raw = null;
     try { if (m) raw = decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')))); } catch (e) { raw = null; }
+    if (raw) { try { var hs = JSON.parse(raw); if (hs && hs.name !== undefined) { shared = true; return hs; } } catch (e) { /* fall through to the saved block */ } raw = null; }
     if (!raw) { try { raw = localStorage.getItem(STORE); } catch (e) { raw = null; } }
     if (raw) { try { var s = JSON.parse(raw); if (s && s.name !== undefined) return s; } catch (e) { /* ignore a bad save */ } }
     return clone(KJP.get('teaser').spec);
   };
-  var save = function () { try { localStorage.setItem(STORE, JSON.stringify(spec)); } catch (e) { /* storage unavailable */ } };
+  var release = function () {
+    if (!shared) return;
+    shared = false;
+    try { var prev = localStorage.getItem(STORE); if (prev) localStorage.setItem(STORE_BACKUP, prev); } catch (e) { /* storage unavailable */ }
+  };
+  var save = function () { if (shared) return; try { localStorage.setItem(STORE, JSON.stringify(spec)); } catch (e) { /* storage unavailable */ } };
   var shareUrl = function () {
     var b = btoa(unescape(encodeURIComponent(JSON.stringify(spec)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return location.origin + location.pathname + '#d=' + b;
@@ -323,6 +332,7 @@
   /* ---------- refresh ---------- */
   var selectedPreset = '';
   function changed() {
+    release();
     clearTimeout(timer);
     timer = setTimeout(refresh, 120);
   }
@@ -345,11 +355,11 @@
         var b = h('button', { type: 'button', class: 'bb-chip', 'aria-pressed': selectedPreset === p.id ? 'true' : 'false', title: p.blurb, onclick: function () { pick(p.id); } }, h('strong', { text: p.title }), h('small', { text: p.blurb }));
         row.appendChild(b);
       });
-      box.appendChild(h('div', { class: 'bb-group' }, h('h3', { text: gname }), row));
+      box.appendChild(h('div', { class: 'bb-group' }, h('h2', { text: gname }), row));
     });
   }
   function pick(id) {
-    selectedPreset = id; spec = clone(KJP.get(id).spec); pv = {};
+    release(); selectedPreset = id; spec = clone(KJP.get(id).spec); pv = {};
     els.startWrap.open = false; els.startSum.textContent = 'Starting from: ' + KJP.get(id).title + ' (change)';
     renderStart(); renderDesign(); refresh();
   }
@@ -359,15 +369,15 @@
     els.startSum = h('summary', { text: 'Start from a ready-made block' });
     var wrapStart = els.startWrap = h('details', { class: 'bb-start', open: true }, els.startSum);
     els.start = h('div'); wrapStart.appendChild(els.start);
-    var blank = btn('Start blank', function () { selectedPreset = ''; spec = clone(KJP.blank); pv = {}; renderStart(); renderDesign(); refresh(); });
+    var blank = btn('Start blank', function () { release(); selectedPreset = ''; spec = clone(KJP.blank); pv = {}; renderStart(); renderDesign(); refresh(); });
     var imp = h('textarea', { rows: 6, spellcheck: 'false', placeholder: 'Paste the contents of a block file such as _hero.json', 'aria-label': 'Block JSON to import' });
     var impBtn = btn('Import', function () {
-      try { spec = normalise(B.importBundle(imp.value)); selectedPreset = ''; pv = {}; renderStart(); renderDesign(); refresh(); status('Imported "' + spec.name + '".'); }
+      try { var imported = normalise(B.importBundle(imp.value)); release(); spec = imported; selectedPreset = ''; pv = {}; renderStart(); renderDesign(); refresh(); status('Imported "' + spec.name + '".'); }
       catch (e) { status('Could not import: ' + e.message, true); }
     }, 'btn solid pc-sm');
     var impBox = h('details', { class: 'bb-imp' }, h('summary', { text: 'Import an existing block file' }), imp, h('div', { class: 'kt-row' }, impBtn));
     var share = btn('Copy share link', function () { var u = shareUrl(); A.copy(u, share); try { history.replaceState(null, '', u); } catch (e) { /* ignore */ } });
-    var reset = btn('Reset', function () { try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } history.replaceState(null, '', location.pathname); pick('teaser'); });
+    var reset = btn('Reset', function () { release(); try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } history.replaceState(null, '', location.pathname); pick('teaser'); });
     els.msg = h('p', { class: 'pc-note', 'aria-live': 'polite' });
     els.design = h('div', { class: 'bb-design' });
     els.checks = h('div', { class: 'bb-checks' });
@@ -383,4 +393,5 @@
   spec = normalise(load());
   build();
   renderStart(); renderDesign(); renderTabs(); refresh();
+  if (shared) status('Opened from a share link. Your own saved block is untouched until you change this one, and then it is kept as a backup.');
 })();

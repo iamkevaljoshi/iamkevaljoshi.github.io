@@ -14,7 +14,10 @@ scripts:
   - src: /assets/js/tools/aem-kit.js
   - src: /assets/js/tools/tokens.js
   - src: /assets/js/tools/tokens-ui.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-token-counter.css]
+network: true
+connect: ["https://api.anthropic.com", "https://generativelanguage.googleapis.com"]
+own_noscript: true
 faq:
   - q: "Is my text uploaded?"
     a: "Not for the OpenAI counts, the statistics or the token view: those run in your browser with tokenizer files hosted on this site. Text leaves your browser only when you click Count on a Claude or Gemini row, and then it goes straight from your browser to Anthropic or Google using your own key. It never passes through this site."

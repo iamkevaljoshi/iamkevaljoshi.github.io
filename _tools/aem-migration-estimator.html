@@ -4,7 +4,7 @@ seo_title: "AEM Cloud Service Migration Effort Estimator"
 description: "Free AEMaaCS migration effort estimator: upload a Best Practices Analyzer CSV, analyse your sitemap, and get development, QA and total effort with a timeline."
 lede: "Upload your Best Practices Analyzer (BPA) report and point it at your website. You'll get an effort estimate for code refactoring, content migration and QA, plus a timeline for your team size, with every assumption visible and editable."
 summary: "Estimate an AEM 6.x to AEM as a Cloud Service migration from your BPA report and live site: refactoring, content migration, QA effort, total person-days and a timeline. Every rate is editable."
-category: Migration
+category: AEM
 icon: estimate
 order: 6
 added: 2026-11-09 12:00:00 +0530
@@ -14,7 +14,9 @@ scripts:
   - src: /assets/js/tools/robots-txt.js
   - src: /assets/js/tools/aem-estimator.js
   - src: /assets/js/tools/aem-lts-estimator.js
-styles: [/assets/css/tools.css]
+styles: [/assets/css/tools.css, /assets/css/tools-image-optimiser.css, /assets/css/tools-estimator.css]
+network: true
+connect: ["https://r.jina.ai"]
 faq:
   - q: Where do I get the BPA report?
     a: "Install the Best Practices Analyzer package on your AEM 6.x author (ideally a recent copy of production), open it from Tools > Operations > Best Practices Analyzer, generate the report and choose Export to CSV. The file is usually called results.csv. The same report can be uploaded to Cloud Acceleration Manager."
