@@ -102,6 +102,13 @@
     if (!isFinite(p) || p <= 0 || tokens == null) return null;
     return tokens / 1e6 * p;
   }
+  /* The input price per million tokens for a model at a given prompt size. Models with tiers (Haiku 5.5)
+     switch to the higher price when the prompt is over the threshold. */
+  function priceFor(model, tokens) {
+    var p = model.price;
+    (model.tiers || []).forEach(function (t) { if (tokens > t.over) p = t.price; });
+    return p;
+  }
   function money(v) {
     if (v == null) return '';
     if (v === 0) return '$0';
@@ -182,20 +189,24 @@
 
   /* ---------- models and prices (editable in the page) ---------- */
   var CLAUDE_MODELS = [
+    { id: 'claude-opus-5-6', name: 'Claude Opus 5.6', price: 4, ctx: 1000000 },
     { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', price: 4, ctx: 1000000 },
+    { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', price: 2, ctx: 1000000 },
     { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', price: 2, ctx: 1000000 },
-    { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', price: 0.1, ctx: 1000000 },
+    /* Haiku 5.5 is priced by prompt length: $0.10/MTok up to 100,000 tokens, $0.50/MTok over it. */
+    { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', price: 0.1, ctx: 1000000, tiers: [{ over: 100000, price: 0.5 }] },
     { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', price: 8, ctx: 1000000 }
   ];
   var GEMINI_MODELS = [
-    { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', price: null, ctx: null },
-    { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', price: null, ctx: null }
+    { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', price: null, ctx: null },
+    { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', price: null, ctx: null }
   ];
-  var PRICES_AS_OF = '2026-11-03';
+  var PRICES_AS_OF = '2026-12-24';
+  var MODEL_SET_DATE = 'December 2026';
 
   var api = {
-    SCRIPTS: SCRIPTS, SAMPLES: SAMPLES, CLAUDE_MODELS: CLAUDE_MODELS, GEMINI_MODELS: GEMINI_MODELS, PRICES_AS_OF: PRICES_AS_OF,
-    analyse: analyse, scriptOf: scriptOf, ratios: ratios, cost: cost, money: money, chunks: chunks,
+    SCRIPTS: SCRIPTS, SAMPLES: SAMPLES, CLAUDE_MODELS: CLAUDE_MODELS, GEMINI_MODELS: GEMINI_MODELS, PRICES_AS_OF: PRICES_AS_OF, MODEL_SET_DATE: MODEL_SET_DATE,
+    analyse: analyse, scriptOf: scriptOf, ratios: ratios, cost: cost, priceFor: priceFor, money: money, chunks: chunks,
     countClaude: countClaude, countGemini: countGemini
   };
   root.KJTok = api;

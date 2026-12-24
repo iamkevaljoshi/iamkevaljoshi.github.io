@@ -183,7 +183,7 @@
     var idx = new Uint32Array(logits.length); for (var i = 0; i < idx.length; i++) idx[i] = i;
     return Array.prototype.slice.call(idx).sort(function (a, b) { return logits[b] - logits[a] || a - b; });
   }
-  /* The order models apply: temperature, then top-k, then top-p, then min-p. Returns probabilities over the whole vocabulary. */
+  /* The order Hugging Face transformers applies: temperature, then top-k, then top-p, then min-p (other runtimes can differ). Returns probabilities over the whole vocabulary. */
   function distribution(logits, o, order) {
     o = o || {}; var n = logits.length, T = o.temperature == null ? 1 : o.temperature;
     order = order || sortedOrder(logits);

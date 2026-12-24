@@ -10,7 +10,7 @@
   var BIG = 300000;
 
   var LOCAL = [
-    { key: 'o200k', kind: 'local', enc: 'o200k_base', name: 'OpenAI o200k_base', note: 'GPT-4o, GPT-4.1 and the o-series' },
+    { key: 'o200k', kind: 'local', enc: 'o200k_base', name: 'OpenAI o200k_base', note: 'GPT-5 family, GPT-4.1, GPT-4o and the o-series (gpt-oss uses o200k_harmony, the same vocabulary plus chat tokens)' },
     { key: 'cl100k', kind: 'local', enc: 'cl100k_base', name: 'OpenAI cl100k_base', note: 'GPT-4 and GPT-3.5' }
   ];
   var S = {
@@ -41,12 +41,12 @@
   /* ---------- rows ---------- */
   function rows() {
     var out = LOCAL.slice();
-    T.CLAUDE_MODELS.forEach(function (m) { out.push({ key: 'c:' + m.id, kind: 'claude', id: m.id, name: m.name, price: m.price, ctx: m.ctx }); });
+    T.CLAUDE_MODELS.forEach(function (m) { out.push({ key: 'c:' + m.id, kind: 'claude', id: m.id, name: m.name, price: m.price, ctx: m.ctx, tiers: m.tiers }); });
     T.GEMINI_MODELS.forEach(function (m) { out.push({ key: 'g:' + m.id, kind: 'gemini', id: m.id, name: m.name, price: m.price, ctx: m.ctx }); });
     S.custom.forEach(function (c) { out.push({ key: (c.provider === 'claude' ? 'c:' : 'g:') + c.id, kind: c.provider, id: c.id, name: c.id, custom: true }); });
     var seen = {}; return out.filter(function (r) { if (seen[r.key]) return false; seen[r.key] = 1; return true; });
   }
-  var priceOf = function (r) { var v = S.prices[r.key]; return v != null && v !== '' ? v : (r.price != null ? r.price : ''); };
+  var priceOf = function (r, tokens) { var v = S.prices[r.key]; return v != null && v !== '' ? v : (r.price != null ? (tokens != null ? T.priceFor(r, tokens) : r.price) : ''); };
 
   /* ---------- tokenizers ---------- */
   function loadEnc(name) {
@@ -161,7 +161,7 @@
       } else c.tokens.textContent = '—';
       c.how.textContent = how; c.how.className = 'tk-how' + (err ? ' pc-error' : '');
       c.share.textContent = tokens != null && r.ctx ? (tokens / r.ctx * 100).toFixed(tokens / r.ctx < 0.001 ? 4 : 2) + '%' : '—';
-      var cost = tokens != null ? T.cost(tokens, priceOf(r)) : null;
+      var cost = tokens != null ? T.cost(tokens, priceOf(r, tokens)) : null;
       c.cost.textContent = '';
       if (cost != null) { c.cost.appendChild(h('strong', { text: T.money(cost) })); c.cost.appendChild(h('small', { text: T.money(cost * 1000) + ' per 1,000' })); } else c.cost.textContent = priceOf(r) === '' ? 'Enter a price' : '—';
       c.vs.hidden = !showVs;
@@ -291,7 +291,7 @@
     els.cmpBox = h('div');
     var cmpBtn = h('button', { type: 'button', class: 'btn solid pc-sm', text: 'Compare languages', onclick: function () { cmpBtn.hidden = true; renderCompare(); } });
 
-    var prices = h('p', { class: 'muted kt-hint' }, 'Claude prices are per million input tokens as of ' + T.PRICES_AS_OF + ' (Haiku 5.5 is for prompts up to 100K tokens), from ', h('a', { href: 'https://platform.claude.com/docs/en/about-claude/pricing', rel: 'noopener', text: 'Anthropic' }), '. Prices change and are editable here. For OpenAI and Gemini, enter the current price from ', h('a', { href: 'https://openai.com/api/pricing/', rel: 'noopener', text: 'OpenAI' }), ' and ', h('a', { href: 'https://ai.google.dev/gemini-api/docs/pricing', rel: 'noopener', text: 'Google' }), '.');
+    var prices = h('p', { class: 'muted kt-hint' }, 'Claude prices are per million input tokens as of ' + T.PRICES_AS_OF + ' and the model set was chosen in ' + T.MODEL_SET_DATE + ' (Haiku 5.5 is $0.10 up to 100K tokens and $0.50 above, and the cost column switches automatically unless you edit the price), from ', h('a', { href: 'https://platform.claude.com/docs/en/about-claude/pricing', rel: 'noopener', text: 'Anthropic' }), '. Prices change and are editable here. For OpenAI and Gemini, enter the current price from ', h('a', { href: 'https://openai.com/business/pricing/#api', rel: 'noopener', text: 'OpenAI' }), ' and ', h('a', { href: 'https://aistudio.google.com/docs/pricing', rel: 'noopener', text: 'Google' }), '.');
 
     rootEl.textContent = '';
     rootEl.appendChild(input);

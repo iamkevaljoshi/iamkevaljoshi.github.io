@@ -323,7 +323,7 @@
     var raw = K.distribution(src.logits, { temperature: 1 }, src.order), d = K.distribution(src.logits, S.settings, src.order);
     var top = src.order.slice(0, 12);
     out.appendChild(h('div', { class: 'me-tiles' }, stat('Tokens still possible', fmt(d.kept)), stat('Top choice', pct(d.probs[top[0]])), stat('Effective choices', Math.exp(K.entropy(d)).toFixed(1))));
-    out.appendChild(h('p', { class: 'muted kt-hint', text: 'Faint bar: probability before your settings. Solid bar: after temperature, top-k, top-p and min-p (applied in that order).' }));
+    out.appendChild(h('p', { class: 'muted kt-hint', text: 'Faint bar: probability before your settings. Solid bar: after temperature, top-k, top-p and min-p (applied in that order, as Hugging Face transformers does; other runtimes can differ).' }));
     out.appendChild(bars(top.map(function (id) { return { label: src.text(id), p: d.probs[id], ghost: raw.probs[id] }; })));
     var mass = 0; top.forEach(function (id) { mass += d.probs[id]; });
     if (mass < 0.995) out.appendChild(h('p', { class: 'muted kt-hint', text: 'These 12 tokens hold ' + pct(mass) + ' of the probability; the rest is spread over ' + fmt(Math.max(0, d.kept - 12)) + ' other tokens.' }));

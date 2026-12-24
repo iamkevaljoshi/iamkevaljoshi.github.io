@@ -25,7 +25,7 @@ faq:
   - q: "Is this how Claude, ChatGPT and Gemini work?"
     a: "The outline is the same: a request is built, turned into tokens, run through a transformer, and one token is chosen at a time. But the exact sizes, templates and system prompts of hosted models are not published, so this tool shows only open models and says so rather than inventing numbers."
   - q: "How do I know the numbers are real?"
-    a: "The parameter counts match each model's published total. The chat templates were checked against the official ones on 26 test conversations, including tool calls and Hindi, with no differences. The GPT-2 examples were computed once with PyTorch and stored with an error below 0.00002 in any probability. The live model, run at 16-bit in the browser, matched PyTorch's full-precision output on two test prompts: the same token ids, the same top-10 order, probabilities within 0.0004, and identical generated text. The sampling settings were checked against Hugging Face's own implementation."
+    a: "The parameter counts match each model's published total. The chat templates were checked against the official ones on 26 test conversations, including tool calls and Hindi, with no differences. The GPT-2 examples were computed once with PyTorch and stored with an error below 0.00002 in any probability. The live model, run at 16-bit in the browser, matched PyTorch's full-precision output on two test prompts: the same token ids, the same top-10 order, probabilities within 0.0004, and identical generated text. The sampling settings were checked against Hugging Face's own implementation. The sampling order shown (temperature, then top-k, then top-p, then min-p) is the order Hugging Face transformers applies; other runtimes, such as llama.cpp, can order the samplers differently, so the same settings can give different results elsewhere."
   - q: "Why is the smaller live model less accurate?"
     a: "The 8-bit and 4-bit versions store the model's weights with less precision to make the download smaller. For a model this small that changes the probabilities noticeably: in one test the top token's probability dropped from 83% in the full model to 59% at 8-bit and 34% at 4-bit. That is why the 16-bit version, which matches the full model almost exactly, is the default."
   - q: "Why is it slow on my device?"
@@ -37,7 +37,7 @@ faq:
   - q: "Where is the model stored, and how do I remove it?"
     a: "Your browser keeps the downloaded files in its cache so the next visit is instant. To remove them, clear this site's data in your browser settings."
   - q: "Why these models?"
-    a: "They are open, small enough to run in a browser, and cover a range of sizes, from 124 million to 8 billion parameters, so you can see how size changes memory use and speed. GPT-2 is MIT-licensed and SmolLM2 is Apache-2.0."
+    a: "They are open, small enough to run in a browser, and cover a range of sizes, from 124 million to 8 billion parameters, so you can see how size changes memory use and speed. GPT-2 is MIT-licensed and SmolLM2 is Apache-2.0. The model set was chosen in November 2026, and newer small open models (for example Qwen3 0.6B) exist."
 ---
 <div class="kt-tool">
   <div id="ajTool" class="aj-tool" data-data="{{ '/assets/data/ai-journey/' | relative_url }}" data-gt="{{ '/assets/libs/gpt-tokenizer/' | relative_url }}" data-tjs="{{ '/assets/libs/transformers/transformers.min.js' | relative_url }}">
