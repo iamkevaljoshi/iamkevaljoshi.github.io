@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tool FAQ check: FAQ text is printed unescaped by _layouts/tool.html, so a raw "<x" would become real HTML.
+// Tool FAQ check: _layouts/tool.html prints FAQ text with escape_once, so write literal angle brackets as &lt; and &gt; (a raw "<x" would be flagged).
 import fs from 'node:fs';
 import { argRoot, isMain, parseFrontMatter, Report, rel, sourceFiles } from './lib.mjs';
 

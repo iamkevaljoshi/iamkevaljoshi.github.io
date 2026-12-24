@@ -21,6 +21,8 @@ connect: ["https://r.jina.ai", "https://api.microlink.io", "https://*.microlink.
 faq:
   - q: Is my data stored anywhere?
     a: No. The comparison runs in your browser. To read and screenshot the two pages, the URLs are sent to Jina Reader (and, only if its screenshot fails, Microlink). Nothing is saved on this site. Optional settings and an API key you choose to remember stay in your browser's local storage.
+  - q: Can I share a comparison with a colleague?
+    a: Yes. After a run, the two page addresses are placed in the link's #fragment (#src=...&dst=...). Anyone who opens that link gets the same two addresses filled in and can run the comparison themselves. The fragment stays in the browser and is not sent to this site, but the address bar and your browser history contain it, so do not share the link if the addresses are private.
   - q: Can I compare pages behind a login, a VPN or on staging?
     a: The fetching services can only reach public pages. For anything else, open the page yourself, copy its HTML (View source, or Copy outerHTML in DevTools) and take a full-page screenshot, then paste and upload them under Advanced options.
   - q: Why is the pixel match low when the pages look the same?
@@ -101,7 +103,7 @@ faq:
         <span>Jina Reader API key <small>optional: renders JavaScript-built pages and raises rate limits. <a href="https://jina.ai/reader/" target="_blank" rel="noopener">Get a free key</a></small></span>
         <input name="pcKey" type="password" autocomplete="off" spellcheck="false" placeholder="jina_…">
       </label>
-      <label class="pc-check"><input name="pcRemember" type="checkbox"> Remember the key in this browser</label>
+      <label class="pc-check"><input name="pcRemember" type="checkbox"> Remember the key in this browser (stored unencrypted)</label>
       <label class="pc-check"><input name="pcNoCache" type="checkbox" checked> Always fetch fresh pages (skip cache)</label>
     </div>
     <fieldset class="pc-manual">

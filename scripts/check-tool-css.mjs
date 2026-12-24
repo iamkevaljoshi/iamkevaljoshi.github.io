@@ -15,6 +15,7 @@ const args = process.argv.slice(2);
 const oi = args.indexOf('--original');
 const originalFile = oi > -1 ? args.splice(oi, 2)[1] : null;
 const built = path.resolve(args[0] || path.join(ROOT, '_site'));
+if (!fs.existsSync(path.join(built, 'tools'))) { console.error('No built tools folder at ' + built + '/tools. Build the site first (jekyll build -d <dir>) and pass the folder: node scripts/check-tool-css.mjs <dir> [--original <old tools.css>]'); process.exit(2); }
 const cssDir = path.join(ROOT, 'assets/css');
 function parse(css){ // top-level chunks with comments
   const chunks=[];let i=0;const n=css.length;
