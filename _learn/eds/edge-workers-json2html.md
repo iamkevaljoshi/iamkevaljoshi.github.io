@@ -101,7 +101,7 @@ You get real pages: fast, in the sitemap and the index, and resilient if your ba
 
 ## Request time: an edge worker
 
-An edge worker is your own JavaScript on the CDN in front of EDS. Either you use your own CDN (for example Cloudflare, Fastly, Akamai or CloudFront) or, on the Adobe-managed CDN, AEM Edge Functions (in beta when the blog post was written, so check status). It can authenticate, personalise, call APIs with secrets and rewrite HTML in flight.
+An edge worker is your own JavaScript on the CDN in front of EDS. Either you use your own CDN (for example Cloudflare, Fastly, Akamai or CloudFront) or, on the Adobe-managed CDN, AEM Edge Functions (generally available from release 2026.8.0 at the time of writing, December 2026; you declare them in `edgeFunctions.yaml` and deploy them through a Cloud Manager configuration pipeline). It can authenticate, personalise, call APIs with secrets and rewrite HTML in flight.
 
 The cost is that it sits on the critical path of each request it handles. Latency rises on cache misses, a backend outage can become a page outage, and the composed HTML exists only in the CDN cache, not in the sitemap or index. Every worker needs timeouts and a fallback so the page still renders without the dynamic part.
 
