@@ -49,7 +49,7 @@ Facts below are as of 30 November 2026, from Adobe's release roadmap and the AEM
 | LTS service packs | SP1 28 Aug 2025, SP2 19 Feb 2026, SP3 20 Aug 2026 (all activated); SP4 18 Feb 2027, SP5 20 May 2027, SP6 19 Aug 2027, SP7 18 Nov 2027 (targets) | Release roadmap |
 | Patch policy | Adopt each service pack as it appears and plan for quarterly updates; security fixes only for the latest service pack | Release roadmap |
 
-One more date, from a different Adobe knowledge-base translation: an Adobe lifecycle article states extended support (critical fixes only) for AEM 6.5 until 28 February 2028, with each service pack supported for about 18 months but never beyond the product-level end date. I could only read that in another language, so treat it as something to confirm.
+One more date, from Adobe's English lifecycle article (KB ka-42541, updated 10 December 2026): extended support for AEM 6.5 runs until February 2028, but only if you have approved extended support. Each service pack is supported for up to 18 months from its release, until 28 February 2027. The article says 6.5.26.0 (SP26) is the last supported service pack for 6.5, and that under extended support security fixes are only available on that last service pack.
 
 ![Support timeline from January 2026 to December 2028 comparing AEM 6.5 on Managed Services and on premise, AEM 6.5 LTS with its service packs, and AEM as a Cloud Service with continuous delivery, and listing the questions to ask Adobe]({{ '/assets/img/blog/aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide/01-support-timeline.svg' | relative_url }}){: width="1200" height="540" loading="lazy" decoding="async"}
 
@@ -58,7 +58,7 @@ One more date, from a different Adobe knowledge-base translation: an Adobe lifec
 Three gaps, each worth a written answer from Adobe.
 
 1. **The support end date for AEM 6.5 LTS.** I could not find one in the English documentation I opened. The roadmap lists service packs through November 2027, and the FAQ says LTS is the branch that will receive new features, but neither is a lifecycle statement. Without it you cannot say whether LTS buys you three years or ten.
-2. **Extended support for 6.5 and how it applies to your contract.** If one translation of Adobe's KB is right, critical-fix support runs to February 2028. Whether and how you access it depends on your agreement.
+2. **Extended support for 6.5 and how it applies to your contract.** Adobe's English KB says extended support runs to February 2028 if it has been approved, with security fixes only on SP26. Whether and how you access it depends on your agreement.
 3. **The Managed Services position after 31 August 2026.** The date has passed. If you are an AMS customer, your contractual position, any extension and the migration support you are entitled to are questions for your account team now, not in 2027.
 
 ## What AEM 6.5 LTS is
@@ -82,7 +82,7 @@ The cost side of Cloud Service is not only licence. It is a different operating 
 - **No custom run modes, no reverse replication, no custom replication agents, no Classic UI customisation, no native binaries.** Each is a finding to look for in your estate.
 - **Ephemeral file system.** Do not write persistent state to disk.
 - **Immutable and mutable content split.** Code and content deploy in different ways. See the post on {% include post-link.html url="/blog/2027/02/aem-filter-xml-repoinit-cloud-service/" text="packages and repoinit" date="9 February" %}.
-- **Runtime changes you do not schedule.** The 2026.9 release notes already carry plan-ahead notices for Java API deprecations and a Java 25 runtime upgrade.
+- **Runtime changes you do not schedule.** The 2026.11.0 and 2026.12.0 release notes carry plan-ahead notices for Java API deprecations and a Java 25 runtime upgrade. At the time of writing (December 2026), lower environments move to Java 25 from January to April 2027, and staging and production in May 2027.
 
 In exchange you get no upgrade projects, elastic scale, a managed CDN and WAF, and the features that are built for the Cloud Service.
 
@@ -181,8 +181,8 @@ If you are weighing this decision and want an independent view, [get in touch](/
 - [Experience Manager releases roadmap](https://experienceleague.adobe.com/en/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap) (Adobe Experience League, updated 25 November 2026)
 - [AEM 6.5 LTS frequently asked questions](https://experienceleague.adobe.com/en/docs/experience-manager-65-lts/content/release-notes/faq) (Adobe Experience League, updated 29 September 2026)
 - [Release notes for Adobe Experience Manager 6.5 LTS](https://experienceleague.adobe.com/en/docs/experience-manager-65-lts/content/release-notes/service-pack/ga) (Adobe Experience League)
-- [AEM 6.5 on-premise support timeline and service pack policy](https://experienceleague.adobe.com/zh-hans/docs/experience-cloud-kcs/kbarticles/ka-42541) (Adobe knowledge base; the extended-support date is from this Chinese-language version and needs confirming)
+- [AEM 6.5 on-premise support timeline and service pack policy](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-42541) (Adobe knowledge base, updated 10 December 2026)
 - [AEM as a Cloud Service development guidelines](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/development-guidelines) (Adobe Experience League)
-- [2026.9.0 release notes for Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-9-0) (Adobe Experience League)
+- [2026.11.0 release notes for Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0) (Adobe Experience League)
 - [AEM Eventing overview](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/aem-eventing/overview) (Adobe Experience League)
 - [Extending Adobe Experience Manager as a Cloud Service using App Builder](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/configuring-and-extending/app-builder/extending-aem-with-app-builder) (Adobe Experience League)
