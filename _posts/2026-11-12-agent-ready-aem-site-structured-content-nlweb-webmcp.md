@@ -86,7 +86,9 @@ My take: **don't deploy NLWeb because of NLWeb. Publish excellent Schema.org dat
 ```html
 <form toolname="requestCallback"
       tooldescription="Asks a mortgage adviser to call the user back within one working day."
-      action="/content/bank/en/contact/callback">
+      method="post"
+      action="/bin/bank/callback">
+  <input type="hidden" name=":csrf" value="(token generated server-side for this session)">
   <label for="cb-name">Name</label>
   <input id="cb-name" name="name" autocomplete="name" required>
 
@@ -102,6 +104,8 @@ My take: **don't deploy NLWeb because of NLWeb. Publish excellent Schema.org dat
   <button type="submit">Request a call back</button>
 </form>
 ```
+
+The form uses `method="post"` on purpose. A form without a method sends a GET request, which would put the name and phone number in the URL, the CDN logs and your analytics. The `action` points at a dedicated endpoint (a servlet, or the endpoint of your forms solution), not at a `/content/...` page path, which Dispatcher filters normally block. `/bin/bank/callback` is an illustrative path, and you must allow it explicitly in the Dispatcher filters. The endpoint must validate every field on the server, because an agent-filled form is still untrusted input, and it should check a CSRF token (the hidden field above is a placeholder for whatever mechanism your platform uses) and rate-limit requests. The WebMCP attributes only describe the form to an agent. They don't replace any of that.
 
 When an agent invokes the tool, Chrome focuses the form and fills it in, visibly. Unless the form has `toolautosubmit`, **the user still presses submit.** Browsers that don't support WebMCP ignore the attributes and the form works as normal. Chrome describes the declarative API as being in an origin trial and "under active discussion".
 

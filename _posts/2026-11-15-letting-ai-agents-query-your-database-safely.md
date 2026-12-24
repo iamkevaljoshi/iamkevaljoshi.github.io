@@ -30,8 +30,8 @@ This post is how I set that up. It covers the threat model, two real incidents w
 - **Safety lives in the database, not in the prompt or the MCP server's "read-only" flag.** A dedicated role with `SELECT` on specific views is a control. A system prompt saying "never modify data" is a suggestion.
 - **Never give an agent the application's credentials,** a superuser, Supabase's `service_role` key or anything that bypasses row-level security.
 - **Read-only should mean read-only by privilege,** or better, a connection to a read replica, not a transaction mode the session can switch off.
-- **Expose views, not tables.** Curate columns, mask personal data and give the model clean names and comments.
-- **Use row-level security** (Postgres RLS, Oracle VPD, MongoDB views with restricted privileges) when the agent acts for a specific user or tenant.
+- **Expose views, not tables.** The agent role gets `SELECT` on curated views only, and nothing on the base tables. Curate columns, mask personal data and give the model clean names and comments.
+- **Use row-level security** (Postgres RLS, Oracle VPD, MongoDB views with restricted privileges) when the agent acts for a specific user or tenant. In Postgres, put the view in the hands of a dedicated non-superuser owner without `BYPASSRLS`, and `FORCE` RLS on the base tables. Do not use `security_invoker` for this: it needs base-table grants for the agent.
 - **Enforce limits server-side:** statement timeout, row and byte caps, connection limits, and a separate pool so an agent can't starve the application.
 - **Prefer parameterised tools to free-form SQL** for anything customer-facing. Keep free SQL for internal analysts on a replica.
 - **Log every query with the agent, user and conversation that caused it.**
@@ -71,7 +71,7 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) is how most agent
 |---|---|---|
 | **Free-form SQL or query tools** | Community Postgres and MySQL servers, vendor servers for Supabase, Neon and others | Run any statement the connection's role permits |
 | **Vendor servers with guardrails** | [MongoDB MCP Server](https://github.com/mongodb-js/mongodb-mcp-server) (read-only mode, disabled tools, document and byte caps, collection-scan rejection) | Run find/aggregate and metadata operations within configured limits |
-| **Curated tool servers** | [MCP Toolbox for Databases](https://github.com/googleapis/genai-toolbox) (tools defined as parameterised SQL in YAML), your own server | Call named tools with typed parameters; no free SQL |
+| **Curated tool servers** | [MCP Toolbox for Databases](https://github.com/googleapis/mcp-toolbox) (tools defined as parameterised SQL in YAML), your own server | Call named tools with typed parameters; no free SQL |
 
 - **Server flags are defence in depth, not the boundary.** MongoDB's `--readOnly` and `--indexCheck` are useful, but configure the database role as if they didn't exist.
 - **MCP tool annotations** such as `readOnlyHint` are hints for the client, not enforcement.
@@ -139,26 +139,42 @@ Agents query a small, well-named schema far better than a 400-table ERP. Views g
 - **Pre-joined, business-friendly shapes:** `v_orders_summary` with `order_date`, `region`, `net_amount_gbp` is far easier to query correctly than five normalised tables.
 - **Comments the model can read.** Many MCP servers pass table and column comments to the model.
 
+The pattern I recommend for PostgreSQL has three parts: the base tables live in their own schema, a dedicated login-less role owns the views, and the agent role is granted the views and nothing else. The view owner gets only column-level `SELECT` on the columns the views use, so the owner itself can't read a token column either.
+
 ```sql
-CREATE SCHEMA agent_api;
+-- Base tables are owned by the application's owner role, in schema app.
+-- Roles (agent_sales_analyst is created in Layer 1):
+CREATE ROLE agent_api_owner NOLOGIN NOSUPERUSER NOBYPASSRLS;
+
+-- The view owner may read only the columns the views need
+GRANT USAGE ON SCHEMA app TO agent_api_owner;
+GRANT SELECT (id, tenant_id, customer_id, created_at, status, net_amount) ON app.orders TO agent_api_owner;
+GRANT SELECT (id, tenant_id, region) ON app.customers TO agent_api_owner;
+
+CREATE SCHEMA agent_api AUTHORIZATION agent_api_owner;
+SET ROLE agent_api_owner;
 
 CREATE VIEW agent_api.v_orders_summary
 WITH (security_barrier = true) AS
-SELECT o.id            AS order_id,
+SELECT o.id               AS order_id,
        o.created_at::date AS order_date,
        c.region,
-       c.tenant_id,
        o.status,
-       o.net_amount    AS net_amount_gbp
-FROM orders o
-JOIN customers c ON c.id = o.customer_id;
+       o.net_amount       AS net_amount_gbp
+FROM app.orders o
+JOIN app.customers c ON c.id = o.customer_id;
 
 COMMENT ON VIEW agent_api.v_orders_summary IS
   'One row per order. Amounts in GBP excluding VAT. Use for revenue and order counts.';
 
+RESET ROLE;
+
 GRANT USAGE ON SCHEMA agent_api TO agent_sales_analyst;
 GRANT SELECT ON agent_api.v_orders_summary TO agent_sales_analyst;
+-- No grants at all on app.* for agent_sales_analyst
 ```
+
+Why this shape? By default a PostgreSQL view runs with the **view owner's** privileges, so the agent needs no access to the tables underneath. That is what makes "views, not tables" a real boundary. The alternative, `security_invoker = true`, checks the **caller's** privileges instead. That would force you to grant the agent `SELECT` on the base tables, and the agent could then query them directly (see [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html)). Layer 4 builds on this view.
 
 In MongoDB, a **view** defined with an aggregation `$project` stage does the same job, and you grant `find` on the view without granting anything on the underlying collection.
 
@@ -170,20 +186,42 @@ An internal analyst agent may legitimately see every region. A customer-facing a
 
 ### PostgreSQL
 
-```sql
-ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
-ALTER TABLE orders FORCE ROW LEVEL SECURITY;   -- applies to the table owner too
+The policies go on **both** tables the view reads, because the view joins `customers` as well as `orders`. The final setup was run on PostgreSQL 15.18, with the agent role unable to read base tables or other tenants.
 
-CREATE POLICY tenant_isolation ON orders
+```sql
+ALTER TABLE app.orders    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE app.orders    FORCE  ROW LEVEL SECURITY;   -- applies to the table owner too
+ALTER TABLE app.customers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE app.customers FORCE  ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_isolation ON app.orders
   FOR SELECT
-  USING (tenant_id = current_setting('app.tenant_id')::bigint);
+  USING (tenant_id = nullif(current_setting('app.tenant_id', true), '')::bigint);
+
+CREATE POLICY tenant_isolation ON app.customers
+  FOR SELECT
+  USING (tenant_id = nullif(current_setting('app.tenant_id', true), '')::bigint);
 ```
 
-The agent's backend sets `app.tenant_id` from the authenticated user's session **before** handing the connection to the agent's tools, never from anything the model produces. Three details catch people out:
+`current_setting('app.tenant_id', true)` returns NULL when the setting is missing, and the `nullif` turns an empty string (what you see after a transaction-local setting ends) into NULL too. A NULL comparison matches no rows, so a request with no tenant fails closed: it returns nothing and doesn't raise an error. `FORCE` also applies the policies to the application's own owner role, so give your application roles their own policies.
 
-- **Superusers and roles with `BYPASSRLS` skip policies.** So do table owners, unless you `FORCE` it. The agent role must be none of these.
-- **Views run with the owner's privileges by default,** so RLS on the base table can be bypassed through a view. On Postgres 15 and later, create views with `security_invoker = true` when you rely on RLS underneath.
-- **A user-settable setting is only safe if the agent can't set it.** If the agent can run free SQL, it can run `SELECT set_config('app.tenant_id', '42', false)`. For free-SQL agents, use a database role per tenant or a connection the agent can't reconfigure; for parameterised tools, set it in your code.
+The agent's backend sets `app.tenant_id` from the authenticated user's session **before** handing the connection to the agent's tools, never from anything the model produces. For a pooled connection, do it per request, inside a transaction:
+
+```sql
+BEGIN;
+SELECT set_config('app.tenant_id', '42', true);   -- true = local to this transaction, like SET LOCAL
+-- the agent's query runs here
+SELECT * FROM agent_api.v_orders_summary;
+COMMIT;                                            -- the setting is gone again
+```
+
+I ran this as the agent role. With `app.tenant_id` set to 42 the view returned only tenant 42's two orders, with no setting it returned zero rows, and `SELECT * FROM app.orders` failed with `permission denied`. Three details catch people out:
+
+- **Superusers and roles with `BYPASSRLS` skip policies.** So do table owners, unless you `FORCE` it. The agent role must be none of these, and neither must the **view owner**. I tested a view owned by a `BYPASSRLS` role: the agent saw every tenant's rows despite the policies. Keep the owner a plain `NOLOGIN` role like `agent_api_owner`.
+- **Don't use `security_invoker` here, and know what it costs.** With `security_invoker = true` the view checks the caller's privileges, so RLS applies to the agent directly. That works, but the agent then needs `SELECT` on the base tables. Column-level grants limit it to the granted columns (and the policies still limit the rows), yet the agent can query those tables without your view. Use it only if that is acceptable. PostgreSQL 15 or later is required.
+- **A user-settable setting is only safe if the agent can't set it.** If the agent can run free SQL, it can run `SELECT set_config('app.tenant_id', '7', false)` and I confirmed it then reads tenant 7. For free-SQL agents, use one database role per tenant and key the policy on `session_user`, for example `tenant_id = (SELECT t.tenant_id FROM app.agent_tenants t WHERE t.role_name = session_user)`, with `SELECT` on that mapping table granted to the view owner. I tested that: changing `app.tenant_id` had no effect. For parameterised tools, set the value in your code.
+
+Official references: [row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html), [GRANT](https://www.postgresql.org/docs/current/sql-grant.html) (column privileges) and [CREATE ROLE](https://www.postgresql.org/docs/current/sql-createrole.html) (`BYPASSRLS`).
 
 ### Other engines
 
@@ -220,24 +258,49 @@ Also cap the result **before** it reaches the model. Ten thousand rows in a cont
 Free-form SQL is wonderful for an internal analyst exploring a reporting replica. For anything customer-facing, or anything that can see personal data, I recommend **named tools with typed parameters**:
 
 ```yaml
-# MCP Toolbox for Databases style: the agent can call this, and nothing else
-tools:
-  order_status_for_customer:
-    kind: postgres-sql
-    source: orders-replica
-    description: Status and dates of one order belonging to the signed-in customer.
-    parameters:
-      - name: order_number
-        type: string
-        description: The order number the customer quoted, e.g. A-102938.
-    statement: |
-      SELECT order_number, status, created_at, shipped_at
-      FROM agent_api.v_customer_orders
-      WHERE order_number = $1
-      LIMIT 1;
+# MCP Toolbox for Databases (current kind-based YAML, checked December 2026)
+kind: source
+name: orders-replica
+type: postgres
+host: replica.internal.example
+port: 5432
+database: shop
+user: ${TOOLBOX_DB_USER}
+password: ${TOOLBOX_DB_PASSWORD}
+---
+kind: authService
+name: customer-oidc
+type: google            # Toolbox's built-in OIDC support; see its authentication docs
+clientId: ${GOOGLE_CLIENT_ID}
+---
+kind: tool
+name: order_status_for_customer
+type: postgres-sql
+source: orders-replica
+description: Status and dates of one order belonging to the signed-in customer.
+parameters:
+  - name: customer_ref
+    type: string
+    description: Filled in by Toolbox from the verified login token. Not supplied by the model.
+    authServices:
+      - name: customer-oidc
+        field: sub
+  - name: order_number
+    type: string
+    description: The order number the customer quoted, e.g. A-102938.
+statement: |
+  SELECT order_number, status, created_at, shipped_at
+  FROM agent_api.v_customer_orders
+  WHERE customer_ref = $1
+    AND order_number = $2
+  LIMIT 1;
 ```
 
-The customer identity comes from the authenticated session and RLS, not from a parameter the model fills in. The model chooses *which* tool and *which* order number; it never writes SQL. Prompt injection can still make it call the tool with odd arguments, but the worst case is now "looked up one of the customer's own orders".
+The YAML above follows the [Toolbox documentation](https://mcp-toolbox.dev/documentation/configuration/tools/) as I read it in December 2026. An authenticated parameter is filled from a verified ID token, takes no value from the model and is not part of the tool's input. The token's claim (here `sub`) is bound to `$1`.
+
+Be clear about what this does and doesn't do. **Toolbox runs every tool on one shared connection pool,** and a statement is a single query. It has no hook that runs `SET LOCAL app.tenant_id` for each user, so the Layer 4 row-level security policy can't tell users apart through Toolbox. Here the boundary is the `WHERE customer_ref = $1` clause, which is fixed in the YAML and filled from the verified token. The database role behind the source should still see only the curated view, with no base-table privileges. Read the Toolbox authentication docs for how your client must send the token. If you want row-level security to do the work, use your own MCP server or API layer that opens a transaction, runs `set_config('app.tenant_id', ..., true)` from the authenticated session and then runs the query, as shown in Layer 4.
+
+The model chooses *which* tool and *which* order number; it never writes SQL. Prompt injection can still make it call the tool with odd arguments, but the worst case is now "looked up one of the customer's own orders".
 
 | | Free-form SQL | Parameterised tools |
 |---|---|---|
@@ -313,7 +376,7 @@ If you're connecting agents to production data, or to AEM, and want a review of 
 - [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (Simon Willison)
 - [Model Context Protocol](https://modelcontextprotocol.io/) (modelcontextprotocol.io)
 - [MongoDB MCP Server](https://github.com/mongodb-js/mongodb-mcp-server) (GitHub)
-- [MCP Toolbox for Databases](https://github.com/googleapis/genai-toolbox) (GitHub)
+- [MCP Toolbox for Databases](https://github.com/googleapis/mcp-toolbox) (GitHub)
 - [Row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) (PostgreSQL documentation)
 - [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html) (PostgreSQL documentation)
 - [Client connection defaults](https://www.postgresql.org/docs/current/runtime-config-client.html) (PostgreSQL documentation)
