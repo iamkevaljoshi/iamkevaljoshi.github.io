@@ -3,7 +3,7 @@ layout: post
 title: "Digital accessibility for Indian banks and insurers: RBI, SEBI, IS 17802 and the accessible PDF problem"
 seo_title: "Digital Accessibility for Indian Banks: RBI, SEBI, IS 17802"
 description: "Digital accessibility for Indian banks and insurers in 2026: the Supreme Court ruling, RBI and SEBI requirements, IS 17802, KYC journeys and accessible PDFs."
-ai_summary: "Indian banks, brokers and insurers now face a layered accessibility obligation. On 30 April 2025 the Supreme Court held in Pragya Prasun v Union of India and Amar Jain v Union of India that the right to digital access is part of the right to life under Article 21, and directed regulators to act. RBI's KYC Master Directions say no application from a person with a disability may be rejected without application of mind, with reasons recorded, and that liveness checks must not exclude persons with special needs. SEBI's circular of 31 July 2025 requires regulated entities to make digital platforms accessible by design, undergo an accessibility audit by IAAP-accredited professionals including usability testing with persons with disabilities, publish documents as accessible tagged PDFs, and ensure newly procured solutions conform to WCAG, IS 17802 and GIGW; responsibility stays with the regulated entity. IS 17802 is India's adoption of EN 301 549 V3.2.1, whose web clauses are WCAG 2.1 Level A and AA. Teams should audit against WCAG 2.2 AA, fix KYC journeys and PDF templates first, and keep dated evidence. This is not legal advice."
+ai_summary: "Indian banks, brokers and insurers now face a layered accessibility obligation. On 30 April 2025 the Supreme Court held in Pragya Prasun v Union of India and Amar Jain v Union of India that the right to digital access is part of the right to life under Article 21, and directed regulators to act. RBI's KYC Master Directions say no application from a person with a disability may be rejected without application of mind, with reasons recorded, and that liveness checks must not exclude persons with special needs. SEBI's circular of 31 July 2025 (with later extension circulars; the current deadline for appointing an IAAP auditor, auditing and remediating is 31 January 2027) requires regulated entities to make digital platforms accessible by design, undergo an accessibility audit by IAAP-accredited professionals including usability testing with persons with disabilities, publish documents as accessible tagged PDFs, and ensure newly procured solutions conform to WCAG, IS 17802 and GIGW; responsibility stays with the regulated entity. IS 17802 is India's adoption of EN 301 549 V3.2.1, whose web clauses are WCAG 2.1 Level A and AA. Teams should audit against WCAG 2.2 AA, fix KYC journeys and PDF templates first, and keep dated evidence. This is not legal advice."
 date: 2026-12-11 10:00:00 +0530
 category: digital-experience
 tags: [Accessibility, India, RBI, SEBI, IS 17802, WCAG, KYC, PDF accessibility, Banking]
@@ -27,10 +27,11 @@ This post sets out what I could verify from primary sources, what is secondary, 
 ## TL;DR
 
 - **The Supreme Court moved the baseline.** On 30 April 2025 it held that the right to digital access is part of the right to life and personal liberty under Article 21, in the cases brought by acid attack survivors and persons with visual disabilities about digital KYC. It directed the Government and regulators, including RBI and SEBI, to act.
-- **RBI's KYC rules already say the important things.** The Master Directions state that no application for onboarding or periodic KYC updation shall be rejected without application of mind, with reasons recorded by the officer, and that the liveness check shall not result in exclusion of persons with special needs.
+- **RBI's KYC rules already say the important things.** The KYC Directions (2nd Amendment, August 2025) state that no application for onboarding or periodic KYC updation shall be rejected without application of mind, with reasons recorded by the officer, and that the liveness check shall not result in exclusion of persons with special needs.
+- **SEBI's deadline is 31 January 2027.** SEBI's circular of 30 October 2026 extended the time to appoint an IAAP auditor, conduct the accessibility audit and remediate the findings to that date. Everything else in the earlier circulars is unchanged. See the deadline table below.
 - **SEBI's circular of 31 July 2025 is the most concrete.** It requires accessible-by-design platforms, an accessibility audit through IAAP-accredited professionals including usability testing by persons with disabilities, accessible tagged PDFs for circulars and investor documents, and conformance of newly developed or procured solutions. Responsibility stays with the regulated entity.
 - **IS 17802 is the technical reference.** Part 1 is a technical adoption of EN 301 549 V3.2.1, so for web content the bar is WCAG 2.1 Level A and AA. Build to WCAG 2.2 AA so that the next revision does not mean rework.
-- **I could not verify an equivalent IRDAI circular.** If you are an insurer, check IRDAI's current circulars and your RBI or SEBI obligations for group entities. Do not assume you are outside the scope.
+- **I could not verify an equivalent IRDAI circular.** The Department of Financial Services has published accessibility standards for the insurance sector, which I describe below. If you are an insurer, check IRDAI's current circulars and your RBI or SEBI obligations for group entities. Do not assume you are outside the scope.
 - **Fix three things first:** KYC journeys, statement and notice PDFs at template level, and third-party journeys such as payment, video KYC and chat.
 - **Keep evidence.** A dated audit, defect register, remediation plan and accessibility statement are worth more than a promise.
 
@@ -42,7 +43,7 @@ I find it useful to separate the layers. Binding sources can create liability. G
 |---|---|---|
 | Constitutional | Article 21 as read in the 30 April 2025 Supreme Court judgment | Binding principle with directions to the State and regulators |
 | Statute | Rights of Persons with Disabilities (RPwD) Act, 2016 and the 2017 Rules | Binding. Secondary sources summarise rule 15 as pointing websites, apps and other ICT to IS 17802; read the Rules text with counsel |
-| Banking | RBI KYC Master Directions | Binding on regulated entities |
+| Banking | RBI circular RBI/2025-26/74 of 14 August 2025 and the RBI KYC Directions | Binding on regulated entities |
 | Securities | SEBI circular SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/111 of 31 July 2025 | Binding on SEBI regulated entities, named "mandatory compliance" in its title |
 | Standard | IS 17802 Parts 1 and 2 (BIS), WCAG 2.1 and GIGW 3.0 | The technical yardsticks that the above point to |
 
@@ -61,9 +62,13 @@ From the extracts of the judgment and the law-firm summaries I could access (I d
 
 You do not need to read all of it to act. You do need to know that it is the reason regulators moved, and that it makes exclusion from digital KYC a rights issue, not a usability issue.
 
-## RBI: the KYC Master Directions
+## RBI: the circular and the KYC Directions
 
-RBI's KYC Master Directions, as published on RBI's website, now contain disability-specific language. Two lines matter most. The first says that no application for onboarding or periodic updation of KYC shall be rejected without application of mind, and the reasons for rejection shall be duly recorded by the officer concerned, with persons with disabilities named in the sentence. The second says: "The liveness check shall not result in exclusion of person with special needs."
+**RBI/2025-26/74 of 14 August 2025.** RBI issued a circular titled "Compliance with Hon'ble Supreme Court Order dated April 30, 2025" in the Pragya Prasun and Amar Jain cases. Its addressees on RBI's website are all banks, NBFCs (including housing finance companies), all-India financial institutions, credit information companies, payment system providers and participants, and authorised persons in foreign exchange. I read the title and addressees on rbi.org.in. I could not read the measures on the page I fetched, so the following comes from secondary reporting (Taxguru and Moneylife): nodal officers for digital accessibility, periodic accessibility audits by certified professionals, alternatives to blink-based liveness, and blind users included in user acceptance testing of apps and websites. Confirm the wording on rbi.org.in.
+
+**The KYC Directions.** On the same day RBI issued the Know Your Customer (2nd Amendment) Directions, 2025 (RBI/2025-26/75), and I read its disability language on rbi.org.in. Around 28 November 2025 RBI repealed the 2016 KYC Master Direction and replaced it with separate KYC Directions for each type of regulated entity, for example the Commercial Banks and NBFC KYC Directions, 2025 (as summarised by Taxguru and an NHB circular). Find the Directions for your entity type. The disability language below comes from the 2nd Amendment, and I have not re-checked the paragraph numbers in the consolidated Directions.
+
+RBI's KYC text contains disability-specific language. Two lines matter most. The first says that no application for onboarding or periodic updation of KYC shall be rejected without application of mind, and the reasons for rejection shall be duly recorded by the officer concerned, with persons with disabilities named in the sentence. The second says: "The liveness check shall not result in exclusion of person with special needs."
 
 What this means for delivery:
 
@@ -71,7 +76,7 @@ What this means for delivery:
 2. **Automated rejection needs a human override.** If a decision engine rejects a KYC application because the camera could not detect a face or a gesture, a person must be able to review it and record reasons. Build the review queue and the audit trail.
 3. **Policy and product must match.** The KYC policy, the SOPs and the app need to say the same thing. I regularly see policies that mention alternatives while the app offers none.
 
-I did not find, and do not claim, a single RBI circular that sets a WCAG conformance level for bank websites in the way SEBI's does. Check RBI's current circulars and directions for your entity type, and the RPwD obligations that apply regardless.
+As far as I could verify, RBI/2025-26/74 does not set a WCAG conformance level for bank websites in the way SEBI's circular does; its measures are about KYC and audits. Check RBI's current circulars and directions for your entity type, and the RPwD obligations that apply regardless.
 
 ## SEBI: the most concrete requirements
 
@@ -86,11 +91,24 @@ The SEBI circular dated 31 July 2025 applies to regulated entities: SEBI registe
 
 The last point is the one to put in front of your procurement team. A vendor's statement does not transfer your responsibility. The circular is explicit that it stays with you.
 
-Check the circular itself for deadlines and the exact wording before you plan. I have summarised, not replaced, the text.
+### SEBI deadlines (as of 24 December 2026)
+
+SEBI has extended the timelines several times. I read the 30 October 2026 circular on sebi.gov.in; its reference table lists the earlier circulars.
+
+| Date | SEBI circular | What it does |
+|---|---|---|
+| 31 Jul 2025 | SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/111 | The original accessibility circular |
+| 29 Aug 2025 | SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/121 | Follow-up circular listed in SEBI's own reference table |
+| 25 Sep 2025 | SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/131 | Compliance guidelines page on sebi.gov.in |
+| 8 Dec 2025 | HO/13/19/13(2)2025-ITD-1_VIAP/I/187/2025 | Listed in the table; I have not read it |
+| 31 Jul 2026 | HO/(411)2026-ITD-5_DIV2/I/17922/2026 | Listed in the table; I have not read it |
+| 30 Oct 2026 | HO/53/12/13(2)2026-ITD5-M2IPC/I/24856/2026 | Extends "Appointment of IAAP Auditor, Conduct of Accessibility Audit for the digital platforms and Remediation of findings from the Audit" to **31 January 2027**. All other provisions stay unchanged |
+
+The circular is addressed to exchanges, clearing corporations, depositories, registered intermediaries, AMFI, APMI and the BSE supervisory bodies for investment advisers and research analysts. It does not state the earlier deadline. A single secondary source reports that the annual audit report has been deferred to 30 April 2027, but that comes from a news item about investment advisers and research analysts that I could not tie to the 30 October circular, and the circular itself does not mention it. Treat 30 April 2027 as unconfirmed and check with your compliance team. Each of the later circulars may change dates again, so check sebi.gov.in before you plan.
 
 ## Insurers and other regulated entities
 
-I searched for an IRDAI circular on digital accessibility with requirements comparable to SEBI's and did not find one I could confirm. That could mean there is none, that I missed it, or that obligations reach insurers through other routes: the RPwD Act and Rules, group entities regulated by RBI or SEBI, and the Supreme Court's directions to regulators. My advice to insurance clients is to treat the SEBI circular as the best available benchmark for what a regulator in this space expects, and to ask your compliance team to confirm the current IRDAI position in writing.
+The Department of Financial Services (Ministry of Finance) has published "Accessibility Standards and Guidelines for infrastructure and services in the Insurance Sector". Per summaries I could read, they were issued under the Accessible India Campaign, align with the RPwD Act, and mainly cover buildings and the delivery of services. A draft amendment to Rule 15 of the RPwD Rules would make such sector standards mandatory; I could not confirm that it has come into force, and I could not open the PDF itself, so read it directly. Separately, I searched for an IRDAI circular on digital accessibility with requirements comparable to SEBI's and did not find one I could confirm. That could mean there is none, that I missed it, or that obligations reach insurers through other routes: the RPwD Act and Rules, group entities regulated by RBI or SEBI, and the Supreme Court's directions to regulators. My advice to insurance clients is to treat the SEBI circular as the best available benchmark for what a regulator in this space expects, and to ask your compliance team to confirm the current IRDAI position in writing.
 
 The same applies to NBFCs, payment banks and fintechs: identify your regulator, read its current circulars, and assume RPwD obligations apply regardless.
 
@@ -198,7 +216,11 @@ If you are planning an accessibility programme for a bank, broker or insurer and
 
 - [Pragya Prasun and others v Union of India; Amar Jain v Union of India, [2025] 4 S.C.R. 2851 (2025 INSC 599)](https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2025/english/2025_4_2851_2912_EN.pdf) (Supreme Court of India)
 - [Reserve Bank of India (Know Your Customer) Directions, Master Directions](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12893) (Reserve Bank of India)
-- [SEBI circular SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/111 of 31 July 2025: Rights of Persons with Disabilities Act, 2016 and rules made thereunder, mandatory compliance by all regulated entities](https://www.sebi.gov.in/legal/circulars/sep-2025/compliance-guidelines-for-digital-accessibility-circular-rights-of-persons-with-disabilities-act-2016-and-rules-made-thereunder-mandatory-compliance-by-all-regulated-entities-dated-july-31-2025-_96862.html) (SEBI)
+- [SEBI circular HO/53/12/13(2)2026-ITD5-M2IPC/I/24856/2026 of 30 October 2026: extension of timeline for compliance of digital accessibility circulars](https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793363799724.pdf) (SEBI)
+- [RBI/2025-26/74 of 14 August 2025: compliance with the Supreme Court order of 30 April 2025](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12892&Mode=0) (Reserve Bank of India)
+- [Reserve Bank of India (Know Your Customer (KYC)) (2nd Amendment) Directions, 2025, RBI/2025-26/75](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12893&Mode=0) (Reserve Bank of India)
+- [Accessibility Standards and Guidelines for infrastructure and services in the Insurance Sector](https://www.financialservices.gov.in/beta/en/circulars/accessibility-standards-and-guidelines-infrastructure-and-services-insurance-sector) (Department of Financial Services)
+- [SEBI compliance guidelines page on digital accessibility (published on sebi.gov.in under September 2025; the page title carries the 31 July 2025 date)](https://www.sebi.gov.in/legal/circulars/sep-2025/compliance-guidelines-for-digital-accessibility-circular-rights-of-persons-with-disabilities-act-2016-and-rules-made-thereunder-mandatory-compliance-by-all-regulated-entities-dated-july-31-2025-_96862.html) (SEBI)
 - [India: SEBI mandates digital accessibility for all regulated entities](https://leglobal.law/2025/09/19/india-sebi-mandates-digital-accessibility-for-all-regulated-entities/) (L&E Global; law-firm summary)
 - [India web accessibility law: RPwD Act, IS 17802, ACRs](https://accessibility.build/compliance/india) (accessibility.build; secondary source for rule 15 and the IS 17802 foreword)
 - [IS 17802: India's ICT accessibility standard explained](https://www.vervali.com/in/blog/is-17802-accessibility-standard) (Vervali; secondary source)
