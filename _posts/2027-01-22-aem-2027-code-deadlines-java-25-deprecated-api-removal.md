@@ -7,6 +7,7 @@ ai_summary: "AEM as a Cloud Service has two code deadlines in 2027. The runtime 
 date: 2027-01-22 18:40:00 +0530
 last_modified_at: 2026-12-24
 category: aem-cloud-service
+image: /assets/img/og/aem-2027-code-deadlines-java-25-deprecated-api-removal.png
 tags: [AEM, AEM as a Cloud Service, Java 25, Cloud Manager, Maven]
 ---
 
