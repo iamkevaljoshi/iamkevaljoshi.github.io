@@ -6,6 +6,7 @@ description: "Write AEM as a Cloud Service background work that survives pod rec
 ai_summary: "On AEM as a Cloud Service an instance can be stopped and replaced at any time, old and new code run side by side during updates, state in memory and on disk is lost, and observation events are not guaranteed to run locally. Adobe's development guidelines therefore say background tasks must be resumable, long-running jobs should be avoided, and Sling Jobs, which have an at-least-once guarantee, should be used for guaranteed execution, with the Sling Jobs scheduler rather than the Sling Commons Scheduler for scheduling. A job that is interrupted is run again by another instance, so process() must be idempotent and should save a checkpoint in the repository every batch so the re-run resumes near where it stopped. A JobResult of FAILED triggers a retry after the queue's retry delay, while an exception is not retried. Outgoing HTTP calls need explicit timeouts (Adobe suggests 1 second to connect and 5 seconds to read; the platform enforces 10 and 60) and callers should back off exponentially on HTTP 429."
 date: 2026-12-22 10:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: aem-cloud-service
 image: /assets/img/og/aem-cloud-service-sling-jobs-resumable-background-work.png
 tags: [AEM as a Cloud Service, Sling Jobs, OSGi, Background Jobs, Resilience, Cloud Manager, Java]

@@ -5,6 +5,7 @@ track: eds
 level: 5
 order: 26
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can choose an authoring model for a site, and explain what component-definition, component-models and component-filters each tell the Universal Editor."
 prereq: "Lessons 4 (documents and spreadsheets) and 7 (the anatomy of a block)."
 terms:

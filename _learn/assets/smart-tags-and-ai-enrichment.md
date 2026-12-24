@@ -5,6 +5,7 @@ track: assets
 level: 3
 order: 17
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how smart tags are generated, control them per folder, and set up a human review step before the tags are trusted."
 prereq: "Tags and taxonomy (lesson 9)."
 terms:

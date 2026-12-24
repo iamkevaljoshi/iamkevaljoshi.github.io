@@ -969,3 +969,23 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .ln-backup{margin-top:2rem}
 .ln-backup-actions .btn,.ln-backup-actions button{margin-right:.5rem;cursor:pointer}
 .ln-backup input:focus-visible+label{outline:3px solid currentColor;outline-offset:2px}
+
+/* ---- Phase 3 (P3-01, P3-10, P3-11): freshness badge and notice, corrections list, course filter ---- */
+.freshness{margin:.35rem 0 0;font-size:.9rem;color:var(--muted)}
+.freshness time{font-weight:600}
+/* amber notice: ink text on a tint of the gold token, readable in both themes (ink on the tint is well above 7:1) */
+.freshness-notice{margin:1rem 0 0;padding:.75rem 1rem;font-size:1rem;line-height:1.5;color:var(--ink);
+  background:color-mix(in srgb, var(--gold-soft) 24%, var(--bg));border:1px solid var(--gold);border-left-width:.35rem;border-radius:.5rem}
+.freshness-notice a{color:var(--ink);text-underline-offset:.15em}
+.corr-list{list-style:none;padding:0;margin:1rem 0 0;border-top:1px solid var(--line)}
+.corr-list li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.corr-list li:target{background:color-mix(in srgb, var(--gold-soft) 18%, var(--bg));outline:2px solid var(--gold);outline-offset:2px}
+.corr-date{margin:0 0 .25rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.corr-list p:last-child{margin-bottom:0}
+.ln-filter{margin:1.5rem 0 .5rem}
+.ln-filter label{display:block;font-weight:600;margin-bottom:.35rem}
+.ln-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.ln-filter input[type="search"]{flex:1 1 16rem;max-width:30rem;min-height:2.75rem;padding:.5rem .85rem;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line-ctl);border-radius:.6rem}
+.ln-filter [id="lnFilterCount"]{margin:.5rem 0 0;font-size:.95rem;min-height:1.4em}
+/* display:grid on .ln-item would otherwise beat the hidden attribute */
+.ln-item[hidden],.ln-level[hidden],.ln-filter[hidden]{display:none}

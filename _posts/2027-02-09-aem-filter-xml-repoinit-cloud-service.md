@@ -5,6 +5,7 @@ seo_title: "AEM Cloud Service: filter.xml and Repoinit"
 description: "Avoid AEM Cloud Service deployment surprises by separating package ownership, reviewing filter modes and defining service users with repoinit."
 ai_summary: "AEM as a Cloud Service separates immutable application paths from mutable repository content. A safe package design declares narrow filter roots and intentional import modes, keeps the container focused on embedded artifacts, and uses repoinit for application-owned baseline structures and service users. Validate package contents, effective permissions and repeat deployments in a non-production environment."
 date: 2027-02-09 10:00:00 +0530
+last_reviewed: 2026-12-24
 category: aem-cloud-service
 image: /assets/img/og/aem-filter-xml-repoinit-cloud-service.png
 tags: [AEM as a Cloud Service, FileVault, Repoinit, Content Packages, Service Users]

@@ -6,6 +6,7 @@ description: "How SQL developers should design MongoDB schemas: embed vs referen
 ai_summary: "MongoDB schema design starts from access patterns, not entities. Relational developers should embed data that is read together and bounded in size, reference data that is shared, large or grows without limit, and use patterns such as extended reference, subset, computed values, bucketing, polymorphic documents and schema versioning. The post explains the 16 MiB document limit, the unbounded array anti-pattern, multikey index rules, $lookup costs, multi-document transactions and their 60-second default lifetime, schema validation with $jsonSchema, and how Oak's MongoMK maps JCR nodes onto documents, then lists the mistakes I see most often in reviews."
 date: 2026-11-14 11:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: databases
 image: /assets/img/og/mongodb-schema-design-for-relational-developers.png
 tags: [MongoDB, Schema Design, Data Modelling, NoSQL, Databases]

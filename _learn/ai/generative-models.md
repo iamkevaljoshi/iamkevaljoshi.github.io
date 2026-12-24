@@ -6,6 +6,7 @@ track: ai
 level: 4
 order: 23
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain the core idea of autoencoders, GANs and diffusion, work through one noising step by hand, and say how each relates to text generation."
 prereq: "Lesson 15 on the training loop and lesson 21 on language models."
 terms:

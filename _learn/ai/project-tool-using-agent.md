@@ -6,6 +6,7 @@ track: ai
 level: 7
 order: 43
 minutes: 25
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you have a working agent loop with two tools, a step limit and logging, plus a small MCP server that exposes the file-search tool to any MCP client."
 prereq: "Lessons 39 to 42 of this level, Python 3.11+, and a laptop that can run a small local model."

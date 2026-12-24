@@ -5,6 +5,7 @@ seo_title: "AEM Assets DAM Governance: Metadata, Rights and KPIs"
 description: "A practical AEM Assets governance model for folders, metadata, rights, approvals and measurable usage, designed to keep a multi-brand DAM useful after launch."
 ai_summary: "A sustainable AEM Assets governance model has named owners for metadata, access, approvals and rights; folders that reflect real access boundaries; a small metadata set with controlled values; and a lifecycle from intake through review, approved use, expiry and archive. AEM can automatically unpublish assets whose configured expiration date has passed, but that does not recall copies already downloaded or delivered by other systems. Group-based permissions, an approval gate and regular cleanup make the policy operational. Assets Insights can show asset usage and delivery signals, while a separate rights register remains the authority for licensing. Measure time to find, metadata completeness, approval delay, expired assets still in use and usage; set targets only after a baseline."
 date: 2027-01-15 10:00:00 +0530
+last_reviewed: 2026-12-24
 category: aem-assets
 image: /assets/img/og/designing-dam-governance-model-aem-assets.png
 tags: [AEM Assets, DAM, Governance, Metadata, Digital Rights, Content Hub]

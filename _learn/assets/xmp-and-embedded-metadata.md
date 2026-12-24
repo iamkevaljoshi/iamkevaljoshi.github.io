@@ -5,6 +5,7 @@ track: assets
 level: 2
 order: 8
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can say where a metadata value came from, whether AEM will write an edit back into the file, and how to avoid conflicts between embedded and DAM metadata."
 prereq: "Lesson 7, Metadata schemas."
 terms:

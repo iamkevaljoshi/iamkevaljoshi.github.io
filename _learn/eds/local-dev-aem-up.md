@@ -5,6 +5,7 @@ track: eds
 level: 1
 order: 5
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can install the AEM CLI, run a project locally against preview content, and know what each top-level folder is for."
 prereq: "Lesson 3: The code repository, the GitHub app and the content source. You should have Git and a terminal available."
 terms:

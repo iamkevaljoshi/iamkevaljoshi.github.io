@@ -5,6 +5,7 @@ track: assets
 level: 4
 order: 20
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how Dynamic Media turns one master into many renditions through a URL, and decide whether a project needs it."
 prereq: "Delivering assets: the options at a glance (lesson 19)."
 terms:

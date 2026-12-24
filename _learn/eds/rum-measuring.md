@@ -5,6 +5,7 @@ track: eds
 level: 3
 order: 18
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain what Operational Telemetry collects, and use field data to tell whether a change helped or hurt real visitors."
 prereq: "Lessons 15 to 17."
 terms:

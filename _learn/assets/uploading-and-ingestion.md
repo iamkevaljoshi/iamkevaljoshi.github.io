@@ -5,6 +5,7 @@ track: assets
 level: 1
 order: 4
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can pick the right upload method for a given volume, handle name clashes safely, and check that processing has finished."
 prereq: "Lessons 2 and 3 of this track."
 terms:

@@ -6,6 +6,7 @@ track: ai
 level: 3
 order: 15
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can write the training loop from memory, explain what momentum and Adam add to plain SGD, and diagnose a spiky, flat or diverging loss curve."
 prereq: "Lesson 8 (gradient descent, mini-batches) and lesson 14 (backpropagation)."
 terms:

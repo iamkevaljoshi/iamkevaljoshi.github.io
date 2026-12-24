@@ -5,6 +5,7 @@ track: ai
 level: 4
 order: 19
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain what an embedding is, compute cosine similarity by hand, and say why an embedding layer is a lookup table whose rows are learned."
 prereq: "Lesson 5 on vectors and dot products, and lesson 13 on layers."
 terms:

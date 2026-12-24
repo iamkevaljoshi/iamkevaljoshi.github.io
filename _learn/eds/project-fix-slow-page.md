@@ -5,6 +5,7 @@ track: eds
 level: 3
 order: 19
 minutes: 20
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you can audit a slow EDS page, trace each problem to its cause, fix it in code, and show a before and after measurement."
 prereq: "Lessons 15 to 18, and a working local boilerplate project (lesson 5)."

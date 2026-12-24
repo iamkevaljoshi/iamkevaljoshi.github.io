@@ -5,6 +5,7 @@ track: eds
 level: 4
 order: 22
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can generate a sitemap from your index, add a redirect without code, and say where robots.txt is configured."
 prereq: "Lesson 21, Metadata, indexing and helix-query.yaml."
 terms:

@@ -6,6 +6,7 @@ description: "Composite, partial, expression and covering indexes in PostgreSQL,
 ai_summary: "Indexes in PostgreSQL, MySQL, Oracle, MongoDB and Apache Jackrabbit Oak share one idea, a sorted structure that turns a scan into a lookup, but differ in the details that decide performance. The post compares B-tree basics, the leftmost-prefix rule and skip scans, partial and expression indexes, covering indexes (Postgres INCLUDE and index-only scans, InnoDB secondary indexes carrying the primary key, Oracle composite indexes), invisible indexes and online builds. It covers MongoDB compound and multikey indexes, the Equality-Sort-Range rule, partial and covered queries, and Oak's property and Lucene indexes in AEM, including one-index-per-query and ordered properties. It ends with a design method and the common indexing mistakes."
 date: 2026-11-14 13:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: databases
 image: /assets/img/og/database-indexing-postgresql-mysql-oracle-mongodb-oak.png
 tags: [Indexing, PostgreSQL, MySQL, Oracle, MongoDB, Oak]

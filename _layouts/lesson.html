@@ -24,6 +24,7 @@ layout: default
       <span>Lesson {{ page.order }} of {{ total }}</span><span>Level {{ page.level }}: {{ lvl.title }}</span><span>{{ page.minutes }} min</span>{% if page.kind == 'project' %}<span class="ln-tag">Project</span>{% endif %}
       <span class="ln-done-flag" id="lnDoneFlag" hidden>Completed</span>
     </p>
+    {%- include freshness.html notice=false %}
     <div class="ln-bar" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="0" id="lnBar"><span id="lnBarFill"></span></div>
     <p class="ln-bar-note muted" id="lnBarNote">{{ total }} lessons in this course. Your progress is saved in this browser.</p>
   </div>

@@ -5,6 +5,7 @@ seo_title: "Migrate a DAM to AEM Assets: A Practical Playbook"
 description: "Plan an AEM Assets migration from a third-party DAM or file share: inventory, metadata, pilot, delta, reconciliation and realistic effort."
 ai_summary: "A non-AEM DAM migration requires an inventory of assets, rights and source identifiers; explicit metadata and taxonomy mappings; a tested ingestion route; a repeatable delta and deletion policy; and reconciliation before cutover. Pilot measurements and user-entered work estimates are more reliable than an asset-count-only estimate."
 date: 2027-02-02 10:00:00 +0530
+last_reviewed: 2026-12-24
 category: aem-assets
 image: /assets/img/og/migrate-dam-to-aem-assets.png
 tags: [AEM Assets, DAM, Migration, Metadata, Digital Rights]

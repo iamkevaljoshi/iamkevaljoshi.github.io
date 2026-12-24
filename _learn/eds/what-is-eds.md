@@ -6,6 +6,7 @@ track: eds
 level: 1
 order: 1
 minutes: 8
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain in two minutes what Edge Delivery Services is, how it differs from AEM as a Cloud Service, and when it is the right choice."
 prereq: "Nothing. A rough idea of what a CMS does helps, but you do not need to know AEM."
 terms:

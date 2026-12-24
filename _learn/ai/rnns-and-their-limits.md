@@ -6,6 +6,7 @@ track: ai
 level: 4
 order: 22
 minutes: 8
+last_reviewed: 2026-12-24
 outcome: "By the end you can describe how an RNN processes a sequence, explain vanishing gradients with numbers, and say why transformers replaced recurrence for most language work."
 prereq: "Lesson 14 on backpropagation, lesson 16 on healthy training, and lesson 21 on language models."
 terms:

@@ -5,6 +5,7 @@ track: aem
 level: 5
 order: 30
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how a change travels from your laptop to production, choose between an RDE and a dev environment, and say why deployments must be backward compatible."
 prereq: "Lesson 29 (Cloud Manager pipelines and quality gates)."
 terms:

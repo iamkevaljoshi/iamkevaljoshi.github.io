@@ -1,0 +1,40 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  llms-full.txt: a complete, generated index of every post, lesson and tool with its description.
+  It is a list of links, not a dump of full text. For the short version see /llms.txt.
+{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+# {{ p.name }}: full index
+
+> {{ p.summary }}
+
+This file lists every blog post, lesson and tool on the site with its description. The short version is at {{ '/llms.txt' | absolute_url }}. Search data for the whole site is at {{ '/search.json' | absolute_url }}. Facts that change over time are dated in each page, and corrections are listed at {{ '/corrections/' | absolute_url }}.
+
+## Blog posts
+{%- for post in site.posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}) ({{ post.date | date: '%Y-%m-%d' }}{% if post.last_reviewed %}, reviewed {{ post.last_reviewed | date: '%Y-%m-%d' }}{% endif %}): {{ post.description | default: post.excerpt | strip_html | normalize_whitespace }}
+{%- endfor %}
+
+## Lessons
+{%- for entry in site.data.courses %}
+{%- assign track_lessons = site.learn | where: 'track', entry[0] | sort: 'order' %}
+
+### [{{ entry[1].title }}]({{ '/learn/' | append: entry[0] | append: '/' | absolute_url }})
+{%- for l in track_lessons %}
+- [{{ l.order }}. {{ l.title }}]({{ l.url | absolute_url }}): {{ l.description | default: l.outcome | normalize_whitespace }}
+{%- endfor %}
+{%- endfor %}
+
+## Tools
+{%- assign tool_list = site.tools | sort: 'order' %}
+{%- for t in tool_list %}
+- [{{ t.title }}]({{ t.url | absolute_url }}): {{ t.description }}
+{%- endfor %}
+
+## Case studies
+{%- for w in site.work %}
+- [{{ w.title }}]({{ w.url | absolute_url }}): {{ w.description | default: w.summary }}
+{%- endfor %}

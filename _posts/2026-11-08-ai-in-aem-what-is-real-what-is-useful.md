@@ -6,6 +6,7 @@ description: "An architect's honest map of AI in Adobe Experience Manager in 202
 ai_summary: "AI in Adobe Experience Manager is now a mix of features you can use today, features in limited or early access, and announcements without dates. Adobe has also renamed things: Experience Cloud AI now sits under CX Enterprise, and the AEM agents are described as agentic capabilities reached through CX Enterprise Coworker, which Adobe announced as generally available on 10 June 2026. Usable now (licence permitting): AI-generated metadata, smart tags and Brand-Aware Metadata in Assets, Sites Optimizer for SEO, accessibility and performance fixes, Adobe Brand Visibility (the rebranded LLM Optimizer, generally available in August 2026) for AI visibility, and local developer tooling such as AGENTS.md, Adobe skills and MCP servers in the AEM and Dispatcher SDKs. The agentic capabilities (Brand Experience, Content Advisor and Brand Governance) apply to AEM as a Cloud Service; Adobe's current overview does not say they are available on AEM 6.5. Generate Variations is deprecated, with its functionality moved to Coworker. LLM Apps for AEM remain a stated direction without a date. Pilot narrow, measurable use cases with human review, and put governance in place before automation."
 date: 2026-11-08 11:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: ai
 image: /assets/img/og/ai-in-aem-what-is-real-what-is-useful.png
 tags: [AI, AEM as a Cloud Service, AEM Agents, Sites Optimizer, LLM Optimizer, Governance]

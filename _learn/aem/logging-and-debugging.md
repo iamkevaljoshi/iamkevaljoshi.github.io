@@ -5,6 +5,7 @@ track: aem
 level: 5
 order: 32
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can choose the right log for a symptom, fetch it from Cloud Manager or the aio CLI, and set a log level for your own package through configuration."
 prereq: "Lesson 22 (Dispatcher mental model), lesson 24 (the CDN) and lesson 31 (configuration)."
 terms:

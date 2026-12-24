@@ -6,6 +6,7 @@ track: ai
 level: 1
 order: 3
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can identify features and labels in a dataset, split it correctly, and spot a leaking feature before it fools you."
 prereq: "Lessons 1 and 2."
 terms:

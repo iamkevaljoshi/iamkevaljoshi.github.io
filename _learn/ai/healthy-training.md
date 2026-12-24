@@ -6,6 +6,7 @@ track: ai
 level: 3
 order: 16
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain vanishing and exploding gradients, say why weights start at a scale of 1/√fan_in, and describe what normalisation, residual connections, clipping and mixed precision each protect against."
 prereq: "Lesson 14 (backpropagation) and lesson 15 (the training loop)."
 terms:

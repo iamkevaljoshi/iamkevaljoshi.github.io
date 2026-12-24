@@ -5,6 +5,7 @@ track: assets
 level: 2
 order: 10
 minutes: 8
+last_reviewed: 2026-12-24
 outcome: "By the end you can choose between a folder, a collection and a shared link for a given request, and set sensible sharing and expiry rules."
 prereq: "Lesson 3, Folder structure and naming conventions."
 terms:

@@ -6,6 +6,7 @@ description: "Which AI crawlers to allow or block in 2026: search bots, user-tri
 ai_summary: "AI bots fall into three groups: search bots that decide whether you can be cited, user-triggered fetchers acting for a person, and training crawlers. Blocking training crawlers keeps you out of future models without removing you from AI answers, while blocking search bots does. The post gives three robots.txt templates, explains Google's and Bing's newer AI controls (including the AI-training preference and Bing's March 2027 deadline), covers Content Signals, warns about CDN and WAF defaults, and puts llms.txt in perspective."
 date: 2026-11-03 17:40:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: seo-ai-search
 image: /assets/img/og/llms-txt-ai-crawlers-robots-txt-what-to-allow.png
 tags: [GEO, AI Search, robots.txt, llms.txt]

@@ -5,6 +5,7 @@ track: assets
 level: 4
 order: 21
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how approved assets are delivered by URL, how this differs from classic Dynamic Media, and what to verify before relying on it."
 prereq: "Dynamic Media basics (lesson 20)."
 terms:

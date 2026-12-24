@@ -5,6 +5,7 @@ track: eds
 level: 4
 order: 20
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how a URL on your site is connected to a document or page in the content source, and find where that configuration lives."
 prereq: "Lesson 3, The code repository, the GitHub app and the content source."
 terms:

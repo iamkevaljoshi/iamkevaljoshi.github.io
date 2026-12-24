@@ -5,6 +5,7 @@ track: ai
 level: 5
 order: 25
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can run byte pair encoding by hand on a short string, and explain why token counts drive cost, context limits and some famous model mistakes."
 prereq: "Lesson 21 on next-token prediction and lesson 19 on embeddings."
 terms:

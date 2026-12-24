@@ -5,6 +5,7 @@ track: eds
 level: 3
 order: 15
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can place any script, style, image or block into the eager, lazy or delayed phase, and point to the function in scripts.js that handles it."
 prereq: "Lessons 7 and 8 on blocks and decoration, and a rough idea of what the browser does when it opens a page."
 terms:

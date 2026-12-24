@@ -6,6 +6,7 @@ track: eds
 level: 3
 order: 17
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can move a third-party script out of head.html and load it after consent in the delayed phase, or behind a click, without hurting LCP."
 prereq: "Lessons 15 and 16."
 terms:

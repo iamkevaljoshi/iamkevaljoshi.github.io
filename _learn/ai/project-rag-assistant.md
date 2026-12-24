@@ -6,6 +6,7 @@ track: ai
 level: 6
 order: 38
 minutes: 25
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you have a working question-answering assistant over your own markdown files that cites its sources, plus a golden set that measures whether retrieval finds the right chunk."
 prereq: "Lessons 19, 35, 36 and 37 of this track, Python 3.10 or later, and about 3 GB of free disk space."

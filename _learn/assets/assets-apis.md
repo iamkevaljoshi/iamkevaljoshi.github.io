@@ -5,6 +5,7 @@ track: assets
 level: 6
 order: 32
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can choose the right Assets API for a task, explain why uploads use a separate mechanism, and make a first authenticated call."
 prereq: "Uploading and ingestion (lesson 4) and metadata schemas (lesson 7)."
 terms:

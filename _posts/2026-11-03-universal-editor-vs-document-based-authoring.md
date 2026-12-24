@@ -6,6 +6,7 @@ description: "Universal Editor, Experience Workspace (formerly Document Authorin
 ai_summary: "Edge Delivery Services offers three authoring models: Word or Google Docs, Experience Workspace (formerly Document Authoring) and AEM authoring with the Universal Editor. All three publish through the same delivery path, so the choice is about governance, author experience and where content lives. The Universal Editor suits regulated and multi-market estates, Experience Workspace suits new sites, and documents get familiar teams publishing fastest."
 date: 2026-11-03 18:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: edge-delivery-services
 image: /assets/img/og/universal-editor-vs-document-based-authoring.png
 tags: [AEM, Edge Delivery Services, Universal Editor, Authoring]

@@ -5,6 +5,7 @@ track: ai
 level: 1
 order: 4
 minutes: 8
+last_reviewed: 2026-12-24
 outcome: "By the end you can write a model as y = f(x; θ), tell parameters from hyperparameters, and estimate how much memory a model's weights need."
 prereq: "Lessons 1 to 3."
 terms:

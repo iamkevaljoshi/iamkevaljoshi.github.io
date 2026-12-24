@@ -6,6 +6,7 @@ track: ai
 level: 1
 order: 1
 minutes: 8
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain the difference between AI, machine learning, deep learning and generative AI, and say when a learned system beats hand-written rules."
 prereq: "None. If you can read a little Python, you can follow every lesson."
 terms:

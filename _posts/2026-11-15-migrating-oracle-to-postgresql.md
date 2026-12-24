@@ -6,6 +6,7 @@ description: "Oracle to PostgreSQL migration in practice: assessment, ora2pg and
 ai_summary: "Oracle to PostgreSQL migrations succeed or fail on assessment and testing, not on the schema converter. Start with an inventory and an ora2pg SHOW_REPORT cost estimate, then choose tools: ora2pg for open-source conversion and data export, AWS DMS Schema Conversion or Google Database Migration Service conversion workspaces for managed targets, and AWS DMS, GoldenGate or Debezium for change data capture. The gotchas that cause most defects are empty strings becoming NULL in Oracle, NUMBER mapping, DATE holding time, sequences, PL/SQL packages and autonomous transactions, statement versus transaction rollback, identifier case and optimizer hints. Validate data with counts and checksums, replay real workloads, and cut over with CDC, a rehearsed runbook and a rollback path."
 date: 2026-11-15 09:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: databases
 image: /assets/img/og/migrating-oracle-to-postgresql.png
 tags: [Oracle Database, PostgreSQL, Database Migration, ora2pg, Cloud]

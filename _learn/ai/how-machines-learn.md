@@ -6,6 +6,7 @@ track: ai
 level: 1
 order: 2
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can look at a problem and say whether it is regression, classification, clustering, self-supervised or reinforcement learning, and what data it needs."
 prereq: "Lesson 1, What AI is."
 terms:

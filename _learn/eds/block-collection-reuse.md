@@ -5,6 +5,7 @@ track: eds
 level: 2
 order: 11
 minutes: 8
+last_reviewed: 2026-12-24
 outcome: "By the end you can find a block in the Block Collection, copy it into your project, and decide what to change and what to keep."
 prereq: "Lessons 7 to 10."
 terms:

@@ -5,6 +5,7 @@ track: assets
 level: 5
 order: 26
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can design a small set of groups and folder-level permissions that give each team the access it needs, and no more."
 prereq: "Lesson 3 (folder structure and naming). The general ACL model is in the AEM track lesson on security and permissions."
 terms:

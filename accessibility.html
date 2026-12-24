@@ -1,0 +1,59 @@
+---
+layout: page
+title: Accessibility
+heading: Accessibility statement
+seo_title: "Accessibility statement – what was checked and what is known"
+permalink: /accessibility/
+eyebrow: Accessibility
+lede: The standard this site aims for, what has been checked and how, what is known to be wrong, and how to report a problem. Statement dated 24 December 2026.
+description: Accessibility statement for iamkevaljoshi.github.io. Aims for WCAG 2.2 AA, lists the checks made, the known issues and how to report a barrier.
+---
+<div class="prose">
+<h2 id="standard">The standard I aim for</h2>
+<p>This is a personal site run by one person. It aims to meet <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2 level AA</a>. I have not claimed full conformance, because I have not had it audited by anyone else (see below). Treat "aims for" as a target, not a certificate.</p>
+
+<h2 id="checked">What has been checked, and how</h2>
+<p>The checks below were made in December 2026 as part of a review of the whole site. They are the only checks I am claiming.</p>
+<ul>
+  <li><strong>Automated testing with axe-core.</strong> I ran axe-core 4.14.1 with all rules on 12 of the 35 tool pages, in the default theme. It found two issues on those 12 pages, listed under known issues. I did not run axe on every page, and not on every tool in both themes.</li>
+  <li><strong>Colour contrast, calculated.</strong> I calculated contrast ratios from the colour values in the stylesheets and compared them with WCAG 1.4.3 (text, 4.5:1) and 1.4.11 (controls and focus indicators, 3:1). Six tools were checked in both light and dark themes. On the main site the lesson quiz colours and the form-control border colour were darkened after this check. The current text colours compute at 5.4:1 or better, and the form-control border at 3:1 or better, against the page backgrounds.</li>
+  <li><strong>Heading structure.</strong> I crawled the built pages for skipped heading levels. It found 12 pages where a heading jumped from level 1 to level 3 (the blog category pages, Experience, Contact and one tool). Those card titles are now level 2 headings.</li>
+  <li><strong>Keyboard focus styles.</strong> I read the stylesheets for focus styles. The site draws a visible focus outline on interactive elements with <code>:focus-visible</code>, and form fields change their border colour on focus. I did not test focus visibility in a browser on every page.</li>
+  <li><strong>Small screens.</strong> I opened all 35 tool pages at 375 pixels wide and checked for missing labels, unnamed buttons, missing live regions, duplicate ids and sideways scrolling.</li>
+  <li><strong>Reduced motion.</strong> The stylesheet turns off animations when your system asks for reduced motion. Smooth scrolling started by script does not yet follow that setting (see below).</li>
+</ul>
+
+<h2 id="known-issues">Known issues</h2>
+<p>These are the barriers I know about. I would rather list them than hide them.</p>
+<h3>Not fixed, or not yet checked</h3>
+<ul>
+  <li><strong>No screen-reader audit and no third-party audit.</strong> Nobody outside this project has audited the site, and I have not completed a structured test with NVDA, JAWS or VoiceOver across it. Problems that automated tools cannot see, such as confusing reading order or unhelpful announcements, may exist.</li>
+  <li><strong>Copy buttons on some tools.</strong> Success ("Copied") is shown by changing the button text only, which many screen readers do not announce.</li>
+  <li><strong>Smooth scrolling from script.</strong> Some tools scroll smoothly when you jump to a line or result, and that does not follow the reduced-motion setting.</li>
+  <li><strong>The "How AI answers" tool.</strong> Model download progress and the generated tokens are not announced to screen readers, because the tool has no live status region.</li>
+  <li><strong>Tools in forced-colours mode.</strong> The tool form fields draw their focus indicator as a soft ring that may disappear in Windows forced-colours (high-contrast) mode. A solid outline is planned.</li>
+  <li><strong>Tool pages without JavaScript.</strong> The tools need JavaScript. Without it most show an empty form and no explanation.</li>
+  <li><strong>Light-theme amber text on tool pages.</strong> Amber note text on the tools measures about 3.8:1 against the light background, below the 4.5:1 AA minimum. The dark theme passes. A darker amber is planned.</li>
+  <li><strong>Image optimiser quality slider.</strong> Its label wraps an output element, so the slider may have no accessible name in some browsers.</li>
+  <li><strong>Two axe findings on tools:</strong> a heading-order issue in the block builder and an empty table header in the migration estimator.</li>
+  <li><strong>Third-party content.</strong> Some blog posts link to documents and standards that are not mine, including PDFs. I cannot vouch for their accessibility.</li>
+</ul>
+<h3>Fixed in this review</h3>
+<ul>
+  <li>Card and post titles on twelve pages used a level 3 heading under a level 1 heading. They are now level 2.</li>
+  <li>The site search box now has a label and its expanded state changes with the results.</li>
+  <li>Two quiz colours in the light theme were just under the AA minimum for text. They were darkened.</li>
+  <li>Form-control borders were too faint. They now reach 3:1.</li>
+</ul>
+<p>The tool-page items above (amber text, focus ring, slider label, status region, heading groups, the missing no-JavaScript message) were found in the same review and are being fixed separately. If an item is still listed here, treat it as open. This page will change as they are fixed.</p>
+
+<h2 id="contact">Report a barrier</h2>
+<p>If something on this site is hard or impossible to use, tell me through the <a href="{{ '/contact/' | relative_url }}">contact page</a>. Say which page, what you were trying to do and, if you can, which browser and assistive technology you use. I will reply as soon as I can, and I will list real corrections on the <a href="{{ '/corrections/' | relative_url }}">corrections page</a> where they affect content.</p>
+
+<h2 id="more">Related</h2>
+<ul>
+  <li><a href="{{ '/tools/accessibility-checker/' | relative_url }}">Accessibility checker</a>, a tool on this site. Its results are indicative: an automated checker cannot decide whether a page is accessible.</li>
+  <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a></li>
+</ul>
+<p class="muted">Statement prepared on 24 December 2026.</p>
+</div>

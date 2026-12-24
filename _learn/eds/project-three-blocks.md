@@ -5,6 +5,7 @@ track: eds
 level: 2
 order: 14
 minutes: 25
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you have three working blocks in your own repository, with authoring tables, variants and a Lighthouse run that shows no regressions."
 prereq: "Lessons 7 to 13, and the project from lesson 6 (a repository connected to a content source, with the AEM CLI installed)."

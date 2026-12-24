@@ -6,6 +6,7 @@ track: ai
 level: 3
 order: 18
 minutes: 25
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you have a working autograd engine and a small neural network in about 170 lines of pure Python, a passing gradient check, and a loss curve that you produced yourself."
 prereq: "Lessons 13 to 17 of this level, and comfortable Python (classes and closures)."

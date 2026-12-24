@@ -5,6 +5,7 @@ track: ai
 level: 2
 order: 12
 minutes: 20
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you can train a text classifier with a proper train, validation and test split, beat a baseline, choose a threshold by cost, read its mistakes, and write a one-paragraph model card."
 prereq: "Lessons 7 to 11 of this level, and a free Google Colab notebook (or Python 3.10+ with scikit-learn and pandas installed)."

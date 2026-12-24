@@ -5,6 +5,7 @@ track: aem
 level: 5
 order: 29
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can pick the right Cloud Manager pipeline for a change and explain which quality gate failures stop a deployment and which only ask for a decision."
 prereq: "Lesson 5 (project structure) and lesson 6 (local setup). You should know that code lives in a Maven project with modules such as core and ui.apps."
 terms:

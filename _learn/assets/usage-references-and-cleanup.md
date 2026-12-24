@@ -5,6 +5,7 @@ track: assets
 level: 5
 order: 30
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can check where an asset is used before changing it, choose between archive and delete, and write a simple monthly clean-up routine."
 prereq: "Lesson 29 (versions and duplicate detection)."
 terms:

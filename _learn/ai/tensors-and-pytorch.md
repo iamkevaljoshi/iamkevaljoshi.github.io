@@ -5,6 +5,7 @@ track: ai
 level: 3
 order: 17
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can read and predict tensor shapes, spot a broadcasting bug, use autograd on a small expression, and write a minimal PyTorch model and training loop."
 prereq: "Lessons 13 to 15 (layers, backprop, the training loop) and some Python."
 terms:

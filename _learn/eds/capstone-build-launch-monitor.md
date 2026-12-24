@@ -6,6 +6,7 @@ track: eds
 level: 5
 order: 31
 minutes: 30
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you can take a small site from plan to launch on Edge Delivery Services and show evidence that it is indexed, accessible, fast and monitored."
 prereq: "The earlier EDS lessons, especially lessons 6, 14, 19 and 25. You need a GitHub account and the aem-boilerplate."

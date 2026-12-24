@@ -5,6 +5,7 @@ seo_title: "AEM Dynamic Media Video Accessibility Guide"
 description: "Plan accessible AEM video with generated captions, multiple audio tracks, interactive controls and a practical review workflow."
 ai_summary: "Dynamic Media with OpenAPI capabilities supports generating and translating captions, adding caption and audio tracks, and delivering approved captions in its video player. Accessibility still depends on human review, suitable audio description, an accessible player and interactive experience, and verification against the requirements applicable to the service."
 date: 2027-02-16 10:00:00 +0530
+last_reviewed: 2026-12-24
 category: aem-assets
 image: /assets/img/og/aem-dynamic-media-video-accessibility.png
 tags: [AEM Assets, Dynamic Media, Video, Accessibility, Captions, WCAG]

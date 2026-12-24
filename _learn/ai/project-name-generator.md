@@ -6,6 +6,7 @@ track: ai
 level: 4
 order: 24
 minutes: 20
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you have a name generator built two ways, with train, validation and test losses you can compare, and you can explain why the neural net beats the count table."
 prereq: "Lessons 17 to 19 and 21 of this course. A free Google Colab CPU runtime is enough."

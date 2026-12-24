@@ -5,6 +5,7 @@ track: eds
 level: 5
 order: 27
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how a form is defined and submitted on EDS, and choose between a spreadsheet endpoint, a client-side fetch and publish-time rendering for dynamic data."
 prereq: "Lessons 4 (documents and spreadsheets) and 8 (decoration)."
 terms:

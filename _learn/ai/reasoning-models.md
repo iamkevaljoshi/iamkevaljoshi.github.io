@@ -6,6 +6,7 @@ track: ai
 level: 6
 order: 34
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how reasoning models are trained with verifiable rewards, compute a GRPO-style advantage by hand, and reason about the cost of thinking tokens."
 prereq: "Lesson 33 on preference tuning, and lesson 29's idea of a second scaling axis."
 terms:

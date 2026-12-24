@@ -5,6 +5,7 @@ seo_title: "AEM Site Search Options: Oak, EDS and Search Services"
 description: "Choose an AEM site-search architecture using relevance, indexing, permissions, freshness and operating cost."
 ai_summary: "AEM site search can use repository queries backed by Oak indexes, an Edge Delivery Services query index for published content (with the Block Collection Search block as the client-side baseline), or a separately operated search service. The right choice depends on relevance, data sources, scale, permissions, freshness and operational ownership; index synchronization and access control need explicit design."
 date: 2027-03-02 10:00:00 +0530
+last_reviewed: 2026-12-24
 category: integration
 image: /assets/img/og/aem-site-search-options.png
 tags: [AEM, Edge Delivery Services, Search, Oak, Architecture]

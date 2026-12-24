@@ -1,0 +1,90 @@
+---
+layout: page
+title: Corrections
+heading: Corrections
+seo_title: "Corrections – what was changed after publishing"
+permalink: /corrections/
+eyebrow: Corrections
+lede: Material corrections made to published posts, lessons and tools, in plain English, newest first. Last updated 24 December 2026.
+description: "A dated list of material corrections to posts, lessons and tools on this site: what was wrong, what it now says and where to read it."
+---
+<div class="prose corrections">
+<h2>How to read this page</h2>
+<p>The posts and lessons here are written from vendor documentation and regulator pages, and that material changes. On 24 December 2026 I re-checked 140 posts and lessons against primary sources and fixed what was wrong or out of date. This page lists the changes that would have changed a reader's decision, not typo fixes. Wording changes that only add a date or a hedge are left out.</p>
+<p>Every corrected page also carries a "Last reviewed" line. If you spot something wrong, tell me through the <a href="{{ '/contact/' | relative_url }}">contact page</a> and it will appear here.</p>
+
+<h2 id="log">The corrections</h2>
+<ol class="corr-list">
+  <li id="eaa">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/12/european-accessibility-act-enforcement-en-301-549-wcag-2-2/' | relative_url }}">European Accessibility Act enforcement</a>: the post implied that EN 301 549 V3.2.1 gave a presumption of conformity under the Act. It does not: no edition is cited under the Act yet. V4.1.1 (published 2 September 2026) is also not yet cited, and ETSI's target for citation is 22 January 2027, after earlier targets of 30 November and 16 December 2026 passed. The post also lost a claim about a court judgment (C-646/24) that I could not support, and it now records the 5 May 2026 Lille decision in the Auchan case and the Dutch regulator's 15 December 2026 follow-up. The 22 January 2027 date comes from a summary by usableaccess.io, not from ETSI or the Commission, so treat it as an expectation.</p>
+  </li>
+  <li id="sebi">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/12/digital-accessibility-indian-banks-insurers-rbi-sebi-is-17802/' | relative_url }}">Digital accessibility for Indian banks and insurers</a>: the SEBI audit and remediation deadline is 31 January 2027, as extended by SEBI's circular of 30 October 2026. The post had no SEBI deadline table. It also named the RBI KYC Master Directions as the source of the disability rules; the correct sources are RBI circular RBI/2025-26/74 of 14 August 2025 and the KYC Directions that replaced the Master Direction in late 2025. A reported 30 April 2027 deferral of the annual audit report comes from one secondary source and is marked unconfirmed.</p>
+  </li>
+  <li id="rls">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/11/letting-ai-agents-query-your-database-safely/' | relative_url }}">Letting AI agents query your database safely</a>: the post advised <code>security_invoker = true</code> on views so that row-level security applies. That setting makes the view check the caller's privileges, so the agent would need access to the base tables and could query them directly. The post now uses a dedicated login-less view owner without <code>BYPASSRLS</code>, column-level grants and <code>FORCE</code> row-level security, and I ran the SQL on PostgreSQL 15 to check it. The same post's callback form now posts to a dedicated endpoint instead of sending personal details in a URL, and the MCP Toolbox link points at its current repository.</p>
+  </li>
+  <li id="edge-functions">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/10/aem-eds-edge-worker-vs-json2html/' | relative_url }}">Edge worker vs JSON2HTML</a> and the lesson <a href="{{ '/learn/eds/edge-workers-json2html/' | relative_url }}">Edge workers and JSON2HTML</a>: both said AEM Edge Functions were in beta. Adobe's knowledge base says they are generally available from release 2026.8.0. Edge Authentication was not checked and is not claimed.</p>
+  </li>
+  <li id="spam">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/learn/ai/project-spam-classifier/' | relative_url }}">Project: a spam classifier</a>: the lesson split the data before removing duplicate messages, so the same text could sit in both the training and test sets and flatter the scores. It now removes duplicates first, leaving 5,171 distinct messages from 5,574 rows. I re-ran every number: the do-nothing baseline is 87.4 percent accuracy (not 86.6), recall is 0.79 (not 0.81), and the quiz answers were updated to match.</p>
+  </li>
+  <li id="annex-iii">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/learn/ai/responsible-ai-and-regulation/' | relative_url }}">Responsible AI and regulation</a> and the <a href="{{ '/learn/ai/capstone-ship-an-ai-feature/' | relative_url }}">capstone</a>: the exercise treated the insurer's chatbot as possibly high-risk under Annex III point 5(c) of the EU AI Act. That point covers risk assessment and pricing for life and health insurance. The example company sells home and travel cover and the assistant only answers policy questions, so it is a transparency case under Article 50, not high-risk. The lesson also now says social scoring is prohibited for private as well as public actors, gives the Digital Omnibus dates (Regulation (EU) 2026/1744, in force 27 July 2026; high-risk duties moved to 2 December 2027 and 2 August 2028), and replaces the Colorado AI Act reference with the narrower SB 26-189 that replaced it in May 2026. I could not open EUR-Lex from my tools, so the Omnibus dates rest on four agreeing secondary sources and should be re-checked there.</p>
+  </li>
+  <li id="java">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/11/aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline/' | relative_url }}">Cloud Manager pipelines</a> and the lessons <a href="{{ '/learn/aem/cloud-manager-pipelines/' | relative_url }}">Cloud Manager pipelines</a> and <a href="{{ '/learn/aem/local-setup-sdk-maven/' | relative_url }}">Local setup, SDK and Maven</a>: Java 25 is now covered, including that a JDK 25 build opts the environment into the Java 25 runtime and the <code>AEM_JAVA_25_OPT_IN</code> variable. The build image defaults to JDK 8 and the <code>.cloudmanager/java-version</code> file accepts 25, 21, 17 or 11. The deprecated Java API dates are stated both ways because two Adobe pages disagree: the 2026.11.0 release notes say 31 March 2027 and the deprecated features page (updated 15 December 2026) says 30 March 2027.</p>
+  </li>
+  <li id="cdn-ips">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/11/aem-go-live-checklist/' | relative_url }}">AEM go-live checklist</a> and <a href="{{ '/blog/2026/11/aem-cloud-service-cdn-yaml-headers-proxy-redirects/' | relative_url }}">CDN configuration with cdn.yaml</a>: both now say Adobe announced new Adobe-managed CDN egress IP addresses from 11 January 2027, 00:00 UTC (2026.11.0 release notes), so backends that allowlist by IP need the new ranges before that date. The checklist previously gave no date.</p>
+  </li>
+  <li id="oak">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/11/jcr-queries-oak-indexes-aem-performance/' | relative_url }}">JCR queries and Oak indexes</a>, with two related posts updated in the same pass (<a href="{{ '/blog/2026/11/oak-storage-tarmk-mongomk-aem-cloud-service/' | relative_url }}">Oak storage</a> and <a href="{{ '/blog/2026/11/database-indexing-postgresql-mysql-oracle-mongodb-oak/' | relative_url }}">database indexing</a>): the posts showed only the old full-definition index files. They now describe Simplified Index Management with a <code>diff.json</code> as Adobe's default, and keep the old format labelled as legacy. The <code>diff.json</code> ordered, Date and nrt syntax was not tested on a real instance.</p>
+  </li>
+  <li id="waf">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/12/aem-cloud-service-waf-traffic-filter-rules-starter-set/' | relative_url }}">WAF and traffic filter rules</a> and <a href="{{ '/blog/2026/11/ai-crawlers-bot-traffic-content-requests-caching-aem/' | relative_url }}">AI crawlers and bot traffic</a>: CAPTCHA challenges and the bot-category WAF flags from the 2026.11.0 notes are beta for Extended Security customers, not a default feature. The bot tables now say that crawlers Adobe recognises are excluded from traffic counts, but unrecognised bots and AI agents that use a generic browser user agent are not.</p>
+  </li>
+  <li id="pgvector">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/11/vector-search-pgvector-vs-mongodb-atlas-vs-vector-database/' | relative_url }}">Vector search</a>: the post told readers to set <code>hnsw.iterative_scan</code> by hand and said a filtered query could return too few rows. In pgvector 1.0 iterative scans are on by default (the default mode is <code>strict_order</code>), and the post now says the setting is needed on 0.8.x. The filtering example was recalculated: with 2 percent matching rows, about one of the 40 default candidates matches, not "three rows".</p>
+  </li>
+  <li id="mcp">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/learn/ai/project-tool-using-agent/' | relative_url }}">Project: a tool-using agent</a>: the code used the first-generation MCP Python SDK. It now uses SDK version 2, and I ran the server and a client check against it (mcp 2.4.1, with a variant for 1.30).</p>
+  </li>
+  <li id="micrograd">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/learn/ai/project-micrograd/' | relative_url }}">Project: micrograd</a>: the gradient check claimed to catch the classic <code>=</code> instead of <code>+=</code> bug, but it did not, because the checked loss never reused a value. The check now sums over two examples and I ran the code with and without the bug to confirm it fails when it should.</p>
+  </li>
+  <li id="mysql-restore">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/11/database-backup-restore-disaster-recovery/' | relative_url }}">Database backup, restore and disaster recovery</a>: the MySQL point-in-time recovery example replayed the binary log from position 4 up to a time. MySQL warns that using times to define the range risks missing events. It now starts at the position recorded by the backup and stops at a position found by searching the log, as MySQL's documentation describes. The companion post on migrating Oracle to PostgreSQL had a wrong <code>SYSDATE</code> mapping and a mislabelled <code>concat_ws</code>, now fixed.</p>
+  </li>
+  <li id="experiments">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/blog/2026/11/aem-eds-experimentation-how-it-works-and-how-to-measure-success/' | relative_url }}">EDS experimentation</a>: the sampling advice now names the setting that raises the rate (<code>window.SAMPLE_PAGEVIEWS_AT_RATE</code>, with <code>nonce="aem"</code> on the inline script), and the Sidekick step now says the experimentation button only appears if the Sidekick configuration registers it.</p>
+  </li>
+  <li id="dispatcher-tester">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p><a href="{{ '/tools/aem-dispatcher-filter-tester/' | relative_url }}">Dispatcher filter tester</a>: the tool now decides between glob and regular-expression matching by the quote style around the pattern, which is how Dispatcher does it. Regular-expression anchoring is an approximation because Adobe's documentation does not state it. Nine tests were added.</p>
+  </li>
+  <li id="slugs">
+    <p class="corr-date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p>Six internal links in published posts and lessons pointed at the wrong address and returned a 404 page. They were fixed, and links to posts that are scheduled but not yet published now appear as plain text until the post goes live.</p>
+  </li>
+</ol>
+
+<h2 id="known-open">Known open points</h2>
+<p>Where I could not confirm something against a primary source, the page says so in its own text. The <a href="{{ '/accessibility/' | relative_url }}">accessibility statement</a> lists the equivalent open points for this site's accessibility.</p>
+</div>

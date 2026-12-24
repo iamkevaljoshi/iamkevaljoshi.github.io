@@ -5,6 +5,7 @@ track: assets
 level: 3
 order: 16
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can predict what preview and renditions a given file type will get, and know where to check support before promising it to a team."
 prereq: "Renditions and processing profiles (lesson 13)."
 terms:

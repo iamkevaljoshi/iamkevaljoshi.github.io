@@ -6,6 +6,7 @@ track: eds
 level: 1
 order: 3
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain the three moving parts of an EDS project, build the preview and live URLs for any branch, and say what configures the content source."
 prereq: "Lessons 1 and 2."
 terms:

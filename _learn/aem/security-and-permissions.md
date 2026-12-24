@@ -5,6 +5,7 @@ track: aem
 level: 5
 order: 33
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how an ACL decides access, why code should use a service user rather than an admin session, and where IMS, Dispatcher and the CDN fit in."
 prereq: "Lesson 3 (the JCR), lesson 22 (Dispatcher) and lesson 31 (configuration)."
 terms:

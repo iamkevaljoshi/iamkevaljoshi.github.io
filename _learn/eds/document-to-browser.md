@@ -5,6 +5,7 @@ track: eds
 level: 1
 order: 2
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can trace the path of a page from document to browser and say where content, code and decoration each come from."
 prereq: "Lesson 1: What Edge Delivery Services is."
 terms:

@@ -6,6 +6,7 @@ description: "How AI crawlers and bots affect AEM as a Cloud Service and Edge De
 ai_summary: "Automated traffic is now about a third of web traffic, and AI crawlers behave differently from people: they fetch long-tail pages in parallel, miss the cache and rarely send visitors back. On AEM as a Cloud Service, Adobe excludes well-known search engines and recognised AI crawlers from billable content requests, so the licence risk comes from unidentified bots, AI agents using browser user agents and user agents lost behind your own CDN. The infrastructure cost, cache misses reaching Dispatcher and publish, applies either way. The post shows how to measure bot traffic from CDN logs, how to classify bots by purpose, and how to control them with robots.txt, cdn.yaml traffic filters and rate limits, and caching, without losing visibility in AI search."
 date: 2026-11-12 10:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: aem-cloud-service
 image: /assets/img/og/ai-crawlers-bot-traffic-content-requests-caching-aem.png
 tags: [AI crawlers, AEM as a Cloud Service, CDN, Content requests, Edge Delivery Services, GEO]

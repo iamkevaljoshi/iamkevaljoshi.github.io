@@ -5,6 +5,7 @@ track: assets
 level: 5
 order: 28
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can design a simple approval model with clear states and gates, and name which AEM and Adobe tools can support it."
 prereq: "Lesson 26 (permissions and access) and lesson 7 (metadata schemas)."
 terms:

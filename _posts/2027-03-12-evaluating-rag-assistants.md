@@ -5,6 +5,7 @@ seo_title: "RAG Evaluation: Golden Sets and Regression Tests"
 description: "Build a practical RAG evaluation that checks retrieval, grounded answers, freshness and access controls before release."
 ai_summary: "A RAG evaluation combines versioned golden questions and evidence with retrieval, groundedness, relevance, freshness, permission and abstention tests. Automated judges need human calibration, and aggregate scores must not conceal unauthorized retrieval or critical failures."
 date: 2027-03-12 10:00:00 +0530
+last_reviewed: 2026-12-24
 category: ai
 image: /assets/img/og/evaluating-rag-assistants.png
 tags: [RAG, AI, Evaluation, Search, Security]

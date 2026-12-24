@@ -6,6 +6,7 @@ description: "What AEM as a Cloud Service and Edge Delivery Services really cost
 ai_summary: "The AEM licence is rarely the biggest number in a three-year total cost of ownership. AEM Sites as a Cloud Service is licensed mainly by content requests per month (HTML and JSON page views counted at the edge, in production only), with add-ons such as Assets, Dynamic Media, Forms, Extended Security and extra environments. Edge Delivery Services is part of the AEM Sites licence. Build, migration and the team that runs the platform usually cost more than the licence, and hidden costs such as content migration, integrations, training, overage from bots and monitoring, and a second CDN catch teams out. The post explains each driver, how Edge Delivery Services changes the profile, a TCO worksheet, levers to reduce cost and questions to ask Adobe and partners."
 date: 2026-11-08 12:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: architecture
 image: /assets/img/og/real-cost-of-aem-licences-hosting-build-and-run.png
 tags: [AEM as a Cloud Service, Edge Delivery Services, TCO, Licensing, Architecture]

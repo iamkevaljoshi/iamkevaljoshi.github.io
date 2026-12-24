@@ -56,7 +56,6 @@ quiz:
     answer: 1
     why: "Adobe's build environment page says a lower compiler target does not block the Java 25 runtime opt-in. The release value and the JDK are separate settings."
 go_deeper:
-  - { title: "The 2027 AEMaaCS code deadlines: Java 25 and the deprecated API removal", url: "/blog/2027/01/aem-2027-code-deadlines-java-25-deprecated-api-removal/", why: "the full post, with the dates, Build Analyzer and RDE limits" }
   - { title: "AEM Java 25 and deprecated API readiness checker", url: "/tools/aem-java25-readiness/", why: "a browser tool for the hands-on steps above" }
   - { title: "Previous lesson: Environments and the deployment flow", url: "/learn/aem/environments-and-deployment-flow/" }
 ---
@@ -113,3 +112,7 @@ The build now runs on JDK 25, and the dev environment is opted into the Java 25 
 2. Pin `.cloudmanager/java-version` and test on a dev environment.
 3. Move the compiler release only when you want Java 25 features.
 4. Re-check Adobe's dates every month until May 2027.
+
+## Related
+
+The post {% include post-link.html url="/blog/2027/01/aem-2027-code-deadlines-java-25-deprecated-api-removal/" text="The 2027 AEMaaCS code deadlines" date="22 January 2027" %} has the full date table, Build Analyzer notes and RDE limits.

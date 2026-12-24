@@ -5,6 +5,7 @@ track: eds
 level: 4
 order: 24
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain how one repository serves many sites, decide when repoless is worth it, and name the guardrails a shared codebase needs."
 prereq: "Lesson 20, fstab, paths.json and content mappings."
 terms:

@@ -26,6 +26,16 @@ layout: default
       </div>
     </div>
 
+    {%- comment -%} Lesson filter (P3-10). Hidden until learn.js runs, so without JavaScript the full list is simply shown. Each item carries its own search text in data-find, so no extra request is needed. {%- endcomment %}
+    <div class="ln-filter" id="lnFilter" hidden>
+      <label for="lnFilterInput">Filter this course's lessons</label>
+      <div class="ln-filter-row">
+        <input type="search" id="lnFilterInput" autocomplete="off" spellcheck="false" aria-controls="lnFilterList" placeholder="Title or keyword, for example dispatcher">
+        <button type="button" class="pc-link" id="lnFilterClear" hidden>Clear filter</button>
+      </div>
+      <p class="muted" id="lnFilterCount" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <div id="lnFilterList">
     {%- for lv in track.levels %}
     {%- assign lv_lessons = lessons | where: 'level', lv.n -%}
     <section class="ln-level" aria-labelledby="lv{{ lv.n }}">
@@ -33,7 +43,8 @@ layout: default
       <p class="muted">{{ lv.goal }}</p>
       <ol class="ln-list">
         {%- for l in lv_lessons %}
-        <li class="ln-item{% if l.kind == 'project' %} is-project{% endif %}" data-slug="{{ page.track }}/{{ l.slug }}" data-level="{{ lv.n }}">
+        {%- assign find_terms = l.terms | map: 't' | join: ' ' -%}
+        <li class="ln-item{% if l.kind == 'project' %} is-project{% endif %}" data-slug="{{ page.track }}/{{ l.slug }}" data-level="{{ lv.n }}" data-find="{{ l.title | append: ' ' | append: l.description | append: ' ' | append: l.outcome | append: ' ' | append: find_terms | downcase | strip_html | normalize_whitespace | escape }}">
           <span class="ln-check" aria-hidden="true"></span>
           <a href="{{ l.url | relative_url }}"><span class="ln-num">{{ l.order }}</span> {{ l.title }}</a>
           <span class="ln-item-meta muted">{% if l.kind == 'project' %}Project · {% endif %}{{ l.minutes }} min<span class="ln-score" data-score></span></span>
@@ -44,6 +55,7 @@ layout: default
       </ol>
     </section>
     {%- endfor %}
+    </div>
   </div>
 </section>
 <script src="{{ '/assets/js/learn.js' | relative_url }}?v={% include asset-ver.html %}" defer></script>

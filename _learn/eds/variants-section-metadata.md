@@ -5,6 +5,7 @@ track: eds
 level: 2
 order: 9
 minutes: 8
+last_reviewed: 2026-12-24
 outcome: "By the end you can offer a block in several looks using variants, and apply a background or style to a whole section with Section Metadata."
 prereq: "Lessons 7 and 8."
 terms:

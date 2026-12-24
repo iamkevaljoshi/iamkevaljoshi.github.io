@@ -5,6 +5,7 @@ track: ai
 level: 2
 order: 10
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can diagnose underfitting and overfitting from train and validation loss, explain bias and variance in plain words, and choose between regularisation, early stopping, more data and cross-validation."
 prereq: "Lesson 3 (train, validation and test) and lessons 7 and 8 (loss and gradient descent)."
 terms:

@@ -6,6 +6,7 @@ track: ai
 level: 8
 order: 46
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain direct and indirect prompt injection, apply the lethal trifecta check to a design, and list five defences that do not depend on the model behaving."
 prereq: "Lessons 39 to 41 on tool calling, agents and MCP."
 terms:

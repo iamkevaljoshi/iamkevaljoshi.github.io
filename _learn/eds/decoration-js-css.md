@@ -5,6 +5,7 @@ track: eds
 level: 2
 order: 8
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can write a `decorate` function that restructures a block's rows, and a CSS file scoped to that block."
 prereq: "Lesson 7, the anatomy of a block."
 terms:

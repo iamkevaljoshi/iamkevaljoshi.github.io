@@ -32,6 +32,9 @@ sitemap: false
 - [Tools]({{ '/tools/' | absolute_url }}): free browser-based tools for AEM and web teams
 - [Learn]({{ '/learn/' | absolute_url }}): free zero-to-hero courses on AEM as a Cloud Service, AEM Assets, Edge Delivery Services and artificial intelligence
 - [Contact]({{ '/contact/' | absolute_url }})
+- [Full index]({{ '/llms-full.txt' | absolute_url }}): every post, lesson and tool with its description (links only, no full text)
+- [Corrections]({{ '/corrections/' | absolute_url }}): dated list of material corrections
+- [Accessibility]({{ '/accessibility/' | absolute_url }}): accessibility statement
 
 ## Tools
 {%- assign tool_list = site.tools | sort: 'order' %}

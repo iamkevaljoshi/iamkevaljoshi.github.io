@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  RFC 9727 API catalog (linkset, RFC 9264). Lists the only machine-readable endpoints this static site has:
+  the search index and the Atom feed. There is no API: both are static files generated at build time.
+  Honest limit: GitHub Pages chooses the Content-Type from the file extension, and this file has none, so it is
+  probably served as application/octet-stream rather than application/linkset+json. Pages cannot set headers,
+  so clients must read the body, which is valid JSON.
+{%- endcomment -%}
+{
+  "linkset": [
+    {
+      "anchor": {{ '/.well-known/api-catalog' | absolute_url | jsonify }},
+      "item": [
+        { "href": {{ '/search.json' | absolute_url | jsonify }}, "type": "application/json", "title": "Site search index: every page, post, tool and lesson with title, URL, section and text" },
+        { "href": {{ '/feed.xml' | absolute_url | jsonify }}, "type": "application/atom+xml", "title": "Blog feed (Atom)" }
+      ]
+    },
+    {
+      "anchor": {{ '/search.json' | absolute_url | jsonify }},
+      "service-doc": [
+        { "href": {{ '/llms.txt' | absolute_url | jsonify }}, "type": "text/plain", "title": "llms.txt: what is on the site" }
+      ]
+    }
+  ]
+}

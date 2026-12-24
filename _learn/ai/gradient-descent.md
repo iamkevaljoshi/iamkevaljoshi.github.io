@@ -5,6 +5,7 @@ track: ai
 level: 2
 order: 8
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can carry out two steps of gradient descent by hand, explain what happens when the learning rate is too small or too large, and describe stochastic and mini-batch variants."
 prereq: "Lesson 5 (slopes as 'nudge the input') and lesson 7 (loss)."
 terms:

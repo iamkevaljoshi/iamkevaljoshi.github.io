@@ -5,6 +5,7 @@ seo_title: "SAFe for AEM: PI Planning and Architectural Runway"
 description: "A practical guide to planning AEM delivery across teams: capacity, architectural runway, enablers, dependencies and measurable outcomes."
 ai_summary: "On an AEM programme using SAFe, PI planning connects business objectives to team capacity, dependencies and the technical prerequisites needed to deliver. A useful architectural runway is funded and tested incrementally through owned enablers, with evidence of readiness and explicit follow-up on unresolved risks."
 date: 2027-02-12 10:00:00 +0530
+last_reviewed: 2026-12-24
 category: architecture
 image: /assets/img/og/safe-agile-aem-pi-planning-architectural-runway.png
 tags: [SAFe, AEM, Solution Architecture, Delivery, PI Planning, Technical Debt]

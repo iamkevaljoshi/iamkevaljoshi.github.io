@@ -6,6 +6,7 @@ description: "How Edge Delivery Services differs from traditional AEM as a Cloud
 ai_summary: "Edge Delivery Services and traditional AEM as a Cloud Service are the same product with different delivery architectures. Edge Delivery replaces Publish and Dispatcher with pre-rendered pages served from the edge, winning on speed, developer velocity and running cost, while traditional delivery still suits server-side Java logic, deeply gated experiences and large existing component libraries. Both can share one domain, so estates can move section by section."
 date: 2026-11-02 09:10:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: edge-delivery-services
 image: /assets/img/og/aem-edge-delivery-services-vs-traditional-aemaacs.png
 tags: [AEM, Edge Delivery Services, AEM as a Cloud Service, Architecture]

@@ -5,6 +5,7 @@ track: eds
 level: 2
 order: 7
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can map a table in a document to the block's HTML, and name the files and the one function a block needs."
 prereq: "Lessons 1 to 6, especially how a document becomes a page and how to run `aem up`."
 terms:

@@ -5,6 +5,7 @@ track: ai
 level: 7
 order: 41
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain what MCP, A2A and Agent Skills each solve, and pick the right one for a given integration problem."
 prereq: "Lessons 39 and 40 on tool calling and agent patterns."
 terms:

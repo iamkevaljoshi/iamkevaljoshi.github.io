@@ -6,6 +6,7 @@ description: "A senior architect's guide to Dispatcher on AEM as a Cloud Service
 ai_summary: "On AEM as a Cloud Service, Dispatcher sits between the Adobe-managed CDN and AEM publish. It caches files on disk and sets the Cache-Control and Surrogate-Control headers that decide how long the CDN and browsers keep content. Publishing flushes Dispatcher, scoped by statfileslevel, but does not purge the CDN, so freshness is a TTL design problem: short HTML TTLs with stale-while-revalidate, long immutable caching for versioned clientlibs and images, and private for personalised content. The post covers flexible mode and immutable files, cache rules, ignoreUrlParams, filters, managed rewrite maps for redirects, explicit invalidation with Sling Content Distribution, local testing with the Dispatcher SDK, the web tier pipeline, and the common mistakes."
 date: 2026-11-08 10:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: aem-cloud-service
 image: /assets/img/og/dispatcher-on-aem-as-a-cloud-service-caching-and-invalidation.png
 tags: [AEM as a Cloud Service, Dispatcher, Caching, CDN, Performance, Cloud Manager]

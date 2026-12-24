@@ -6,6 +6,7 @@ track: ai
 level: 8
 order: 49
 minutes: 30
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you can produce a design document for an AI feature that covers success metric, architecture, evaluation, security, cost, rollout and regulatory risk, and score it against a rubric."
 prereq: "Most of the course, especially lessons 35 to 38 (prompting, RAG), 39 and 40 (tools, workflows) and 44 to 48 (this level)."

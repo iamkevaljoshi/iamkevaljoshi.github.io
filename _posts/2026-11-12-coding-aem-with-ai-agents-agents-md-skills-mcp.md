@@ -6,6 +6,7 @@ description: "A practical guide to using Claude Code, Cursor, Copilot and Codex 
 ai_summary: "AI coding agents work well on AEM only when they know which AEM they're in: they routinely confuse the Java, JCR and OSGi stack of AEM as a Cloud Service with the plain HTML, CSS and JavaScript of Edge Delivery Services. Adobe now ships the context to fix that: AGENTS.md in the EDS boilerplate, a generated AGENTS.md for Java projects, agent skills in the adobe/skills repository (create-site, content-driven-development and block tools for EDS; create-component, aem-cloud-service-dispatcher, migration and code-assessment for AEMaaCS, with skill names as in the repository in December 2026), a Quickstart MCP server in the AEM SDK and a Dispatcher MCP server in the Dispatcher SDK. The post explains the setup for each stack, gives sample AGENTS.md outlines, a plan, small diff, verify and review workflow, where agents help and where they quietly break things, and how to govern them in a team."
 date: 2026-11-12 11:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: ai
 image: /assets/img/og/coding-aem-with-ai-agents-agents-md-skills-mcp.png
 tags: [AI, AI coding agents, Edge Delivery Services, AEM as a Cloud Service, Developer experience]

@@ -6,6 +6,7 @@ description: "The Java Content Repository for SQL developers: nodes vs rows, pro
 ai_summary: "The Java Content Repository (JCR), implemented in AEM by Apache Jackrabbit Oak, stores content as a tree of nodes with typed properties rather than tables of rows. For SQL developers, a node is roughly a row, a property a column and a path a primary key, but the tree is the main index, node types are optional and often permissive (nt:unstructured), references are usually path strings without integrity, and there are no aggregates or cheap joins. The post maps relational concepts to JCR, explains mixins, versioning, ACLs, sessions and the single Oak workspace, shows the same data in SQL and JCR form, and lists where the analogy breaks and the mistakes it causes."
 date: 2026-11-13 09:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: databases
 image: /assets/img/og/jcr-explained-for-sql-developers.png
 tags: [JCR, Oak, AEM, Content Modelling, SQL]

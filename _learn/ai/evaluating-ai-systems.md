@@ -6,6 +6,7 @@ track: ai
 level: 8
 order: 44
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can build a small eval set for your own AI feature, choose between code checks and an LLM judge, and explain why leaderboard scores are not proof."
 prereq: "Lesson 35 on prompting (prompts are versioned and tested) and lesson 11 on metrics and baselines."
 terms:

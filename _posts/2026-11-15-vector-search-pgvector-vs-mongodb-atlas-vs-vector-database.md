@@ -6,6 +6,7 @@ description: "Choosing a vector store for RAG over CMS content: pgvector, MongoD
 ai_summary: "Retrieval-augmented generation over CMS content needs a vector store, but for most enterprise sites the store is the easy part. pgvector adds vector columns, HNSW and IVFFlat indexes and iterative filtered scans to Postgres (on by default in pgvector 1.0); MongoDB Atlas Vector Search adds $vectorSearch with pre-filter fields, quantization, a flat index for very selective filters and native hybrid search; dedicated vector databases earn their place at very large scale or with specialised retrieval needs. The post compares the three, explains dimension and filtering limits, shows how to chunk AEM pages and Content Fragments with metadata, keeps the index in sync with publishing, and recommends hybrid keyword plus vector search with reciprocal rank fusion as the default."
 date: 2026-11-15 12:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: databases
 image: /assets/img/og/vector-search-pgvector-vs-mongodb-atlas-vs-vector-database.png
 tags: [Vector Search, pgvector, MongoDB, RAG, AEM, PostgreSQL]

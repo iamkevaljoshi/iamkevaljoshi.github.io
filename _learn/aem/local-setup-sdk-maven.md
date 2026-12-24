@@ -5,6 +5,7 @@ track: aem
 level: 1
 order: 6
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can start a local AEM author, log in, generate a project from the archetype and deploy it with Maven."
 prereq: "Lesson 5, Project structure."
 terms:

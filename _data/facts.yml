@@ -1,0 +1,357 @@
+# Register of time-sensitive facts (plan item P3-01, SITE-IMPROVEMENT-PLAN.md section 4).
+# Every value below is taken from the text of the file(s) in used_in. Do not add a fact that is not in the text.
+# Fields: id; claim (what the text says); value (exact string that must appear in each used_in file);
+#   source (primary source URL where one exists); as_of (date last checked); review_by (check again on or before);
+#   kind (deadline, status, price, version, name); used_in (files to re-check when the fact changes).
+# `node scripts/check-facts.mjs` warns (exit 0) when review_by has passed or a file no longer contains the value.
+
+- id: java25-opt-in-variable
+  claim: "A JDK 25 build opts the environment into the Java 25 runtime; the explicit opt-in variable is AEM_JAVA_25_OPT_IN set to true for each environment."
+  value: "AEM_JAVA_25_OPT_IN"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/create-application-project/build-environment-details"
+  as_of: 2026-12-24
+  review_by: 2027-02-28
+  kind: status
+  used_in: ["_posts/2026-11-03-aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline.md", "_posts/2026-11-03-aem-on-premise-and-managed-services-to-aem-as-a-cloud-service-migration.md", "_learn/aem/environments-and-deployment-flow.md"]
+
+- id: java25-min-aem-release
+  claim: "Java 25 needs AEM release 28386 or later (plus ASM 9.8, Groovy 4.0.27, Aries SPI Fly 1.3.8, JaCoCo 0.8.14 for JDK 25 builds)."
+  value: "28386"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/create-application-project/build-environment-details"
+  as_of: 2026-12-24
+  review_by: 2027-02-28
+  kind: version
+  used_in: ["_posts/2026-11-03-aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline.md"]
+
+- id: cloud-manager-build-jdk
+  claim: "The Cloud Manager build container defaults to JDK 8 (8u401)."
+  value: "8u401"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/create-application-project/build-environment-details"
+  as_of: 2026-12-24
+  review_by: 2027-02-28
+  kind: version
+  used_in: ["_posts/2026-11-03-aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline.md"]
+
+- id: java-api-deprecation-first-set
+  claim: "Pipelines using the first set of deprecated Java APIs have failed code quality since 14 April 2026."
+  value: "since 14 April 2026"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0"
+  as_of: 2026-12-24
+  review_by: 2027-02-28
+  kind: deadline
+  used_in: ["_learn/aem/cloud-manager-pipelines.md"]
+
+- id: java-api-deprecation-second-set
+  claim: "Second set of deprecated Java API packages: the 2026.11.0 release notes say 31 March 2027; Adobe's deprecated features page (15 December 2026) says 30 March 2027. Both are stated in the lesson."
+  value: "31 March 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0"
+  as_of: 2026-12-24
+  review_by: 2027-01-31
+  kind: deadline
+  used_in: ["_learn/aem/cloud-manager-pipelines.md"]
+
+- id: cdn-egress-ips-new
+  claim: "New Adobe-managed CDN egress IP addresses from 11 January 2027, 00:00 UTC."
+  value: "11 January 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0"
+  as_of: 2026-12-24
+  review_by: 2027-01-11
+  kind: deadline
+  used_in: ["_posts/2026-11-08-aem-go-live-checklist.md", "_posts/2026-11-04-aem-cloud-service-cdn-yaml-headers-proxy-redirects.md"]
+
+- id: log-forwarding-cdn-default
+  claim: "From 26 January 2027 an enabled default log-forwarding block also forwards CDN logs for Amazon S3, Dynatrace and New Relic."
+  value: "26 January 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/log-forwarding"
+  as_of: 2026-12-24
+  review_by: 2027-01-26
+  kind: deadline
+  used_in: ["_posts/2027-01-08-observability-on-aem-cloud-service-log-forwarding-cdn-logs-alerts.md"]
+
+- id: builtin-apm-disabled
+  claim: "Adobe disabled the built-in New Relic APM integration at the end of November 2026; OpenTelemetry replaces it."
+  value: "end of November 2026"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/opentelemetry-apm-integration"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: status
+  used_in: ["_posts/2027-01-08-observability-on-aem-cloud-service-log-forwarding-cdn-logs-alerts.md"]
+
+- id: waf-captcha-beta
+  claim: "CAPTCHA challenges and bot-category WAF flags from the 2026.11.0 notes are beta for Extended Security customers."
+  value: "2026.11.0"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0"
+  as_of: 2026-12-24
+  review_by: 2027-02-28
+  kind: status
+  used_in: ["_posts/2026-12-15-aem-cloud-service-waf-traffic-filter-rules-starter-set.md"]
+
+- id: edge-functions-ga
+  claim: "AEM Edge Functions are generally available from release 2026.8.0."
+  value: "2026.8.0"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/edge-functions"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: status
+  used_in: ["_posts/2026-10-31-aem-eds-edge-worker-vs-json2html.md", "_learn/eds/edge-workers-json2html.md"]
+
+- id: bam-ga
+  claim: "Brand-aware metadata (BAM) generally available since release 2026.11.0 (19 November 2026)."
+  value: "2026.11.0 (19 November 2026)"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: status
+  used_in: ["_posts/2026-12-08-ai-metadata-aem-assets-brand-aware-metadata-smart-tags-content-hub.md"]
+
+- id: content-hub-whats-new
+  claim: "Content Hub what's-new page last updated 15 December 2026 (basis for the Content Hub feature list)."
+  value: "updated 15 December 2026"
+  source: "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/whats-new"
+  as_of: 2026-12-24
+  review_by: 2027-01-31
+  kind: status
+  used_in: ["_posts/2026-12-18-content-hub-vs-brand-portal-vs-assets-view-sharing-assets-outside-the-dam.md"]
+
+- id: aem65-extended-support
+  claim: "AEM 6.5 extended support runs until February 2028 for customers with approved extended support (KB ka-42541, updated 10 December 2026)."
+  value: "February 2028"
+  source: "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-42541"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: deadline
+  used_in: ["_posts/2026-12-25-aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide.md"]
+
+- id: aem65-sp-support-end
+  claim: "Each AEM 6.5 service pack is supported for up to 18 months, until 28 February 2027 for the current one."
+  value: "28 February 2027"
+  source: "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-42541"
+  as_of: 2026-12-24
+  review_by: 2027-02-28
+  kind: deadline
+  used_in: ["_posts/2026-12-25-aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide.md"]
+
+- id: sebi-accessibility-deadline
+  claim: "SEBI extended the accessibility audit and remediation deadline to 31 January 2027 (circular of 30 October 2026)."
+  value: "31 January 2027"
+  source: "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793363799724.pdf"
+  as_of: 2026-12-24
+  review_by: 2027-01-24
+  kind: deadline
+  used_in: ["_posts/2026-12-11-digital-accessibility-indian-banks-insurers-rbi-sebi-is-17802.md"]
+
+- id: rbi-circular-pragya-prasun
+  claim: "RBI circular RBI/2025-26/74 of 14 August 2025 implements the Supreme Court order of 30 April 2025."
+  value: "RBI/2025-26/74"
+  source: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12892&Mode=0"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: status
+  used_in: ["_posts/2026-12-11-digital-accessibility-indian-banks-insurers-rbi-sebi-is-17802.md"]
+
+- id: etsi-citation-target
+  claim: "ETSI's target for citing EN 301 549 V4.1.1 under the EAA is 22 January 2027 (secondary source; moved twice)."
+  value: "22 January 2027"
+  source: "https://usableaccess.io/en-301-549-eaa-citation-status.html"
+  as_of: 2026-12-24
+  review_by: 2027-01-22
+  kind: deadline
+  used_in: ["_posts/2026-12-01-european-accessibility-act-enforcement-en-301-549-wcag-2-2.md"]
+
+- id: en301549-v411-published
+  claim: "EN 301 549 V4.1.1 (WCAG 2.2) was published on 2 September 2026."
+  value: "2 September 2026"
+  source: "https://nda.ie/news/en301549-published"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: status
+  used_in: ["_posts/2026-11-03-accessibility-on-aem-fix-the-component-not-the-page.md"]
+
+- id: en301549-dop
+  claim: "V4.1.1 national publication date (DOP) is 31 May 2027; this is not a citation date."
+  value: "31 May 2027"
+  source: "https://nda.ie/news/en301549-published"
+  as_of: 2026-12-24
+  review_by: 2027-05-31
+  kind: deadline
+  used_in: ["_posts/2026-12-01-european-accessibility-act-enforcement-en-301-549-wcag-2-2.md"]
+
+- id: eaa-first-commission-report
+  claim: "The first Commission report on the EAA is due on 28 June 2030."
+  value: "28 June 2030"
+  source: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882"
+  as_of: 2026-12-24
+  review_by: 2027-12-31
+  kind: deadline
+  used_in: ["_posts/2026-12-01-european-accessibility-act-enforcement-en-301-549-wcag-2-2.md"]
+
+- id: acm-followup
+  claim: "The Dutch regulator ACM published its follow-up results on 15 December 2026."
+  value: "15 December 2026"
+  source: "https://www.acm.nl/nl/publicaties/tien-grote-webwinkels-verbeteren-toegankelijkheid"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: status
+  used_in: ["_posts/2026-12-01-european-accessibility-act-enforcement-en-301-549-wcag-2-2.md"]
+
+- id: ai-act-omnibus-reg
+  claim: "The Digital Omnibus on AI is Regulation (EU) 2026/1744 (OJ 24 July 2026, in force 27 July 2026)."
+  value: "2026/1744"
+  source: "http://data.europa.eu/eli/reg/2026/1744/oj"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: status
+  used_in: ["_learn/ai/responsible-ai-and-regulation.md"]
+
+- id: ai-act-high-risk-annex-iii
+  claim: "Stand-alone (Annex III) high-risk AI duties start on 2 December 2027."
+  value: "2 December 2027"
+  source: "http://data.europa.eu/eli/reg/2026/1744/oj"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: deadline
+  used_in: ["_learn/ai/responsible-ai-and-regulation.md"]
+
+- id: ai-act-high-risk-annex-i
+  claim: "High-risk AI duties for systems built into regulated products (Annex I) start on 2 August 2028."
+  value: "2 August 2028"
+  source: "http://data.europa.eu/eli/reg/2026/1744/oj"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: deadline
+  used_in: ["_learn/ai/responsible-ai-and-regulation.md"]
+
+- id: ai-act-art50
+  claim: "Article 50 transparency duties apply from 2 August 2026."
+  value: "2 August 2026"
+  source: "http://data.europa.eu/eli/reg/2026/1744/oj"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: deadline
+  used_in: ["_learn/ai/responsible-ai-and-regulation.md"]
+
+- id: colorado-sb-26-189
+  claim: "Colorado SB 26-189 replaced the 2024 AI Act in May 2026; main duties such as developer documentation start 1 January 2027."
+  value: "1 January 2027"
+  source: "https://leg.colorado.gov/bills/sb26-189"
+  as_of: 2026-12-24
+  review_by: 2027-01-01
+  kind: deadline
+  used_in: ["_learn/ai/responsible-ai-and-regulation.md"]
+
+- id: mcp-spec-revision
+  claim: "The current MCP specification revision is dated 2026-07-28 (stateless, no handshake)."
+  value: "2026-07-28"
+  source: "https://modelcontextprotocol.io"
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: version
+  used_in: ["_learn/ai/mcp-a2a-and-skills.md"]
+
+- id: anthropic-ai-training-token
+  claim: "Anthropic has honoured the __usage_ai-training token since 30 October 2026."
+  value: "30 October 2026"
+  source: ""   # no primary Anthropic page is cited in the post; add one at the next review
+  as_of: 2026-12-24
+  review_by: 2027-03-31
+  kind: status
+  used_in: ["_posts/2026-11-03-llms-txt-ai-crawlers-robots-txt-what-to-allow.md"]
+
+- id: bing-ai-training-token
+  claim: "Bing starts honouring the AI-training token on 1 February 2027."
+  value: "1 Feb 2027"
+  source: "https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/"
+  as_of: 2026-12-24
+  review_by: 2027-02-01
+  kind: deadline
+  used_in: ["_posts/2026-11-03-llms-txt-ai-crawlers-robots-txt-what-to-allow.md", "robots.txt"]
+
+- id: bing-grounding-deadline
+  claim: "Deadline to publish Bing grounding preferences: 1 March 2027."
+  value: "1 Mar 2027"
+  source: "https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/"
+  as_of: 2026-12-24
+  review_by: 2027-03-01
+  kind: deadline
+  used_in: ["_posts/2026-11-03-llms-txt-ai-crawlers-robots-txt-what-to-allow.md"]
+
+- id: faq-rich-results-ended
+  claim: "Google stopped showing FAQ rich results on 7 May 2026."
+  value: "7 May 2026"
+  source: "https://developers.google.com/search/updates"
+  as_of: 2026-12-24
+  review_by: 2027-05-07
+  kind: status
+  used_in: ["assets/js/tools/seo-audit.js", "_posts/2027-02-05-schema-markup-aem-eds-at-scale.md"]
+
+- id: pgvector-1-0
+  claim: "In pgvector 1.0 iterative index scans are on by default."
+  value: "pgvector 1.0"
+  source: "https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: version
+  used_in: ["_posts/2026-11-15-vector-search-pgvector-vs-mongodb-atlas-vs-vector-database.md"]
+
+- id: postgresql-19-release
+  claim: "PostgreSQL 19 was released on 19 November 2026."
+  value: "19 November 2026"
+  source: "https://www.postgresql.org/about/news/postgresql-19-released-3449/"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: version
+  used_in: ["_posts/2026-11-14-mysql-vs-postgresql-vs-oracle-how-to-choose.md"]
+
+- id: mysql-9-7-lts
+  claim: "MySQL 9.7 is an LTS release."
+  value: "MySQL 9.7"
+  source: "https://blogs.oracle.com/mysql/mysql-9-7-0-lts-is-now-available-expanded-community-capabilities-and-dynamic-data-masking-for-enterprise"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: version
+  used_in: ["_posts/2026-11-14-mysql-vs-postgresql-vs-oracle-how-to-choose.md"]
+
+- id: gartner-dxp-mq-2026
+  claim: "The 2026 Gartner Magic Quadrant for Digital Experience Platforms is dated 23 November 2026 (placements are vendor-reported)."
+  value: "23 November 2026"
+  source: "https://business.adobe.com/resources/reports/gartner-mq-dxp-2026"
+  as_of: 2026-12-24
+  review_by: 2027-06-30
+  kind: status
+  used_in: ["_posts/2026-11-03-composable-headless-or-traditional-aem-decision-framework.md"]
+
+- id: claude-opus-5-6-price
+  claim: "Claude Opus 5.6 list price is $4.00 per million input tokens and $20.00 output (post table)."
+  value: "Claude Opus 5.6 | $4.00 | $20.00"
+  source: "https://platform.claude.com/docs/en/about-claude/pricing"
+  as_of: 2026-12-24
+  review_by: 2027-01-24
+  kind: price
+  used_in: ["_posts/2026-11-25-llm-vs-slm-when-to-use-large-or-small-language-models.md"]
+
+- id: token-counter-opus-price
+  claim: "The token counter holds Claude Opus 5.6 at 4 dollars per million input tokens."
+  value: "name: 'Claude Opus 5.6', price: 4"
+  source: "https://platform.claude.com/docs/en/about-claude/pricing"
+  as_of: 2026-12-24
+  review_by: 2027-01-24
+  kind: price
+  used_in: ["assets/js/tools/tokens.js"]
+
+- id: token-counter-sonnet-price
+  claim: "The token counter holds Claude Sonnet 5.6 at 2 dollars per million input tokens."
+  value: "name: 'Claude Sonnet 5.6', price: 2"
+  source: "https://platform.claude.com/docs/en/about-claude/pricing"
+  as_of: 2026-12-24
+  review_by: 2027-01-24
+  kind: price
+  used_in: ["assets/js/tools/tokens.js"]
+
+- id: token-counter-haiku-tier
+  claim: "Claude Haiku 5.5 is priced by prompt length: $0.10 per million tokens up to 100,000, $0.50 over it."
+  value: "$0.10/MTok up to 100,000 tokens, $0.50/MTok over it"
+  source: "https://platform.claude.com/docs/en/about-claude/pricing"
+  as_of: 2026-12-24
+  review_by: 2027-01-24
+  kind: price
+  used_in: ["assets/js/tools/tokens.js"]

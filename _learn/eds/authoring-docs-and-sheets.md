@@ -5,6 +5,7 @@ track: eds
 level: 1
 order: 4
 minutes: 8
+last_reviewed: 2026-12-24
 outcome: "By the end you can structure a document into sections and blocks, add page metadata, publish a spreadsheet as JSON, and use the Sidekick to preview and publish."
 prereq: "Lesson 2: How a page gets from a document to the browser."
 terms:

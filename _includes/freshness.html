@@ -1,0 +1,27 @@
+{%- comment -%}
+  Freshness badge and out-of-date notice (plan item P3-01, policy in SITE-IMPROVEMENT-PLAN.md section 4).
+  Usage: {% include freshness.html %} for a post, {% include freshness.html notice=false %} for a lesson.
+  - Badge: shown only when the page has `last_reviewed` in its front matter. "Reviewed" means the facts were
+    re-checked, which is different from `last_modified_at` (the text changed).
+  - Notice (amber): product posts only (categories in the list below, or `freshness_notice: true`), when the
+    last review (falling back to last_modified_at, then date) is more than 182 days before the build.
+    Never shown for posts dated in the future. Switch off for one page with `freshness_notice: false`.
+  The build date is Jekyll's `now`, so the notice appears the first time the site is rebuilt after the cut-off.
+{%- endcomment -%}
+{%- assign fr_product_categories = "aem-assets aem-cloud-service edge-delivery-services ai" | split: " " -%}
+{%- assign fr_basis = page.last_reviewed | default: page.last_modified_at | default: page.date -%}
+{%- assign fr_now = "now" | date: "%s" | plus: 0 -%}
+{%- assign fr_basis_s = fr_basis | date: "%s" | plus: 0 -%}
+{%- assign fr_posted_s = page.date | date: "%s" | plus: 0 -%}
+{%- assign fr_age_days = fr_now | minus: fr_basis_s | divided_by: 86400 -%}
+{%- if page.freshness_notice == nil -%}
+  {%- if fr_product_categories contains page.category -%}{%- assign fr_wanted = true -%}{%- else -%}{%- assign fr_wanted = false -%}{%- endif -%}
+{%- else -%}
+  {%- assign fr_wanted = page.freshness_notice -%}
+{%- endif -%}
+{%- if page.last_reviewed %}
+<p class="freshness">Last reviewed <time datetime="{{ page.last_reviewed | date: '%Y-%m-%d' }}">{{ page.last_reviewed | date: "%-d %B %Y" }}</time></p>
+{%- endif %}
+{%- if include.notice != false and fr_wanted == true and fr_posted_s <= fr_now and fr_age_days > 182 %}
+<p class="freshness-notice"><strong>This may be out of date.</strong> It was last reviewed {{ fr_age_days | divided_by: 30 }} months ago{% if page.last_reviewed == nil %} (no review date is recorded, so the last edit or publish date is used){% endif %}. Products change often, so check the vendor's current documentation before relying on any detail. Known corrections are listed on the <a href="{{ '/corrections/' | relative_url }}">corrections page</a>.</p>
+{%- endif -%}

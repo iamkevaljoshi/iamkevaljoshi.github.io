@@ -5,6 +5,7 @@ track: aem
 level: 5
 order: 31
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can put an OSGi configuration in the right run mode folder, reference an environment variable or secret from it, and explain why secrets stay out of Git."
 prereq: "Lesson 5 (project structure, especially ui.config) and lesson 29."
 terms:

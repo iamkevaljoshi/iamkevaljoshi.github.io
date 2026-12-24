@@ -6,6 +6,7 @@ description: "How to migrate AEM 6.5 on-premise or AMS to AEM as a Cloud Service
 ai_summary: "Moving from AEM 6.5 on-premise or Managed Services to AEM as a Cloud Service is a re-platform, not an upgrade, and most of the work is making code fit the cloud operating model. This playbook walks through assessing, planning, refactoring, migrating content and going live with Adobe's toolchain, the customisations that break most often, the precautions that matter at go-live, and how AI-assisted migration roughly halves the timeline."
 date: 2026-11-03 09:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: aem-cloud-service
 image: /assets/img/og/aem-on-premise-and-managed-services-to-aem-as-a-cloud-service-migration.png
 tags: [AEM, AEM as a Cloud Service, Cloud Migration, Architecture]

@@ -5,6 +5,7 @@ seo_title: "Governed Dynamic Media OpenAPI Delivery"
 description: "Separate Content Hub ABAC from Dynamic Media delivery restrictions and test access, expiry and caching."
 ai_summary: "Content Hub ABAC and Dynamic Media with OpenAPI restricted delivery are distinct controls. Adobe documents IMS users and groups, scheduled asset activation, bearer-token and specific secure-cookie delivery flows. Verify entitlement, cache behavior, alternate URLs and revocation end to end."
 date: 2027-03-16 10:00:00 +0530
+last_reviewed: 2026-12-24
 category: aem-assets
 image: /assets/img/og/governed-dynamic-media-openapi-delivery.png
 tags: [AEM Assets, Dynamic Media, Security, Governance, CDN]

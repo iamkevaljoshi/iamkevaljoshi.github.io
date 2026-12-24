@@ -6,6 +6,7 @@ track: ai
 level: 6
 order: 36
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can lay out a RAG pipeline stage by stage, fuse two rankings with reciprocal rank fusion by hand, and say where retrieval usually fails."
 prereq: "Lesson 19 on embeddings and lesson 35 on context engineering."
 terms:

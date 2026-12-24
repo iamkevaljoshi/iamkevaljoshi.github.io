@@ -5,6 +5,7 @@ track: eds
 level: 4
 order: 21
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can set metadata for many pages at once, and write an index definition that exposes title, description, date and image through query-index.json."
 prereq: "Lesson 4, Authoring in documents and spreadsheets."
 terms:

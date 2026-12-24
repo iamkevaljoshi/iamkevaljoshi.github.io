@@ -59,6 +59,7 @@
       var d = lv.filter(function (li) { return state.done[li.dataset.slug]; }).length;
       c.textContent = lv.length ? '· ' + d + '/' + lv.length : '';
     });
+    filterLessons(root);
     var start = $('#lnStart', root);
     if (start && items.length) {
       if (done >= items.length) { start.textContent = 'Course complete. Review lesson 1'; }
@@ -78,6 +79,39 @@
         save(state); course(root);
       });
     }
+  }
+
+  /* ---------------- Course page: filter lessons (P3-10) ---------------- */
+  /* Each lesson row carries lower-case search text in data-find (title, description, outcome, key terms).
+     Every word typed must appear somewhere in it. The filter box is hidden in the HTML and shown here,
+     so without JavaScript the full list is shown and nothing is left that does not work. */
+  function filterLessons(root) {
+    var box = $('#lnFilter', root), input = $('#lnFilterInput', root), clear = $('#lnFilterClear', root), out = $('#lnFilterCount', root);
+    if (!box || !input || box.dataset.bound) return;
+    box.dataset.bound = '1';
+    box.hidden = false;
+    var items = $$('.ln-item[data-find]', root), levels = $$('.ln-level', root);
+    function apply() {
+      var raw = input.value.trim(), words = raw.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+      items.forEach(function (li) {
+        var hay = li.getAttribute('data-find') || '';
+        var ok = words.every(function (w) { return hay.indexOf(w) !== -1; });
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      levels.forEach(function (sec) {
+        // hide a level only while filtering and when none of its lessons match
+        var any = $$('.ln-item[data-find]', sec).some(function (li) { return !li.hidden; });
+        sec.hidden = words.length > 0 && !any;
+      });
+      clear.hidden = !words.length;
+      if (!words.length) out.textContent = '';
+      else if (!shown) out.textContent = 'No lessons match \u201c' + raw + '\u201d. Clear the filter to see all ' + items.length + ' lessons.';
+      else out.textContent = shown + ' of ' + items.length + ' lessons match \u201c' + raw + '\u201d.';
+    }
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && input.value) { input.value = ''; apply(); } });
+    clear.addEventListener('click', function () { input.value = ''; apply(); input.focus(); });
   }
 
   /* ---------------- Export and import (landing page) ---------------- */

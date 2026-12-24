@@ -6,6 +6,7 @@ description: "A migration architect's view of Adobe's AEM Cloud Migration skill:
 ai_summary: "Adobe's AEM Cloud Migration solution is an agent skill package for AI coding tools that reads Best Practices Analyzer findings from a CSV or from Cloud Acceleration Manager through Adobe's remote AEM MCP Server, and fixes them one pattern per session in batches of five, pausing for review. It covers Java patterns such as schedulers, replication (where only the unsupported Sling replication API must be rewritten) and event listeners, OSGi configuration and secrets, Classic UI dialogs and custom widgets, static-to-editable templates, Dispatcher conversion and Oak indexes (beta). Newer versions of the skill (1.5.x, December 2026) add asset workflow migration and a beta repository-restructuring branch. Content transfer, integrations, users and regression testing stay manual. The post explains the workflow, governance, where it helps most and how to adjust a migration estimate for it, with illustrative ranges rather than Adobe figures."
 date: 2026-11-12 09:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: ai
 image: /assets/img/og/ai-assisted-aem-cloud-service-migration.png
 tags: [AEM as a Cloud Service, Migration, AI, BPA, Estimation]

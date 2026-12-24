@@ -5,6 +5,7 @@ track: ai
 level: 8
 order: 47
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can explain specification gaming and sycophancy with examples, describe how frontier safety frameworks work, and say what interpretability can and cannot do today."
 prereq: "Lesson 33 on preference tuning and lesson 34 on reasoning models."
 terms:

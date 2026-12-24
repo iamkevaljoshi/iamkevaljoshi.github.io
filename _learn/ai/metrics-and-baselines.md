@@ -6,6 +6,7 @@ track: ai
 level: 2
 order: 11
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can read a confusion matrix, compute precision, recall and F1 by hand, choose a threshold using the cost of each mistake, and set up honest baselines before trusting a model."
 prereq: "Lesson 9 (probabilities and thresholds) and lesson 10 (validation data)."
 terms:

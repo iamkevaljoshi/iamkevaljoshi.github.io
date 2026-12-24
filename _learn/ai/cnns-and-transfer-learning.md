@@ -6,6 +6,7 @@ track: ai
 level: 4
 order: 20
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can compute a convolution by hand, explain why weight sharing and pooling help, and describe how to fine-tune a pretrained image model."
 prereq: "Lessons 13 and 15 on layers and the training loop, and lesson 19 on embeddings."
 terms:

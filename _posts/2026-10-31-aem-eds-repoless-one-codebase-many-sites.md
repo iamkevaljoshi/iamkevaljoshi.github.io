@@ -6,6 +6,7 @@ description: "Repoless on AEM Edge Delivery Services: how one codebase serves ma
 ai_summary: "Repoless lets many Edge Delivery Services sites run from one GitHub repository, with each site defined through the Configuration Service and keeping its own content, domain, indexes and CDN settings. It suits multi-market, multi-brand and multi-environment estates, but every code push now reaches every site, so the shared repository needs product-style ownership and site differences should live in configuration, not forks."
 date: 2026-10-31 13:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: edge-delivery-services
 image: /assets/img/og/aem-eds-repoless-one-codebase-many-sites.png
 tags: [AEM, Edge Delivery Services, Repoless, Architecture]

@@ -5,6 +5,7 @@ track: ai
 level: 1
 order: 6
 minutes: 15
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you can load a real dataset, split it, train a baseline and a linear model, report mean absolute error on held-out data, and write three evidence-based observations."
 prereq: "Lessons 1 to 5 of this level."

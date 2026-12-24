@@ -6,6 +6,7 @@ track: ai
 level: 8
 order: 48
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can trace three sources of bias, show with numbers why two fairness definitions can conflict, and place an AI system in the EU AI Act's risk tiers."
 prereq: "Lesson 11 on metrics and lesson 3 on data, labels and leakage."
 terms:

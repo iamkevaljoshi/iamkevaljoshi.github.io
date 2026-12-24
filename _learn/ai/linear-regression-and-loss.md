@@ -5,6 +5,7 @@ track: ai
 level: 2
 order: 7
 minutes: 9
+last_reviewed: 2026-12-24
 outcome: "By the end you can compute residuals, MSE and MAE by hand for a small dataset, and explain why a loss function is what turns 'fit the data' into something a computer can optimise."
 prereq: "Lessons 4 and 5: a model as a function with parameters, and the idea of a slope."
 terms:

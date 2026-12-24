@@ -5,6 +5,7 @@ track: ai
 level: 5
 order: 31
 minutes: 30
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you can write, train and sample from a small decoder-only transformer, and say what each part of the code does in terms of the lessons in this level."
 prereq: "Lessons 17 (PyTorch), 24 (the name generator project) and 25 to 30 of this level."

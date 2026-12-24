@@ -6,6 +6,7 @@ track: ai
 level: 2
 order: 9
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can turn scores into probabilities with sigmoid and softmax, compute cross-entropy for a prediction by hand, and explain why it beats squared error for classification."
 prereq: "Lessons 5 (probability, log, exp, softmax) and 7 and 8 (loss and gradient descent)."
 terms:

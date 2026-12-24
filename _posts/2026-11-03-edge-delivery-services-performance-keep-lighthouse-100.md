@@ -6,6 +6,7 @@ description: "Why AEM Edge Delivery Services sites lose their Lighthouse 100 aft
 ai_summary: "Edge Delivery Services sites launch with a Lighthouse score of 100 but often lose it as tag managers, consent banners, chat widgets and heavy blocks arrive. Keeping it means respecting the eager, lazy and delayed loading phases, moving third-party scripts behind consent into the delayed phase, setting performance budgets with owners, gating pull requests on PageSpeed and watching real-user Core Web Vitals every week."
 date: 2026-11-03 17:20:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: edge-delivery-services
 image: /assets/img/og/edge-delivery-services-performance-keep-lighthouse-100.png
 tags: [AEM, Edge Delivery Services, Performance, Core Web Vitals]

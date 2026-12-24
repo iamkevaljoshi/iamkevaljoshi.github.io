@@ -5,6 +5,7 @@ track: eds
 level: 4
 order: 25
 minutes: 25
+last_reviewed: 2026-12-24
 kind: project
 outcome: "By the end you can ship a small blog whose listing is driven by query-index.json, with a generated sitemap and a working redirect, and prove each with a URL check."
 prereq: "Lessons 6 (first published page), 14 (custom blocks) and 20 to 22 (mappings, indexing, sitemaps and redirects)."

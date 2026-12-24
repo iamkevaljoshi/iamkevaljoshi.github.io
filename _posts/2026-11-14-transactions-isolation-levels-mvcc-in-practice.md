@@ -6,6 +6,7 @@ description: "How isolation levels and MVCC really behave in PostgreSQL, MySQL, 
 ai_summary: "Isolation levels are defined by the anomalies they prevent, but each engine implements them differently. PostgreSQL and Oracle default to Read Committed and MySQL InnoDB to Repeatable Read. PostgreSQL's Repeatable Read is snapshot isolation and its Serializable uses SSI; Oracle's Serializable is snapshot isolation and still allows write skew; InnoDB's Repeatable Read reads from a snapshot but updates see the latest committed row. All three use MVCC, keeping old versions in the heap (Postgres) or undo (InnoDB, Oracle). MongoDB adds multi-document transactions with read and write concerns, and Oak gives each JCR session a snapshot committed atomically by save(). The post covers lost updates, locking versus optimistic concurrency, retries and common mistakes."
 date: 2026-11-14 15:00:00 +0530
 last_modified_at: 2026-12-24
+last_reviewed: 2026-12-24
 category: databases
 image: /assets/img/og/transactions-isolation-levels-mvcc-in-practice.png
 tags: [Transactions, PostgreSQL, MySQL, Oracle Database, MongoDB, JCR]

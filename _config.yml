@@ -45,6 +45,10 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
+# Jekyll skips dot-folders unless listed here. .well-known/api-catalog (RFC 9727) lives there.
+include:
+  - .well-known
+
 exclude:
   - README.md
   - Gemfile

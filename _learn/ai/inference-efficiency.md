@@ -6,6 +6,7 @@ track: ai
 level: 5
 order: 30
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can estimate the memory a model's weights and KV cache need, and explain how quantisation, grouped-query attention, mixture of experts and speculative decoding change the cost."
 prereq: "Lessons 4 (memory of parameters), 26 (attention) and 27 (the block)."
 terms:

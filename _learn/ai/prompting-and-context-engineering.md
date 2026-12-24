@@ -5,6 +5,7 @@ track: ai
 level: 6
 order: 35
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can write a structured prompt with instructions, examples and format, explain context engineering, and set up a simple eval loop for a prompt."
 prereq: "Lessons 25 and 28 on tokens and decoding, and lesson 32 on chat templates."
 terms:

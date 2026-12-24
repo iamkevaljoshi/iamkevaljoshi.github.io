@@ -5,6 +5,7 @@ track: eds
 level: 5
 order: 29
 minutes: 10
+last_reviewed: 2026-12-24
 outcome: "By the end you can decide whether data-driven pages should use JSON2HTML, an edge worker or a client-side fetch, and justify the choice in terms of freshness, speed and SEO."
 prereq: "Lessons 2 (how a page gets to the browser) and 27 (forms and dynamic data)."
 terms:
