@@ -7,7 +7,7 @@ order: 43
 minutes: 25
 kind: project
 outcome: "By the end you have a working agent loop with two tools, a step limit and logging, plus a small MCP server that exposes the file-search tool to any MCP client."
-prereq: "Lessons 39 to 42 of this level, Python 3.10+, and a laptop that can run a small local model."
+prereq: "Lessons 39 to 42 of this level, Python 3.11+, and a laptop that can run a small local model."
 terms:
   - { t: "Agent loop", d: "The cycle of calling the model, running any tools it requests, and feeding the results back until it gives a final answer." }
   - { t: "Max-steps guard", d: "A hard limit on loop iterations so a confused agent stops instead of running forever." }
@@ -22,7 +22,7 @@ try_it:
   - "Run the stubbed test, which needs no model, to prove the loop and the guard work."
   - "Ask a question that needs both tools, then one that needs neither. Compare the logs."
   - "Break it on purpose: ask the calculator for `__import__('os')`. Check that the error comes back as text and the agent recovers or stops at the step limit."
-  - "Install the MCP SDK, save `notes_server.py`, and test it with the MCP Inspector or any MCP client, checking the current SDK docs first."
+  - "Install the MCP SDK with `pip install mcp`, save `notes_server.py`, and test it with the `check_server.py` client below or any MCP client."
 quiz:
   - q: "Why does the loop stop after a fixed number of steps even when the model has not given a final answer?"
     options:
@@ -205,16 +205,16 @@ You should see two tool steps and then the final sentence, followed by two error
 
 ## Part 3: expose search as an MCP server
 
-Now the same `search_files` function becomes a tool any MCP client can use. The official MCP Python SDK, installed with `pip install mcp`, includes a small helper for this. The import path below is the one in the SDK's widely used 1.x quickstart. SDK versions have been changing, so **check the current docs at modelcontextprotocol.io** if the import fails, because newer releases may rename it.
+Now the same `search_files` function becomes a tool any MCP client can use. The official MCP Python SDK has a small helper for this. At the time of writing (December 2026), `pip install mcp` installs version 2.4.1, and the SDK needs Python 3.11 or newer. Version 2 of the SDK renamed the helper class from `FastMCP` to `MCPServer`. The code below was run against that version. If you are on an older install (the 1.x line, for example `pip install "mcp<2"`), replace the import with `from mcp.server.fastmcp import FastMCP` and `MCPServer("notes")` with `FastMCP("notes")`. Nothing else changes. SDKs keep moving, so check the current docs at modelcontextprotocol.io if an import fails.
 
 Save as `notes_server.py` next to `agent.py`:
 
 ```python
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 
 from agent import search_files   # reuse the same function
 
-mcp = FastMCP("notes")
+mcp = MCPServer("notes")
 
 @mcp.tool()
 def search_notes(query: str) -> str:
@@ -225,7 +225,28 @@ if __name__ == "__main__":
     mcp.run()   # stdio transport by default
 ```
 
-The decorator reads the function name, the type hints and the docstring and turns them into the same kind of tool definition you wrote by hand in lesson 39. Run it from the folder that contains `notes/`. Because it uses the stdio transport, you do not start it yourself. An MCP client starts it as a child process. To try it, use the MCP Inspector (a developer tool from the MCP project) or add the server to any MCP-capable application by giving it the command `python` and the argument `notes_server.py`. Follow the current docs for the exact configuration format, which differs between clients.
+The decorator reads the function name, the type hints and the docstring and turns them into the same kind of tool definition you wrote by hand in lesson 39. Run it from the folder that contains `notes/`. Because it uses the stdio transport, you do not start it yourself. An MCP client starts it as a child process. To try it without a model, save this short client as `check_server.py` and run `python check_server.py`. It starts the server as a child process, lists the tools and calls one:
+
+```python
+import asyncio
+import sys
+
+from mcp import Client, StdioServerParameters
+
+
+async def main():
+    params = StdioServerParameters(command=sys.executable, args=["notes_server.py"])
+    async with Client(params) as client:
+        tools = await client.list_tools()
+        print([t.name for t in tools.tools])
+        result = await client.call_tool("search_notes", {"query": "budget"})
+        print(result.content[0].text)
+
+
+asyncio.run(main())
+```
+
+You should see `['search_notes']` and then `budget.md:1: The budget is 500 pounds per month.` You can also use the MCP Inspector (a developer tool from the MCP project) or add the server to any MCP-capable application by giving it the command `python` and the argument `notes_server.py`. Follow the current docs for the exact configuration format, which differs between clients.
 
 Before pointing a real client at it, think about what the server can reach. This one reads only `.txt` and `.md` files under `notes/`. That limit is the point: an MCP server should expose the least it needs.
 
