@@ -290,7 +290,7 @@ The requests I always check are blocked in review:
 
 Run a negative test list after every filter change. The SDK makes that easy (see [testing locally](#testing-locally-with-the-dispatcher-sdk)).
 
-For a broader review of exposed paths, authorization, CSRF, CORS and response handling, see [the AEM pen-test findings checklist]({{ '/blog/2027/01/aem-pen-test-findings-and-how-to-fix-them/' | relative_url }}).
+For a broader review of exposed paths, authorization, CSRF, CORS and response handling, see {% include post-link.html url="/blog/2027/01/aem-pen-test-findings-and-how-to-fix-them/" text="the AEM pen-test findings checklist" date="19 January" %}.
 
 ## Redirects and vanity URLs
 

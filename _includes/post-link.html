@@ -1,0 +1,19 @@
+{%- comment -%}
+  post-link.html: link to a post that may not be published yet.
+  Usage (inline, instead of a markdown link):
+    {% include post-link.html url="/blog/2027/01/some-post/" text="link text" date="19 January" %}
+  Parameters:
+    url   (required) site-relative post URL, e.g. /blog/2027/01/slug/
+    text  (required) link text, plain text only (no markdown, no double quotes)
+    date  (optional) shown as "(coming <date>)" when the post is not published yet
+  Behaviour: renders <a href> only if a post with that exact URL exists in site.posts.
+  Scheduled posts are absent from site.posts until their date (future: false), so the
+  link appears by itself on the publishing day. Otherwise it renders plain text.
+  This file renders no leading or trailing whitespace so it can sit inside a sentence.
+{%- endcomment -%}
+{%- assign pl_target = site.posts | where: 'url', include.url | first -%}
+{%- if pl_target -%}
+<a href="{{ include.url | relative_url }}">{{ include.text }}</a>
+{%- else -%}
+{{ include.text }}{% if include.date %} (coming {{ include.date }}){% endif %}
+{%- endif -%}

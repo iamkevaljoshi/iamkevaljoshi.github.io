@@ -81,7 +81,7 @@ The cost side of Cloud Service is not only licence. It is a different operating 
 - **Cluster-aware code.** More than one instance always runs, instances can be replaced at any time, and old and new code run in parallel during updates. I cover the consequences for background work in the [Sling Jobs post]({{ '/blog/2026/12/aem-cloud-service-sling-jobs-resumable-background-work/' | relative_url }}).
 - **No custom run modes, no reverse replication, no custom replication agents, no Classic UI customisation, no native binaries.** Each is a finding to look for in your estate.
 - **Ephemeral file system.** Do not write persistent state to disk.
-- **Immutable and mutable content split.** Code and content deploy in different ways. See the post on [packages and repoinit]({{ '/blog/2027/02/aem-cloud-service-packages-filters-repoinit-mutable-immutable/' | relative_url }}).
+- **Immutable and mutable content split.** Code and content deploy in different ways. See the post on {% include post-link.html url="/blog/2027/02/aem-filter-xml-repoinit-cloud-service/" text="packages and repoinit" date="9 February" %}.
 - **Runtime changes you do not schedule.** The 2026.9 release notes already carry plan-ahead notices for Java API deprecations and a Java 25 runtime upgrade.
 
 In exchange you get no upgrade projects, elastic scale, a managed CDN and WAF, and the features that are built for the Cloud Service.

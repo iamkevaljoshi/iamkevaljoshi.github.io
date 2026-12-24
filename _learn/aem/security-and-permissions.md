@@ -56,7 +56,6 @@ go_deeper:
   - { title: "Dispatcher on AEM as a Cloud Service: caching and invalidation", url: "/blog/2026/11/dispatcher-on-aem-as-a-cloud-service-caching-and-invalidation/", why: "the Dispatcher layer in front of AEM" }
   - { title: "AEM Cloud Service CDN: cdn.yaml, headers, proxy and redirects", url: "/blog/2026/11/aem-cloud-service-cdn-yaml-headers-proxy-redirects/", why: "traffic filters and CDN rules as the outermost layer" }
   - { title: "Dispatcher filter tester", url: "/tools/aem-dispatcher-filter-tester/", why: "check that private paths are blocked" }
-  - { title: "AEM pen-test findings: defensive fixes", url: "/blog/2027/01/aem-pen-test-findings-and-how-to-fix-them/", why: "triage common findings across Dispatcher, authorization and browser protections" }
   - { title: "Previous lesson: Logging and debugging", url: "/learn/aem/logging-and-debugging/" }
 ---
 ## The problem: who is allowed to do what?
@@ -112,3 +111,5 @@ Author users usually sign in through **Adobe IMS**. In the Admin Console, produc
 Yes. Layers exist because each one can fail: a filter can be mis-edited, a new path can be forgotten. ACLs and service users keep the damage small when an outer layer lets something through.
 
 </details>
+
+For a broader defensive review of Dispatcher, authorization and browser protections, see {% include post-link.html url="/blog/2027/01/aem-pen-test-findings-and-how-to-fix-them/" text="AEM pen-test findings: defensive fixes" date="19 January" %}.

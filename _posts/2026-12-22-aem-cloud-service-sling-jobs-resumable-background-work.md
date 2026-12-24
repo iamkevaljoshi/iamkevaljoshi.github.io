@@ -216,7 +216,7 @@ public class ReindexJobConsumer implements JobConsumer {
 
 A few points worth explaining.
 
-**The service user.** `getServiceResourceResolver` with a sub-service name needs a service user mapping and permissions on both the content and `/var/myapp/state`. That is configured with a service-user mapping and repoinit, which I cover in [packages, filters and repoinit]({{ '/blog/2027/02/aem-cloud-service-packages-filters-repoinit-mutable-immutable/' | relative_url }}). Never use an administrative resolver.
+**The service user.** `getServiceResourceResolver` with a sub-service name needs a service user mapping and permissions on both the content and `/var/myapp/state`. That is configured with a service-user mapping and repoinit, which I cover in {% include post-link.html url="/blog/2027/02/aem-filter-xml-repoinit-cloud-service/" text="packages, filters and repoinit" date="9 February" %}. Never use an administrative resolver.
 
 **The ordering.** The checkpoint is only meaningful if the order is the same on every run. Sorting by name is stable. If the children list can be huge, do not load them all into memory: page with a query ordered by path or another stable key, and read my guidance on [JCR queries and Oak indexes]({{ '/blog/2026/11/jcr-queries-oak-indexes-aem-performance/' | relative_url }}).
 
@@ -333,7 +333,7 @@ try (CloseableHttpClient client = HttpClients.custom().setDefaultRequestConfig(c
 | Best-effort periodic housekeeping where a miss is fine | Sling Commons Scheduler, with care | Not guaranteed; Adobe warns about relying on it |
 | Reacting to content changes | A job created from an event, with a reconciliation | Observation events are not guaranteed to run locally |
 | Heavy processing, large files or long compute | External service or App Builder, called from a small job | Keeps AEM instances light and avoids ephemeral disk |
-| Pushing changes to other systems | AEM Events, with idempotent consumers | Decouples the consumer from the AEM lifecycle; see [event-driven AEM]({{ '/blog/2027/01/event-driven-aem-eventing-io-events-webhooks-idempotency/' | relative_url }}) |
+| Pushing changes to other systems | AEM Events, with idempotent consumers | Decouples the consumer from the AEM lifecycle; see {% include post-link.html url="/blog/2027/01/event-driven-aem-adobe-io-events-idempotency/" text="event-driven AEM" date="29 January" %} |
 | Exactly once, always | Redesign for idempotency | Neither Sling Jobs nor anything else gives it to you |
 
 ## Testing the failure path
@@ -345,7 +345,7 @@ The SDK on your laptop is a single instance, so it will not show you cluster beh
 3. **Run the consumer twice in parallel** against the same input in a unit test and confirm the second run is a no-op. This is a cheap idempotency test.
 4. **Test payload compatibility.** Create a job with the old payload shape, deploy the new code, and confirm the new consumer handles it. During an update old and new code run side by side, so both shapes will exist.
 5. **Deploy while a job runs on Stage.** Stage is sized like Production, so a pipeline run during a long job shows how a rolling update treats it. Do not do this on a Development environment, which Adobe says is not designed for large workloads.
-6. **Log the lifecycle yourself.** The Sling job audit logger records state transitions at DEBUG, which you should not leave on in production. Log start, checkpoint, retry and finish with the `runId`, and forward them as in the [observability post]({{ '/blog/2027/01/observability-on-aem-cloud-service-log-forwarding-cdn-logs-alerts/' | relative_url }}).
+6. **Log the lifecycle yourself.** The Sling job audit logger records state transitions at DEBUG, which you should not leave on in production. Log start, checkpoint, retry and finish with the `runId`, and forward them as in the {% include post-link.html url="/blog/2027/01/observability-on-aem-cloud-service-log-forwarding-cdn-logs-alerts/" text="observability post" date="8 January" %}.
 
 A static review helps too: my [code checker]({{ '/tools/aem-cloud-code-checker/' | relative_url }}) flags patterns such as raw threads, local file writes and schedulers that conflict with these guidelines.
 

@@ -113,9 +113,9 @@ Sharing multiplies the cost of mistakes. A wrong asset on an internal share is e
 
 **Set link policies.** Decide your default expiry, who may create public links, whether passwords are mandatory for sensitive collections, and how often you review active links. Administrators can revoke links, so the review is a real control.
 
-**Different audiences, different assets.** Attribute-based access control, a headline of the Content Hub versus Brand Portal story, lets you govern access by metadata. I look at the delivery side of that in a later post on [governed asset delivery with attribute-based access control]({{ '/blog/2027/03/governed-asset-delivery-attribute-based-access-control-dynamic-media-openapi/' | relative_url }}).
+**Different audiences, different assets.** Attribute-based access control, a headline of the Content Hub versus Brand Portal story, lets you govern access by metadata. I look at the delivery side of that in a later post on {% include post-link.html url="/blog/2027/03/governed-dynamic-media-openapi-delivery/" text="governed asset delivery with attribute-based access control" date="16 March" %}.
 
-**Design the DAM for the long term.** Sharing outside the organisation exposes the weaknesses in structure and metadata faster than anything else. The upcoming post on [designing a DAM that works in year three]({{ '/blog/2027/01/designing-a-dam-that-works-in-year-three-governance-metadata-insights/' | relative_url }}) covers roles, metadata ownership and the Insights dashboard.
+**Design the DAM for the long term.** Sharing outside the organisation exposes the weaknesses in structure and metadata faster than anything else. The upcoming post on {% include post-link.html url="/blog/2027/01/designing-dam-governance-model-aem-assets/" text="designing a DAM that works in year three" date="15 January" %} covers roles, metadata ownership and the Insights dashboard.
 
 ## Moving from Brand Portal
 
@@ -134,7 +134,7 @@ A migration is a small programme, not a toggle. The questions I work through wit
 | **Links and URLs** | Which existing Brand Portal links are embedded in emails, wikis or partner systems? Plan redirects or re-issued links |
 | **Communication** | Partner training, a support route, and a cut-over date |
 
-Run both in parallel for a short period, migrate a pilot group of partners first, and keep the old portal read-only until you are satisfied. The [DAM migration post]({{ '/blog/2027/02/migrating-to-aem-assets-from-sharepoint-bynder-box-file-share/' | relative_url }}) covers moving assets into AEM, and my [metadata CSV checker]({{ '/tools/assets-metadata-csv-checker/' | relative_url }}) helps validate the metadata you import.
+Run both in parallel for a short period, migrate a pilot group of partners first, and keep the old portal read-only until you are satisfied. The {% include post-link.html url="/blog/2027/02/migrate-dam-to-aem-assets/" text="DAM migration post" date="2 February" %} covers moving assets into AEM, and my [metadata CSV checker]({{ '/tools/assets-metadata-csv-checker/' | relative_url }}) helps validate the metadata you import.
 
 ## A worked example: Northwind
 
