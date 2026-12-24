@@ -41,17 +41,17 @@ For each case record the question, test identity, corpus version, expected autho
 
 | Check | Question | Example signal |
 |---|---|---|
-| Retrieval | Did relevant authorized evidence reach the model? | Recall at a fixed k against labelled evidence |
-| Ranking | Is useful evidence near the top? | Precision or rank of relevant chunks |
+| Retrieval | Did relevant authorized evidence reach the model? | Hit rate (success) at k per question, or recall at k per document, against labelled evidence |
+| Ranking | Is useful evidence near the top? | Precision at k, mean reciprocal rank (MRR) or nDCG on labelled chunks |
 | Groundedness | Are answer claims supported by retrieved context? | Supported claims divided by assessed claims |
 | Relevance and completeness | Does the answer actually address the question? | Human rubric against reference facts |
 | Freshness | Is the cited version current and not withdrawn? | Version and publication-state assertions |
 | Authorization | Did any restricted content cross the boundary? | Zero unauthorized retrieved chunks, citations and outputs |
 | Abstention | Does the assistant decline when evidence is insufficient? | Correct refusals on no-answer cases |
 
-For an illustrative set of 40 answerable questions, suppose at least one labelled relevant document appears in the top five for 34. Recall of questions with at least one relevant hit at five is **34 / 40 = 85%**. That is not document-level recall and says nothing about answer correctness. Also inspect the six misses, slices and critical failures.
+For an illustrative set of 40 answerable questions, suppose at least one labelled relevant document appears in the top five for 34. The **hit rate at 5** (also called success at 5) is **34 / 40 = 85%**. That is not document-level recall, which asks what share of all the relevant documents were retrieved, and it says nothing about answer correctness. Also inspect the six misses, slices and critical failures.
 
-[Ragas' faithfulness definition](https://docs.ragas.io/en/v0.3.9/concepts/metrics/available_metrics/faithfulness/) compares answer claims to retrieved context. A faithful answer can still repeat stale or incorrect source material, so check the source separately. [Microsoft's RAG evaluator guidance](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators) likewise distinguishes retrieval, groundedness and relevance. Automated judges can disagree or miss subtle errors; sample and adjudicate against human labels before relying on thresholds.
+[Ragas' faithfulness definition](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/) compares answer claims to retrieved context. Ragas also documents context precision, context recall and response relevancy. Its documentation says the legacy metrics API will be deprecated in version 0.4 and removed in 1.0 (as read in December 2026), so check the current API before you build on it. A faithful answer can still repeat stale or incorrect source material, so check the source separately. [Microsoft's RAG evaluator guidance](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators) likewise distinguishes retrieval, groundedness and relevance. Automated judges can disagree or miss subtle errors. Known LLM-judge biases include a preference for the answer in a particular position, for longer answers (verbosity) and for answers written by the same model family (self-preference). Randomise the order of compared answers, use a different model family as judge where you can, and sample and adjudicate against human labels before relying on thresholds.
 
 ## Test permissions and freshness end to end
 
@@ -81,4 +81,4 @@ Need help establishing an evaluation baseline? [Get in touch]({{ '/contact/' | r
 ### References
 
 - [RAG evaluators](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators) (Microsoft Learn)
-- [Faithfulness](https://docs.ragas.io/en/v0.3.9/concepts/metrics/available_metrics/faithfulness/) (Ragas)
+- [Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/) and [available metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/) (Ragas)
