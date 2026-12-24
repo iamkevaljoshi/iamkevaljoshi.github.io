@@ -3,11 +3,11 @@ title: "Security and permissions"
 description: "How AEM as a Cloud Service decides who can do what: users, groups, JCR ACLs, service users, Adobe IMS sign-in, and why Dispatcher and the CDN come first."
 track: aem
 level: 5
-order: 33
+order: 34
 minutes: 9
 last_reviewed: 2026-12-24
 outcome: "By the end you can explain how an ACL decides access, why code should use a service user rather than an admin session, and where IMS, Dispatcher and the CDN fit in."
-prereq: "Lesson 3 (the JCR), lesson 22 (Dispatcher) and lesson 31 (configuration)."
+prereq: "Lesson 3 (the JCR), lesson 22 (Dispatcher) and lesson 32 (configuration)."
 terms:
   - { t: "ACL (access control list)", d: "A list of allow and deny entries on a JCR node that says which principals may do which privileges there." }
   - { t: "Principal", d: "A user or a group that an ACL entry applies to." }

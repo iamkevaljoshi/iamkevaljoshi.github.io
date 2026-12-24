@@ -57,7 +57,7 @@ quiz:
 go_deeper:
   - { title: "Cloud Manager pipelines and quality gates", url: "/blog/2026/11/aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline/", why: "how the all package gets deployed" }
   - { title: "AEM on-premise and managed services to Cloud Service migration", url: "/blog/2026/11/aem-on-premise-and-managed-services-to-aem-as-a-cloud-service-migration/", why: "what changes when code and content are separated" }
-  - { title: "Configuration, secrets and run modes (lesson 31)", url: "/learn/aem/config-secrets-run-modes/", why: "more on ui.config" }
+  - { title: "Configuration, secrets and run modes (lesson 32)", url: "/learn/aem/config-secrets-run-modes/", why: "more on ui.config" }
   - { title: "Next lesson: Local setup", url: "/learn/aem/local-setup-sdk-maven/" }
 ---
 ## Why a project has modules

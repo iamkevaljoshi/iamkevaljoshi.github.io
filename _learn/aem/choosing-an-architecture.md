@@ -4,7 +4,7 @@ seo_title: "Choosing an architecture: AEM, EDS or headless"
 description: "Compare traditional AEM Sites, headless Content Fragments, Edge Delivery Services and hybrid builds, and learn the questions that decide which one fits."
 track: aem
 level: 6
-order: 35
+order: 36
 minutes: 10
 outcome: "By the end you can pick between traditional AEM Sites, headless, Edge Delivery Services and a hybrid for a given project, and justify the choice with the questions that matter."
 prereq: "Lessons 1 to 5 of this track, so you know what Sites, Content Fragments and publish delivery are."

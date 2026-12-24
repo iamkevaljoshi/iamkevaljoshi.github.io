@@ -4,7 +4,7 @@ seo_title: "Best Practices Analyzer and Repository Modernizer"
 description: "Learn what the Best Practices Analyzer reports, how to read its findings, what the Repository Modernizer restructures, and how both feed migration estimates."
 track: aem
 level: 6
-order: 36
+order: 37
 minutes: 9
 outcome: "By the end you can explain what BPA findings mean, what the Repository Modernizer changes in a project, and how Cloud Acceleration Manager and the Content Transfer Tool fit in."
 prereq: "Lessons 1 to 5 of this track, especially the idea that code is immutable on AEM as a Cloud Service."

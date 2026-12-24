@@ -3,7 +3,7 @@ title: "Estimation and planning"
 description: "Why AEM estimates go wrong, how to estimate with ranges instead of single numbers, and which drivers, assumptions and risks to track."
 track: aem
 level: 6
-order: 37
+order: 38
 minutes: 9
 outcome: "By the end you can produce a ranged AEM estimate from its main drivers, with a written assumptions log and a short risk list."
 prereq: "The previous lesson on the Best Practices Analyzer, and a rough idea of what templates and components are."

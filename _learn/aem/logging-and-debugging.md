@@ -3,11 +3,11 @@ title: "Logging and debugging on Cloud Service"
 description: "Which logs AEM as a Cloud Service gives you, how to download and tail them, how to set log levels, and how to debug a 404, a 500, a slow page or a stale page."
 track: aem
 level: 5
-order: 32
+order: 33
 minutes: 9
 last_reviewed: 2026-12-24
 outcome: "By the end you can choose the right log for a symptom, fetch it from Cloud Manager or the aio CLI, and set a log level for your own package through configuration."
-prereq: "Lesson 22 (Dispatcher mental model), lesson 24 (the CDN) and lesson 31 (configuration)."
+prereq: "Lesson 22 (Dispatcher mental model), lesson 24 (the CDN) and lesson 32 (configuration)."
 terms:
   - { t: "error.log", d: "The AEM Java log on author and publish, where your logger output and stack traces appear." }
   - { t: "Request and access logs", d: "HTTP logs from AEM: request.log pairs each request with its response, access.log lists each request with its status." }

@@ -45,17 +45,17 @@ aem:
     - { order: 28, level: 4, slug: project-harden-dispatcher, title: "Project: harden and tune a Dispatcher configuration", minutes: 20, kind: project }
     - { order: 29, level: 5, slug: cloud-manager-pipelines, title: "Cloud Manager pipelines and quality gates", minutes: 10 }
     - { order: 30, level: 5, slug: environments-and-deployment-flow, title: "Environments and the deployment flow", minutes: 9 }
-    - { order: 31, level: 5, slug: config-secrets-run-modes, title: "Configuration, secrets and run modes", minutes: 9 }
-    - { order: 32, level: 5, slug: logging-and-debugging, title: "Logging and debugging on Cloud Service", minutes: 9 }
-    - { order: 33, level: 5, slug: security-and-permissions, title: "Security and permissions", minutes: 9 }
-    - { order: 34, level: 5, slug: project-ship-through-pipeline, title: "Project: ship a change through a pipeline", minutes: 20, kind: project }
-    - { order: 35, level: 6, slug: choosing-an-architecture, title: "Choosing an architecture: AEM, Edge Delivery Services or headless", minutes: 10 }
-    - { order: 36, level: 6, slug: bpa-and-repository-modernizer, title: "Best Practices Analyzer and Repository Modernizer", minutes: 9 }
-    - { order: 37, level: 6, slug: estimation-and-planning, title: "Estimation and planning", minutes: 9 }
-    - { order: 38, level: 6, slug: migration-playbook-cutover, title: "The migration playbook and cutover", minutes: 10 }
-    - { order: 39, level: 6, slug: go-live-checklist, title: "The go-live checklist", minutes: 9 }
-    - { order: 40, level: 6, slug: capstone-plan-a-migration, title: "Capstone: plan a migration end to end", minutes: 30, kind: project }
-    - { order: 41, level: 5, slug: java-25-and-deprecated-apis, title: "Preparing code for Java 25 and the deprecated API removal", minutes: 10 }
+    - { order: 31, level: 5, slug: java-25-and-deprecated-apis, title: "Preparing code for Java 25 and the deprecated API removal", minutes: 10 }
+    - { order: 32, level: 5, slug: config-secrets-run-modes, title: "Configuration, secrets and run modes", minutes: 9 }
+    - { order: 33, level: 5, slug: logging-and-debugging, title: "Logging and debugging on Cloud Service", minutes: 9 }
+    - { order: 34, level: 5, slug: security-and-permissions, title: "Security and permissions", minutes: 9 }
+    - { order: 35, level: 5, slug: project-ship-through-pipeline, title: "Project: ship a change through a pipeline", minutes: 20, kind: project }
+    - { order: 36, level: 6, slug: choosing-an-architecture, title: "Choosing an architecture: AEM, Edge Delivery Services or headless", minutes: 10 }
+    - { order: 37, level: 6, slug: bpa-and-repository-modernizer, title: "Best Practices Analyzer and Repository Modernizer", minutes: 9 }
+    - { order: 38, level: 6, slug: estimation-and-planning, title: "Estimation and planning", minutes: 9 }
+    - { order: 39, level: 6, slug: migration-playbook-cutover, title: "The migration playbook and cutover", minutes: 10 }
+    - { order: 40, level: 6, slug: go-live-checklist, title: "The go-live checklist", minutes: 9 }
+    - { order: 41, level: 6, slug: capstone-plan-a-migration, title: "Capstone: plan a migration end to end", minutes: 30, kind: project }
 eds:
   title: "Edge Delivery Services: zero to hero"
   short: "Edge Delivery Services"

@@ -3,7 +3,7 @@ title: "Configuration, secrets and run modes"
 description: "How AEM as a Cloud Service handles OSGi configuration as code, run mode folders, environment variables and secrets, and why passwords never belong in Git."
 track: aem
 level: 5
-order: 31
+order: 32
 minutes: 9
 last_reviewed: 2026-12-24
 outcome: "By the end you can put an OSGi configuration in the right run mode folder, reference an environment variable or secret from it, and explain why secrets stay out of Git."
@@ -56,7 +56,7 @@ quiz:
 go_deeper:
   - { title: "Running AEM Cloud Manager pipelines well: quality gates, RDEs and the config pipeline", url: "/blog/2026/11/aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline/", why: "the variables and secrets section, plus config pipeline YAML" }
   - { title: "AEM Cloud Service CDN: cdn.yaml, headers, proxy and redirects", url: "/blog/2026/11/aem-cloud-service-cdn-yaml-headers-proxy-redirects/", why: "configuration that is not OSGi but follows the same as-code idea" }
-  - { title: "Previous lesson: Environments and the deployment flow", url: "/learn/aem/environments-and-deployment-flow/" }
+  - { title: "Previous lesson: Preparing code for Java 25 and the deprecated API removal", url: "/learn/aem/java-25-and-deprecated-apis/" }
 ---
 ## The problem: one codebase, many environments
 

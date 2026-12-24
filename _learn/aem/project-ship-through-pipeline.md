@@ -3,7 +3,7 @@ title: "Project: ship a change through a pipeline"
 description: "Make a small change to your AEM project, push it, run it through Cloud Manager's quality gates to stage, and verify it, or rehearse the same steps locally."
 track: aem
 level: 5
-order: 34
+order: 35
 minutes: 20
 kind: project
 outcome: "By the end you can take a code change from your laptop through build, quality checks, stage deployment and verification, and say exactly what 'done' means."
@@ -91,7 +91,7 @@ The first command is nearly what Cloud Manager's build and code quality steps st
 
 **5. Handle a pause.** A pause is a question. If the coverage fell because your change has no test, add a test. Override only with a written reason.
 
-**6. Stage and verify.** In the production pipeline, deploy to stage and let the functional tests and experience audit run. Open the change on stage using its real URL and check the response and the logs (lesson 32).
+**6. Stage and verify.** In the production pipeline, deploy to stage and let the functional tests and experience audit run. Open the change on stage using its real URL and check the response and the logs (lesson 33).
 
 **7. Approve, or stop.** If stage is right, approve production. If it is wrong, push a fixing commit. Remember that there is no rollback button.
 

@@ -3,11 +3,11 @@ title: "Capstone: plan a migration end to end"
 description: "Project: turn a fictional AEM 6.5 estate into a migration plan with an architecture choice, estimate range, timeline, risks, cutover plan and go-live checklist."
 track: aem
 level: 6
-order: 40
+order: 41
 minutes: 30
 kind: project
 outcome: "By the end you can produce a one-to-two page migration plan for a realistic AEM estate and check it against a clear definition of a good answer."
-prereq: "Lessons 35 to 39 of this track: architecture choice, BPA, estimation, the migration playbook and the go-live checklist."
+prereq: "Lessons 36 to 40 of this track: architecture choice, BPA, estimation, the migration playbook and the go-live checklist."
 terms:
   - { t: "Migration plan", d: "A short document that states the target architecture, the effort range, the phases, the risks and the cutover approach." }
   - { t: "Estate", d: "Everything you are migrating: sites, templates, components, content, integrations and the people and systems around them." }

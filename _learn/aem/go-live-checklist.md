@@ -3,7 +3,7 @@ title: "The go-live checklist"
 description: "A grouped AEM go-live checklist covering performance, security, SEO, accessibility, monitoring, content and operations, with the reason each item matters."
 track: aem
 level: 6
-order: 39
+order: 40
 minutes: 9
 outcome: "By the end you can build a go-live checklist grouped by area, explain why each item exists, and run a go or no-go decision using it."
 prereq: "The previous lesson on the migration playbook and cutover."

@@ -3,7 +3,7 @@ title: "The migration playbook and cutover"
 description: "The phases of an AEM as a Cloud Service migration, how top-up transfers shrink the content freeze, and how to plan redirects, cutover and rollback."
 track: aem
 level: 6
-order: 38
+order: 39
 minutes: 10
 outcome: "By the end you can lay out the phases of an AEM migration, explain how top-ups shorten the content freeze, and describe a cutover with a rehearsed rollback."
 prereq: "The previous lessons in this level, and the idea of author and publish tiers from lesson 2."
