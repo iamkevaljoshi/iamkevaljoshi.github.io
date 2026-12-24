@@ -80,6 +80,51 @@
     }
   }
 
+  /* ---------------- Export and import (landing page) ---------------- */
+  function backup(root) {
+    var P = window.KJLearnProgress;
+    var exp = $('#lnExport', root), file = $('#lnImportFile', root), box = $('#lnImportChoice', root);
+    var msg = $('#lnImportMsg', root), status = $('#lnBackupStatus', root);
+    if (!P || !exp || !file || !box) { var sec = $('.ln-backup', root); if (sec) sec.hidden = true; return; }
+    var pending = null;
+    function say(t) { status.textContent = t; }
+    function close() { pending = null; box.hidden = true; file.value = ''; }
+    exp.addEventListener('click', function () {
+      var blob = new Blob([P.serialise(state)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'learn-progress-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      say('Progress downloaded.');
+    });
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0]; if (!f) return;
+      if (f.size > P.MAX_BYTES) { close(); say('The file is too large (limit ' + Math.round(P.MAX_BYTES / 1000) + ' KB). Nothing was changed.'); return; }
+      var r = new FileReader();
+      r.onerror = function () { close(); say('The file could not be read. Nothing was changed.'); };
+      r.onload = function () {
+        var res = P.parse(String(r.result));
+        if (res.error) { close(); say(res.error + ' Nothing was changed.'); return; }
+        pending = res.state;
+        var s = P.summary(pending);
+        msg.textContent = 'This file has ' + s.lessons + ' completed lessons, ' + s.quizzes + ' quiz results and ' + s.checklists + ' checklists. Merge keeps what you have and adds the file. Replace discards your current progress in this browser.';
+        box.hidden = false; say('');
+        var m = $('#lnImportMerge', root); if (m) m.focus();
+      };
+      r.readAsText(f);
+    });
+    function apply(mode) {
+      if (!pending) return;
+      if (mode === 'replace' && !confirm('Replace all your Learn progress in this browser with the file? This cannot be undone.')) return;
+      state = P.merge(mode === 'replace' ? {} : state, pending);
+      save(state); close(); index(root);
+      say(mode === 'replace' ? 'Progress replaced from the file.' : 'Progress merged with the file.');
+    }
+    $('#lnImportMerge', root).addEventListener('click', function () { apply('merge'); });
+    $('#lnImportReplace', root).addEventListener('click', function () { apply('replace'); });
+    $('#lnImportCancel', root).addEventListener('click', function () { close(); say('Import cancelled. Nothing was changed.'); });
+  }
+
   /* ---------------- Landing page ---------------- */
   function index(root) {
     $$('.ln-course', root).forEach(function (c) {
@@ -195,7 +240,7 @@
   function init() {
     $$('[data-learn]').forEach(function (r) {
       var k = r.dataset.learn;
-      if (k === 'course') course(r); else if (k === 'index') index(r); else if (k === 'lesson') lesson(r);
+      if (k === 'course') course(r); else if (k === 'index') { index(r); backup(r); } else if (k === 'lesson') lesson(r);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

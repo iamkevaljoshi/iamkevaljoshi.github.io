@@ -43,6 +43,26 @@ description: Free guided courses on Adobe Experience Manager as a Cloud Service,
     <div><h3>3. Check yourself</h3><p>A quiz with explained answers shows what stuck. Retry until it does.</p></div>
     <div><h3>4. Build something</h3><p>Every level ends with a small project that uses what you learned.</p></div>
   </div>
+  <section class="ln-backup" aria-labelledby="lnBackupH">
+    <h2 class="sub" id="lnBackupH">Back up or move your progress</h2>
+    <p class="muted">Download your progress as a JSON file, or load a file you saved earlier, for example on another browser. Nothing is uploaded: the file is read in this browser only.</p>
+    <p class="ln-backup-actions">
+      <button type="button" class="btn ghost" id="lnExport">Download progress (JSON)</button>
+      <input type="file" id="lnImportFile" accept="application/json,.json" class="sr-only">
+      <label class="btn ghost" for="lnImportFile">Load progress from a file</label>
+    </p>
+    <div id="lnImportChoice" hidden>
+      <p id="lnImportMsg"></p>
+      <p>
+        <button type="button" class="btn solid" id="lnImportMerge">Merge with my progress</button>
+        <button type="button" class="btn ghost" id="lnImportReplace">Replace my progress</button>
+        <button type="button" class="btn ghost" id="lnImportCancel">Cancel</button>
+      </p>
+    </div>
+    <p id="lnBackupStatus" class="muted" role="status" aria-live="polite"></p>
+  </section>
+
   <p class="muted ln-privacy">No account and no sign-up. Your progress and quiz results are stored only in this browser, so clearing site data resets them.</p>
 </div>
+<script src="{{ '/assets/js/learn-progress.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/learn.js' | relative_url }}" defer></script>
