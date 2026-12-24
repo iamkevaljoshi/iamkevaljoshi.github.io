@@ -30,7 +30,7 @@ This post is how I set up and run delivery on AEMaaCS: which change goes through
 - **Quality gates have three tiers.** Critical issues (security rating below B, reliability below D) fail the build. Important issues (maintainability below A, coverage below 50%) pause it for a human override. Info issues are reported only.
 - **The config pipeline does more than CDN in 2026:** traffic filter and WAF rules, redirects, request and response transformations, origin selectors, log forwarding, maintenance purge rules, API client registration and edge functions, with managed secrets.
 - **RDEs are for the inner loop, not for sign-off.** `aio aem:rde:install` deploys bundles, packages, OSGi configs, Dispatcher and config YAML without a pipeline, but skips every quality gate.
-- **There's no rollback button.** You roll forward by redeploying a known-good commit. Canary deployments (beta) give you a three-hour window to cancel on publish before traffic moves.
+- **There's no rollback button.** You roll forward by redeploying a known-good commit. Canary deployments give you a three-hour window to cancel on publish before traffic moves (the UI may still label them beta).
 - **Faster builds come from structure, not tricks:** Smart Build module caching, separate front-end and web tier pipelines, a lean test suite, and fixing the code quality issues that keep pausing the pipeline.
 
 ## The pipeline landscape
@@ -81,7 +81,7 @@ Every program comes with an Adobe-hosted Git repository, but most enterprises wa
 
 Read the limitations first. Per Adobe's documentation at the time of writing:
 
-- **Web tier and config pipelines are not supported with private repositories.** If you need them, those folders have to live in the Adobe repository, which usually means a sync job.
+- **Private repositories work only with full-stack and front-end pipelines.** Adobe's page names those two pipeline types and does not mention web tier or config pipelines, so I would assume those folders have to live in the Adobe repository, which usually means a sync job. Confirm with Adobe before you design around it.
 - **Artifact reuse doesn't apply to private GitHub repositories**, and no Git tag is created on production runs. Tag releases yourself.
 - **Pull request validation can't be paused** once a repository is validated.
 
@@ -119,7 +119,7 @@ Code quality testing runs right after the build in every pipeline. It's SonarQub
 | Duplicated lines | Info | more than 1% |
 | Cloud Service compatibility | Info | more than 0 |
 
-On a production pipeline, a Deployment Manager, Project Manager or Business Owner can override important failures. On a code-quality-only pipeline you can't, because the scan is the last step. In pipeline settings you can set how important failures behave: **Ask every time** (the default), **Fail immediately** or **Continue immediately**.
+On a production pipeline, a deployment manager, project manager or business lead can override important failures. On a code-quality-only pipeline you can't, because the scan is the last step. In pipeline settings you can set how important failures behave: **Ask every time** (the default), **Fail immediately** or **Continue immediately**.
 
 My advice: set dev pipelines to **Fail immediately** and keep production on **Ask every time**. A coverage drop that can't be ignored on dev never reaches production. And track overrides: overriding the same issue every release is a tech debt ticket, not a pipeline problem.
 
@@ -214,8 +214,8 @@ A few rules I follow:
 - **Start WAF and rate limit rules in log mode,** check the CDN logs, then switch to block. Adobe recommends this, and it stops you blocking your own load test.
 - **Licensing WAF doesn't switch it on.** WAF flags need the Extended Security licence and WAF enabled in Cloud Manager. Standard traffic filters and rate limits work for all Sites customers.
 - **The file is capped at 100 KB.** Thousands of vanity redirects belong elsewhere.
-- **Secrets never go in YAML.** Reference them as {% raw %}`${{SPLUNK_TOKEN}}`{% endraw %} and store them as config pipeline secrets, supported since early 2026.
-- **Test on an RDE first:** add `"rde"` to `envTypes` and deploy with `aio aem:rde:install -t env-config`.
+- **Secrets never go in YAML.** Reference them as {% raw %}`${{SPLUNK_TOKEN}}`{% endraw %} and store them as config pipeline secrets, supported by Adobe's config pipeline documentation at the time of writing (December 2026).
+- **Test on an RDE first:** Adobe's config pipeline page says RDE configuration is deployed with command-line tooling, not a pipeline. Use `aio aem:rde:install -t env-config`. The documented `envTypes` values are `dev`, `stage` and `prod` (only `prod` for Edge Delivery), so do not add `"rde"`.
 
 For Edge Delivery Services sites, the Edge Delivery config pipeline applies the supported kinds to production. My [EDS vs traditional AEMaaCS comparison](/blog/2026/11/aem-edge-delivery-services-vs-traditional-aemaacs/) covers where each fits.
 
@@ -229,7 +229,7 @@ You can deploy:
 
 - Content packages, bundles, OSGi configurations and content files
 - Dispatcher/Apache config as a zip (flexible mode only)
-- Config pipeline YAML (`-t env-config`, with `"rde"` in `envTypes`)
+- Config pipeline YAML (`-t env-config`)
 - Front-end theme packages (`-t frontend`), bypassing the front-end pipeline
 
 ### The commands I use daily
@@ -290,7 +290,15 @@ Adobe doesn't publish typical run times, and they vary a lot with codebase size.
 6. **Budget the UI tests.** Keep the pipeline suite to critical journeys and run the long regression suite in your own CI against stage.
 7. **Fix the issues that pause the pipeline.** A pipeline waiting for a manager to override a coverage drop is the slowest pipeline of all.
 
-On Java: the build container defaults to JDK 8 for compatibility. Add a `.cloudmanager/java-version` file containing `21` (or `17`) so your build matches the runtime.
+On Java: the build container defaults to JDK 8 (8u401) for compatibility. Add a `.cloudmanager/java-version` file containing only the major version so your build matches the runtime. Adobe accepts `25`, `21`, `17` or `11` (`8` is still accepted but no longer supported for AEM Cloud Service projects), and recommends Java 25.
+
+> **Java 25 and deprecated Java APIs: as of December 2026**
+>
+> - **Java 25 side effect.** Per Adobe's build environment page, building with JDK 25 also opts the target environment into the Java 25 runtime, whatever the compiler target. Deleting the variable does not undo that. You need AEM release 28386 or later, ASM 9.8 or later, Groovy 4.0.27 or later, Aries SPI Fly 1.3.8 or later and, for JDK 25 builds, JaCoCo 0.8.14 or later.
+> - **Explicit opt-in.** Set the environment variable `AEM_JAVA_25_OPT_IN` to `true` (type Normal) for each environment. Staging and production must be enabled separately.
+> - **Timeline** (2026.10.0 and 2026.11.0 release notes): the SDK has supported the Java 25 runtime since 29 Oct 2026; opt-in was encouraged from 20 Nov 2026; sandboxes and lower environments (RDE, Dev) migrate from January to April 2027, with a temporary rollback to Java 21; staging and production move in May 2027, when the Java 21 runtime is decommissioned and the SDK drops Java 21.
+> - **Deprecated Java APIs already enforced.** Since 14 Apr 2026, pipelines that use APIs in the first deprecated set (for example `com.google.common`, `org.apache.log4j`, `ch.qos.logback`, `org.eclipse.jetty`, `com.mongodb`) fail the Code Quality step. Adobe's deadline for removing them was 28 Sep 2026 (2026.9.0 release notes).
+> - **Next removal: nine packages** (`com.day.cq.xss`, `org.apache.tika`, `org.apache.commons.fileupload`, `org.bson`, `opennlp.tools` and four others). Adobe's sources give different dates. The 2026.10.0 and 2026.11.0 release notes say the APIs are removed on 31 Mar 2027. Adobe's "Deprecated and Removed Features and APIs" page, updated 15 Dec 2026 and newer than those notes, gives: SDK removal on 30 Mar 2027 (existing cloud environments are not affected that day), Cloud Manager pausing deployments that reference them from 27 Apr 2027, Cloud Manager failing them from 15 Jun 2027, and removal from new AEM releases on 18 Oct 2027. I would plan against the newer page and treat 30 Mar 2027 as the first date that bites your local SDK builds.
 
 ## Approvals, scheduling, canary and rollback
 
@@ -304,7 +312,7 @@ Cloud Manager doesn't roll back a deployment. Your options:
 
 - **Re-execute** the last production run: it redeploys the same artifacts without rebuilding, but only for the most recent execution and only if it reached the production step. Useful for an infrastructure hiccup, not for bad code.
 - **Roll forward:** revert the commit or point the pipeline at a known-good tag, and run it again. This is the real rollback, and it takes a full pipeline run.
-- **Canary deployments (beta):** for full-stack pipelines, Cloud Manager starts canary publish instances with the new code, reachable with the `X-Aem-Canary: true` header while live traffic stays on stable. You can cancel within a three-hour window; otherwise it promotes automatically, and after promotion there's no rollback. Author isn't covered.
+- **Canary deployments:** the 2026.9.0 release notes list them as a new feature with no beta label, but Adobe's canary page and the UI may still say beta. For full-stack pipelines, Cloud Manager starts canary publish instances with the new code, reachable with the `X-Aem-Canary: true` header while live traffic stays on stable. You can cancel within a three-hour window; otherwise it promotes automatically, and after promotion there's no rollback. Author isn't covered.
 
 Content changes, index definitions and repoinit scripts aren't undone by redeploying old code. That's why backward-compatible changes are a rule on AEMaaCS, and why feature flags via environment variables are cheaper than any rollback.
 
@@ -312,7 +320,7 @@ Content changes, index definitions and repoinit scripts aren't undone by redeplo
 
 ### Environment and pipeline variables
 
-Environment variables can target all services, author, publish or preview, up to 400 per environment (raised in 2026). Secret values can be updated but never viewed again, and saving applies them without a deployment. Reference them in OSGi configs as `$[env:API_URL;default=https://api.example.com]` and `$[secret:API_KEY]`. Dispatcher can use normal variables but not secrets. Pipeline variables, such as `NODE_VERSION` for front-end builds, are for build time.
+Environment variables can target all services, author, publish or preview, up to 400 per environment according to Adobe's environment variables page (updated September 2026), although the OSGi configuration page still says 200, so treat 200 as the safe limit until Adobe reconciles them. Values on the OSGi page must not exceed 2,048 characters. Secret values can be updated but never viewed again. The variables page says changes take effect without a deployment, while the OSGi page says author and publish restart on a rolling basis, typically taking a few minutes, so expect the environment to show an updating status. Reference them in OSGi configs as `$[env:API_URL;default=https://api.example.com]` and `$[secret:API_KEY]`. Dispatcher can use normal variables but not secrets. Pipeline variables, such as `NODE_VERSION` for front-end builds, are for build time.
 
 ### Automating Cloud Manager
 
@@ -327,7 +335,7 @@ aio cloudmanager:current-execution:advance 1234567   # override a gate or approv
 aio cloudmanager:environment:set-variables 98765 --variable FEATURE_X_ENABLED true
 ```
 
-The service account behind an integration needs the Deployment Manager, Program Manager or Business Owner role to advance or cancel steps. Since Cloud Manager 2026.4 there's also an MCP server that exposes the Cloud Manager public APIs as tools for AI-enabled IDEs. It's handy for "why did last night's run pause?" questions; I'd still keep approvals with humans.
+The service account behind an integration needs a role that is allowed to approve and cancel steps (Adobe's code quality page calls the approvers deployment manager, project manager or business lead). Cloud Manager 2026.4 shipped an MCP server for the Cloud Manager public APIs, but the domain-specific AEM MCP servers are now deprecated (2026.10.0 and 2026.11.0 release notes) in favour of the unified AEM MCP Server, which has covered Cloud Manager programs, environments and pipelines since 2026.9.0. Point your AI-enabled IDE at that single endpoint instead. It's handy for "why did last night's run pause?" questions; I'd still keep approvals with humans.
 
 ## Pipeline hygiene checklist
 
@@ -339,7 +347,7 @@ The list I run through when I inherit an AEMaaCS programme:
 - [ ] Pull request checks run on every pull request
 - [ ] Dev pipelines fail immediately on important issues; production asks
 - [ ] Coverage stays above 50% without suppressions; overrides are logged and reviewed
-- [ ] `.cloudmanager/java-version` is set and Smart Build is on where available
+- [ ] `.cloudmanager/java-version` is set (Adobe recommends 25; read the Java 25 box first) and Smart Build is on where available
 - [ ] UI tests cover critical journeys and finish under 15 minutes
 - [ ] Experience audit paths cover key templates; the trend is reviewed each sprint
 - [ ] Each developer or workstream has RDE access
@@ -350,10 +358,10 @@ The list I run through when I inherit an AEMaaCS programme:
 ## FAQ
 
 **Can I deploy only Dispatcher changes without a full build?**
-Yes, with a web tier config pipeline, provided your Dispatcher config is in flexible mode. Once it exists, the full-stack pipeline ignores Dispatcher config for that environment. Check the repository limitation first: web tier and config pipelines aren't supported with private repositories.
+Yes, with a web tier config pipeline, provided your Dispatcher config is in flexible mode. Once it exists, the full-stack pipeline ignores Dispatcher config for that environment. Check the repository limitation first: Adobe documents private repositories for full-stack and front-end pipelines only.
 
 **Who can override a failed code quality gate?**
-Only important failures (maintainability and coverage) can be overridden, by a Deployment Manager, Project Manager or Business Owner on a production pipeline. Critical failures (security and reliability) always fail the run, and code-quality-only pipelines can't be overridden.
+Only important failures (maintainability and coverage) can be overridden, by a deployment manager, project manager or business lead (Adobe's wording) on a production pipeline. Critical failures (security and reliability) always fail the run, and code-quality-only pipelines can't be overridden.
 
 **Is Playwright supported for Cloud Manager UI tests?**
 Yes. Adobe recommends Cypress but documents Playwright, WebdriverIO and Selenium WebDriver too. Tests run in a Docker image with 2 CPUs, 1 GiB of memory and a 30-minute timeout.
@@ -362,7 +370,7 @@ Yes. Adobe recommends Cypress but documents Playwright, WebdriverIO and Selenium
 Both, for different reasons. RDEs are for fast iteration by individual developers. The dev environment, deployed through a pipeline, is where integrated code gets scanned and tested before it heads to stage.
 
 **How do we roll back a bad production deployment?**
-Roll forward: revert and run the pipeline again, or redeploy a known-good tag. Re-execution only redeploys the last run. Canary deployments (beta) let you cancel on publish within three hours before promotion.
+Roll forward: revert and run the pipeline again, or redeploy a known-good tag. Re-execution only redeploys the last run. Canary deployments let you cancel on publish within three hours before promotion.
 
 {% assign audit_post = site.posts | where: 'url', '/blog/2027/01/auditing-an-inherited-aem-codebase-in-five-days/' | first %}
 {% if audit_post %}When inheriting an existing delivery setup, the [five-day AEM codebase audit]({{ audit_post.url | relative_url }}) includes a focused pipeline and operations review.{% endif %}
@@ -394,5 +402,8 @@ Want a second pair of eyes on your Cloud Manager setup or release process? [Get 
 - [Private repositories in Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/managing-code/private-repositories) (Experience League)
 - [External repositories in Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/managing-code/external-repositories) (Experience League)
 - [Build environment](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/create-application-project/build-environment-details) (Experience League)
+- [AEM as a Cloud Service 2026.11.0 release notes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0) (Experience League)
+- [Deprecated and removed features and APIs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/deprecated-removed-features) (Experience League)
+- [Environment variables](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/environment-variables) and [Configuring OSGi](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/deploying/configuring-osgi) (Experience League)
 - [Cloud Manager 2026.4.0 release notes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/cloud-manager/2026/2026-4-0) (Experience League)
 - [Cloud Manager plugin for the Adobe I/O CLI](https://github.com/adobe/aio-cli-plugin-cloudmanager) (GitHub)

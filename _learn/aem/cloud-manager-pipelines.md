@@ -96,6 +96,8 @@ Right after the build, Cloud Manager runs **code quality testing**. It uses Sona
 
 After stage deployment, a production pipeline runs **functional tests** (Adobe's product tests and any tests you wrote) and an **experience audit** (Lighthouse-style scores for performance, accessibility, best practices and SEO on selected paths). The audit cannot be skipped in production pipelines, and it informs rather than blocks.
 
+**What changed in 2026:** Adobe recommends building with Java 25 and notes that a JDK 25 build opts the environment into the Java 25 runtime. Pipelines that use the first set of deprecated Java APIs have failed at code quality since 14 April 2026, and a second set of nine packages follows in 2027 (Adobe's release notes say 31 March 2027, while its deprecated features page, updated 15 December 2026, gives 30 March for the SDK, 27 April for Cloud Manager pausing and 15 June for failing). The unified AEM MCP Server now includes Cloud Manager operations, and the domain-specific MCP servers are deprecated. The Cloud Manager blog post linked below has the dates.
+
 Older material mentions separate "security" and "performance" test steps. Current documentation has no dedicated security test step, because security rules run inside code quality. Load testing is your own job.
 
 ## Triggers and approvals

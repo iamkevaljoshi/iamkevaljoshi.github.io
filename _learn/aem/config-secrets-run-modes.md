@@ -94,7 +94,7 @@ A small example, `com.acme.core.services.impl.WeatherClientImpl.cfg.json`:
 
 Documented rules worth remembering: names use letters, digits and underscores, and prefixes such as `ADOBE_`, `INTERNAL_` and `CONST_` are reserved. Placeholders do not work in repoinit statements, and are meant for your own configuration rather than overriding Adobe's. Secrets should be used on every environment, including stage and production. Adobe advises using environment-specific values sparingly for stage and production, because configuration that differs there weakens stage as a rehearsal.
 
-Setting a variable does not run a pipeline or its quality gates, but the services need a few minutes to pick it up. Values are not versioned, so when you change meaning, add a new variable name rather than editing an old one that a previous release still reads.
+Setting a variable does not run a pipeline or its quality gates. Adobe's pages differ on the detail: the environment variables page says changes take effect without a deployment and allows up to 400 variables, while the OSGi configuration page says up to 200 variables, values of at most 2,048 characters, and a restart of author and publish that typically takes a few minutes. Expect a short delay, and plan for the lower limits. Values are not versioned, so when you change meaning, add a new variable name rather than editing an old one that a previous release still reads.
 
 ## Why never commit a secret
 

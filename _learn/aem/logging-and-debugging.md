@@ -91,7 +91,9 @@ aio cloudmanager:download-logs --programId 5 1884 author aemerror
 aio cloudmanager:tail-log --programId 5 1884 author aemerror
 ```
 
-Here 5 is the program ID and 1884 the environment ID. The last two arguments are the service and the log name. Downloaded logs are kept for seven days, so forward them to a log platform if you need history. CDN logs are delivered through log forwarding, which you configure with the config pipeline from lesson 29.
+Here 5 is the program ID and 1884 the environment ID. The last two arguments are the service and the log name. Downloaded logs are kept for seven days, so forward them to a log platform if you need history. CDN logs can be downloaded in Cloud Manager (Download Logs for author or publish) or forwarded to a log platform, which you configure with the config pipeline from lesson 29.
+
+**What changed in 2026:** OpenTelemetry for traces, metrics and WARN-and-above logs is in Limited Availability and replaces the built-in New Relic integration, which Adobe disabled at the end of November 2026 (2026.11.0 release notes). Adobe says it is not available for sandboxes, RDEs or HIPAA environments. Check Adobe's log forwarding page for changes to how CDN logs are forwarded in 2027.
 
 ## Log levels as code
 

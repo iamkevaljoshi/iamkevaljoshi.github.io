@@ -86,8 +86,15 @@ This is the list I walk stakeholders through in the first week. It's built from 
 | Outbound calls on non-standard ports, IP allow-listing, VPN | ✅ | ⚠️ | Advanced networking: flexible egress, dedicated egress IP or VPN |
 | Sending email (SMTP) | ✅ | ⚠️ | Advanced networking plus Day CQ Mail Service config |
 | Local author users | ✅ | ❌ | Adobe IMS users and groups via the Admin Console |
+| Deprecated Java APIs (Guava `com.google.common`, log4j, logback, Jetty, `com.mongodb`, Felix web console and others) | ✅ | ❌ Fails Code Quality | Remove them: Cloud Manager has failed pipelines that use them since 14 Apr 2026. A second set of nine packages is next (see the box below) |
 | SPA Editor | ✅ | ⚠️ Deprecated | Supported for existing sites; new work on the Universal Editor |
 | AEM Forms | ✅ | ✅ Separate service | Plan it as its own workstream with its own tooling |
+
+> **Java APIs and Java 25: as of December 2026**
+>
+> - **Already enforced.** Since 14 Apr 2026, Cloud Manager pipelines that use the first set of deprecated Java APIs fail at the Code Quality step. Adobe's deadline for removing them was 28 Sep 2026 (2026.9.0 release notes). Run BPA and check the Code Quality report before you plan the refactor.
+> - **Next set: nine packages** (`com.day.cq.xss`, `org.apache.tika`, `org.apache.commons.fileupload`, `org.bson`, `opennlp.tools` and four others). Adobe's sources disagree on the date. The 2026.10.0 and 2026.11.0 release notes say removal on 31 Mar 2027. Adobe's "Deprecated and Removed Features and APIs" page (updated 15 Dec 2026, so newer) says the SDK removal is on 30 Mar 2027 (existing cloud environments are not affected that day), Cloud Manager pauses deployments that reference them from 27 Apr 2027 and fails them from 15 Jun 2027, and removal from new AEM releases is targeted for 18 Oct 2027. Plan against the newer page.
+> - **Java 25.** The SDK has supported the Java 25 runtime since 29 Oct 2026. Opt in per environment with the variable `AEM_JAVA_25_OPT_IN=true`. Lower environments move from January to April 2027, and staging and production in May 2027, when Java 21 is decommissioned. Building with JDK 25 opts the environment in as a side effect. The `.cloudmanager/java-version` file accepts `25`, `21`, `17` or `11`, and Adobe recommends 25.
 
 ## The toolchain
 
@@ -130,7 +137,7 @@ Then go beyond BPA. It doesn't see everything:
 
 - **Integrations inventory.** Every outbound call: host, port, auth method, whether the target allow-lists your IP. This decides your advanced networking design.
 - **Inbound integrations.** What pushes into AEM (PIM feeds, translation vendors, DAM sync) and how it authenticates. Those credentials move to IMS technical accounts or service credentials.
-- **Repository health.** Total size, node store and data store size, number of assets, and Lucene index size (CTT expects **≤ 25 GB**). Run revision cleanup and data store garbage collection first.
+- **Repository health.** Total size, node store and data store size, number of assets, and Lucene index size (CTT expects **≤ 25 GB**). Run revision cleanup and data store garbage collection first. Adobe's CTT prerequisites page (updated 9 Oct 2026) also sets: fewer than 750 million JCR nodes; a segment store of up to 500 GB on author and 50 GB on publish (online compacted size; larger needs a support ticket); up to 20 TB with a File Data Store (S3 and Azure data stores can be larger); and no MongoDB property value above 16 MB.
 - **Traffic baseline.** Page views and request volumes from your CDN or Dispatcher logs. AEMaaCS Sites licensing is based on content requests, so check what you're about to be billed for.
 - **Custom features nobody remembers.** Search the codebase for `Scheduler`, `ReplicationAgent`, `/apps` writes, `java.io.File` and `Runtime.exec`. BPA finds most of these, but grepping takes ten minutes and builds confidence.
 
@@ -248,7 +255,7 @@ How CTT works: **extraction** copies content from the source into a cloud-hosted
 
 The rules that shape the plan, from Adobe's documentation:
 
-- **Source:** AEM 6.3 or later, Java 8+, CTT 2.0+ (3.x recommended). Older versions must upgrade first.
+- **Source:** AEM 6.3 or later, CTT 2.0+ (3.x recommended). Older versions must upgrade first.
 - **1:1 tiers:** install CTT on the source author to migrate to author, and on the source publish to migrate to publish. Alternatively, ingest author everywhere and publish from the cloud author.
 - **Disk:** the source needs free space of roughly data store size plus 1.5 × node store size (the data store counts as 64 GB at most), unless you pre-copy.
 - **Large repositories:** from CTT 2.0.16, migration sets over **200 GB** automatically use the AzCopy **pre-copy** for blobs. Run data store garbage collection in the previous seven days and give it a single migration set.
@@ -433,6 +440,9 @@ Planning a move from AEM 6.5 or AMS to AEM as a Cloud Service? [Get in touch](/c
 
 ### References
 
+- [Deprecated and removed features and APIs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/deprecated-removed-features) (Experience League)
+- [Build environment details](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/create-application-project/build-environment-details) (Experience League)
+- [CTT prerequisites](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/migration-journey/cloud-migration/content-transfer-tool/prerequisites-content-transfer-tool) (Experience League)
 - [AEM 6.5 on-premise support timelines and service pack policy](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-42541) (Adobe KB)
 - [Getting started with the migration journey to AEM as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/migration-journey/getting-started) (Experience League)
 - [Using the Best Practices Analyzer](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/migration-journey/cloud-migration/best-practices-analyzer/using-best-practices-analyzer) (Experience League)

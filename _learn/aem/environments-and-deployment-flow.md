@@ -94,6 +94,8 @@ The rules follow:
 
 Cloud Manager has no "rollback" button. You fix forward by deploying a known-good commit.
 
+**Java 25 in 2027 (as of December 2026):** Adobe's release notes say sandboxes and lower environments (RDE, Dev) move to the Java 25 runtime from January to April 2027, with a temporary rollback to Java 21, and staging and production follow in May 2027, when Java 21 is decommissioned. You can opt in earlier per environment with the variable `AEM_JAVA_25_OPT_IN=true`, and building with a JDK 25 also opts the environment in. Canary deployments, which let you validate a release on publish for three hours, are listed in the 2026.9.0 notes as a new feature, although Adobe's own canary page and UI may still say beta.
+
 ## Content and lifecycle
 
 Code flows up the ladder, but content does not follow it automatically. Content on stage is usually a copy of production content so tests are realistic. Cloud Manager offers a content copy feature to copy content from one environment to another, but treat it as a deliberate, scheduled act, because it replaces what is there. Check the current documentation for exactly which content types and directions are supported.

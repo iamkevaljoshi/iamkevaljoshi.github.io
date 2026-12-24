@@ -72,7 +72,9 @@ Before you touch a shared environment, you want a copy of AEM on your own machin
 | **Docker** (optional now) | Needed later for the Dispatcher tools. |
 | **Node.js** (optional now) | Only for the `ui.frontend` build. |
 
-For Java, do not guess. The supported version has changed between SDK releases. Recent SDK releases need a recent long-term-support Java for the quickstart, and Cloud Manager builds with a Java 11, 17 or 21 JDK. Check the notes that come with your SDK download and the current Adobe documentation, then confirm with `java -version`.
+For Java, do not guess. The supported version has changed between SDK releases. At the time of writing (December 2026), Adobe's local setup tutorial says the AEM as a Cloud Service quickstart needs JDK 21, so use JDK 21 locally. The SDK has supported the Java 25 runtime since 29 October 2026, and Adobe plans to move all environments to Java 25 in May 2027, when Java 21 support ends. Cloud Manager builds with a JDK 25, 21, 17 or 11 (Adobe recommends 25). Check the notes that come with your SDK download and the current Adobe documentation, then confirm with `java -version`.
+
+**What changed in 2026:** Java 25 support arrived in the SDK, the deprecated Java API rules now fail pipelines, and Adobe's unified AEM MCP Server replaced the domain-specific MCP servers. None of these change your first local run, but they decide which JDK you pin next year.
 
 The SDK is downloaded from Adobe's Software Distribution portal. You need an Adobe ID that has access through your organisation.
 
@@ -89,7 +91,7 @@ java -jar aem-author-p4502.jar
 
 The first start unpacks the jar into a `crx-quickstart` folder and takes several minutes. Later starts are faster. When it is ready, a browser window typically opens on `http://localhost:4502`.
 
-On a local SDK the starting credentials are `admin` / `admin`. That is fine on your laptop and nowhere else. Never reuse that password on a shared instance. Real environments use identity management, which a later lesson covers.
+On first start you set the admin password. Adobe's tutorial suggests `admin` for local development, though any password is accepted. That is fine on your laptop and nowhere else. Never reuse that password on a shared instance. Real environments use identity management, which a later lesson covers.
 
 To stop it, press Ctrl+C in the terminal. Keep the `crx-quickstart` folder if you want your content to persist.
 
