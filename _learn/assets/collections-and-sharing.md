@@ -94,7 +94,7 @@ Link sharing creates a URL that works without an AEM login. Points to design aro
 - If an asset is moved, its link breaks.
 - For external use from the author tier, Adobe recommends a dispatcher-style allowlist so only the link-share pages are reachable.
 
-For distributing approved assets to many partners over time, Adobe documents Brand Portal as a separate route. Adobe's product naming around partner portals keeps changing, so check Experience League for its current status before you plan around it. Rights and expiry of the assets themselves come in level 5.
+For distributing approved assets to many partners over time, **Content Hub** is the current portal. It shows approved assets, supports onboarded Limited users and public links, and Adobe puts new development there. Adobe's Brand Portal documentation says Brand Portal is in maintenance mode, so plan new work on Content Hub and treat Brand Portal as a legacy estate to migrate. The post [Content Hub vs Brand Portal vs Assets view]({{ '/blog/2026/12/content-hub-vs-brand-portal-vs-assets-view-sharing-assets-outside-the-dam/' | relative_url }}) compares them. Licence caps and limits apply, so check them for your contract. Rights and expiry of the assets themselves come in level 5.
 
 ## A worked decision
 

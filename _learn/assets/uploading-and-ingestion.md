@@ -11,7 +11,7 @@ terms:
   - { t: "Ingestion", d: "Getting assets into the DAM and letting it process them, from first byte to usable asset." }
   - { t: "Upload API", d: "The direct binary upload protocol, with an open-source SDK, for building your own upload tools." }
   - { t: "AEM desktop app", d: "A client for moving files and folder hierarchies between a local file system and the DAM, intended for low volume." }
-  - { t: "Bulk import tool", d: "An administrator tool that pulls assets in bulk from Azure Blob Storage or Amazon S3 into the DAM." }
+  - { t: "Bulk import tool", d: "An administrator tool that pulls assets in bulk from cloud storage into the DAM. Adobe lists Azure, AWS, Google Cloud, Dropbox and OneDrive as sources (at the time of writing, December 2026)." }
 mistake: "Using the browser for a migration. Browser upload suits occasional uploads and flat lists of files, so a thousand-folder archive dragged into it fails, stalls or arrives flattened, and teams lose days re-doing it."
 try_it:
   - "Pick three scenarios from your world: 5 files today, a 300-file photoshoot, an archive of 80,000 assets in cloud storage. Match each to a method from this lesson."
@@ -69,7 +69,7 @@ Uploading sounds trivial until you have to load 80,000 product images, keep a ph
 | AEM desktop app | Low-volume work, nested folder hierarchies | Not intended for migration |
 | Adobe Asset Link | Designers in Photoshop, Illustrator, InDesign | Works from the open document |
 | Upload API and SDK libraries | Custom tools and scripted loads | You own error handling and batching |
-| Bulk import tool | Large migrations from Azure Blob Storage or Amazon S3 | Administrators only |
+| Bulk import tool | Large migrations from Azure, AWS, Google Cloud, Dropbox or OneDrive. Offers skip, replace or create-version modes, one-time or scheduled runs (hourly, daily, weekly), an optional metadata CSV in the source folder, and size and MIME filters | Administrators only |
 
 The upload SDK is open source: the Node.js library is `@adobe/aem-upload` and Adobe's GitHub organisation lists the other language options (check the READMEs for what is current). Experience League also has guidance for programmatic loads of around 50,000 assets, recommending modest batches and a tuned concurrency, because throughput is mostly limited by processing after upload.
 

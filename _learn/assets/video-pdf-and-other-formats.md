@@ -82,6 +82,10 @@ An unsupported type is still stored and still a valid asset. You just will not g
 
 **Video.** Many containers such as MP4 and MOV are accepted, and thumbnails and metadata work for many. Support varies by format. For rich delivery, such as adaptive streaming, you usually involve Dynamic Media (Level 4). That depends on your licence and configuration, so confirm what your organisation has before promising it. Be careful too with very large video files: Adobe support has documented rendition failures for huge .mov files, with trimming or transcoding as the advice.
 
+## Captions and audio tracks
+
+For video accessibility, Dynamic Media with OpenAPI capabilities supports multiple audio tracks and multiple caption tracks, plus AI-generated captions. Adobe lists this as generally available in release 2026.10 (29 October 2026). The documented upload formats are `.mp3` for audio and `.vtt` for captions. Audio tracks are typed Original, Standard or Audio Description, and captions are typed Caption or Subtitle. Generated captions are a first draft, so someone who knows the language must review them. The post {% include post-link.html url="/blog/2027/02/aem-dynamic-media-video-accessibility/" text="Video on AEM: captions, audio tracks, interactivity and accessibility" date="16 February" %} covers the workflow and the WCAG criteria. Check licence and availability for your environment.
+
 ## Large files
 
 Uploading goes straight to cloud storage, so big files upload fine (lesson 4). Processing is the harder part. Adobe notes that metadata extraction can fail for files above roughly 15 GB. Agree a sensible limit with creative teams and provide a path for oversized masters, such as keeping a compressed delivery version in the DAM.

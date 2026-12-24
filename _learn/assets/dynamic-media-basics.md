@@ -84,6 +84,8 @@ The flow is: an author uploads a master to AEM Assets, the asset is **published 
 - **Dynamic URL parameters.** Width, height, crop, quality and many more, set in the URL. Some formats are chosen automatically. With Smart Imaging, Adobe documents automatic AVIF or WebP choice by browser support, and says a requested `fmt` is ignored, so do not rely on forcing a format.
 - **Video and viewers.** Dynamic Media can deliver adaptive-bitrate video and provides ready-made viewers for video, zoom and spin sets. Adaptive streaming adjusts quality to the visitor's connection, which is hard to build well yourself.
 
+Video accessibility is part of this too. Dynamic Media with OpenAPI capabilities supports multiple caption and audio tracks (generally available in release 2026.10), and Adobe lists a Video Interactivity feature for chapters and overlays as beta at the time of writing (December 2026). The video lesson in this level and the post on {% include post-link.html url="/blog/2027/02/aem-dynamic-media-video-accessibility/" text="video captions, audio tracks and accessibility" date="16 February" %} give the detail.
+
 In an AEM Sites page, the Core Image component can use these when "Enable DM features" is turned on in its design dialog and you pick a preset type such as Smart Crop. Check the Core Components documentation for the current options.
 
 ## Licence and when it is overkill

@@ -13,7 +13,7 @@ terms:
   - { t: "Direct binary upload", d: "A multi-step upload where the client sends the file straight to cloud storage, then tells AEM it has finished." }
   - { t: "aem-upload", d: "Adobe's open-source Node.js library and command line tool that performs direct binary upload for you." }
   - { t: "IMS access token", d: "A short-lived bearer token issued by Adobe Identity Management (IMS) that proves who or what is calling." }
-mistake: "Posting a file to an asset URL with plain HTTP and expecting it to work. On Cloud Service the binary must go through direct binary upload, so hand-rolled uploads fail or bypass the supported path."
+mistake: "Posting a file to an asset URL with plain HTTP and expecting it to work. On Cloud Service a client upload must go through direct binary upload (or a supported import route), so hand-rolled uploads fail or bypass the supported path."
 try_it:
   - "List the systems in your estate that read or write assets, such as a PIM, a CMS, an agency portal and a script. Write down which direction each one works in."
   - "For each, pick from the decision table in this lesson: HTTP API, Author API, aem-upload or none of them."
@@ -66,12 +66,14 @@ A retailer has a PIM that knows which product a photo belongs to, an agency that
 
 | Task | Use | Notes |
 |---|---|---|
-| Upload or replace a file | Direct binary upload, usually through **aem-upload** | The only supported route for binaries on Cloud Service |
-| Read or change metadata, folders, comments | **Assets Author API** (OpenAPI) for new work | Check the current reference on developer.adobe.com |
+| Upload a file from a client | Direct binary upload, usually through **aem-upload** | The supported client-side route for binaries on Cloud Service |
+| Import a file that already sits at a URL | **Assets Author API** `import/fromUrl` | Server-side import as an asset or a rendition; Adobe says it has tested files up to 30 GB |
+| Load many files from cloud storage | **Bulk import** in Assets view or the Admin view | Configured in the UI, not through these APIs |
+| Read or change metadata, search, relations, renditions | **Assets Author API** (OpenAPI) for new work | Folders are not in the v2026.10 spec; check the current reference on developer.adobe.com |
 | Existing integrations on `/api/assets` | **Assets HTTP API** | Some operations are marked deprecated on Cloud Service, so check before extending |
 | Deliver to the public | Neither | Use delivery (lessons 19 to 24), not author APIs |
 
-Treat the table as a starting point. Adobe's naming and API versions in this area move, so confirm on Experience League and developer.adobe.com before committing a design.
+Treat the table as a starting point. Adobe's naming and API versions in this area move (the Author API specification I checked in December 2026 is version 2026.10), so confirm on Experience League and developer.adobe.com before committing a design.
 
 ## The HTTP API, and why it is a legacy surface
 
@@ -79,7 +81,7 @@ The Assets HTTP API is REST. You request something like `/api/assets/my-brand.js
 
 ## The Author API and authentication
 
-The Assets Author API is described with OpenAPI, so you get a contract, generated clients and an API playground. Calls look like `GET https://{bucket}.adobeaemcloud.com/adobe/assets/{assetId}/metadata`, where the bucket is your author hostname without the Adobe domain.
+The Assets Author API is described with OpenAPI, so you get a contract, generated clients and an API playground. In the 2026.10 specification, its scope is: get or delete an asset, search, read and patch metadata (patching needs an `If-Match` header), relations, renditions, the original binary, and import from a URL with job status and result endpoints. It has no folder or comment endpoints, so folder work still needs a different API. Calls look like `GET https://{bucket}.adobeaemcloud.com/adobe/assets/{assetId}/metadata`, where the bucket is your author hostname without the Adobe domain.
 
 Access follows Adobe's pattern for OpenAPI-based AEM APIs:
 
@@ -110,6 +112,8 @@ const options = new DirectBinary.DirectBinaryUploadOptions()
 new DirectBinary.DirectBinaryUpload().uploadFiles(options)
   .then((result) => console.log(result.errors));
 ```
+
+Direct binary upload suits a client that holds the file. If the file is already reachable at a URL, such as a signed link in cloud storage, the Author API `import/fromUrl` endpoint can pull it in as an asset or a rendition. For files of 10 GB and more, the source must support HTTP Range requests. For loading a whole storage container, use bulk import instead.
 
 The library also needs an authorisation header with a token, which you add through its HTTP options. Once the upload completes, the asset enters processing exactly as in lesson 4.
 

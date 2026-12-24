@@ -12,7 +12,7 @@ terms:
   - { t: "EXIF and IPTC", d: "Older metadata standards: EXIF holds camera data such as exposure and date, IPTC holds descriptive data such as caption, creator and copyright." }
   - { t: "Extraction", d: "Reading the metadata embedded in an uploaded file and saving it on the asset's metadata node." }
   - { t: "Namespace", d: "A prefix such as `dc` or `xmp` that stops same-named properties from different standards clashing." }
-  - { t: "XMP writeback", d: "An optional step that pushes metadata edited in AEM back into the asset's renditions." }
+  - { t: "XMP writeback", d: "An optional step that pushes metadata edited in AEM back into the original binary and its configured renditions." }
 mistake: "Assuming that editing a title in AEM also changes the title inside the downloaded file. By default it does not, so the file carries stale or empty metadata into every place it is reused."
 try_it:
   - "Take any JPEG you own, such as a photo from your phone, and upload it to an AEM Assets environment."
@@ -99,7 +99,7 @@ By default, edits in AEM stay in the repository. The binary you download keeps i
 
 Points from the documentation worth remembering:
 
-- Edits are saved on the metadata node first, then propagated to the original's renditions, either all of them or selected ones.
+- Edits are saved on the metadata node first, then propagated to the original's renditions, either all of them or selected ones. Adobe's XMP metadata page words this as renditions of the original. An Adobe knowledge-base article (updated December 2026) frames it as writing the change into the binary file itself, which is why a downloaded original shows the new values once writeback has run. Test one asset to see which you get.
 - Only properties in the `jcr` namespace are written back.
 - On assets in a multi-site setup, writeback breaks inheritance.
 - Bulk writeback is resource-intensive, so schedule large jobs for quiet periods.

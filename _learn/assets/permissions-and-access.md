@@ -66,7 +66,7 @@ A DAM with 50,000 assets and 400 users is a shared office. Without rules, the fi
 
 Think of a building. The **front door** decides whether you can enter the environment. The **room locks** decide which rooms you may use once inside.
 
-- **Front door: Adobe Admin Console.** On AEM as a Cloud Service, people sign in through Adobe IMS. Product profiles (for AEM Assets, typically collaborator, power user and administrator levels) grant access to the environment. Check Experience League for the exact profile names in your tenant, as they have changed over time.
+- **Front door: Adobe Admin Console.** On AEM as a Cloud Service, people sign in through Adobe IMS. Product profiles grant access to the environment. For AEM Assets they include AEM Assets Collaborator Users, AEM Assets Power Users and AEM Administrators, plus an **AEM Assets Limited Users - Delivery** profile for Content Hub. Programmes provisioned before 14 August 2024 may show "contenthub" in that profile name instead of "delivery". Licences cap the seats: Adobe's pages say, for example, 250 Limited users for Assets Ultimate, and the Ultimate caps on other profiles are not consistent across Adobe's pages. Check your contract and the current profile names in your tenant.
 - **Room locks: groups and folder permissions.** Inside AEM, users belong to groups, and groups are given permissions on folders under `/content/dam`. In the Assets view you typically apply view or edit permission to a folder for a group. The underlying model is the JCR ACL covered in the [security lesson](/learn/aem/security-and-permissions/).
 
 Permissions on a folder cascade to its subfolders and assets. That is the central idea: **design your folders, then grant at the right level**.

@@ -51,7 +51,7 @@ quiz:
       - "Check the documented modifiers and your tier for each feature you need, then test"
       - "Ask authors which features they have heard about"
     answer: 2
-    why: "Adobe's FAQ lists differences, such as video smart crop being unavailable in the OpenAPI stack, and tiers change what you can use. Assuming parity or its absence both lead to surprises."
+    why: "Adobe's pages list differences, and they do not always agree: for example, the FAQ says video smart crop is unavailable in the OpenAPI stack while the overview lists it. Tiers also change what you can use. Assuming parity or its absence both lead to surprises."
 go_deeper:
   - { title: "Image optimisation on AEM: Dynamic Media, web-optimised delivery and Edge Delivery Services", url: "/blog/2026/11/image-optimisation-on-aem-dynamic-media-and-edge-delivery-services/", why: "licensing, caching and EDS caveats in one place" }
   - { title: "Previous lesson: Dynamic Media basics", url: "/learn/assets/dynamic-media-basics/" }
@@ -70,13 +70,13 @@ Classic Dynamic Media is the Scene7-based service from the last lesson. OpenAPI 
 | Topic | Classic Dynamic Media | Dynamic Media with OpenAPI |
 |---|---|---|
 | Availability | Also on other AEM deployments, with extra setup | AEM Assets as a Cloud Service only |
-| Image modifiers | A rich set | A smaller set: width, height, rotate, flip, quality, format |
-| Access | Assets are available to all users | Restricted delivery by user, role, date and time is possible |
+| Image modifiers | A rich set | Also a rich set (Adobe's FAQ, October 2026): width, height, rotate, flip, quality and format, plus crop and smart crop in the overview. Some depend on your tier |
+| Access | Assets are available to all users | Restricted delivery by user, role, date and time is possible, but it is Limited Availability, an Ultimate-tier capability and enabled through Adobe Enterprise Support (December 2026) |
 | Expiry | No inherent expiry | Expired assets stop being delivered |
 | Video encodes | Standard three encodes | Dynamic encodes chosen to suit the input |
-| Video smart crop | Supported | Not supported, per the FAQ |
+| Video smart crop | Supported | Adobe's pages disagree: the FAQ says not supported, while the overview lists Video Smart Crops. Test it before you rely on it |
 
-Adobe says the two can **co-exist**, recommends OpenAPI delivery for net-new integrations, and advises leaving existing integrations unchanged because URL structures differ.
+Adobe's FAQ and overview both date from 9 October 2026, so neither is clearly newer on video smart crop. Adobe says the two can **co-exist**, recommends OpenAPI delivery for net-new integrations, and advises leaving existing integrations unchanged because URL structures differ.
 
 ## The delivery model
 
@@ -101,7 +101,7 @@ Delivery is one half. Adobe also offers **search APIs** for finding approved ass
 - **Licence and enablement.** You need AEM Assets and Dynamic Media licences, and Adobe enables the feature through a support request listing environment, use case and the domains of downstream apps. Enablement is per environment.
 - **Feature parity.** Compare the modifiers and video features you need against the FAQ, and test.
 - **Do not deploy the config by accident.** Adobe notes you should exclude the assets delivery configuration path from content packages, or the feature may be deactivated.
-- **Usage reports.** Adobe's pages say these are not yet available.
+- **Usage reports.** Adobe's FAQ still says billing-style usage reports based on the number of assets delivered "will be available soon". Delivery metrics are a different matter: the Insights dashboard has a Transform & Deliver (Dynamic Media) tab for delivery activity, so check it before you assume you have no visibility.
 
 <details markdown="1">
 <summary>Stretch question: why is "approved" a better gate than "published"?</summary>

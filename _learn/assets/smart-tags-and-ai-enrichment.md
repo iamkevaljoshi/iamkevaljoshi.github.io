@@ -92,6 +92,24 @@ Be honest with stakeholders:
 
 Images can contain people, children, licensed works and confidential products. Decide whether automated analysis is acceptable for each folder, and involve your legal and privacy team. Reviewing tags also protects against offensive or biased labels reaching a published site. This lesson is not legal advice.
 
+## Brand-Aware Metadata (BAM)
+
+Smart tags give generic keywords. **Brand-Aware Metadata** fills *your own* metadata properties from prompts, using a brand prompt, a prompt per property, referenced properties and a controlled vocabulary, applied through processing profiles. It became generally available in release 2026.11.0 (19 November 2026). Adobe documents these limits, which are worth knowing before you switch it on:
+
+| Limit | What it means |
+|---|---|
+| Images only | Documents, video and audio are not evaluated |
+| Overwrites existing values | There is no "fill only empty fields" option, so back up metadata first |
+| General-purpose model | Highly specialised recognition, such as an exact product code, may be unreliable |
+| Governance Brand Guidelines not applied | Put brand context in the brand prompt |
+| Quality report updates overnight | New results are not visible straight away |
+
+The metadata schema must come from the Admin view. The post [AI metadata in AEM Assets]({{ '/blog/2026/12/ai-metadata-aem-assets-brand-aware-metadata-smart-tags-content-hub/' | relative_url }}) covers the prompts, the quality gate and the governance in full.
+
+## AI Search in Content Hub
+
+Content Hub **AI Search** adds meaning-based search to keyword search. It was limited availability in release 2026.9 and generally available in release 2026.10 (October 2026). It reads your metadata, so weak metadata gives weak results. Adobe's pages are not fully consistent on typo tolerance and multilingual support, so test it with your own queries.
+
 ## Related features
 
 Smart crop and other intelligence features are separate and mostly sit with delivery (Level 4). Adobe's product names in this area have changed several times, so check Experience League for the current names of Content Hub, GenStudio and similar offerings rather than relying on a course.

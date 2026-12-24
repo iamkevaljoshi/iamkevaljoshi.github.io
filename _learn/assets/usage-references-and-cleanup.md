@@ -79,6 +79,10 @@ References cannot see outside AEM. Another website, an email already sent, a pri
 - **Move:** moving changes the path. Check the references afterwards, and confirm in your environment how references are updated, because behaviour can depend on how the content links to the asset.
 - **After deletion:** the asset may remain visible for a time. A cached copy on the CDN or Dispatcher can keep serving until the cache expires or is purged, as covered in the [caching lesson](/learn/assets/caching-and-cdn-for-assets/). Unpublish first, then delete, and plan the cache purge for anything sensitive.
 
+## Reporting: the Insights dashboard
+
+Before you decide what to clean, look at what the library is doing. Adobe's **Insights dashboard** (generally available since release 2026.11) opens from Assets view and has four tabs at the time of writing (December 2026): Activation Overview, Manage & Govern, Discovery & Share (Content Hub) and Transform & Deliver (Dynamic Media). Manage & Govern shows top assets and users by downloads for a time frame, which helps you spot what is never touched. It supports the clean-up report, but it does not replace the References view, which is still the check before a delete.
+
 ## Archive or delete?
 
 | Choose | When |

@@ -83,7 +83,7 @@ Verify these against Experience League for your environment, because Adobe's off
 
 - **Review tasks in AEM Assets.** You select a folder or collection, create a review task, and the named reviewers approve or reject assets. The requester is notified when the review completes. This is the lightest native option.
 - **Workfront.** Workfront has an integration with AEM Assets and Assets Essentials, and proofing, meaning detailed comments on the image itself, is typically done there. It needs configuration by a Workfront administrator and a suitable licence.
-- **Brand Portal and Content Hub.** Brand Portal was a separate distribution layer for approved assets, and Adobe positions Content Hub as the newer route for brand asset sharing. Their status and your entitlement vary, so confirm before designing around either.
+- **Brand Portal and Content Hub.** Brand Portal was a separate distribution layer for approved assets. Adobe now says Brand Portal is in maintenance mode, with new innovation on Content Hub, which shows approved assets to partners. Your entitlement still varies, so confirm it before you design. The [Content Hub vs Brand Portal post]({{ '/blog/2026/12/content-hub-vs-brand-portal-vs-assets-view-sharing-assets-outside-the-dam/' | relative_url }}) has the detail.
 - **Custom workflows.** You can build approval steps with AEM workflows, as covered in the [workflows lesson](/learn/assets/workflows-and-post-processing/). Use this when the native options do not match your process, but treat it as a project, not a setting.
 
 Approval does not have to live in one tool. Many teams review in Workfront or a design tool, then record the result in the DAM.
