@@ -3,10 +3,22 @@
 (function (root) {
   'use strict';
 
-  var CODE = /^(x-default|[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?)$/;
+  /* Google: hreflang values are case-insensitive. Supported: ISO 639-1 language, optional ISO 15924 script,
+     optional ISO 3166-1 Alpha-2 region. Numeric UN M.49 regions (es-419) and 3-letter languages are not supported. */
+  var CODE = /^(x-default|[a-z]{2}(-[a-z]{4})?(-[a-z]{2})?)$/i;
+  var NUMERIC_REGION = /^[a-z]{2,3}(-[a-z]{4})?-[0-9]{3}$/i;
   var FIXES = { 'en-uk': 'en-GB', 'en-gb': 'en-GB', jp: 'ja', 'ja-jp': 'ja-JP', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', iw: 'he', 'en_us': 'en-US', kr: 'ko', cz: 'cs', se: 'sv', dk: 'da', gr: 'el', ua: 'uk' };
   var attr = function (tag, name) { var m = tag.match(new RegExp('\\b' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')', 'i')); return m ? (m[1] != null ? m[1] : m[2]) : null; };
-  var norm = function (u) { return String(u || '').trim().replace(/#.*$/, '').replace(/\/+$/, '').toLowerCase(); };
+  /* Lowercase only the scheme and host. The path is case-sensitive and a trailing slash makes a different URL,
+     so both are kept as written. An empty path is the same as "/". */
+  var norm = function (u) {
+    var s = String(u || '').trim().replace(/#.*$/, ''), m = s.match(/^(https?:\/\/)([^\/?#]*)(.*)$/i);
+    if (!m) return s;
+    return m[1].toLowerCase() + m[2].toLowerCase() + (m[3] || '/');
+  };
+  var conventional = function (lang) {
+    return lang.split('-').map(function (part, i) { return i === 0 ? part.toLowerCase() : part.length === 4 ? part.charAt(0).toUpperCase() + part.slice(1).toLowerCase() : part.toUpperCase(); }).join('-');
+  };
 
   /* -> { pages: [{url, alts:[{lang, href}]}], errors } */
   function parse(text) {
@@ -41,16 +53,22 @@
       var me = p.url, langs = {}, self = false, xdef = false, schemes = {};
       p.alts.forEach(function (a) {
         var lang = a.lang || '', href = a.href || '';
-        if (!CODE.test(lang)) {
-          var sug = FIXES[lang.toLowerCase()] || (lang.indexOf('_') > -1 ? lang.replace('_', '-') : null) || (/^[a-z]{2}-[a-z]{2}$/.test(lang) ? lang.slice(0, 3) + lang.slice(3).toUpperCase() : null);
-          out.push({ level: 'error', text: me + ': invalid hreflang "' + lang + '"', detail: 'Use a language code (ISO 639-1) with an optional region (ISO 3166-1), like en-GB.' + (sug ? ' Did you mean "' + sug + '"?' : '') });
-        } else if (/^[a-z]{2,3}-[a-z]{2}$/.test(lang)) out.push({ level: 'error', text: me + ': "' + lang + '" should have an uppercase region', detail: 'Write ' + lang.slice(0, 3) + lang.slice(3).toUpperCase() + '.' });
-        else if (FIXES[lang.toLowerCase()] && FIXES[lang.toLowerCase()] !== lang) out.push({ level: 'error', text: me + ': "' + lang + '" is not a valid code', detail: 'Use "' + FIXES[lang.toLowerCase()] + '".' });
+        var fix = FIXES[lang.toLowerCase()];
+        if (NUMERIC_REGION.test(lang)) {
+          out.push({ level: 'error', text: me + ': "' + lang + '" uses a numeric region', detail: 'Google supports only ISO 3166-1 Alpha-2 regions (like ES), not UN M.49 numbers such as 419. Use a country code or just the language.' });
+        } else if (!CODE.test(lang)) {
+          var sug = fix || (lang.indexOf('_') > -1 ? conventional(lang.replace('_', '-')) : null);
+          out.push({ level: 'error', text: me + ': invalid hreflang "' + lang + '"', detail: 'Use a two-letter language code (ISO 639-1) with an optional region (ISO 3166-1 Alpha-2), like en-GB.' + (sug ? ' Did you mean "' + sug + '"?' : '') });
+        } else if (fix && fix.toLowerCase() !== lang.toLowerCase()) {
+          out.push({ level: 'error', text: me + ': "' + lang + '" is not a valid code', detail: 'Use "' + fix + '".' });
+        } else if (lang !== 'x-default' && lang !== conventional(lang)) {
+          out.push({ level: 'info', text: me + ': "' + lang + '" is not in the usual casing', detail: 'Google treats hreflang values as case-insensitive, so this works. The conventional form is ' + conventional(lang) + '.' });
+        }
         if (langs[lang.toLowerCase()]) out.push({ level: 'error', text: me + ': hreflang "' + lang + '" appears more than once.' });
         langs[lang.toLowerCase()] = 1;
         if (!/^https?:\/\//i.test(href)) out.push({ level: 'error', text: me + ': the URL for "' + lang + '" isn\'t absolute', detail: href || '(empty)' });
         else schemes[href.split(':')[0].toLowerCase()] = 1;
-        if (lang === 'x-default') xdef = true;
+        if (lang.toLowerCase() === 'x-default') xdef = true;
         if (norm(href) === norm(me)) self = true;
       });
       if (!self) out.push({ level: 'error', text: me + ' doesn\'t list itself.', detail: 'Each page must include an hreflang entry that points to its own URL.' });

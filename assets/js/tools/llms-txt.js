@@ -54,13 +54,13 @@
       }
     });
     if (lastSec && !secCount) empty.push(lastSec);
-    if (bad.length) f.push({ level: 'error', text: bad.length + ' list item' + (bad.length > 1 ? 's' : '') + ' aren\'t in the "- [Title](https://url): note" format.', detail: bad.slice(0, 4).join(' · ') });
+    if (bad.length) f.push({ level: 'warn', text: bad.length + ' list item' + (bad.length > 1 ? 's' : '') + ' aren\'t in the "- [Title](https://url)" format (the ": note" is optional).', detail: bad.slice(0, 4).join(' · ') + '. The llms.txt proposal requires only the H1; this format is the recommended way to list links.' });
     if (dup.length) f.push({ level: 'warn', text: 'Duplicate links: ' + dup.slice(0, 3).join(', ') });
     if (!sections) f.push({ level: 'warn', text: 'No ## sections.', detail: 'Group links under headings such as ## Docs or ## Blog.' });
     if (empty.length) f.push({ level: 'warn', text: 'Empty section: ' + empty.join(', ') });
     if (links > 50) f.push({ level: 'info', text: links + ' links. Keep the file short and put secondary material under "## Optional".' });
     if (links && !bad.length) f.push({ level: 'ok', text: links + ' links in the right format.' });
-    if (!links) f.push({ level: 'error', text: 'No links found.' });
+    if (!links) f.push({ level: 'warn', text: 'No links found.', detail: 'Only the H1 is required by the llms.txt proposal, but a file with no links gives AI tools nothing to follow.' });
     return f;
   }
 

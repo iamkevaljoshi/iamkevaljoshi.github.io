@@ -306,7 +306,7 @@
     plain: 'Each cell gets a class so you can style it.',
     list: 'Each item becomes a list item.',
     accordion: 'Each item becomes a <details> element: first cell is the label, second is the body.',
-    faq: 'Each item becomes a <details> element and a FAQPage JSON-LD block is added.',
+    faq: 'Each item becomes a <details> element and a FAQPage JSON-LD block is added. Google no longer shows FAQ rich results (since 7 May 2026), so the markup is optional.',
     tabs: 'Each item becomes a tab: first cell is the tab label, second is the panel.',
     carousel: 'Each item becomes a scrollable slide with previous and next buttons.'
   };
@@ -400,7 +400,7 @@
       L.push('  });');
       if (pattern === 'faq') {
         L.push('');
-        L.push('  // FAQPage structured data. Search engines read it from the rendered page.');
+        L.push('  // FAQPage structured data (valid Schema.org). Google no longer shows FAQ rich results (since 7 May 2026), so delete this block if you do not want it.');
         L.push("  const entities = [...block.querySelectorAll('." + id + "-item')].map((item) => ({");
         L.push("    '@type': 'Question',");
         L.push("    name: item.querySelector('summary').textContent.trim(),");

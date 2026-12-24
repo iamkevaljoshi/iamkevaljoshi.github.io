@@ -81,7 +81,7 @@
             if (!typeIs(q.acceptedAnswer, 'Answer')) add('error', qp + '.acceptedAnswer', 'Use an Answer object.');
             else requiredText(q.acceptedAnswer, 'text', qp + '.acceptedAnswer');
           });
-          add('info', p, 'Google FAQ rich results are restricted to eligible authoritative government and health sites; markup does not guarantee display.');
+          add('info', p, 'Google no longer shows FAQ rich results (since 7 May 2026). The markup is valid Schema.org but earns no Google feature.');
         } else if (t === 'Product') {
           requiredText(o, 'name', p);
           if (!has(o.offers) && !has(o.review) && !has(o.aggregateRating)) add('warn', p, 'Google product snippets require offers, review or aggregateRating; verify nested requirements separately.');

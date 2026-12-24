@@ -189,20 +189,20 @@
   function checkOnPage(page, raw) {
     var doc = page.doc, fin = page.finalUrl;
     var titles = doc.querySelectorAll('head title'), title = norm(doc.title);
-    if (!title) C('onpage', 'fail', 'Missing title', 'The title is the clickable headline in search results and a strong relevance signal.', 'Add a unique, descriptive <title> of 30–60 characters.', 4);
+    if (!title) C('onpage', 'fail', 'Missing title', 'The title is the clickable headline in search results and a strong relevance signal.', 'Add a unique, descriptive <title>. As a rough guide, 30–60 characters.', 4);
     else {
-      if (title.length < 30) C('onpage', 'warn', 'Title is short (' + title.length + ' characters)', '"' + title + '"', 'Aim for 30–60 characters that describe the page and include its main topic.', 2);
-      else if (title.length > 60) C('onpage', 'warn', 'Title may be truncated (' + title.length + ' characters)', '"' + title + '". Google shows roughly 600px, about 55–60 characters.', 'Put the important words first and keep it to about 60 characters.', 2);
-      else C('onpage', 'pass', 'Title length is good (' + title.length + ' characters)', '"' + title + '"', '', 2);
+      if (title.length < 30) C('onpage', 'warn', 'Title is short (' + title.length + ' characters, heuristic)', '"' + title + '". Google sets no minimum length; 30 characters is a rule of thumb.', 'Aim for a title that describes the page and includes its main topic.', 2);
+      else if (title.length > 60) C('onpage', 'warn', 'Title may be truncated (' + title.length + ' characters, heuristic)', '"' + title + '". Google sets no character limit and truncates by pixel width (roughly 600px, about 55–60 characters is a common guide).', 'Put the important words first and keep it to about 60 characters.', 2);
+      else C('onpage', 'pass', 'Title length is within the usual guide (' + title.length + ' characters, heuristic)', '"' + title + '"', '', 2);
       if (/^(home|homepage|untitled|index|welcome|new page|page|document)$/i.test(title)) C('onpage', 'warn', 'Title is generic', '"' + title + '"', 'Describe what the page offers, plus your brand.', 2);
       if (titles.length > 1) C('onpage', 'warn', 'More than one <title> element', '', 'Keep a single title in <head>.', 1);
     }
     var descs = doc.querySelectorAll('meta[name="description" i]'), desc = K.meta(doc, 'meta[name="description" i]');
-    if (!desc) C('onpage', 'warn', 'Missing meta description', 'Not a ranking factor, but Google often uses it as the snippet, which drives click-through.', 'Write a unique summary of 70–160 characters.', 2);
+    if (!desc) C('onpage', 'warn', 'Missing meta description', 'Not a ranking factor, but Google often uses it as the snippet, which drives click-through.', 'Write a unique summary. As a rough guide, 70–160 characters.', 2);
     else {
-      if (desc.length < 70) C('onpage', 'warn', 'Meta description is short (' + desc.length + ' characters)', desc, 'Aim for 70–160 characters with a clear reason to click.', 1);
-      else if (desc.length > 160) C('onpage', 'warn', 'Meta description may be truncated (' + desc.length + ' characters)', desc, 'Keep it to about 160 characters.', 1);
-      else C('onpage', 'pass', 'Meta description length is good (' + desc.length + ' characters)', desc, '', 1);
+      if (desc.length < 70) C('onpage', 'warn', 'Meta description is short (' + desc.length + ' characters, heuristic)', desc + ' Google sets no minimum length.', 'Add a clear reason to click; 70 characters is a rule of thumb.', 1);
+      else if (desc.length > 160) C('onpage', 'warn', 'Meta description may be truncated (' + desc.length + ' characters, heuristic)', desc + ' Google sets no character limit and truncates by pixel width.', 'About 160 characters is a common guide.', 1);
+      else C('onpage', 'pass', 'Meta description length is within the usual guide (' + desc.length + ' characters, heuristic)', desc, '', 1);
       if (descs.length > 1) C('onpage', 'warn', 'More than one meta description', '', 'Keep one.', 1);
       if (desc.toLowerCase() === title.toLowerCase()) C('onpage', 'warn', 'Meta description repeats the title', '', 'Use the description to add detail the title can\'t.', 1);
     }
@@ -350,7 +350,7 @@
     });
     if (missing.length) C('schema', 'warn', 'Structured data is missing key properties', 'Missing required or recommended properties can make a page ineligible for rich results.', 'Add the listed properties.', 2, missing);
     else if (ld.items.length) C('schema', 'pass', 'Key schema properties are present', '', '', 2);
-    if (ld.ofType('FAQPage').length) C('schema', 'info', 'FAQPage markup', 'Google now shows FAQ rich results only for well-known government and health sites, but the markup still helps machines read Q&A.', '', 1);
+    if (ld.ofType('FAQPage').length) C('schema', 'info', 'FAQPage markup', 'Google no longer shows FAQ rich results (since 7 May 2026). The markup is valid Schema.org and can still help machines read Q&A, but it earns no Google feature.', '', 1);
     if (ld.ofType('HowTo').length) C('schema', 'info', 'HowTo markup', 'Google no longer shows HowTo rich results.', '', 1);
     if (raw && ld.blocks && !K.jsonLd(raw.doc).blocks) C('schema', 'warn', 'Structured data is added by JavaScript', 'Google can read it after rendering; many other consumers can\'t.', 'Output JSON-LD in the server-side HTML.', 1);
     var og = ['og:title', 'og:description', 'og:image', 'og:url'].filter(function (p) { return !K.meta(doc, 'meta[property="' + p + '" i]'); });

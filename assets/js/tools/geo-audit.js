@@ -23,6 +23,9 @@
     { ua: 'Claude-User', vendor: 'Anthropic', use: 'Pages Claude opens for a user', kind: 'user' },
     { ua: 'ClaudeBot', vendor: 'Anthropic', use: 'Model training', kind: 'training' },
     { ua: 'PerplexityBot', vendor: 'Perplexity', use: 'Perplexity search index', kind: 'search' },
+    { ua: 'Amzn-SearchBot', vendor: 'Amazon', use: 'Alexa and Rufus search', kind: 'search' },
+    { ua: 'Google-Agent', vendor: 'Google', use: 'Agents acting for a user (generally ignores robots.txt)', kind: 'user' },
+    { ua: 'Meta-ExternalFetcher', vendor: 'Meta', use: 'Links a user asks Meta AI to open (may bypass robots.txt)', kind: 'user' },
     { ua: 'Perplexity-User', vendor: 'Perplexity', use: 'Pages Perplexity opens for a user', kind: 'user' },
     { ua: 'Googlebot', vendor: 'Google', use: 'Google Search, AI Overviews and AI Mode', kind: 'search' },
     { ua: 'Google-Extended', vendor: 'Google', use: 'Gemini training and grounding (not Search or AI Overviews)', kind: 'training' },
@@ -34,7 +37,8 @@
     { ua: 'Meta-ExternalAgent', vendor: 'Meta', use: 'Model training', kind: 'training' },
     { ua: 'Amazonbot', vendor: 'Amazon', use: 'Alexa answers and model training', kind: 'training' },
     { ua: 'CCBot', vendor: 'Common Crawl', use: 'Open web dataset used to train many models', kind: 'training' },
-    { ua: 'Bytespider', vendor: 'ByteDance', use: 'Model training', kind: 'training' }
+    { ua: 'Bytespider', vendor: 'ByteDance', use: 'Model training', kind: 'training' },
+    { ua: '__usage_ai-training', vendor: 'Shared (IETF AIPREF)', use: 'AI training preference token, not a crawler and not an access rule', kind: 'training' }
   ];
   var CONTENT_TYPES = /^(article|blogposting|newsarticle|techarticle|report|product|faqpage|qapage|howto|recipe|event|course|softwareapplication|service|localbusiness|dataset|scholarlyarticle|medicalwebpage|financialproduct|loanorcredit|review|videoobject|jobposting)$/i;
   var QUESTION = /\?\s*$|^(how|what|why|when|where|which|who|whom|whose|can|could|should|is|are|does|do|did|will|was|were)\b/i;

@@ -65,7 +65,7 @@
     { id: 'testimonials', group: 'Common patterns', title: 'Testimonials', blurb: 'Quotes with name, role and photo.', spec: {
       name: 'Testimonials', shape: 'container', pattern: 'list', itemName: 'Testimonial', variants: [], fields: [],
       itemFields: concat([F('richtext', 'Quote', 'quote'), F('text', 'Name', 'author'), F('text', 'Role', 'role')], S.image('Photo', 'image')) } },
-    { id: 'faq', group: 'Common patterns', title: 'FAQ', blurb: 'Questions and answers, with FAQPage structured data.', spec: {
+    { id: 'faq', group: 'Common patterns', title: 'FAQ', blurb: 'Questions and answers, with optional FAQPage structured data (no Google FAQ rich result since 7 May 2026).', spec: {
       name: 'FAQ', shape: 'container', pattern: 'faq', itemName: 'FAQ Item', variants: [], fields: [],
       itemFields: [F('text', 'Question', 'question'), F('richtext', 'Answer', 'answer')] } },
     { id: 'notice', group: 'Common patterns', title: 'Notice banner', blurb: 'A message with an optional link. Shows conditional fields.', spec: {

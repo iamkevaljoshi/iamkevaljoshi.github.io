@@ -15,7 +15,12 @@
     { id: 'OAI-SearchBot', vendor: 'OpenAI', kind: 'AI search' },
     { id: 'Claude-SearchBot', vendor: 'Anthropic', kind: 'AI search' },
     { id: 'PerplexityBot', vendor: 'Perplexity', kind: 'AI search' },
+    { id: 'Amzn-SearchBot', vendor: 'Amazon', kind: 'AI search (Alexa, Rufus)' },
     { id: 'ChatGPT-User', vendor: 'OpenAI', kind: 'User-triggered' },
+    { id: 'Perplexity-User', vendor: 'Perplexity', kind: 'User-triggered (usually ignores robots.txt)' },
+    { id: 'Google-Agent', vendor: 'Google', kind: 'User-triggered agent (generally ignores robots.txt)' },
+    { id: 'Meta-ExternalFetcher', vendor: 'Meta', kind: 'User-triggered (may bypass robots.txt)' },
+    { id: 'OAI-AdsBot', vendor: 'OpenAI', kind: 'Ad landing-page checks' },
     { id: 'Claude-User', vendor: 'Anthropic', kind: 'User-triggered' },
     { id: 'GPTBot', vendor: 'OpenAI', kind: 'AI training' },
     { id: 'ClaudeBot', vendor: 'Anthropic', kind: 'AI training' },
@@ -25,6 +30,7 @@
     { id: 'Amazonbot', vendor: 'Amazon', kind: 'AI training' },
     { id: 'CCBot', vendor: 'Common Crawl', kind: 'AI training dataset' },
     { id: 'Bytespider', vendor: 'ByteDance', kind: 'AI training' },
+    { id: '__usage_ai-training', vendor: 'Shared (IETF AIPREF)', kind: 'AI training preference (shared token, not a crawler)' },
     { id: 'facebookexternalhit', vendor: 'Meta', kind: 'Link previews' },
     { id: 'LinkedInBot', vendor: 'LinkedIn', kind: 'Link previews' },
     { id: 'Twitterbot', vendor: 'X', kind: 'Link previews' }
@@ -147,6 +153,7 @@
         if (!a.name) add('error', a.line, 'User-agent has no value.', 'Use * for all crawlers, or a product token such as Googlebot.');
         else if (/\//.test(a.name) || /\s/.test(a.name)) add('warn', a.line, 'User-agent "' + a.name + '" looks like a full user-agent string. Use the product token only, such as "' + a.name.split(/[\/\s;(]/)[0] + '".', 'Crawlers match the token, not version numbers or browser strings.');
         else if (/\*/.test(a.name) && a.name !== '*') add('warn', a.line, 'User-agent "' + a.name + '" contains *. Wildcards only work as a bare "*".', 'List each crawler on its own User-agent line.');
+        if (a.lc === '__usage_ai-training') add('info', a.line, '"__usage_ai-training" is a shared AI-training preference token, not a crawler name.', 'A Disallow here states a preference about training use. It is not an access rule and does not stop crawling or search indexing. Support is rolling out (Anthropic since 30 Oct 2026; Bing and Google have announced plans), so keep the named training-crawler groups as well.');
         if (a.lc && agentsSeen[a.lc] && agentsSeen[a.lc] !== g) add('info', a.line, 'User-agent "' + a.name + '" also has a group on line ' + agentsSeen[a.lc].line + '. Crawlers merge both groups.', 'One group per crawler is easier to maintain.');
         if (a.lc) agentsSeen[a.lc] = g;
       });
