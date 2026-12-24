@@ -5,7 +5,9 @@ seo_title: "Content Modelling: JCR vs Relational vs Document Database"
 description: "One domain of articles, authors and products modelled three ways, in JCR Content Fragments, relational tables and MongoDB documents, with the trade-offs."
 ai_summary: "This post models a single domain, articles, authors, products and categories, in three databases: a relational schema in PostgreSQL, documents in MongoDB, and a JCR tree in AEM with Content Fragment Models. It compares how each handles identity, relationships, many-to-many links, schema enforcement, localisation, versioning, ordering and bulk updates. Relational modelling normalises and joins at read time; document modelling shapes data for the read and duplicates on purpose; JCR modelling organises content by where it lives and who governs it, with paths as identity and references as paths. The recommendation is to model each kind of data where its access pattern and its owners are, not to force one model onto everything."
 date: 2026-11-13 12:00:00 +0530
+last_modified_at: 2026-12-24
 category: databases
+image: /assets/img/og/content-modelling-jcr-vs-relational-vs-document-database.png
 tags: [Content Modelling, JCR, PostgreSQL, MongoDB, AEM, Data Modelling]
 ---
 

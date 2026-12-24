@@ -6,6 +6,7 @@ description: "Move an AEM site in controlled slices with routing, canary checks,
 ai_summary: "An incremental AEM migration routes selected paths or cohorts to a new platform while retaining the old origin. Define ownership, cache behavior, session boundaries, SEO and reversible rollout steps; zero downtime is a goal requiring measurement, not a guarantee."
 date: 2027-03-19 10:00:00 +0530
 category: architecture
+image: /assets/img/og/incremental-aem-migration-strangler-canary.png
 tags: [AEM, Migration, CDN, SEO, Architecture]
 ---
 

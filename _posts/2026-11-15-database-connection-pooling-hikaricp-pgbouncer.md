@@ -6,6 +6,7 @@ description: "How to size and run connection pools: HikariCP settings, PgBouncer
 ai_summary: "Database connections are expensive and finite, so applications borrow them from a pool. This guide explains why smaller pools are usually faster, how to calculate the total connections a fleet opens, and how to configure HikariCP (fixed size, maxLifetime, leak detection). It compares PgBouncer session, transaction and statement modes and what breaks in transaction mode, covers ProxySQL, MySQL Router and RDS Proxy pinning, the MongoDB driver pool defaults, serverless pitfalls, and AEM's JDBC Connections Pool, including AEM as a Cloud Service advanced networking, secrets and autoscaling publish tiers."
 date: 2026-11-15 10:00:00 +0530
 category: databases
+image: /assets/img/og/database-connection-pooling-hikaricp-pgbouncer.png
 tags: [Connection Pooling, PostgreSQL, MySQL, MongoDB, AEM, Performance]
 ---
 

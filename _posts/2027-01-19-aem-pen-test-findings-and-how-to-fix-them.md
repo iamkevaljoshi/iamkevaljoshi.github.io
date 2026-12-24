@@ -6,6 +6,7 @@ description: "A defensive AEM security review checklist for exposed publish path
 ai_summary: "AEM penetration-test findings are often caused by project configuration or custom code rather than the platform itself. This checklist covers how to triage findings safely and fix common issues in Dispatcher filters, application authorization, CSRF handling, CORS, response headers, caching and error handling on AEM as a Cloud Service."
 date: 2027-01-19 10:00:00 +0530
 category: aem-cloud-service
+image: /assets/img/og/aem-pen-test-findings-and-how-to-fix-them.png
 tags: [AEM as a Cloud Service, Security, Penetration Testing, Dispatcher, OWASP]
 ---
 

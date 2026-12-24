@@ -5,7 +5,9 @@ seo_title: "AEM Go-Live Checklist: 40 Checks Before Launch (AEMaaCS and EDS)"
 description: "A senior architect's AEM go-live checklist for AEM as a Cloud Service and Edge Delivery Services: 40 checks, a cutover timeline, go/no-go criteria, rollback and hypercare."
 ai_summary: "A go-live on AEM as a Cloud Service or Edge Delivery Services succeeds or fails in the two weeks before launch. This checklist covers 40 checks across platform, CDN and DNS, Dispatcher, redirects, SEO, analytics and consent, performance, accessibility, security, content, integrations and monitoring, plus seven Edge Delivery Services specifics such as push invalidation and the redirects sheet. It adds a T-14 to T+14 cutover timeline, a go/no-go table, a rollback plan for a platform with no rollback button, and how to run hypercare."
 date: 2026-11-08 13:00:00 +0530
+last_modified_at: 2026-12-24
 category: aem-cloud-service
+image: /assets/img/og/aem-go-live-checklist.png
 tags: [AEM as a Cloud Service, Edge Delivery Services, Go-live, Cloud Manager, SEO]
 ---
 

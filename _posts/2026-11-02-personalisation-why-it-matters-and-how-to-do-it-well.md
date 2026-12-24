@@ -6,6 +6,7 @@ description: "A practitioner's guide to web personalisation: why it matters, the
 ai_summary: "Good personalisation is about relevance: helping people find what they came for, not decorating pages with their name. Start with contextual and segment rules that work for anonymous visitors, run personalisation as a measured loop with a default experience and a holdout group, prefer edge or server delivery to avoid flicker, and treat consent, SEO and performance as design constraints from the start."
 date: 2026-11-02 14:10:00 +0530
 category: digital-experience
+image: /assets/img/og/personalisation-why-it-matters-and-how-to-do-it-well.png
 tags: [Personalisation, Digital Experience, Architecture]
 ---
 

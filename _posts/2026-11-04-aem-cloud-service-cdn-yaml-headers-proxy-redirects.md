@@ -5,7 +5,9 @@ seo_title: "AEMaaCS cdn.yaml: Headers, Proxy Pass, Redirects and More"
 description: "A senior architect's guide to the AEM as a Cloud Service CDN configuration: set headers, proxy to other origins, redirect at the edge, protect environments and avoid the caching traps."
 ai_summary: "AEM as a Cloud Service lets you configure its Adobe-managed Fastly CDN with a cdn.yaml file deployed through the Cloud Manager config pipeline. Rules run in a fixed order: request transformations, traffic filters, redirects, origin selectors, cache lookup, then response transformations on every response, including cache hits. That order explains most behaviour: response headers set at the CDN don't change what the CDN caches; request headers added for the origin don't change the cache key; origin selectors proxy paths to Edge Delivery Services, other AEM environments or any HTTPS backend. The post gives tested patterns for security and CORS headers, proxy pass, edge redirects, basic auth, edge and purge keys and error pages, plus what belongs in Dispatcher instead."
 date: 2026-11-04 18:00:00 +0530
+last_modified_at: 2026-12-24
 category: aem-cloud-service
+image: /assets/img/og/aem-cloud-service-cdn-yaml-headers-proxy-redirects.png
 tags: [AEM as a Cloud Service, CDN, Fastly, Cloud Manager, Edge Delivery Services, Security]
 ---
 

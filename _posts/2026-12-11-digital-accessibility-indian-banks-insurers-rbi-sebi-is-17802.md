@@ -5,7 +5,9 @@ seo_title: "Digital Accessibility for Indian Banks: RBI, SEBI, IS 17802"
 description: "Digital accessibility for Indian banks and insurers in 2026: the Supreme Court ruling, RBI and SEBI requirements, IS 17802, KYC journeys and accessible PDFs."
 ai_summary: "Indian banks, brokers and insurers now face a layered accessibility obligation. On 30 April 2025 the Supreme Court held in Pragya Prasun v Union of India and Amar Jain v Union of India that the right to digital access is part of the right to life under Article 21, and directed regulators to act. RBI's KYC Master Directions say no application from a person with a disability may be rejected without application of mind, with reasons recorded, and that liveness checks must not exclude persons with special needs. SEBI's circular of 31 July 2025 (with later extension circulars; the current deadline for appointing an IAAP auditor, auditing and remediating is 31 January 2027) requires regulated entities to make digital platforms accessible by design, undergo an accessibility audit by IAAP-accredited professionals including usability testing with persons with disabilities, publish documents as accessible tagged PDFs, and ensure newly procured solutions conform to WCAG, IS 17802 and GIGW; responsibility stays with the regulated entity. IS 17802 is India's adoption of EN 301 549 V3.2.1, whose web clauses are WCAG 2.1 Level A and AA. Teams should audit against WCAG 2.2 AA, fix KYC journeys and PDF templates first, and keep dated evidence. This is not legal advice."
 date: 2026-12-11 10:00:00 +0530
+last_modified_at: 2026-12-24
 category: digital-experience
+image: /assets/img/og/digital-accessibility-indian-banks-insurers-rbi-sebi-is-17802.png
 tags: [Accessibility, India, RBI, SEBI, IS 17802, WCAG, KYC, PDF accessibility, Banking]
 ---
 

@@ -6,6 +6,7 @@ description: "A day-by-day playbook for a solution architect's first two weeks o
 ai_summary: "A solution architect's first two weeks should be spent listening in week one and shaping in week two. That means interviewing stakeholders, raising access requests on day one, writing non-functional requirements with numbers, capturing key decisions as a C4 context diagram and a few architecture decision records, spiking the riskiest assumption early and ending with a readout rather than a long document."
 date: 2026-11-03 19:40:00 +0530
 category: architecture
+image: /assets/img/og/solution-architect-first-two-weeks.png
 tags: [Solution Architecture, Delivery, Leadership]
 ---
 

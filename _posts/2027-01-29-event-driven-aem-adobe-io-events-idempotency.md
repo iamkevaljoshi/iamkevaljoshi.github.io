@@ -6,6 +6,7 @@ description: "Design AEM Eventing consumers for duplicate and out-of-order deliv
 ai_summary: "AEM Eventing sends state-change notifications through Adobe I/O Events. Consumers should verify webhook authenticity, durably accept work before acknowledging it, handle duplicate and out-of-order events, and reconcile with the source of truth. A transactional outbox can prevent dual-write gaps only when the business change and outbox record share a transaction."
 date: 2027-01-29 10:00:00 +0530
 category: integration
+image: /assets/img/og/event-driven-aem-adobe-io-events-idempotency.png
 tags: [AEM Eventing, Adobe I/O Events, Integration, Idempotency, Architecture]
 ---
 

@@ -6,6 +6,7 @@ description: "A practical NFR catalogue and copyable template for performance, a
 ai_summary: "A useful digital experience platform non-functional requirement defines an outcome, scope, measurable target, observation window, verification method, owner and response to failure. Example targets for performance, availability, accessibility, SEO and security must be adapted to business needs and supported by evidence rather than copied as universal commitments."
 date: 2027-02-23 10:00:00 +0530
 category: architecture
+image: /assets/img/og/nfr-catalogue-digital-experience-platforms.png
 tags: [Architecture, NFR, Digital Experience, Performance, Accessibility, Reliability]
 ---
 

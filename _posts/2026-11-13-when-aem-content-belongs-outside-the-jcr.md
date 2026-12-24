@@ -6,6 +6,7 @@ description: "Which data doesn't belong in the AEM repository on Cloud Service, 
 ai_summary: "On AEM as a Cloud Service, content flows one way, from author to publish, reverse replication is not supported, and each publish instance has its own repository that can be recycled at any time. That makes the JCR the wrong home for user-generated content, form submissions, user profiles, live commerce data, analytics events and other high-write or per-user data. This post gives a decision test based on who writes the data, how fast, how much and how it is read, then compares five patterns: client-side calls to external APIs, Sling servlets that proxy to a backend, App Builder actions, scheduled import into Content Fragments, and the Commerce Integration Framework. It covers JDBC DataSourcePool and advanced networking, caching, secrets and the common mistakes."
 date: 2026-11-13 13:00:00 +0530
 category: databases
+image: /assets/img/og/when-aem-content-belongs-outside-the-jcr.png
 tags: [AEM as a Cloud Service, JCR, Architecture, Integration, App Builder, Content Fragments]
 ---
 

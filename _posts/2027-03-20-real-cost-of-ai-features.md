@@ -6,6 +6,7 @@ description: "Estimate AI feature costs transparently and compare prompt caching
 ai_summary: "Estimate AI feature cost using request volume, input and output tokens, thinking tokens, cache reads and writes, retries and infrastructure, and check the multipliers that sit outside the headline price (batch, long-context tiers, tokenizer changes, tool overhead, data residency). Prompt caching reuses provider-side prefix work; application response caching and model routing have different correctness, privacy and quality trade-offs."
 date: 2027-03-20 10:00:00 +0530
 category: ai
+image: /assets/img/og/real-cost-of-ai-features.png
 tags: [AI, LLM, Cost, Caching, Architecture]
 ---
 

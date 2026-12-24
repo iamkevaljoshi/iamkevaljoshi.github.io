@@ -6,6 +6,7 @@ description: "Plan website consent across India and the EU, configure Adobe Web 
 ai_summary: "A website consent design needs an inventory of purposes and vendors, jurisdiction-specific legal decisions, a consent interface, enforcement in each tag or SDK, and verification of real network behavior. Adobe Web SDK pending consent queues events locally until a decision; Google basic and advanced consent modes have different pre-consent network behavior. India's DPDP regime is being brought into force in phases."
 date: 2027-02-19 10:00:00 +0530
 category: digital-experience
+image: /assets/img/og/dpdp-consent-adobe-web-sdk-performance.png
 tags: [Privacy, DPDP Act, Consent, Adobe Web SDK, Performance, Edge Delivery Services]
 ---
 

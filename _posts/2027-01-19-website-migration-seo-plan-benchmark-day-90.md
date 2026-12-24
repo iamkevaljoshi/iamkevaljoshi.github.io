@@ -6,6 +6,7 @@ description: "A practical SEO migration plan for replatforming: benchmark organi
 ai_summary: "A safe website migration treats SEO as a measured workstream from discovery through post-launch, not a redirect task on cutover day. Before the move, baseline Search Console clicks, impressions, landing pages, conversions, backlinks and indexability; inventory URLs from analytics, logs, sitemaps and crawls; then map each valuable old URL to its closest relevant destination. Test permanent server-side redirects, canonicals, robots directives, internal links, hreflang and sitemap output on the production-equivalent host. At launch, submit the new sitemap and use Search Console's Change of Address tool only for domain or subdomain moves. Monitor old and new URL cohorts through day 90, fix crawl and parity defects, update important inbound links, and keep redirects for as long as possible—Google recommends at least a year. No plan can guarantee unchanged traffic, but a baseline and page-level evidence make losses diagnosable."
 date: 2027-01-19 10:00:00 +0530
 category: seo-ai-search
+image: /assets/img/og/website-migration-seo-plan-benchmark-day-90.png
 tags: [SEO, Website Migration, AEM, Redirects, Search Console, Replatforming]
 ---
 

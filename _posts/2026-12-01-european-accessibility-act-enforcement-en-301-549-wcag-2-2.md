@@ -5,7 +5,9 @@ seo_title: "EAA Enforcement 2026: EN 301 549 V4.1.1 and WCAG 2.2"
 description: "What European Accessibility Act enforcement looks like in late 2026: the Carrefour court order, regulator findings, EN 301 549 V4.1.1 and a WCAG 2.2 plan."
 ai_summary: "The European Accessibility Act (Directive 2019/882) has applied since 28 June 2025, and by late 2026 enforcement is real but patchy. All 27 Member States have notified transposition measures; there is no EU-wide enforcement dataset and the first Commission report is not due until 28 June 2030. The first notable private-sector case is the Caen court's 4 June 2026 interim order against Carrefour France: comply with the accessibility rules or pay 500 euros a day starting six months later, plus 10,000 euros that secondary sources describe as provisional damages. The Dutch regulator ACM reported in March 2026 that 61 percent of the largest online stores were not accessible, and on 15 December 2026 reported that an intervention with ten large webshops had fixed 98.4 percent of the problems found. EN 301 549 V4.1.1, published in September 2026, moves the EU standard from WCAG 2.1 to WCAG 2.2. At the time of writing (24 December 2026) it is not cited in the Official Journal under the EAA; ETSI's target for citation is 22 January 2027, which has moved twice. Teams on AEM and Edge Delivery Services should audit against WCAG 2.2 AA now, close six new criteria, keep an evidence register and publish an accessibility statement."
 date: 2026-12-01 10:00:00 +0530
+last_modified_at: 2026-12-24
 category: digital-experience
+image: /assets/img/og/european-accessibility-act-enforcement-en-301-549-wcag-2-2.png
 tags: [Accessibility, EAA, WCAG 2.2, EN 301 549, Compliance, AEM, Edge Delivery Services]
 ---
 

@@ -5,7 +5,9 @@ seo_title: "AEM Integration Architecture: App Builder, Events, Edge Functions"
 description: "How to choose an AEM integration style in 2026: App Builder, AEM Events, API Mesh, Edge Functions or custom code, with verified limits, failure modes and a decision guide."
 ai_summary: "AEM integrations go wrong when teams pick a tool before they decide who starts the interaction. There are three starting points: a visitor's request, a change in AEM, or AEM calling out. A visitor-time read belongs at the edge or in the browser (AEM Edge Functions, an EDS edge worker or an API), a change in AEM belongs on AEM Events delivered by webhook, Adobe I/O Runtime or the Journaling API, and AEM calling out belongs in a Sling servlet, Sling Job or non-blocking App Builder action. Verified limits matter: Adobe I/O Runtime blocking actions stop at 60 seconds, default to 256 MB and cap payloads at 1 MB; I/O Events webhooks time out at 10 seconds and retry for up to 24 hours; the Journaling API keeps events for 7 days; AEM Edge Functions run on Fastly Compute with a 120-second wall-time cap and 32 outbound fetches. Adobe states AEM Events have no SLA and no guarantee of completeness, so every event-driven design needs idempotent handlers and a scheduled reconciliation."
 date: 2026-12-04 10:00:00 +0530
+last_modified_at: 2026-12-24
 category: integration
+image: /assets/img/og/integrating-aem-app-builder-io-events-api-mesh-edge-functions.png
 tags: [AEM as a Cloud Service, Integration, App Builder, Adobe I/O Events, API Mesh, Edge Functions, Architecture]
 ---
 

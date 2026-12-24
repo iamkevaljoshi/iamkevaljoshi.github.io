@@ -6,6 +6,7 @@ description: "A practical five-day AEM health check for code, Dispatcher, indexe
 ai_summary: "A five-day AEM codebase audit samples the deployed version, code, package boundaries, Dispatcher, representative queries, delivery pipelines and authoring workflows. It ranks evidenced risks by impact and likelihood, records unknowns separately, and ends with an owned remediation backlog rather than a verdict based on code scanning alone."
 date: 2027-01-26 10:00:00 +0530
 category: architecture
+image: /assets/img/og/auditing-an-inherited-aem-codebase-in-five-days.png
 tags: [AEM, Architecture, Code Review, Cloud Service, Technical Debt]
 ---
 

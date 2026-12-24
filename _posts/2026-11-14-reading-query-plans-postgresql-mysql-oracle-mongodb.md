@@ -5,7 +5,9 @@ seo_title: "Reading Query Plans: Postgres, MySQL, Oracle, MongoDB"
 description: "How to read EXPLAIN ANALYZE in PostgreSQL and MySQL, DBMS_XPLAN in Oracle, explain executionStats in MongoDB and Oak's Explain Query in AEM, side by side."
 ai_summary: "Every database answers the same questions in its query plan: how each table or collection is accessed, how many rows the optimiser expected against how many it actually processed, how data is joined, and where time, I/O, sorting and spills happen. This post shows how to get and read actual plans in PostgreSQL (EXPLAIN ANALYZE, with buffers by default since version 18), MySQL 8 (EXPLAIN, FORMAT=TREE and EXPLAIN ANALYZE), Oracle (EXPLAIN PLAN, DBMS_XPLAN.DISPLAY_CURSOR with ALLSTATS LAST), MongoDB (explain with executionStats) and Oak on AEM (Explain Query, index cost and traversal), with a translation table, a repeatable tuning workflow and common mistakes."
 date: 2026-11-14 14:00:00 +0530
+last_modified_at: 2026-12-24
 category: databases
+image: /assets/img/og/reading-query-plans-postgresql-mysql-oracle-mongodb.png
 tags: [Query Optimisation, PostgreSQL, MySQL, Oracle, MongoDB, AEM]
 ---
 

@@ -6,6 +6,7 @@ description: "A practical ADR template and ten illustrative AEM decisions coveri
 ai_summary: "An architecture decision record captures one significant decision, its context, alternatives, rationale, consequences and status. Ten illustrative AEM examples show how teams can document delivery, authoring, search, integration, caching and operational choices without treating any option as a universal recommendation."
 date: 2027-02-26 10:00:00 +0530
 category: architecture
+image: /assets/img/og/architecture-decision-record-examples-aem.png
 tags: [Architecture, ADR, AEM, Edge Delivery Services, Decision Making]
 ---
 

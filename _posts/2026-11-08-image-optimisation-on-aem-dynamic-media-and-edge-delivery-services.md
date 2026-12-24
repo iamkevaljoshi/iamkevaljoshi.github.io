@@ -5,7 +5,9 @@ seo_title: "AEM Image Optimisation: Dynamic Media, WebP, AVIF and EDS"
 description: "How to optimise images on AEM as a Cloud Service and Edge Delivery Services: Dynamic Media, Smart Imaging, web-optimised delivery, srcset, LCP and governance."
 ai_summary: "Images are usually the Largest Contentful Paint element, so they decide Core Web Vitals on most AEM sites. AEM as a Cloud Service offers several layers: asset microservices renditions, web-optimised image delivery in Core Components (WebP, about 25% smaller), Dynamic Media with Smart Imaging (automatic AVIF or WebP, device pixel ratio and bandwidth optimisation, smart crop), and Dynamic Media with OpenAPI capabilities for approved-asset delivery URLs. Edge Delivery Services resizes and converts document images automatically. The post compares the options, explains srcset, sizes, lazy loading and fetchpriority for the LCP image, covers images in code and CSS, upload governance, and how to measure results with CrUX and Operational Telemetry."
 date: 2026-11-08 09:00:00 +0530
+last_modified_at: 2026-12-24
 category: aem-cloud-service
+image: /assets/img/og/image-optimisation-on-aem-dynamic-media-and-edge-delivery-services.png
 tags: [AEM as a Cloud Service, Dynamic Media, Edge Delivery Services, Core Web Vitals, Performance, Images]
 ---
 

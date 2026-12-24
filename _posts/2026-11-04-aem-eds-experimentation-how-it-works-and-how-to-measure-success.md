@@ -5,7 +5,9 @@ seo_title: "AEM EDS Experimentation: How It Works and How to Measure It"
 description: "A practitioner's guide to A/B testing on AEM as a Cloud Service with Edge Delivery Services: how the experimentation plugin works, when to use it, its advantages, and how to measure success properly."
 ai_summary: "Edge Delivery Services experimentation is an open-source plugin that reads experiment metadata from the page, assigns each visitor a variant with a weighted random draw kept in sessionStorage, swaps the variant document into the page in the eager phase, and reports to sampled, cookieless Operational Telemetry. It suits content, layout and block tests that authors own, with no extra licence and almost no performance cost. To measure success, write a hypothesis with one primary metric and guardrails, size the test before launch, check for sample ratio mismatch, read the confidence interval rather than just the winner, and send assignments to unsampled analytics for anything below very high traffic or any conversion that happens on another page."
 date: 2026-11-04 10:00:00 +0530
+last_modified_at: 2026-12-24
 category: edge-delivery-services
+image: /assets/img/og/aem-eds-experimentation-how-it-works-and-how-to-measure-success.png
 tags: [Experimentation, Edge Delivery Services, AEM as a Cloud Service, Universal Editor, Analytics]
 ---
 

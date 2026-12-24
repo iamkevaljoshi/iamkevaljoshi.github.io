@@ -6,6 +6,7 @@ description: "Build a practical RAG evaluation that checks retrieval, grounded a
 ai_summary: "A RAG evaluation combines versioned golden questions and evidence with retrieval, groundedness, relevance, freshness, permission and abstention tests. Automated judges need human calibration, and aggregate scores must not conceal unauthorized retrieval or critical failures."
 date: 2027-03-12 10:00:00 +0530
 category: ai
+image: /assets/img/og/evaluating-rag-assistants.png
 tags: [RAG, AI, Evaluation, Search, Security]
 ---
 

@@ -6,6 +6,7 @@ description: "Compare AEM commerce integration options and design safe product, 
 ai_summary: "AEM commerce teams can evaluate Commerce Storefront on Edge Delivery Services, a custom headless storefront or, for existing estates only, the AEM Commerce Integration Framework (in maintenance mode). The choice depends on backend compatibility, authoring, component reuse and operational ownership; product content, customer-specific pricing, stock and transactional state require different caching and security policies."
 date: 2027-03-09 10:00:00 +0530
 category: integration
+image: /assets/img/og/aem-commerce-integration-options.png
 tags: [AEM, Adobe Commerce, Edge Delivery Services, CIF, Headless Commerce]
 ---
 

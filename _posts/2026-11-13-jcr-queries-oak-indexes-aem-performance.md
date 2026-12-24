@@ -5,7 +5,9 @@ seo_title: "JCR Queries and Oak Indexes: AEM Performance Guide"
 description: "How to write JCR-SQL2, XPath and QueryBuilder queries that use Oak indexes, define Lucene indexes in code on AEMaaCS, read query plans and fix traversal warnings."
 ai_summary: "AEM queries run on Apache Jackrabbit Oak, which picks one index per query by estimated cost and falls back to traversing the repository when no index fits. On AEM as a Cloud Service, custom indexes must be of type lucene, deployed from ui.apps (by default as a diff.json under _oak_index/diff.index, which Adobe calls Simplified Index Management, with the older versioned -custom-N names kept for special cases), and a query that reads 100,000 nodes is stopped. The post compares JCR-SQL2, XPath and QueryBuilder, explains property and Lucene indexes, index tags and selectionPolicy, ordered properties and path restrictions, shows how to read Oak plans with explain and the Developer Console query tools, maps them to SQL EXPLAIN, and lists the query mistakes that slow AEM down."
 date: 2026-11-13 11:00:00 +0530
+last_modified_at: 2026-12-24
 category: databases
+image: /assets/img/og/jcr-queries-oak-indexes-aem-performance.png
 tags: [JCR, Oak, AEM as a Cloud Service, Indexing, Performance]
 ---
 

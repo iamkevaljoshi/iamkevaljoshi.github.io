@@ -6,6 +6,7 @@ description: "Choose AEM URLs for international SEO, map market variants with hr
 ai_summary: "International SEO starts with distinct, crawlable URLs for each language or regional version, then makes the relationship between equivalent pages explicit. Choose ccTLDs, subdomains or subdirectories based on market ownership, legal needs and operating cost rather than expecting one structure to guarantee rankings. Use valid language-region hreflang values, reciprocal annotations that include each page itself, and an x-default only for a real fallback such as a language selector. Keep each genuinely localized page self-canonical, avoid automatic IP or browser-language redirects, and test the rendered output. In AEM, MSM governs content reuse but does not guarantee complete hreflang output: Adobe documents a Core Components case where same-language branches can be collapsed to one alternate. Validate HTML and sitemap output, then monitor search visibility and conversions by market."
 date: 2027-01-12 10:00:00 +0530
 category: seo-ai-search
+image: /assets/img/og/international-seo-aem-domains-folders-hreflang.png
 tags: [International SEO, hreflang, AEM, MSM, Sitemap, Multilingual]
 ---
 

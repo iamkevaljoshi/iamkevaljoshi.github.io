@@ -6,6 +6,7 @@ description: "Choosing between AEM 6.5 LTS and AEM as a Cloud Service for 2027: 
 ai_summary: "As of late 2026, Adobe's published dates frame the choice for AEM 6.5 estates. Support for AEM 6.5 on Managed Services ended by 31 August 2026 and on-premise core support is planned to end by 28 February 2027; AEM 6.5 LTS is Adobe's path for both. AEM 6.5 LTS reached general availability on 7 March 2025, includes 6.5 service packs up to SP22, supports Java 17 and Java 21, and will be the 6.5 branch that receives new features. Its roadmap lists service packs SP4 on 18 February 2027, SP5 on 20 May 2027, SP6 on 19 August 2027 and SP7 on 18 November 2027, with security fixes only for the latest service pack. Moving from 6.5 to LTS removes some legacy features and needs testing, and I could not find an explicit end-of-support date for LTS itself. AEM as a Cloud Service delivers monthly features and twice-monthly maintenance and requires staying current, with constraints such as no custom run modes, no reverse replication and ephemeral disks. The decision depends on time horizon, required capabilities, customisation debt and operating capacity."
 date: 2026-12-25 10:00:00 +0530
 category: aem-cloud-service
+image: /assets/img/og/aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide.png
 tags: [AEM 6.5 LTS, AEM as a Cloud Service, Cloud Migration, Architecture, Support Lifecycle, Managed Services]
 ---
 

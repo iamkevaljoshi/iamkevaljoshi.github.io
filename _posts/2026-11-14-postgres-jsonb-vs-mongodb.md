@@ -5,7 +5,9 @@ seo_title: "Postgres JSONB vs MongoDB: Do You Need a Document DB?"
 description: "Postgres JSONB vs MongoDB compared on modelling, GIN indexes, operators, update cost, scale-out, operations and licensing, with a recommendation for each workload."
 ai_summary: "PostgreSQL's JSONB type stores documents in a decomposed binary form that can be indexed with GIN (jsonb_ops or the smaller jsonb_path_ops) or with B-tree expression indexes, and queried with containment, existence and SQL/JSON path operators, plus JSON_TABLE since PostgreSQL 17. That covers most document-shaped needs inside a relational database with real joins and transactions. MongoDB still wins for document-first workloads with heavy partial updates, native sharding, rich BSON types, change streams and Atlas features. The post compares modelling, indexing, update cost, planner statistics, scale-out, operations and licensing, and recommends a hybrid default: relational columns for what you query, JSONB for the variable rest."
 date: 2026-11-14 12:00:00 +0530
+last_modified_at: 2026-12-24
 category: databases
+image: /assets/img/og/postgres-jsonb-vs-mongodb.png
 tags: [PostgreSQL, MongoDB, JSONB, NoSQL, Databases]
 ---
 

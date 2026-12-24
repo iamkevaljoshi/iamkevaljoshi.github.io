@@ -6,6 +6,7 @@ description: "Avoid AEM Cloud Service deployment surprises by separating package
 ai_summary: "AEM as a Cloud Service separates immutable application paths from mutable repository content. A safe package design declares narrow filter roots and intentional import modes, keeps the container focused on embedded artifacts, and uses repoinit for application-owned baseline structures and service users. Validate package contents, effective permissions and repeat deployments in a non-production environment."
 date: 2027-02-09 10:00:00 +0530
 category: aem-cloud-service
+image: /assets/img/og/aem-filter-xml-repoinit-cloud-service.png
 tags: [AEM as a Cloud Service, FileVault, Repoinit, Content Packages, Service Users]
 ---
 

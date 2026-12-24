@@ -6,6 +6,7 @@ description: "Build a practical AI search measurement plan that separates citati
 ai_summary: "AI search measurement should distinguish sampled brand mentions and citations, identifiable referral visits, crawler requests and downstream outcomes. Search Console and Adobe Brand Visibility offer product-specific reports, but each has distinct coverage and definitions; missing referrers, sampling and changing interfaces limit attribution."
 date: 2027-03-05 10:00:00 +0530
 category: seo-ai-search
+image: /assets/img/og/measuring-ai-search-visibility.png
 tags: [GEO, AI Search, Analytics, Citations, Adobe Brand Visibility]
 ---
 

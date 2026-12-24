@@ -5,7 +5,9 @@ seo_title: "Database Backup, PITR and Disaster Recovery, Plus AEM"
 description: "RPO, RTO and point-in-time recovery in PostgreSQL, MySQL, Oracle RMAN and MongoDB, how to test restores, and AEM backup on-premise and on AEM as a Cloud Service."
 ai_summary: "Backups only matter if you can restore them within the recovery point and recovery time objectives the business has agreed. This guide defines RPO and RTO, separates backups from replication and DR, and explains point-in-time recovery in PostgreSQL (base backups, WAL archiving, pgBackRest, incremental backups), MySQL (physical backups plus binary logs), Oracle (RMAN, ARCHIVELOG, Flashback, Data Guard) and MongoDB (Atlas and Ops Manager continuous backup, snapshots). It covers restore testing, DR patterns, and AEM: online backup and snapshots for self-hosted AEM, and AEM as a Cloud Service self-service restore with its 24-hour and seven-day windows."
 date: 2026-11-15 11:00:00 +0530
+last_modified_at: 2026-12-24
 category: databases
+image: /assets/img/og/database-backup-restore-disaster-recovery.png
 tags: [Backup, Disaster Recovery, PostgreSQL, Oracle, MongoDB, AEM]
 ---
 

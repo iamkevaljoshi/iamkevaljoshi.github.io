@@ -5,7 +5,9 @@ seo_title: "MySQL vs PostgreSQL vs Oracle in 2026: How to Choose"
 description: "MySQL vs PostgreSQL vs Oracle in 2026: licensing and cost, features, operations, managed cloud options, and when Oracle is still worth paying for."
 ai_summary: "MySQL, PostgreSQL and Oracle are all mature relational databases, so the choice in 2026 is about cost, features, operations and team skills rather than raw capability. PostgreSQL is the default for new systems thanks to its permissive licence, extension ecosystem (PostGIS, pgvector), strong SQL and transactional DDL. MySQL remains a good fit for simple, read-heavy web workloads and teams that already run it, with 8.4 and 9.7 as the LTS lines after 8.0 reached end of life. Oracle is still justified for RAC, Active Data Guard, heavy PL/SQL estates and certified vendor applications, but per-processor licensing and paid options make it the most expensive choice, especially in public cloud."
 date: 2026-11-14 09:00:00 +0530
+last_modified_at: 2026-12-24
 category: databases
+image: /assets/img/og/mysql-vs-postgresql-vs-oracle-how-to-choose.png
 tags: [PostgreSQL, MySQL, Oracle Database, Database Architecture, Cloud]
 ---
 

@@ -5,7 +5,9 @@ seo_title: "Oak Storage: TarMK vs MongoMK vs AEM Cloud Service"
 description: "How Apache Oak stores AEM content: Segment/TarMK vs Document Node Store (MongoMK, RDBMK), when MongoMK made sense, compaction, and what changes on AEMaaCS."
 ai_summary: "Apache Oak, the repository under AEM, persists content through a node store. The Segment Node Store (TarMK) writes immutable segments into tar files on local disk and is fast, simple and single-writer. The Document Node Store (MongoMK, or RDBMK on a relational database) keeps each node as a document so several AEM instances can share one repository, at the cost of latency, operations and revision garbage collection. This post explains both, Adobe's criteria for choosing MongoMK on-premise, revision cleanup and compaction, data stores for binaries, and what AEM as a Cloud Service changes: Adobe runs the storage and cleanup, and your job becomes keeping the repository lean."
 date: 2026-11-13 10:00:00 +0530
+last_modified_at: 2026-12-24
 category: databases
+image: /assets/img/og/oak-storage-tarmk-mongomk-aem-cloud-service.png
 tags: [AEM, Apache Oak, JCR, MongoDB, AEM as a Cloud Service]
 ---
 
