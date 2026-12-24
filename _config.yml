@@ -51,3 +51,6 @@ exclude:
   - Gemfile.lock
   - vendor
   - tools
+  - tests
+  - package.json
+  - scripts
