@@ -32,10 +32,10 @@ quiz:
   - q: "Which statement about backpropagation is correct?"
     options:
       - "It changes the weights to reduce the loss"
-      - "It computes the gradient of the loss with respect to each parameter, and the optimiser then applies an update"
       - "It runs the network forward on new data"
       - "It finds the global minimum of the loss"
-    answer: 1
+      - "It computes the gradient of the loss with respect to each parameter, and the optimiser then applies an update"
+    answer: 3
     why: "Backpropagation is only bookkeeping for derivatives. Updating weights is the optimiser's job, and neither guarantees a global minimum."
   - q: "A value is used in two places in the graph. How do its two gradient contributions combine?"
     options:
@@ -47,11 +47,11 @@ quiz:
     why: "If changing a value affects the loss through two paths, the total effect is the sum of the effects. Multiplying or overwriting is a classic bug, which is why gradient code uses += rather than =."
   - q: "Your analytic gradient is 8.0 and the finite-difference estimate is 7.9999999. What do you conclude?"
     options:
+      - "The gradient is almost certainly correct, because small differences are expected from the nudge size and floating point"
       - "There is a bug, because they are not identical"
       - "The finite difference is wrong, because it is only an approximation"
       - "The learning rate is too high"
-      - "The gradient is almost certainly correct, because small differences are expected from the nudge size and floating point"
-    answer: 3
+    answer: 0
     why: "Finite differences use a small but non-zero nudge, so they match to a few significant figures at best. A bug usually shows up as a difference of the order of the gradient itself, not of 1e-7."
 go_deeper:
   - { title: "Karpathy: The spelled-out intro to neural networks and backpropagation (micrograd)", url: "https://karpathy.ai/zero-to-hero.html", why: "the lecture this lesson and project 18 follow" }

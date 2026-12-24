@@ -35,26 +35,26 @@ quiz:
   - q: "The calculator parses the expression with Python's ast module and allows only numbers and arithmetic operators. Why not simply call eval()?"
     options:
       - "eval is slower"
+      - "The model's text is untrusted, and eval would execute any code it contained"
       - "eval cannot do multiplication"
       - "ast is always more accurate"
-      - "The model's text is untrusted, and eval would execute any code it contained"
-    answer: 3
+    answer: 1
     why: "Arguments come from a model that may be steered by hostile text in a file or web page. eval turns that text into code execution. Speed and accuracy are not the issue."
   - q: "When a tool fails, the agent code returns an error string as the tool result instead of raising an exception. Why?"
     options:
-      - "The model can read the message and adjust its next call"
       - "Exceptions cannot be caught in Python"
       - "Tool results must always start with the word error"
       - "It hides the failure from the log"
-    answer: 0
+      - "The model can read the message and adjust its next call"
+    answer: 3
     why: "A crash ends the run. A helpful message lets the model fix its arguments or try another approach. It is also logged, so nothing is hidden."
   - q: "What do you gain by exposing search_files through an MCP server rather than only as a function inside agent.py?"
     options:
       - "The model becomes more accurate at searching"
-      - "Any MCP-capable application can use the tool without custom glue code"
       - "The tool no longer needs a description"
+      - "Any MCP-capable application can use the tool without custom glue code"
       - "Security checks become unnecessary"
-    answer: 1
+    answer: 2
     why: "MCP is about reuse across applications. It does not change model accuracy, descriptions still matter, and you still validate inputs and limit what the server can read."
 go_deeper:
   - { title: "Model Context Protocol: documentation", url: "https://modelcontextprotocol.io", why: "current SDK quickstarts and the specification, which may differ from this lesson" }

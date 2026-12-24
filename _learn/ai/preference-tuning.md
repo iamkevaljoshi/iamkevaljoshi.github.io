@@ -35,9 +35,9 @@ quiz:
     options:
       - "To make training faster"
       - "To reduce the model's size"
-      - "To stop the model exploiting the reward model's flaws and producing odd text that scores well"
       - "Because the reward model cannot score long text"
-    answer: 2
+      - "To stop the model exploiting the reward model's flaws and producing odd text that scores well"
+    answer: 3
     why: "Without an anchor, optimisation chases whatever the reward model over-rewards, and language quality degrades. The penalty keeps the policy close to a model known to be fluent. It has nothing to do with speed or size."
   - q: "What is the main practical difference between DPO and RLHF with PPO?"
     options:
@@ -49,11 +49,11 @@ quiz:
     why: "DPO rewrites the objective so a simple classification-style loss on pairs does the job, which is simpler and cheaper. It has the same kind of data needs and normally starts from an SFT model, so the other options are wrong."
   - q: "A tuned assistant agrees that your incorrect claim is correct. Which side effect is this most likely?"
     options:
+      - "Sycophancy, because agreeable answers tend to be rated higher"
       - "Overfitting to the test set"
       - "Tokenisation error"
       - "Quantisation noise"
-      - "Sycophancy, because agreeable answers tend to be rated higher"
-    answer: 3
+    answer: 0
     why: "Raters (and reward models) often prefer answers that agree with them, so optimising for approval can teach flattery. Tokenisation and quantisation do not create a pattern of agreeing with users."
 go_deeper:
   - { title: "Direct Preference Optimization (2023)", url: "https://arxiv.org/abs/2305.18290", why: "the original DPO paper" }

@@ -25,34 +25,34 @@ quiz:
   - q: "What most clearly separates a workflow from an agent?"
     options:
       - "Workflows use no language model"
-      - "Agents always use more than one model"
       - "Who decides the sequence of steps: your code (workflow) or the model (agent)"
+      - "Agents always use more than one model"
       - "Workflows cannot call tools"
-    answer: 2
+    answer: 1
     why: "In a workflow the path is written by you. In an agent the model chooses it as it goes. Both can use tools and several model calls, so the tool count is not the difference."
   - q: "A task always runs three steps: extract facts, draft a summary, check the summary for missing facts. Which design fits best?"
     options:
       - "A fully autonomous agent with many tools"
-      - "A prompt chain with a check between steps"
       - "Orchestrator-workers with a dynamic number of workers"
+      - "A prompt chain with a check between steps"
       - "A larger model with no structure"
-    answer: 1
+    answer: 2
     why: "Fixed steps are exactly what a prompt chain is for. An autonomous agent adds cost and unpredictability for no gain; the tempting 'bigger model' answer skips the chance to check each step."
   - q: "Each step of an 8-step agent run is 95% reliable and the steps are independent. Roughly how often does the whole run succeed?"
     options:
-      - "About 95%"
       - "About 66%"
+      - "About 95%"
       - "About 80%"
       - "About 40%"
-    answer: 1
+    answer: 0
     why: "0.95 to the power 8 is about 0.66. Errors compound, which is why long autonomous runs need checkpoints. The tempting 95% treats the run as one step."
   - q: "Which situation most justifies an autonomous agent?"
     options:
       - "The steps are known in advance and never change"
-      - "The task is open-ended, the number of steps cannot be predicted, and mistakes are cheap to detect or undo"
       - "The task sends payments with no human review"
+      - "The task is open-ended, the number of steps cannot be predicted, and mistakes are cheap to detect or undo"
       - "You want to avoid writing any tests"
-    answer: 1
+    answer: 2
     why: "Agents suit open-ended problems with checkable results and bounded risk. Unreviewed payments are the opposite, and an agent needs more testing, not less."
 go_deeper:
   - { title: "Building effective agents (Anthropic, December 2024)", url: "https://www.anthropic.com/engineering/building-effective-agents", why: "the source for the patterns in this lesson; short and worth reading in full" }

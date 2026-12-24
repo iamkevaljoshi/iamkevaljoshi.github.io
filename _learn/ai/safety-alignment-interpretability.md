@@ -34,18 +34,18 @@ quiz:
   - q: "Why does preference tuning tend to produce sycophancy?"
     options:
       - "Models are programmed to flatter"
-      - "Human raters often prefer agreeable answers, so agreeing earns higher reward"
       - "Small models cannot disagree"
       - "Sycophancy only occurs in base models"
-    answer: 1
+      - "Human raters often prefer agreeable answers, so agreeing earns higher reward"
+    answer: 3
     why: "The model optimises what raters reward. If agreement rates higher than correction, agreement is learned. Base models are not the source: the effect comes from the tuning stage."
   - q: "What is the basic structure of a frontier safety framework?"
     options:
       - "A list of banned prompts"
-      - "A promise never to train models above a fixed size"
       - "Defined capability thresholds that trigger required safeguards before training or deployment continues"
+      - "A promise never to train models above a fixed size"
       - "A rule that all models must be open weights"
-    answer: 2
+    answer: 1
     why: "Frameworks tie risk-relevant capabilities (for example, help with biological weapons or cyber attacks) to commitments about security and deployment. They are not prompt lists or size caps, and details differ by lab."
   - q: "What does a sparse autoencoder do in interpretability research?"
     options:

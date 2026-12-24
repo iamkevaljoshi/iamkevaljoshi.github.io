@@ -23,35 +23,35 @@ try_it:
 quiz:
   - q: "What is the job of the residual connection around attention and the MLP?"
     options:
-      - "Each layer adds a correction to the token's vector instead of replacing it, which keeps gradients flowing through deep stacks"
       - "It copies the input text to the output"
       - "It removes the need for normalisation"
       - "It lets the model look at future tokens"
-    answer: 0
+      - "Each layer adds a correction to the token's vector instead of replacing it, which keeps gradients flowing through deep stacks"
+    answer: 3
     why: "The stream carries information forward and each sub-layer adds to it. Residuals help training, as in lesson 16, but they do not replace normalisation and have nothing to do with future tokens."
   - q: "In a standard block, which part holds more parameters?"
     options:
       - "Attention, because it is the key innovation"
-      - "They are always equal"
       - "The MLP, because it expands the width by four and back"
+      - "They are always equal"
       - "The layer norms"
-    answer: 2
+    answer: 1
     why: "Attention has about 4·d² weights and the MLP about 8·d². The tempting answer is attention because it is famous, but the feed-forward layers are larger."
   - q: "What does the final linear layer (the unembedding) produce?"
     options:
       - "A single predicted word"
-      - "One logit per vocabulary token, which softmax turns into next-token probabilities"
       - "The attention weights"
       - "A new embedding table"
-    answer: 1
+      - "One logit per vocabulary token, which softmax turns into next-token probabilities"
+    answer: 3
     why: "The last vector for a position is projected to vocabulary size. Picking a word from those probabilities is a separate step (decoding), covered next."
   - q: "Why does a transformer need positional information added to its inputs?"
     options:
       - "Embeddings are too small"
-      - "Attention on its own treats the tokens as an unordered set, so order must be injected"
       - "Positions are needed for the softmax"
       - "To make the model run on a GPU"
-    answer: 1
+      - "Attention on its own treats the tokens as an unordered set, so order must be injected"
+    answer: 3
     why: "Attention scores depend on content only. 'Dog bites man' and 'man bites dog' would look identical without position signals. Hardware is irrelevant."
 go_deeper:
   - { title: "LLM Visualization (Brendan Bycroft)", url: "https://bbycroft.net/llm", why: "a 3D walk through every operation of a small GPT" }

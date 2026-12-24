@@ -25,34 +25,34 @@ quiz:
   - q: "You subtract a tensor of shape (3,) from a tensor of shape (3, 1). What is the result's shape?"
     options:
       - "(3,)"
+      - "(3, 3)"
       - "(3, 1)"
       - "An error, because the shapes differ"
-      - "(3, 3)"
-    answer: 3
+    answer: 1
     why: "Broadcasting aligns shapes from the right, then stretches size-1 dimensions. (3,) acts like (1, 3) and (3, 1) is stretched across it, giving every pairing. It does not raise an error, which is exactly the danger."
   - q: "Which dtype should the class labels be for `nn.CrossEntropyLoss` with integer class indices?"
     options:
-      - "float32, to match the model output"
       - "int64 (long), holding class numbers from 0 upwards"
+      - "float32, to match the model output"
       - "bfloat16, to save memory"
       - "Any dtype, PyTorch converts silently"
-    answer: 1
+    answer: 0
     why: "The loss expects integer class indices as int64 with logits of shape (batch, classes). Float class numbers raise an error or are interpreted differently."
   - q: "Why does `loss.backward()` need `requires_grad=True` on the parameters?"
     options:
       - "It makes tensors faster"
-      - "It tells autograd to record operations on that tensor so gradients can be computed for it"
       - "It stores the tensor on the GPU"
+      - "It tells autograd to record operations on that tensor so gradients can be computed for it"
       - "It sets the learning rate"
-    answer: 1
+    answer: 2
     why: "Autograd only tracks tensors that need gradients. nn.Module parameters have it on by default, which is why you rarely set it by hand for models."
   - q: "An MLP has a final layer nn.Linear(128, 10). Should you add a softmax layer after it before passing the output to nn.CrossEntropyLoss?"
     options:
       - "Yes, the loss needs probabilities"
       - "Yes, otherwise the outputs could be negative"
-      - "Only on the GPU"
       - "No, the loss applies log-softmax internally and expects raw scores (logits)"
-    answer: 3
+      - "Only on the GPU"
+    answer: 2
     why: "CrossEntropyLoss combines log-softmax and negative log-likelihood. Adding your own softmax applies it twice, which hurts training without raising an error."
 go_deeper:
   - { title: "PyTorch tutorials: Learn the basics", url: "https://docs.pytorch.org/tutorials/beginner/basics/intro.html", why: "the official walkthrough of tensors, autograd and training" }

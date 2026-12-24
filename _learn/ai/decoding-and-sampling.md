@@ -25,9 +25,9 @@ quiz:
     options:
       - "It decreases, because the model is less sure"
       - "It stays the same, because only the order matters"
-      - "It becomes exactly 1"
       - "It increases, because dividing logits by a number below 1 widens the gaps before softmax"
-    answer: 3
+      - "It becomes exactly 1"
+    answer: 2
     why: "Dividing by 0.5 doubles the gaps between logits, so the top token takes a larger share. It approaches 1 only as temperature approaches 0, not at 0.5."
   - q: "What is the difference between top-k and top-p?"
     options:
@@ -48,10 +48,10 @@ quiz:
   - q: "Which setting is the best starting point for extracting a date from a document into a fixed format?"
     options:
       - "High temperature, for creativity"
-      - "Low temperature, with the output format constrained or validated"
       - "Top-k of 1000"
+      - "Low temperature, with the output format constrained or validated"
       - "It makes no difference to any task"
-    answer: 1
+    answer: 2
     why: "Extraction wants the most likely, consistent answer, ideally checked by a schema. High temperature adds variety you do not want here."
 go_deeper:
   - { title: "How AI answers: the next-token tool", url: "/tools/how-ai-answers/", why: "see the probabilities behind a real answer" }

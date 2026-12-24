@@ -24,35 +24,35 @@ try_it:
 quiz:
   - q: "Which change usually improves a prompt most reliably?"
     options:
-      - "Adding capital letters and threats"
       - "Stating the task, audience, format and one or two examples clearly"
+      - "Adding capital letters and threats"
       - "Making it as long as possible"
       - "Asking the model to be creative"
-    answer: 1
+    answer: 0
     why: "Models respond to clear specification, and examples show the pattern better than description. Shouting and length add noise. 'Be creative' is a style request, not a specification."
   - q: "What is the central idea of context engineering?"
     options:
       - "Use the biggest possible context window"
       - "Put every document you own into every request"
-      - "Curate the smallest set of high-signal tokens the model needs at each step"
       - "Write the system prompt once and never change it"
-    answer: 2
+      - "Curate the smallest set of high-signal tokens the model needs at each step"
+    answer: 3
     why: "Models degrade as irrelevant text accumulates, and every token costs money and time. The goal is the right information at the right moment, not the most information."
   - q: "An agent calls a search tool ten times and each result is 3,000 tokens of raw HTML. What is the best fix?"
     options:
+      - "Return only the relevant extracted fields, and store the rest outside the context"
       - "Switch to a longer-context model and keep everything"
       - "Ask the model to ignore the noise"
       - "Remove the tool"
-      - "Return only the relevant extracted fields, and store the rest outside the context"
-    answer: 3
+    answer: 0
     why: "Trimming tool output removes the noise at its source. A longer window delays the problem and still costs money; telling the model to ignore noise does not remove it from the context."
   - q: "You edit a production prompt and one customer complaint goes away. What should you do before shipping?"
     options:
-      - "Run it against your saved eval set to check nothing else got worse"
       - "Ship it, since the complaint is fixed"
+      - "Run it against your saved eval set to check nothing else got worse"
       - "Add more instructions in capital letters"
       - "Raise the temperature"
-    answer: 0
+    answer: 1
     why: "Prompts are code with unpredictable side effects: fixing one case can break others. A saved set of inputs and checks is how you see that. One fixed complaint is an anecdote, not evidence."
 go_deeper:
   - { title: "Building effective agents (Anthropic, December 2024)", url: "https://www.anthropic.com/engineering/building-effective-agents", why: "practical advice on prompts, tools and simple patterns; the later article 'Effective context engineering for AI agents' (September 2025) is on the same blog" }

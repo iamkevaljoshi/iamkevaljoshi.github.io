@@ -33,25 +33,25 @@ quiz:
     options:
       - "Bigger models always win, whatever the data"
       - "Data does not matter, only parameters"
-      - "Models of the time were too large for their data, and parameters and tokens should grow together, at roughly 20 tokens per parameter"
       - "Training should stop after one epoch"
-    answer: 2
+      - "Models of the time were too large for their data, and parameters and tokens should grow together, at roughly 20 tokens per parameter"
+    answer: 3
     why: "Earlier large models were undertrained: a smaller model trained on more tokens matched or beat a much larger one at similar cost. The tempting answer 'bigger always wins' is exactly what Chinchilla corrected."
   - q: "Why would a lab train a small model on far more than 20 tokens per parameter?"
     options:
       - "It is a mistake caused by a lack of data"
+      - "A smaller model that has seen more data is cheaper to serve, and serving cost can exceed training cost"
       - "Chinchilla's law was proven wrong in every respect"
       - "Over-training makes the model larger"
-      - "A smaller model that has seen more data is cheaper to serve, and serving cost can exceed training cost"
-    answer: 3
+    answer: 1
     why: "The compute-optimal point ignores inference. If a model will answer billions of requests, paying extra at training time for a smaller, equally capable model is a good trade."
   - q: "Which statement about scaling laws is most accurate?"
     options:
-      - "They are guarantees that every added dollar improves every ability"
       - "They are empirical trends for loss under fixed conditions, useful for planning but not guaranteed to continue or to predict specific skills"
+      - "They are guarantees that every added dollar improves every ability"
       - "They apply only to images"
       - "They prove that intelligence is just compute"
-    answer: 1
+    answer: 0
     why: "Scaling laws are fitted curves, not natural laws. They predict loss well within the studied range. How loss translates into specific abilities, and how far the trend runs, is debated."
 go_deeper:
   - { title: "Training Compute-Optimal Large Language Models (Chinchilla, 2022)", url: "https://arxiv.org/abs/2203.15556", why: "the paper behind the 20 tokens per parameter rule of thumb" }

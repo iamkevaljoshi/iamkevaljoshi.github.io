@@ -33,19 +33,19 @@ quiz:
     why: "A node's gradient is the sum of contributions from every node that uses it. Those must all arrive before the node pushes its own gradient to its children. Speed is not the reason."
   - q: "What would happen if p.grad were not reset to 0 before each backward() in the training loop?"
     options:
-      - "Gradients from earlier steps would accumulate into the new ones, making updates wrong"
       - "Nothing, because backward() overwrites the gradients"
       - "The loss would be computed incorrectly in the forward pass"
+      - "Gradients from earlier steps would accumulate into the new ones, making updates wrong"
       - "The network would train faster"
-    answer: 0
+    answer: 2
     why: "backward() adds into .grad, so old values stay. The forward pass does not read gradients, so the loss itself would look fine while the updates were wrong."
   - q: "The gradient check reports a worst difference of 3e-11. What does that tell you?"
     options:
+      - "Your backward() matches the numerical slope for every parameter in that test, so the engine is very likely correct for those operations"
       - "Training will certainly succeed"
       - "The network is large enough for the task"
       - "The learning rate is correct"
-      - "Your backward() matches the numerical slope for every parameter in that test, so the engine is very likely correct for those operations"
-    answer: 3
+    answer: 0
     why: "It validates gradients, nothing else. It does not say the model is big enough or the learning rate is good. It only covers the operations used in the test."
   - q: "Why can a tiny network with tanh hidden units learn XOR when a single neuron cannot?"
     options:

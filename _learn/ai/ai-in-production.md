@@ -25,34 +25,34 @@ quiz:
   - q: "Why does prompt caching want the stable part of your prompt first?"
     options:
       - "Models read the start of a prompt more carefully"
-      - "Caching matches an identical prefix, so one changed token early on invalidates everything after it"
       - "Providers refuse to cache user text"
       - "Short prompts are always cheaper"
-    answer: 1
+      - "Caching matches an identical prefix, so one changed token early on invalidates everything after it"
+    answer: 3
     why: "A cache hit needs the start of the prompt to match exactly. Putting the date or user name at the top breaks the match every time. The idea that models read the start more carefully is a different, unrelated claim."
   - q: "Users complain the assistant feels slow, though total generation time is fine. Which metric most likely explains it?"
     options:
       - "Cost per request"
-      - "Tokens per second during decoding"
       - "Time to first token, which can be fixed by streaming the answer"
+      - "Tokens per second during decoding"
       - "Context window size"
-    answer: 2
+    answer: 1
     why: "People judge responsiveness by when text starts appearing. Streaming shows words as they are generated, so the wait feels shorter even if the total is the same. Throughput matters, but it is not what they feel first."
   - q: "A cascade sends 70% of traffic to a cheap model and 30% to an expensive one. What is the main risk?"
     options:
       - "The cheap model's answers are cached forever"
-      - "The router sends hard requests to the cheap model and quality drops silently"
       - "The expensive model becomes slower"
       - "Token counts become impossible to measure"
-    answer: 1
+      - "The router sends hard requests to the cheap model and quality drops silently"
+    answer: 3
     why: "Routing saves money only if the router sends the right requests the right way. You need an eval set that includes hard cases, and a log of the route taken, to see quality slipping."
   - q: "Which statement about AI cost is most accurate?"
     options:
-      - "Price per token for a fixed level of capability tends to fall quickly, but total spend can still rise as usage and ambition grow"
       - "Cost is fixed once you choose a model"
       - "Output tokens and input tokens always cost the same"
+      - "Price per token for a fixed level of capability tends to fall quickly, but total spend can still rise as usage and ambition grow"
       - "Reasoning tokens are free"
-    answer: 0
+    answer: 2
     why: "Prices for a given capability have fallen fast, yet teams spend more because they run more requests, longer contexts and reasoning. Reasoning tokens are billed like output tokens, which is the opposite of free."
 go_deeper:
   - { title: "Token counter", url: "/tools/token-counter/", why: "measure your own prompts before you estimate" }

@@ -32,27 +32,27 @@ quiz:
     why: "When the label is 'who we hired before', the model learns to imitate history, bias included. Architecture and learning rate do not introduce that pattern."
   - q: "Group A has 50% qualified applicants and group B has 20%. A perfect classifier accepts exactly the qualified. Which statement is true?"
     options:
-      - "It satisfies demographic parity but not equal opportunity"
       - "It satisfies equal opportunity but not demographic parity"
+      - "It satisfies demographic parity but not equal opportunity"
       - "It satisfies both"
       - "It satisfies neither"
-    answer: 1
+    answer: 0
     why: "Every qualified person is accepted in both groups, so true positive rates are equal (100%). But selection rates are 50% and 20%, so parity fails. When base rates differ, you generally cannot have both: you must choose, and justify the choice."
   - q: "Which is the best description of the EU AI Act's approach?"
     options:
+      - "Obligations that scale with risk, with some practices prohibited and heavy duties on high-risk uses"
       - "One set of identical rules for every AI system"
       - "A ban on all generative AI"
-      - "Obligations that scale with risk, with some practices prohibited and heavy duties on high-risk uses"
       - "Voluntary guidelines with no penalties"
-    answer: 2
+    answer: 0
     why: "The Act is risk-based: a few uses are banned, high-risk uses (such as hiring or credit decisions) carry strict requirements, limited-risk systems mainly need transparency, and most others are largely unregulated. It is binding law with fines."
   - q: "Your company reads that EU high-risk obligations were postponed. What is the sensible action?"
     options:
       - "Stop thinking about governance until the new date"
-      - "Treat the dates as final from a blog post"
       - "Keep building documentation and oversight now, and confirm exact dates in the Official Journal or with counsel"
+      - "Treat the dates as final from a blog post"
       - "Assume the Act no longer applies to you"
-    answer: 2
+    answer: 1
     why: "Dates have moved and may move again, and the prohibitions and general-purpose model duties already apply. The groundwork (risk assessment, logging, oversight) takes time and is good practice anyway. Always verify dates at the primary source."
 go_deeper:
   - { title: "EU AI Act explorer and full text", url: "https://artificialintelligenceact.eu", why: "article-by-article reading, with the caveat to check the Official Journal for current dates" }

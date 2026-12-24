@@ -32,27 +32,27 @@ quiz:
     why: "A matrix times a matrix is another matrix, so the layers merge into one. Depth only helps when something non-linear sits between the layers."
   - q: "Which description fits one layer of 128 neurons reading 784 inputs?"
     options:
-      - "A 128 by 784 weight matrix, a bias vector of length 128, then an activation"
       - "One weight and one bias, shared by all 128 neurons"
       - "784 separate networks, one per input"
+      - "A 128 by 784 weight matrix, a bias vector of length 128, then an activation"
       - "A lookup table of 128 stored answers"
-    answer: 0
+    answer: 2
     why: "Each neuron has its own 784 weights and one bias, so the layer has 784 x 128 + 128 = 100,480 parameters. Sharing a single weight would make every neuron identical."
   - q: "The universal approximation theorem says a wide enough network with one hidden layer can approximate any continuous function on a bounded range. What does it NOT tell you?"
     options:
       - "That non-linearity matters"
       - "That a good set of weights exists"
-      - "How to find those weights, how many neurons you need, or that the network will generalise"
       - "That the network is a function"
-    answer: 2
+      - "How to find those weights, how many neurons you need, or that the network will generalise"
+    answer: 3
     why: "It is an existence result. It says nothing about training, size or behaviour on unseen data, which are the hard parts in practice."
   - q: "For the input (1, 2) in the worked example, why does the first hidden neuron output exactly 0?"
     options:
       - "Its weights are zero"
-      - "Its weighted sum is negative (-1.5) and ReLU turns negatives into 0"
       - "ReLU always outputs 0 for the first neuron"
+      - "Its weighted sum is negative (-1.5) and ReLU turns negatives into 0"
       - "The bias is too large"
-    answer: 1
+    answer: 2
     why: "ReLU is max(0, z). The sum was -1.5, so the neuron is switched off for this input. It is not broken, it simply does not respond to this pattern."
 go_deeper:
   - { title: "TensorFlow Playground", url: "https://playground.tensorflow.org", why: "watch layers and activations reshape a decision boundary" }

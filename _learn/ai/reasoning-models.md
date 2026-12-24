@@ -25,18 +25,18 @@ quiz:
   - q: "Why do maths and coding work well for reinforcement learning with verifiable rewards?"
     options:
       - "They are the only tasks language models can learn"
-      - "A program can check the answer automatically, so the reward is cheap, objective and hard to flatter"
       - "They need no pretraining"
+      - "A program can check the answer automatically, so the reward is cheap, objective and hard to flatter"
       - "Humans enjoy rating them"
-    answer: 1
+    answer: 2
     why: "A unit test or an answer check gives a clean signal at scale without raters. The tempting 'only tasks' option is wrong: reasoning transfers imperfectly to other domains, but models learn plenty besides maths and code."
   - q: "Four sampled answers to one prompt all get reward 0 (all wrong). In GRPO, what advantage does each get?"
     options:
       - "Large and positive"
       - "Large and negative"
-      - "Zero, so that prompt gives no learning signal"
       - "Undefined, and training crashes"
-    answer: 2
+      - "Zero, so that prompt gives no learning signal"
+    answer: 3
     why: "Advantage is reward minus the group average, so identical rewards give zero. This is why training prompts must be neither impossible nor trivial. Implementations add a tiny constant to avoid dividing by zero, so it does not crash."
   - q: "A reasoning model shows a chain of thought. Which statement is the safest?"
     options:

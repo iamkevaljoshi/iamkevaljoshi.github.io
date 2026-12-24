@@ -25,34 +25,34 @@ quiz:
   - q: "A 3×3 kernel is applied at every position of a 224×224 image. How many weights does that kernel have, per input channel?"
     options:
       - "50,176"
-      - "9"
       - "224"
       - "It depends on the image size"
-    answer: 1
+      - "9"
+    answer: 3
     why: "The same nine weights are reused at every position (weight sharing). That is why convolution is so parameter-efficient. The tempting answer, 50,176, is the number of pixels, which is what a fully connected layer would need per neuron."
   - q: "A kernel designed to detect vertical edges is slid over an image with a vertical edge in it. Where is its output largest?"
     options:
       - "Everywhere, equally"
-      - "Only at the image corners"
       - "At the positions where the edge lies under the kernel"
+      - "Only at the image corners"
       - "In flat regions with no edge"
-    answer: 2
+    answer: 1
     why: "The kernel multiplies and sums, so it responds strongly when the local pattern matches its weights. In flat regions, a balanced edge kernel sums to roughly zero."
   - q: "Why does a CNN stack many layers instead of using one big kernel?"
     options:
-      - "Early layers detect simple patterns like edges, and later layers combine them into textures, parts and objects"
       - "Every layer sees the whole image at once"
       - "Deeper networks always need less data"
+      - "Early layers detect simple patterns like edges, and later layers combine them into textures, parts and objects"
       - "Pooling requires at least ten layers"
-    answer: 0
+    answer: 2
     why: "The feature hierarchy comes from composing simple detectors. Each deeper layer sees a larger region of the original image. It is not true that depth reduces the data you need, and deeper networks are usually harder, not easier, to train."
   - q: "You have 800 labelled photos of your own product types. What is the best starting point?"
     options:
       - "Train a large CNN from random weights"
-      - "Use a pretrained image model, replace its final layer, and fine-tune"
       - "Use a one-hot encoding of the pixel values"
       - "Collect 10 million photos first"
-    answer: 1
+      - "Use a pretrained image model, replace its final layer, and fine-tune"
+    answer: 3
     why: "A pretrained model already knows general visual features, so a small dataset is enough to teach it your categories. Random initialisation with only 800 images would overfit badly."
 go_deeper:
   - { title: "Dive into Deep Learning: convolutional neural networks", url: "https://d2l.ai/chapter_convolutional-neural-networks/index.html", why: "runnable code for every concept here" }

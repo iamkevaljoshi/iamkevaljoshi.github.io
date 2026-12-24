@@ -43,9 +43,9 @@ quiz:
     options:
       - "In the generation prompt, by adding 'be more careful'"
       - "By using a larger language model"
-      - "In retrieval: chunking, hybrid search, reranking or the embedding model"
       - "By raising the temperature"
-    answer: 2
+      - "In retrieval: chunking, hybrid search, reranking or the embedding model"
+    answer: 3
     why: "The model never saw the right passage, so no prompt can recover it. A larger model would only be more fluent about the wrong sources."
   - q: "What does the prompt instruct the model to do when the sources do not contain the answer?"
     options:

@@ -25,19 +25,19 @@ try_it:
 quiz:
   - q: "Before training, the model assigns roughly equal probability to each of the 65 characters. What cross-entropy loss should you expect at step 0?"
     options:
-      - "0"
       - "About 4.17, which is ln(65)"
+      - "0"
       - "65"
       - "About 0.5"
-    answer: 1
+    answer: 0
     why: "Uniform guessing gives probability 1/65 to the right character, so the loss is −ln(1/65) = ln(65) ≈ 4.17. If step 0 is far from this, something is wrong in the code, which makes this a useful sanity check."
   - q: "What would happen if you removed the causal mask from the training code?"
     options:
+      - "The model could read the answer from future characters, so training loss would drop suspiciously and sampling would break"
       - "Training would be slower but otherwise identical"
       - "Nothing, because the labels are hidden anyway"
-      - "The model could read the answer from future characters, so training loss would drop suspiciously and sampling would break"
       - "The model would forget the vocabulary"
-    answer: 2
+    answer: 0
     why: "Without the mask, position t can attend to position t+1, which is exactly its label. Training looks brilliant, but at generation time no future exists and the model is useless."
   - q: "You sample with temperature 0.5 and with 1.5. Which statement is likely true?"
     options:
@@ -49,11 +49,11 @@ quiz:
     why: "Low temperature sharpens the distribution, so the model picks likely characters. High temperature flattens it, so unlikely characters appear more often, which shows up as invented words and typos."
   - q: "Training loss keeps falling but validation loss starts rising. What is happening?"
     options:
-      - "The model is overfitting: it is memorising the training text"
       - "The learning rate is too low"
       - "The validation file is corrupted"
+      - "The model is overfitting: it is memorising the training text"
       - "The model has finished and is perfect"
-    answer: 0
+    answer: 2
     why: "A widening gap is the classic sign of overfitting (lesson 10). Remedies: more data, more dropout, a smaller model, or earlier stopping. Rising validation loss is never a sign of a finished model."
 go_deeper:
   - { title: "Andrej Karpathy: nanoGPT", url: "https://github.com/karpathy/nanoGPT", why: "the compact, fast repository this project is modelled on, including its Shakespeare character example" }

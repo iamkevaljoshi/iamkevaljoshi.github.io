@@ -24,34 +24,34 @@ quiz:
   - q: "Why is the KV cache used during generation?"
     options:
       - "It stores the model's weights in faster memory"
-      - "It stores the previous tokens' keys and values so each new token only computes its own query, key and value"
       - "It caches the final answers for repeated questions"
       - "It reduces the vocabulary size"
-    answer: 1
+      - "It stores the previous tokens' keys and values so each new token only computes its own query, key and value"
+    answer: 3
     why: "Because of the causal mask, earlier tokens never change, so their keys and values can be reused. This avoids recomputing the whole prefix at every step. It is not an answer cache."
   - q: "A model is quantised from 16-bit to 4-bit weights. What is the main effect?"
     options:
-      - "Weights take about a quarter of the memory, with a small accuracy loss that depends on the method"
       - "The model gets four times more accurate"
+      - "Weights take about a quarter of the memory, with a small accuracy loss that depends on the method"
       - "The context window grows four times"
       - "Nothing, because quantisation affects only training"
-    answer: 0
+    answer: 1
     why: "Fewer bits means smaller files and less data to move per token, at some cost in precision. Context length is a separate matter and quantising weights does not enlarge it."
   - q: "In a mixture-of-experts model, what does 'active parameters' mean?"
     options:
       - "Parameters that have been trained"
       - "Parameters stored on the fastest GPU"
-      - "The parameters actually used to process one token, a fraction of the total"
       - "Parameters in the attention layers only"
-    answer: 2
+      - "The parameters actually used to process one token, a fraction of the total"
+    answer: 3
     why: "The router sends each token to only a few experts. Compute per token follows the active count, but all experts still have to be held in memory, which is why MoE saves compute more than memory."
   - q: "Decoding one token at a time is usually limited by what?"
     options:
       - "Arithmetic speed, because the maths is so heavy"
       - "The tokeniser"
-      - "The temperature setting"
       - "Memory bandwidth, because all the weights must be read for every token"
-    answer: 3
+      - "The temperature setting"
+    answer: 2
     why: "Each step does little arithmetic per byte moved, so the chip waits on memory. That is why smaller weights, batching and speculative decoding help. The tempting answer, arithmetic, describes prefill better than decode."
 go_deeper:
   - { title: "Lost in the Middle (Liu et al., 2023)", url: "https://arxiv.org/abs/2307.03172", why: "evidence that models use information in long inputs unevenly" }

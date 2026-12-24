@@ -32,27 +32,27 @@ quiz:
     why: "Retrieved text can be changed, cited and filtered per user at question time. Fine-tuning bakes knowledge into weights, where it is hard to update, cite or restrict. Fine-tuning does work on text; it just suits a different job."
   - q: "A user searches for error code 'E-4471'. Which search is most likely to find the right page?"
     options:
+      - "Keyword search such as BM25, because it matches exact rare tokens"
       - "Dense vector search, because it understands meaning"
       - "Neither works with codes"
       - "A larger model"
-      - "Keyword search such as BM25, because it matches exact rare tokens"
-    answer: 3
+    answer: 0
     why: "Embeddings capture meaning and can blur exact identifiers; keyword matching rewards rare exact terms. That is the reason for hybrid search, which covers both cases."
   - q: "In reciprocal rank fusion with k = 60, a document ranked 1st in one list and absent from the other scores about:"
     options:
-      - "0.0164"
       - "1.0"
       - "0.5"
       - "60"
-    answer: 0
+      - "0.0164"
+    answer: 3
     why: "The score is 1 / (60 + 1) = 0.0164. RRF scores are tiny on purpose because only their order matters. 1.0 or 0.5 would be what you get by treating rank as a raw probability, which RRF does not do."
   - q: "What does a reranker add that the first-stage retriever lacks?"
     options:
+      - "It reads the query and each candidate passage together, so it can judge relevance more accurately, at higher cost per pair"
       - "It makes the index smaller"
       - "It replaces the language model"
-      - "It reads the query and each candidate passage together, so it can judge relevance more accurately, at higher cost per pair"
       - "It stores the original documents"
-    answer: 2
+    answer: 0
     why: "A first-stage retriever embeds query and chunk separately, so it is fast but coarse. A cross-encoder reranker looks at them jointly, which is more accurate but too slow to run over the whole corpus, so it only reorders the top candidates."
 go_deeper:
   - { title: "Retrieval-augmented generation for knowledge-intensive NLP tasks (2020)", url: "https://arxiv.org/abs/2005.11401", why: "the paper that named RAG" }

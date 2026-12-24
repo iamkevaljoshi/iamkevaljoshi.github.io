@@ -24,19 +24,19 @@ try_it:
 quiz:
   - q: "Your assistant gives wrong answers about last week's price list. What is the right first fix?"
     options:
-      - "Fine-tune on the new price list"
       - "Retrieve the current price list at question time"
+      - "Fine-tune on the new price list"
       - "Make the model larger"
       - "Lower the temperature to 0"
-    answer: 1
+    answer: 0
     why: "Changing facts belong in retrieval, where editing a document updates the answer immediately. Fine-tuning would bake in a snapshot and still hallucinate details. Temperature controls randomness, not knowledge."
   - q: "A 4096 x 4096 weight matrix is adapted with LoRA at rank 8. How many parameters does the adapter train for that matrix?"
     options:
+      - "65,536"
       - "16,777,216"
       - "8,192"
       - "32,768"
-      - "65,536"
-    answer: 3
+    answer: 0
     why: "Two matrices: B is 4096 x 8 and A is 8 x 4096, so 2 x 4096 x 8 = 65,536. The 16.8 million figure is the original matrix, which stays frozen."
   - q: "Which task is fine-tuning best suited to?"
     options:

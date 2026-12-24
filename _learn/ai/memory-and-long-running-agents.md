@@ -32,19 +32,19 @@ quiz:
     why: "Weights are frozen at inference. Anything that looks like memory is text your application saves and re-inserts. Products that 'remember you' do exactly this."
   - q: "An agent sends its full history on every turn, and each turn adds about the same number of tokens. How does total tokens sent grow with the number of turns?"
     options:
-      - "Roughly in proportion to the number of turns"
       - "Roughly with the square of the number of turns"
+      - "Roughly in proportion to the number of turns"
       - "It stays constant"
       - "It halves each turn"
-    answer: 1
+    answer: 0
     why: "Turn k sends about k units, so the sum is about k squared over two. That is why long sessions get expensive faster than they look. Linear growth would be true only if history were not re-sent."
   - q: "What is the main benefit of running a sub-agent for a messy research task?"
     options:
       - "The sub-agent has a larger context window"
-      - "Sub-agents never make mistakes"
       - "Its search noise stays in its own context, and the parent receives only a short result"
+      - "Sub-agents never make mistakes"
       - "It avoids the need for tools"
-    answer: 2
+    answer: 1
     why: "The value is isolation. Dozens of pages read by the sub-agent never clutter the parent. The window size is the same, and sub-agents can still be wrong."
   - q: "Compaction replaces the history with a summary. What is its main risk?"
     options:

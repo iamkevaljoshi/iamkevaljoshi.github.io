@@ -25,18 +25,18 @@ quiz:
   - q: "You send 'What is the capital of France?' to a base model and get back 'What is the capital of Germany? What is the capital of Spain?'. Why?"
     options:
       - "The model is broken and needs more training data"
-      - "It is predicting plausible continuations of a text, and quiz lists are a common pattern on the web"
       - "Base models cannot know geography"
       - "The temperature was set too high"
-    answer: 1
+      - "It is predicting plausible continuations of a text, and quiz lists are a common pattern on the web"
+    answer: 3
     why: "A base model only continues text. A list of quiz questions is a very likely continuation. It is not broken and it may well know the answer, but nothing has taught it that a question wants an answer."
   - q: "In supervised fine-tuning, why is the loss usually computed only on the response tokens?"
     options:
       - "Prompt tokens are too short to matter"
-      - "The model cannot read the prompt during training"
       - "We want it to learn to produce good answers, not to imitate the user's prompts"
+      - "The model cannot read the prompt during training"
       - "It makes the training run faster by skipping the forward pass"
-    answer: 2
+    answer: 1
     why: "The prompt is context the model is given at inference time, so training it to generate prompts wastes effort. The forward pass still reads the whole sequence; only the loss is masked."
   - q: "What does the InstructGPT result (2022) tell us?"
     options:

@@ -33,26 +33,26 @@ quiz:
   - q: "Why are RNNs slow to train on modern hardware compared with transformers?"
     options:
       - "They have far more parameters"
-      - "Each step needs the previous step's hidden state, so the steps along the sequence cannot run in parallel"
       - "They cannot use GPUs at all"
       - "They need labelled data"
-    answer: 1
+      - "Each step needs the previous step's hidden state, so the steps along the sequence cannot run in parallel"
+    answer: 3
     why: "Dependence on the previous hidden state forces sequential computation across time. RNNs can run on GPUs, and are usually smaller, so parameter count is not the issue."
   - q: "What problem did attention (Bahdanau et al., 2014) first fix in encoder-decoder RNNs?"
     options:
       - "The need for embeddings"
-      - "Overfitting on small datasets"
       - "Having to squeeze a whole input sentence into one fixed-size vector"
+      - "Overfitting on small datasets"
       - "The cost of computing softmax"
-    answer: 2
+    answer: 1
     why: "Attention let the decoder look back at all of the encoder's states instead of depending on a single summary vector. It did not remove the recurrence yet; that came with the transformer in 2017."
   - q: "What is a genuine advantage of an RNN or state-space model over a transformer at generation time?"
     options:
-      - "It stores a perfect copy of the whole context"
       - "Its memory per step stays a fixed size, rather than growing with the length of the text"
+      - "It stores a perfect copy of the whole context"
       - "It is always more accurate"
       - "It needs no training"
-    answer: 1
+    answer: 0
     why: "A fixed-size state means constant memory per generated token, whereas a transformer's cache grows with context length (lesson 30). The price is that older detail gets compressed or lost, so recurrent models are not automatically more accurate."
 go_deeper:
   - { title: "Understanding LSTM Networks (Christopher Olah, 2015)", url: "https://colah.github.io/posts/2015-08-Understanding-LSTMs/", why: "the clearest diagrams of LSTM gates" }

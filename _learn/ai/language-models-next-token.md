@@ -26,10 +26,10 @@ quiz:
   - q: "A bigram model has seen 'the' followed by 'cat' twice and by 'mat' once. What is P(cat | the)?"
     options:
       - "1/2"
+      - "2/3"
       - "1/3"
       - "2"
-      - "2/3"
-    answer: 3
+    answer: 1
     why: "Divide the count of the pair (2) by the count of everything that followed 'the' (2 + 1 = 3). A probability must be at most 1, so 2 cannot be right, and 1/2 would ignore that 'cat' was seen twice."
   - q: "A model gives the correct next token a probability of 0.5 on every step. What are its NLL and perplexity?"
     options:
@@ -43,9 +43,9 @@ quiz:
     options:
       - "A human labels every sentence by hand"
       - "The model labels its own mistakes after training"
-      - "The text itself supplies the label for every position, so no human labelling is needed"
       - "It only works on text that has already been summarised"
-    answer: 2
+      - "The text itself supplies the label for every position, so no human labelling is needed"
+    answer: 3
     why: "The answer for 'the cat' is simply the next word in the text. Any text becomes training data. This is why language models can train on far more data than hand-labelled tasks allow."
   - q: "Why can't we just use a longer-context count table, such as a table of 'the previous 100 tokens'?"
     options:

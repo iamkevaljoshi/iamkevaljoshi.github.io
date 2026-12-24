@@ -23,11 +23,11 @@ try_it:
 quiz:
   - q: "Why do modern language models use subword tokens rather than whole words?"
     options:
-      - "Words are too short to carry meaning"
       - "A fixed vocabulary can still represent any text, including rare words and typos, by combining pieces"
+      - "Words are too short to carry meaning"
       - "Subwords make the model understand grammar directly"
       - "Whole words cannot be turned into integers"
-    answer: 1
+    answer: 0
     why: "Subwords give a bounded vocabulary with no 'unknown word' problem. Words can be turned into integers perfectly well, but a word-level vocabulary would be huge and would fail on anything it had not seen."
   - q: "In byte pair encoding, what decides which pair is merged next?"
     options:
@@ -41,17 +41,17 @@ quiz:
     options:
       - "The model cannot do arithmetic of any kind"
       - "The word was deleted from its training data"
-      - "The model sees a few token IDs, not individual letters, so spelling is something it has to infer"
       - "Language models ignore vowels and consonants"
-    answer: 2
+      - "The model sees a few token IDs, not individual letters, so spelling is something it has to infer"
+    answer: 3
     why: "The model receives chunks, so letters inside a chunk are not directly visible. Tool use or step-by-step spelling helps. The arithmetic explanation is tempting, but counting here fails because of the input representation."
   - q: "Your app sends the same text in two languages and the second costs more. What is the most likely reason?"
     options:
-      - "Providers charge extra for non-English text"
       - "The second text is longer in tokens because the tokeniser has fewer merges for that language"
+      - "Providers charge extra for non-English text"
       - "The model thinks harder about unfamiliar languages"
       - "The characters take more bytes on the network"
-    answer: 1
+    answer: 0
     why: "Pricing is per token, and a tokeniser trained mostly on English splits other scripts into more, smaller pieces. Network bytes are not what you are billed for."
 go_deeper:
   - { title: "Token counter tool", url: "/tools/token-counter/", why: "paste text and see the count and the cost" }

@@ -26,33 +26,33 @@ quiz:
     options:
       - "Forward pass, backward, loss, step, zero grad"
       - "Zero grad, loss, forward pass, step, backward"
-      - "Forward pass, loss, zero grad, backward, step"
       - "Loss, forward pass, backward, zero grad, step"
-    answer: 2
+      - "Forward pass, loss, zero grad, backward, step"
+    answer: 3
     why: "You need predictions before a loss, a loss before gradients, and fresh (zeroed) gradients before backward adds to them. The optimiser step comes last. Zero grad may also come first in the loop, but it must precede backward."
   - q: "Training loss is flat from the very first step and never moves. Which cause is most likely?"
     options:
+      - "Something is not connected: the optimiser step is missing, gradients are zero, or the learning rate is tiny"
       - "The batch size is too large"
       - "The learning rate is far too high"
       - "The model is overfitting"
-      - "Something is not connected: the optimiser step is missing, gradients are zero, or the learning rate is tiny"
-    answer: 3
+    answer: 0
     why: "A loss that never moves means no useful updates are happening. A learning rate that is too high usually makes the loss jump or blow up instead. Overfitting needs the training loss to fall first."
   - q: "What does Adam do that plain SGD does not?"
     options:
-      - "It computes exact gradients over the whole dataset"
       - "It gives each parameter its own step size, based on running averages of its gradient and squared gradient"
+      - "It computes exact gradients over the whole dataset"
       - "It removes the need for any learning rate"
       - "It guarantees the global minimum"
-    answer: 1
+    answer: 0
     why: "Adam normalises each parameter's step, so parameters with tiny gradients still move. It still needs a learning rate, and like all these methods it makes no global-minimum promise."
   - q: "Why do large models usually start with a learning-rate warmup?"
     options:
-      - "Early gradients can be large and unreliable, so small first steps avoid wrecking the weights before training stabilises"
       - "Warmup makes each epoch faster"
       - "The final learning rate must be zero"
       - "Adam cannot run without it"
-    answer: 0
+      - "Early gradients can be large and unreliable, so small first steps avoid wrecking the weights before training stabilises"
+    answer: 3
     why: "At the start, weights are random and Adam's running averages are poorly estimated, so big steps can cause instability. Warmup is about stability, not speed."
 go_deeper:
   - { title: "Karpathy: Neural Networks, Zero to Hero", url: "https://karpathy.ai/zero-to-hero.html", why: "watch these loops and optimisers built and debugged live" }

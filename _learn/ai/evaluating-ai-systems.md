@@ -25,11 +25,11 @@ try_it:
 quiz:
   - q: "A model scores 90% on a famous public benchmark. What does that tell you about your customer-support bot?"
     options:
-      - "It will answer about 90% of your customers' questions correctly"
       - "Little by itself, because the benchmark measures a different task and may be contaminated"
+      - "It will answer about 90% of your customers' questions correctly"
       - "Nothing at all, because benchmarks are always fabricated"
       - "That you can skip building an eval set"
-    answer: 1
+    answer: 0
     why: "Benchmarks are a rough signal of general capability. They do not measure your inputs, your documents or your tone. Saying they are meaningless is too strong, and saying they transfer directly is the trap."
   - q: "What should you do first when a new AI feature behaves badly?"
     options:
@@ -50,10 +50,10 @@ quiz:
   - q: "You use a judge model and it prefers longer answers and its own vendor's style. What is the right response?"
     options:
       - "Trust it, since a stronger model is always right"
-      - "Average ten different judges and stop checking"
       - "Compare its grades with human labels on a sample, then fix the rubric or swap the judge"
+      - "Average ten different judges and stop checking"
       - "Ask it to be less biased in the prompt and move on"
-    answer: 2
+    answer: 1
     why: "Judges have known biases (position, verbosity, self-preference). The only reliable cure is calibrating against human labels. A polite instruction does not remove a bias you have not measured."
 go_deeper:
   - { title: "Your AI product needs evals (Hamel Husain)", url: "https://hamel.dev/blog/posts/evals/", why: "the practical error-analysis-first method this lesson follows" }

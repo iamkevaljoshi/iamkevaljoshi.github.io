@@ -34,19 +34,19 @@ quiz:
     why: "A model always does a little better on data it was fitted to. A small gap is normal, and a large one signals overfitting. A bug is possible but is not the first explanation."
   - q: "A model that assigns equal probability to all 27 tokens has what loss?"
     options:
-      - "ln 27, about 3.30"
       - "27"
       - "0"
       - "1/27"
-    answer: 0
+      - "ln 27, about 3.30"
+    answer: 3
     why: "Each correct token gets probability 1/27, so the loss is −ln(1/27) = ln 27, about 3.30. The value 27 is the perplexity of that model, not its loss, which is the tempting mix-up."
   - q: "Why does the small neural network usually reach a lower loss than the bigram table?"
     options:
       - "It memorises the whole training set"
+      - "It sees several previous characters, and its embeddings let similar characters share what is learned"
       - "It uses a different loss function"
       - "It is trained for longer on the test set"
-      - "It sees several previous characters, and its embeddings let similar characters share what is learned"
-    answer: 3
+    answer: 1
     why: "The bigram sees only one character. The network sees a window of three and can generalise across similar contexts. Memorisation would show up as a good training loss with a poor validation loss."
   - q: "When should you compute the loss on the test set?"
     options:

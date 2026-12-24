@@ -34,25 +34,25 @@ quiz:
     options:
       - "Tools must never return errors"
       - "The model cannot read the word 'error'"
-      - "The model gets no clue about what to change, so it will probably repeat the same call"
       - "Errors make the context window larger"
-    answer: 2
+      - "The model gets no clue about what to change, so it will probably repeat the same call"
+    answer: 3
     why: "A useful error says what was wrong and what to try. Models can read errors fine; the failure is that a bare 'error' gives them nothing to act on."
   - q: "Which tool design is usually easiest for a model to use correctly?"
     options:
       - "One tool called `do_action` with a free-text `mode` argument"
-      - "Several tools with clear names, short descriptions and few parameters each"
       - "A single tool with twenty optional parameters"
       - "Tools named tool1, tool2 and tool3"
-    answer: 1
+      - "Several tools with clear names, short descriptions and few parameters each"
+    answer: 3
     why: "The model picks tools by reading names and descriptions, so clear and narrow wins. One do-everything tool pushes the confusion into its arguments."
   - q: "Why is structured output useful even when the model is usually good at writing JSON?"
     options:
       - "It makes the model more intelligent"
+      - "Your code can rely on the shape instead of handling occasional malformed text"
       - "It removes the need for a schema"
       - "It guarantees the answer is factually correct"
-      - "Your code can rely on the shape instead of handling occasional malformed text"
-    answer: 3
+    answer: 1
     why: "Constraining output to a schema protects the parser, not the facts. A value can match the schema and still be wrong, which is why you still validate and check."
 go_deeper:
   - { title: "Building effective agents (Anthropic)", url: "https://www.anthropic.com/engineering/building-effective-agents", why: "the appendix on writing tools for models is short and practical" }

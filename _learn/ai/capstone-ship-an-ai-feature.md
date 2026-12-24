@@ -26,11 +26,11 @@ try_it:
 quiz:
   - q: "Why should the success metric for the assistant be 'share of policy questions resolved correctly without a human call' rather than 'average judge score'?"
     options:
+      - "The business outcome is what the feature exists for, and a model score is only an indirect proxy"
       - "Judge scores cannot be computed"
       - "Judge scores are illegal under the EU AI Act"
       - "Resolution rate is easier to improve"
-      - "The business outcome is what the feature exists for, and a model score is only an indirect proxy"
-    answer: 3
+    answer: 0
     why: "Optimising a proxy can raise the number while the real outcome stays flat (lesson 47). Judge scores remain useful as a diagnostic, but they should not be the goal."
   - q: "In the Larkspur design, the assistant can read policy documents and a customer's own policy record, and it drafts replies to customers. Where do you place the human confirmation?"
     options:
@@ -43,18 +43,18 @@ quiz:
   - q: "Your golden set has 60 questions drawn only from the FAQ page. What is the main weakness?"
     options:
       - "60 is always too few"
-      - "It will not reflect the harder, messier questions real customers ask"
       - "FAQ pages cannot be used for evaluation"
+      - "It will not reflect the harder, messier questions real customers ask"
       - "It makes the judge biased"
-    answer: 1
+    answer: 2
     why: "A set built from easy, clean sources overstates quality. Seed it with real customer questions, edge cases and out-of-scope questions the assistant should refuse. Size matters too, but source matters first."
   - q: "Which release rule is best?"
     options:
-      - "Ship when faithfulness, refusal accuracy and cost per question all meet thresholds set before testing, then roll out in stages with monitoring and a rollback trigger"
       - "Ship when the demo looks good"
       - "Ship to everyone on day one and fix issues as complaints arrive"
       - "Never ship until the system is perfect"
-    answer: 0
+      - "Ship when faithfulness, refusal accuracy and cost per question all meet thresholds set before testing, then roll out in stages with monitoring and a rollback trigger"
+    answer: 3
     why: "Thresholds chosen in advance stop you from rationalising a bad result, and staged rollout limits harm. Waiting for perfection is not realistic, and shipping on a demo is the problem lesson 44 warned against."
 go_deeper:
   - { title: "Your AI product needs evals", url: "https://hamel.dev/blog/posts/evals/", why: "the evaluation mindset behind section 4" }

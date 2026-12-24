@@ -32,26 +32,26 @@ quiz:
   - q: "Why are the scores divided by the square root of the key dimension?"
     options:
       - "To make the weights add up to 1"
-      - "To make the computation run faster"
       - "To stop large dot products from pushing the softmax into near one-hot, which gives tiny gradients"
+      - "To make the computation run faster"
       - "To remove the effect of the mask"
-    answer: 2
+    answer: 1
     why: "Dot products grow with dimension. Without scaling, softmax saturates. Making the weights add to 1 is the softmax's job, not the scaling's."
   - q: "What does the causal mask do in a GPT-style model?"
     options:
       - "It hides the first token to reduce bias"
-      - "It sets scores for future positions to minus infinity so their weights become zero"
       - "It randomly drops half the attention weights"
       - "It removes padding tokens"
-    answer: 1
+      - "It sets scores for future positions to minus infinity so their weights become zero"
+    answer: 3
     why: "During training every position predicts its own next token in parallel, so each must be blocked from seeing later tokens. Random dropping is dropout, a different technique."
   - q: "You double the length of the input. Roughly what happens to the attention score matrix?"
     options:
       - "It doubles in size"
       - "It stays the same"
-      - "It halves"
       - "It becomes four times bigger"
-    answer: 3
+      - "It halves"
+    answer: 2
     why: "Every token is scored against every token, so n tokens give n times n scores. Doubling n quadruples them. This is the reason long context needs special engineering."
 go_deeper:
   - { title: "Attention Is All You Need (Vaswani et al., 2017)", url: "https://arxiv.org/abs/1706.03762", why: "the original paper that introduced the transformer" }

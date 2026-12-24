@@ -24,35 +24,35 @@ try_it:
 quiz:
   - q: "Why are weights initialised with a standard deviation near 1/√fan_in rather than 1?"
     options:
-      - "So the variance of each layer's output stays roughly the same as its input, instead of growing with the number of inputs"
       - "Because smaller numbers use less memory"
       - "So that all neurons start identical"
       - "To make the loss start at zero"
-    answer: 0
+      - "So the variance of each layer's output stays roughly the same as its input, instead of growing with the number of inputs"
+    answer: 3
     why: "A neuron adds up fan-in products, so its output variance grows with fan-in unless each weight is scaled down. Starting all weights identical would be harmful: neurons would learn the same thing."
   - q: "Which normalisation do transformers normally use, and why?"
     options:
       - "BatchNorm, because it averages over the batch for stable statistics"
-      - "LayerNorm (or a close relative), because it works per example and does not depend on batch size or sequence padding"
       - "None, because attention is already normalised"
+      - "LayerNorm (or a close relative), because it works per example and does not depend on batch size or sequence padding"
       - "BatchNorm, because language data has fixed shapes"
-    answer: 1
+    answer: 2
     why: "LayerNorm uses statistics inside one example, so it behaves the same in training and generation and with any batch size. BatchNorm depends on other examples in the batch, which is awkward for variable-length text."
   - q: "What does a residual connection do for gradients?"
     options:
       - "It multiplies every gradient by the learning rate"
       - "It removes the need for backprop"
-      - "It stops gradients from reaching early layers"
       - "It gives gradients a direct path back, because the derivative of x + f(x) always contains a 1"
-    answer: 3
+      - "It stops gradients from reaching early layers"
+    answer: 2
     why: "The shortcut adds 1 to the local derivative, so even if f's gradient is tiny the signal still reaches earlier layers. It does not replace backprop, and it helps rather than blocks gradient flow."
   - q: "A run is mostly fine, but occasionally one batch causes a huge gradient and the loss jumps. Which tool targets this directly?"
     options:
       - "A bigger network"
-      - "Gradient clipping, which rescales the gradient when its norm exceeds a limit"
       - "Removing the optimiser"
+      - "Gradient clipping, which rescales the gradient when its norm exceeds a limit"
       - "Training for more epochs"
-    answer: 1
+    answer: 2
     why: "Clipping caps the size of any one update without changing its direction. More epochs or a bigger model would not stop a single bad batch from throwing the weights off."
 go_deeper:
   - { title: "Dive into Deep Learning: Numerical stability and initialisation", url: "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html", why: "the variance derivation with plots" }

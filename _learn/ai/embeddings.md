@@ -25,34 +25,34 @@ quiz:
   - q: "A vocabulary has 10,000 words. Why is a one-hot vector a poor representation of meaning?"
     options:
       - "It is too short to hold a word"
-      - "Every pair of different words is equally far apart, so 'cat' is no closer to 'dog' than to 'tax'"
       - "It contains decimal numbers, which models cannot use"
+      - "Every pair of different words is equally far apart, so 'cat' is no closer to 'dog' than to 'tax'"
       - "It can only represent nouns"
-    answer: 1
+    answer: 2
     why: "Any two different one-hot vectors have a dot product of 0, so they look equally unrelated. The tempting answer about length is wrong: one-hot vectors are actually very long (10,000 slots); the problem is that they carry no similarity."
   - q: "Two embeddings point in exactly the same direction, but one is three times longer. What is their cosine similarity?"
     options:
       - "3"
-      - "0"
       - "1"
+      - "0"
       - "0.33"
-    answer: 2
+    answer: 1
     why: "Cosine divides out the lengths, so only direction matters, and the same direction gives 1. The raw dot product would be three times larger, which is why cosine is preferred when lengths vary."
   - q: "What is an embedding layer in a neural network, mechanically?"
     options:
-      - "A row lookup in a matrix of learnable parameters, equivalent to multiplying a one-hot vector by that matrix"
       - "A fixed dictionary written by linguists"
+      - "A row lookup in a matrix of learnable parameters, equivalent to multiplying a one-hot vector by that matrix"
       - "A layer that compresses a sentence into one word"
       - "A step that only runs after training has finished"
-    answer: 0
+    answer: 1
     why: "The rows start random and are updated by backpropagation like any other weights. They are not hand-written, which is the common misconception, and they exist during training, not only after it."
   - q: "You search a database of support articles by embedding the question and finding the nearest article vectors. What can this find that keyword search often misses?"
     options:
-      - "Articles that contain the exact words typed"
       - "Articles that mean the same thing in different words, such as 'refund' versus 'get my money back'"
+      - "Articles that contain the exact words typed"
       - "Articles written after the model was trained"
       - "Articles in any language, always perfectly"
-    answer: 1
+    answer: 0
     why: "Embeddings place paraphrases near each other, so similarity search matches meaning. Exact-word matching is what keyword search already does well. Cross-language matching works only for models trained to support it, and never perfectly."
 go_deeper:
   - { title: "Vector search for RAG: pgvector vs MongoDB Atlas vs a vector database", url: "/blog/2026/11/vector-search-pgvector-vs-mongodb-atlas-vs-vector-database/", why: "how embeddings are stored and searched in production" }

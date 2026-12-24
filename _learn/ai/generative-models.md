@@ -24,19 +24,19 @@ try_it:
 quiz:
   - q: "What is the key difference between a discriminative and a generative model?"
     options:
-      - "Generative models need no data"
       - "A discriminative model maps inputs to labels, while a generative model learns to produce new examples of the data"
+      - "Generative models need no data"
       - "Discriminative models cannot be neural networks"
       - "Generative models can only handle images"
-    answer: 1
+    answer: 0
     why: "Discriminative models learn p(label | input), such as 'is this a cat?'. Generative models learn the data itself, so they can sample new items. Generative models also work for text, audio, code and more, not just images."
   - q: "Why is a plain autoencoder usually a poor generator if you decode a random latent vector?"
     options:
       - "It cannot compress images"
       - "Its decoder has no weights"
-      - "It only produces black images"
       - "Its latent space can have gaps, so random points may decode into nonsense"
-    answer: 3
+      - "It only produces black images"
+    answer: 2
     why: "A plain autoencoder is only trained to reconstruct what it has seen, so nothing keeps the latent space smooth. A variational autoencoder adds a penalty that encourages a continuous, well-behaved space that you can sample from."
   - q: "In a diffusion model, what is the neural network usually trained to do?"
     options:

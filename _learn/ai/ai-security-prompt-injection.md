@@ -26,18 +26,18 @@ quiz:
   - q: "Why can't a model reliably separate your instructions from instructions inside a document it is summarising?"
     options:
       - "The document is encrypted"
-      - "Both arrive as tokens in one context, and the model has no hard boundary between them"
       - "Models only follow the last instruction"
+      - "Both arrive as tokens in one context, and the model has no hard boundary between them"
       - "System prompts are not read by the model"
-    answer: 1
+    answer: 2
     why: "Instructions and data share one stream of tokens. Training can make the model prefer the developer's instructions, but there is no enforced separation, unlike a SQL parameter. The idea that the model follows only the last instruction is a simplification that is often false."
   - q: "An assistant can read private files and browse the web, but it cannot send anything anywhere. Which leg of the lethal trifecta is missing?"
     options:
       - "Access to private data"
-      - "Exposure to untrusted content"
       - "A way to communicate externally"
+      - "Exposure to untrusted content"
       - "None, all three are present"
-    answer: 2
+    answer: 1
     why: "Browsing is untrusted content, files are private data, and without an outward channel a successful injection cannot exfiltrate. Be careful: rendering a link or image from model output can itself be an outward channel."
   - q: "Which defence still helps when the attacker's injection fully succeeds in steering the model?"
     options:
@@ -51,9 +51,9 @@ quiz:
     options:
       - "20 attacks is too many"
       - "Filters can never block anything"
-      - "A fixed test set does not model an attacker who adapts to your defence"
       - "Injection only matters for open models"
-    answer: 2
+      - "A fixed test set does not model an attacker who adapts to your defence"
+    answer: 3
     why: "Published research found adaptive attackers bypassed most of the defences tested. A static list measures yesterday's attacks. Tests are still worth running as regressions, but they do not prove safety."
 go_deeper:
   - { title: "The Attacker Moves Second (arXiv 2510.09023)", url: "https://arxiv.org/abs/2510.09023", why: "the paper that tested twelve published defences with adaptive attacks" }
