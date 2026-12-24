@@ -3,7 +3,7 @@ layout: post
 title: "AI metadata in AEM Assets in 2026: Brand-Aware Metadata, Smart Tags and Content Hub AI Search, and what to govern"
 seo_title: "AI Metadata in AEM Assets: Brand-Aware Metadata and Smart Tags"
 description: "How AI metadata works in AEM Assets in late 2026: Smart Tags, Brand-Aware Metadata and Content Hub AI Search, their documented limits, and the governance to set up first."
-ai_summary: "AEM Assets now has three AI layers that do different jobs. Smart Tags are provisioned by default and add generic keywords with confidence scores for images, video and text assets. Brand-Aware Metadata (BAM), listed as generally available in the current Cloud Service release notes, fills your own metadata properties from prompts, referenced properties and controlled vocabulary, applied through processing profiles. Content Hub AI Search adds a vector-based semantic search to the keyword search. Adobe documents the limits: BAM evaluates images only, overwrites existing values in its target properties, uses a general-purpose model, does not apply governance Brand Guidelines automatically, and consumes credits per generation. Reprocessing an asset re-runs these steps, so moderated Smart Tags are lost and BAM values are overwritten. The practical approach is to design the metadata model and tag hierarchy first, write one prompt per property, validate on a sample of about 20 assets, review low-confidence results, get sign-off, then scale."
+ai_summary: "AEM Assets now has three AI layers that do different jobs, plus a fourth, lighter one, AI-generated metadata. Smart Tags are provisioned by default and add generic keywords with confidence scores for images, video and text assets. Brand-Aware Metadata (BAM), generally available since release 2026.11.0 (19 November 2026), fills your own metadata properties from prompts, referenced properties and controlled vocabulary, applied through processing profiles. AI-generated metadata adds a title, description and keywords on upload, and Content Hub AI Search adds a vector-based semantic search to the keyword search (limited availability in 2026.9, generally available in 2026.10). Adobe documents the limits: BAM evaluates images only, overwrites existing values in its target properties, uses a general-purpose model, does not apply governance Brand Guidelines automatically, and consumes credits per generation. Reprocessing an asset re-runs these steps, so moderated Smart Tags are lost and BAM values are overwritten. The practical approach is to design the metadata model and tag hierarchy first, write one prompt per property, validate on a sample of about 20 assets, review low-confidence results, get sign-off, then scale."
 date: 2026-12-08 10:00:00 +0530
 category: aem-assets
 tags: [AEM Assets, AI, Metadata, Brand-Aware Metadata, Smart Tags, Content Hub, Governance]
@@ -11,9 +11,9 @@ tags: [AEM Assets, AI, Metadata, Brand-Aware Metadata, Smart Tags, Content Hub, 
 
 Every DAM programme I review has the same metadata problem. The library has hundreds of thousands of assets, a metadata schema with forty fields, and a librarian team that has time to fill in four of them. The business case for AI metadata writes itself.
 
-What does not write itself is the operating model. AEM Assets now has three AI features that touch metadata, they run at different points, they overwrite different things, and one careless "reprocess folder" click can reset weeks of human curation. In 2026 the technology is the easy part. The difficult part is deciding what the machine may write, what a person must check, and how you prove the result is good enough.
+What does not write itself is the operating model. AEM Assets now has three main AI features that touch metadata, they run at different points, they overwrite different things, and one careless "reprocess folder" click can reset weeks of human curation. In 2026 the technology is the easy part. The difficult part is deciding what the machine may write, what a person must check, and how you prove the result is good enough.
 
-This post maps the three layers, sets out the limits Adobe documents, explains how they interact, and gives you a rollout plan with a quality gate. For the mechanics of enabling each feature, the [smart tags and AI enrichment lesson]({{ '/learn/assets/smart-tags-and-ai-enrichment/' | relative_url }}) is the how-to; this is the decision and governance view. The broader product map is in [AI in AEM in 2026: what's real, what's useful and what to wait for]({{ '/blog/2026/11/ai-in-aem-what-is-real-what-is-useful/' | relative_url }}), and I do not repeat it here.
+This post maps the three layers (and a fourth, smaller one), sets out the limits Adobe documents, explains how they interact, and gives you a rollout plan with a quality gate. For the mechanics of enabling each feature, the [smart tags and AI enrichment lesson]({{ '/learn/assets/smart-tags-and-ai-enrichment/' | relative_url }}) is the how-to; this is the decision and governance view. The broader product map is in [AI in AEM in 2026: what's real, what's useful and what to wait for]({{ '/blog/2026/11/ai-in-aem-what-is-real-what-is-useful/' | relative_url }}), and I do not repeat it here.
 
 <nav class="toc" aria-label="Contents" markdown="1">
 **Contents**
@@ -26,8 +26,8 @@ This post maps the three layers, sets out the limits Adobe documents, explains h
 
 ## TL;DR
 
-- **There are three AI layers, with three different jobs.** Smart Tags describe what is visible. Brand-Aware Metadata (BAM) fills *your* fields from prompts and context. AI Search in Content Hub retrieves assets by meaning.
-- **BAM is generally available in the current release notes.** It was listed as a beta in the 2026.9.0 notes and as generally available in the current ones. Your environment still needs it enabled.
+- **There are three main AI layers, with three different jobs, and a fourth small one.** Smart Tags describe what is visible. Brand-Aware Metadata (BAM) fills *your* fields from prompts and context. AI Search in Content Hub retrieves assets by meaning. AI-generated metadata (title, description, keywords) feeds that search.
+- **BAM has been generally available since release 2026.11.0 (19 November 2026).** It was a beta in the 2026.9.0 and 2026.10.0 notes. The current notes (2026.12.0) no longer list it, so cite the 2026.11.0 notes. Your environment still needs it enabled.
 - **Know the documented limits.** BAM evaluates images only, **overwrites** existing values in its target properties, uses a general-purpose model, does not apply governance Brand Guidelines automatically and consumes credits for each generation.
 - **Reprocessing is not harmless.** It re-runs processing. Moderated Smart Tags are not retained, and BAM values are overwritten.
 - **Design the metadata model first.** Controlled vocabularies, scoped tag hierarchies and a schema in the Admin view are inputs to BAM, not things it fixes.
@@ -41,7 +41,7 @@ This post maps the three layers, sets out the limits Adobe documents, explains h
 | **Job** | Generic keywords that describe the asset | Values for your own metadata properties | Find assets by meaning and intent |
 | **Reads** | The asset content (images, text, video) | The image, file name and path, brand prompt, referenced properties | Metadata text, turned into embeddings |
 | **Writes** | Smart Tags with confidence scores | Properties you choose: alt text, product attributes, classification, region, language | Nothing; it changes retrieval |
-| **Enabled how** | Provisioned automatically on Cloud Service | Enabled for your environment, then configured with prompts and processing profiles | Admin toggle in Content Hub configuration |
+| **Enabled how** | Provisioned automatically on Cloud Service | Enabled for your environment, then configured with prompts and processing profiles | Choose AI Search or Keyword on the Search tab of the Content Hub configurations, then save |
 | **Existing assets** | Not tagged until reprocessed | Applied by reprocessing a folder | Applies to search, no reprocessing of binaries needed |
 | **Main risk** | Generic or off-brand tags | Wrong values written over good ones | Weak metadata gives weak semantic results |
 
@@ -59,6 +59,14 @@ What the documentation says that matters for operations:
 - **Adobe asks you to review them.** The documentation says to check that generated tags conform to your brand and its values.
 
 Smart Tags are good at *generic* discovery: "mountain", "person", "coffee". They are not good at *your* vocabulary, which is why BAM exists.
+
+## AI-generated metadata: the fourth layer
+
+There is a smaller feature that is easy to miss. AI-generated metadata creates a title, a description and keywords for an uploaded asset. After processing, you find them on the **AI-Generated** tab of the asset properties, where you can add your own keywords. Adobe's page (updated 9 October 2026) describes it as an enhancement of Smart Tags, and administrators can switch it off for an environment or a folder.
+
+It matters for search. Adobe's search documentation (updated 4 November 2026) says the AI-generated values, stored as `autogen:title`, `autogen:description` and `autogen:subject`, are used first, then the human-curated `dc:title`, `dc:description` and `dc:subject`, with the file name and Smart Tags as a fallback. So the machine-written text can shape what AI Search finds, before your librarians' fields are read.
+
+How it differs from BAM: it writes generic descriptive text into its own properties, with no prompts, brand context or controlled vocabulary. BAM writes your fields. If you use both, decide which one owns each searchable field.
 
 ## Brand-Aware Metadata: your fields, written by a model
 
@@ -100,7 +108,7 @@ The diagram earlier is the model I use with clients. Reprocessing re-runs steps 
 1. **Smart Tags regenerate.** Any moderation you did, such as removing a bad tag or promoting a good one, is lost.
 2. **BAM values are rewritten.** If the prompt changed since the last run, the values change. If it did not, the model may still produce slightly different output, because generation is not deterministic. Adobe notes that its example outputs can vary for that reason.
 3. **Human edits to BAM's target properties are overwritten.** A person who corrected an alt text yesterday will see it replaced today.
-4. **Load goes up.** Metadata writeback and asset microservices are resource-intensive at scale, and Adobe recommends planning bulk metadata operations for lean usage periods.
+4. **Load goes up.** Metadata writeback and asset microservices are resource-intensive at scale, and Adobe's metadata import and export documentation says that updating metadata for many assets at once can be resource-intensive, because of writeback through the asset microservices, and advises planning such operations for times of light load. That page covers bulk metadata updates in general rather than BAM, so treat it as the nearest source.
 
 So the first governance rule is procedural: **reprocessing is a controlled change, not a housekeeping click.** Limit who can trigger it, scope it to folders with a processing profile that matches the intent, and record what was run and why.
 
@@ -121,7 +129,7 @@ I sort fields into four groups.
 | **Needs business context** | Campaign, product line, region, activity | BAM with brand prompt and referenced properties, plus a review gate |
 | **Carries legal or reputational weight** | Usage rights, licence, talent release, expiry | People, or an authoritative upstream system. Not AI |
 
-The last row is the one to defend in the room. Expiry and rights metadata drive what gets published, so an AI guess there is a compliance risk, not a convenience. The [expiry and rights lesson]({{ '/learn/assets/expiry-and-rights-management/' | relative_url }}) explains why.
+The last row is the one to defend in the room. Expiry and rights metadata drive what gets published, so an AI guess there is a compliance risk, not a convenience. Adobe now also offers an AI-powered Digital Rights Management service that extracts usage rights from licence documents into metadata. Adobe's notes disagree on its status: the 2026.11.0 notes list it as generally available, while the current 2026.12.0 notes list it as limited availability for selected customers in North America. Treat it as AI-assisted extraction, with a named person approving every value before it drives publishing or expiry. It does not change the rule that people or a system of record own these fields. The [expiry and rights lesson]({{ '/learn/assets/expiry-and-rights-management/' | relative_url }}) explains why.
 
 ### 2. Scope your tag hierarchies
 
@@ -183,7 +191,7 @@ These figures come from the usual formula n = z squared times p(1-p) divided by 
 | Alt text | Reviewed sample passes brand and accessibility review | Tighten the brand prompt; keep a human review for hero assets |
 | Controlled-vocabulary classification | High agreement with human labels on the sample | Add value definitions for the confused pairs |
 | Region or campaign from context | Near-perfect, because it depends on inputs you control | Fix the inputs (folder, brief) before the prompt |
-| Rights and expiry | Not generated by AI | Keep human or system-of-record ownership |
+| Rights and expiry | AI may extract from licence documents, but a person approves | Keep human or system-of-record ownership |
 
 **Step 5: get sign-off.** Adobe points out that approval of AI usage is frequently the real gate on going live. Plan it as a task with an owner and a date: legal, brand, accessibility and privacy all have a view.
 
@@ -191,15 +199,15 @@ These figures come from the usual formula n = z squared times p(1-p) divided by 
 
 ## Search: AI Search is only as good as the metadata it reads
 
-Content Hub AI Search, listed among the 2026.9.0 features, understands the meaning and intent behind queries rather than relying only on exact keyword matches. Adobe's search documentation describes it as a **hybrid**: the keyword (lexical) search is augmented with a vector-based semantic search, so enabling it adds results and never reduces the number returned. The embeddings are multilingual, and administrators can switch between AI Search and keyword search in the Content Hub configuration.
+Content Hub AI Search was listed as limited availability in the 2026.9.0 release notes and became generally available in 2026.10.0 (October 2026). It understands the meaning and intent behind queries rather than relying only on exact keyword matches. Adobe's search documentation describes it as a **hybrid**: the keyword (lexical) search is augmented with a vector-based semantic search, so enabling it adds results and never reduces the number returned. The embeddings are multilingual, and you can switch between AI Search and keyword search on the Search tab of the Content Hub configurations (Adobe's Content Hub search page says it needs release 25520 or later and is rolled out in phases).
 
 Three practical points:
 
-1. **It reads your metadata.** The embeddings are built from metadata fields. If those fields are empty, wrong or full of internal codes, semantic search inherits the problem. That is the strongest argument for the metadata work above: BAM improves AI Search indirectly.
-2. **Do not oversell typo tolerance or multilingual search.** An Adobe knowledge-base article states that AI Search uses semantic matching and does not guarantee typo correction or identical results for misspelled queries, and that multilingual search is partially supported. The advice is to use correctly spelled, descriptive terms and to use keyword search for exact metadata matching.
+1. **It reads your metadata.** The embeddings are built from metadata fields, starting with the AI-generated ones described above. If those fields are empty, wrong or full of internal codes, semantic search inherits the problem. That is the strongest argument for the metadata work above: BAM improves AI Search indirectly.
+2. **Do not oversell typo tolerance or multilingual search.** Adobe's sources differ. The Content Hub search page (updated 7 December 2026) lists "interprets typos and spelling errors" and multilingual search as benefits. The Content Hub What's new page also mentions misspellings and synonyms. An Adobe knowledge-base article (30 September 2026) states that AI Search uses semantic matching and does not guarantee typo correction or identical results for misspelled queries, and that multilingual search is partially supported. The advice there is to use correctly spelled, descriptive terms and to use keyword search for exact metadata matching. I read the benefit lists as the intent and the knowledge-base article as the caution, and I keep the golden query test below either way.
 3. **Test with a golden query set.** Collect 30 to 50 real queries from your users, record the expected assets, and compare keyword and AI results before you turn it on for everyone. Include misspellings and non-English terms, because those are where users will notice differences.
 
-Content Hub and sharing are the subject of a later post, [Content Hub vs Brand Portal vs Assets view]({{ '/blog/2026/12/content-hub-vs-brand-portal-vs-assets-view-sharing-assets-outside-the-dam/' | relative_url }}).
+Content Hub and sharing are the subject of a separate post, [Content Hub vs Brand Portal vs Assets view]({{ '/blog/2026/12/content-hub-vs-brand-portal-vs-assets-view-sharing-assets-outside-the-dam/' | relative_url }}).
 
 ## Governance and risk
 
@@ -231,7 +239,7 @@ The durations are my planning assumptions from past projects, not Adobe figures.
 | You only need generic discovery on a new library | Smart Tags, with moderation understood to be lost on reprocess |
 | The field needs your brand voice or vocabulary | BAM with a brand prompt and controlled vocabulary |
 | The correct answer depends on information outside the image | BAM with referenced properties, and an explicit "trust the image" rule |
-| The field affects rights, expiry or compliance | A person or system of record |
+| The field affects rights, expiry or compliance | A person or system of record; AI-assisted extraction only with human approval |
 | Users search in several languages or by concept | AI Search, plus a golden query test and a keyword fallback |
 | You must keep existing human values | A separate target property, or a prompt that returns existing plus new values |
 
@@ -262,6 +270,9 @@ If you are planning AI metadata for a large DAM and want an independent view of 
 - [Smart Tags for AEM Assets](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/manage/smart-tags) (Adobe Experience League)
 - [Understanding AEM Assets search](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/manage/full-text-search) (Adobe Experience League)
 - [Typo tolerance and multilingual search in AEM Content Hub AI Search](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-47405) (Adobe knowledge base)
+- [2026.11.0 release notes for Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0) (Adobe Experience League; Brand-Aware Metadata and AI-powered DRM under generally available features)
+- [Enhance content discovery with AI-generated metadata](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/manage/enhance-content-discovery-with-ai-generated-metadata) (Adobe Experience League)
+- [Search assets in Content Hub](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-hub/search-assets-content-hub) (Adobe Experience League)
 - [2026.9.0 release notes for Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-9-0) (Adobe Experience League)
-- [Current release notes for Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current) (Adobe Experience League)
+- [Current release notes for Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current) (Adobe Experience League; 2026.12.0, AI-powered DRM as limited availability)
 - [Import and export asset metadata in bulk](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/admin/metadata-import-export) (Adobe Experience League)
