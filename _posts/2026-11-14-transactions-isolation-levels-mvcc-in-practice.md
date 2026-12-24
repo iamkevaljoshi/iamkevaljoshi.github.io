@@ -65,13 +65,13 @@ Notice that lost update and write skew aren't in the standard's table at all. Th
 | Repeatable Read | Snapshot isolation: one snapshot per transaction, no phantoms; concurrent update raises a serialization error | **Default.** Snapshot for plain reads; locking reads and updates see the latest committed row; next-key locks | Not supported |
 | Serializable | True serializability via SSI; may raise serialization errors | Repeatable Read, with plain `SELECT` turned into locking reads when autocommit is off | Transaction-level snapshot; `ORA-08177` on conflicting update; write skew still possible |
 
-Sources: [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [InnoDB transaction isolation levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html), and Oracle's [data concurrency and consistency](https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/data-concurrency-and-consistency.html) chapter.
+Sources: [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [InnoDB transaction isolation levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html), and Oracle's [data concurrency and consistency](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html) chapter.
 
 Three behaviours in that table cause most of the surprises.
 
 ### PostgreSQL Repeatable Read fails fast
 
-In Postgres, if two Repeatable Read transactions update the same row, the second one to commit gets an error:
+In Postgres, if two Repeatable Read transactions update the same row, the second transaction's `UPDATE` fails once the first one has committed. The error appears on that `UPDATE` statement, not at `COMMIT`, and the transaction is then aborted until you roll it back:
 
 ```text
 ERROR:  could not serialize access due to concurrent update
@@ -114,7 +114,7 @@ All three relational engines use multi-version concurrency control. Readers see 
 | Symptom of long transactions | Table and index bloat; in extremes, transaction ID wraparound risk | Growing history list length; slower reads walking undo chains | `ORA-01555: snapshot too old` for long queries |
 | What to monitor | Dead tuples, `age(datfrozenxid)`, oldest `xact_start` in `pg_stat_activity` | `History list length` in `SHOW ENGINE INNODB STATUS` | Undo usage, `UNDO_RETENTION` vs longest query |
 
-The practical lesson is the same everywhere: **a transaction left open is not free.** An idle-in-transaction connection from a forgotten debugging session, or a batch job that opens a transaction and then calls a slow external API, will hold back cleanup for the whole database. In Postgres I always set `idle_in_transaction_session_timeout`, and on every engine I alert on the age of the oldest open transaction.
+The practical lesson is the same everywhere: **a transaction left open is not free.** An idle-in-transaction connection from a forgotten debugging session, or a batch job that opens a transaction and then calls a slow external API, will hold back cleanup for the whole database. In Postgres I always set `idle_in_transaction_session_timeout`, and on every engine I alert on the age of the oldest open transaction. Once bloat has built up, PostgreSQL 19 adds `REPACK (CONCURRENTLY)`, which can reclaim the space and reorder a table without blocking reads or writes. It replaces `VACUUM FULL` and `CLUSTER` for that job, though both remain available ([release announcement](https://www.postgresql.org/about/news/postgresql-19-released-3449/)). It doesn't fix the long transaction that caused the bloat.
 
 ## Preventing lost updates: three patterns
 
@@ -304,7 +304,7 @@ Reading query plans is the natural next step once your transactions are correct:
 
 - [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) (PostgreSQL documentation)
 - [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) (MySQL 8.4 Reference Manual)
-- [Data Concurrency and Consistency](https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/data-concurrency-and-consistency.html) (Oracle Database Concepts)
+- [Data Concurrency and Consistency](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html) (Oracle Database Concepts)
 - [Transactions](https://www.mongodb.com/docs/manual/core/transactions/), [Read Concern](https://www.mongodb.com/docs/manual/reference/read-concern/) and [Write Concern](https://www.mongodb.com/docs/manual/reference/write-concern/) (MongoDB manual)
 - [Oak: Dos and Don'ts](https://jackrabbit.apache.org/oak/docs/dos_and_donts.html) (Apache Jackrabbit Oak)
 - [Serializable Snapshot Isolation](https://wiki.postgresql.org/wiki/SSI) (PostgreSQL wiki)

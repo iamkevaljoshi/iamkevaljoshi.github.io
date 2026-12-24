@@ -66,7 +66,8 @@ My recommendation for almost every application: **cache-aside with a TTL, delete
 ### Cache-aside in code
 
 ```python
-import json, random, time, redis
+import json, random, time, uuid, redis
+from decimal import Decimal
 
 r = redis.Redis(host="cache", port=6379, socket_timeout=0.05)
 
@@ -170,26 +171,54 @@ A **cache stampede** (or dogpile) happens when a hot key expires and hundreds of
 **2. Single-flight (a short lock).** Only one request recomputes; the others wait briefly or get the stale value.
 
 ```python
+# Delete the lock only if it is still ours (compare-and-delete, atomic in Redis)
+RELEASE_LOCK = """
+if redis.call('get', KEYS[1]) == ARGV[1] then
+    return redis.call('del', KEYS[1])
+end
+return 0
+"""
+
+def cache_get(key):
+    try:
+        value = r.get(key)
+        return None if value is None else json.loads(value)
+    except redis.RedisError:
+        return None  # treat a cache failure as a miss
+
 def get_with_lock(key, loader, ttl=300, lock_ttl=10):
-    value = r.get(key)
+    value = cache_get(key)
     if value is not None:
-        return json.loads(value)
+        return value
     lock_key = f"lock:{key}"
-    if r.set(lock_key, "1", nx=True, ex=lock_ttl):   # we won: recompute
+    token = uuid.uuid4().hex                          # identifies this worker's lock
+    try:
+        won = r.set(lock_key, token, nx=True, ex=lock_ttl)
+    except redis.RedisError:
+        return loader()                               # cache down: go to the database
+    if won:                                           # we won: recompute
         try:
             data = loader()
-            r.set(key, json.dumps(data), ex=ttl + random.randint(0, 60))
+            try:
+                r.set(key, json.dumps(data), ex=ttl + random.randint(0, 60))
+            except redis.RedisError:
+                pass
             return data
         finally:
-            r.delete(lock_key)
+            try:
+                r.eval(RELEASE_LOCK, 1, lock_key, token)
+            except redis.RedisError:
+                pass                                  # the lock expires by itself
     # someone else is recomputing: wait briefly, then retry the cache
     for _ in range(20):
         time.sleep(0.05)
-        value = r.get(key)
+        value = cache_get(key)
         if value is not None:
-            return json.loads(value)
+            return value
     return loader()  # give up waiting; protect latency over the database
 ```
+
+The token and the compare-and-delete matter. If the loader runs longer than `lock_ttl`, the lock expires and another worker takes it; a plain `r.delete(lock_key)` would then remove that worker's lock. Comparing the token first means you only ever delete your own. For a lock that protects something more critical than a cache refill, read the Redis documentation on distributed locks and its caveats.
 
 Inside one JVM, Caffeine's `LoadingCache` gives you single-flight per key for free; use it as a small first-level cache in front of Redis for the hottest keys.
 

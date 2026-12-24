@@ -224,7 +224,7 @@ db.createCollection("orders", {
       properties: {
         status: { enum: ["PENDING", "PAID", "SHIPPED", "CANCELLED"] },
         lines: { bsonType: "array", minItems: 1, maxItems: 500 },
-        schemaVersion: { bsonType: "int", minimum: 1 }
+        schemaVersion: { bsonType: ["int", "long"], minimum: 1 }
       }
     }
   },
@@ -233,7 +233,7 @@ db.createCollection("orders", {
 })
 ```
 
-Note the `maxItems` on `lines`. A validator is the cheapest place to enforce that an array stays bounded. When you're migrating an existing collection, start with `validationAction: "warn"`, read the logs, fix the data, then switch to `"error"`.
+Note the `maxItems` on `lines`. Also note that `schemaVersion` accepts both `int` and `long`: some drivers write small integers as 64-bit values, and a validator that allows only `int` would then reject them (`bsonType` accepts an array of types, per the [`$jsonSchema` reference](https://www.mongodb.com/docs/manual/reference/operator/query/jsonSchema/)). A validator is the cheapest place to enforce that an array stays bounded. When you're migrating an existing collection, start with `validationAction: "warn"`, read the logs, fix the data, then switch to `"error"`.
 
 ## Worked example: a product catalogue
 

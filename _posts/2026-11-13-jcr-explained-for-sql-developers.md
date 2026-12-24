@@ -229,7 +229,7 @@ These are the places where SQL intuition actively misleads, in the order I see t
 | "Schema migrations are DDL." | There's no DDL. Migrations rewrite content. | Version components, migrate content with jobs, keep models tolerant of old shapes. |
 | "Same-name rows are normal." | Same-name siblings are deprecated in Oak. | Give every node a unique name. |
 
-The second row deserves emphasis. `nt:unstructured` children are **orderable**, which means Oak keeps the order of child names. Oak's own documentation warns that a node with very many orderable children can hit the MongoDB 16 MB document limit on the document node store. Adobe's guidance is to use unordered types such as `sling:Folder` or `oak:Unstructured` for large sets of siblings where order doesn't matter. I cover the storage side in the [Oak storage post]({{ '/blog/2026/11/oak-storage-tarmk-mongomk-aem-cloud-service/' | relative_url }}).
+The second row deserves emphasis. `nt:unstructured` children are **orderable**, which means Oak keeps the order of child names. Oak's own documentation warns that a node with very many orderable children can hit the MongoDB 16 MiB document limit on the document node store. Adobe's guidance is to use unordered types such as `sling:Folder` or `oak:Unstructured` for large sets of siblings where order doesn't matter. I cover the storage side in the [Oak storage post]({{ '/blog/2026/11/oak-storage-tarmk-mongomk-aem-cloud-service/' | relative_url }}).
 
 ## Common mistakes
 

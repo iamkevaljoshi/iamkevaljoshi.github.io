@@ -181,7 +181,7 @@ db.articles.aggregate([
 
 - **Questions you didn't design for.** "Articles by authors who also wrote about product X" is an aggregation pipeline you write later and index for later.
 - **Shared data.** Duplication means fan-out updates, and your application code, not the database, owns their consistency.
-- **Unbounded growth.** Embedding comments or view events in the article document hits the **16 MB BSON document limit** eventually and slows every read long before that. Unbounded arrays belong in their own collection. I cover the patterns in [MongoDB schema design for relational developers]({{ '/blog/2026/11/mongodb-schema-design-for-relational-developers/' | relative_url }}).
+- **Unbounded growth.** Embedding comments or view events in the article document hits the **16 MiB BSON document limit** eventually and slows every read long before that. Unbounded arrays belong in their own collection. I cover the patterns in [MongoDB schema design for relational developers]({{ '/blog/2026/11/mongodb-schema-design-for-relational-developers/' | relative_url }}).
 
 ## Model 3: JCR (AEM with Content Fragments)
 
@@ -291,7 +291,7 @@ That's not polyglot persistence for its own sake. Each store is there because it
 | Normalising content into dozens of tables | SQL | Every article render is a ten-way join; every new component a migration | Keep editorial content in a CMS, or store the component body as `jsonb` |
 | Building versioning and workflow by hand in SQL | SQL | Months of effort to recreate a CMS badly | Use a CMS for editorial content |
 | Embedding shared, frequently changing data | MongoDB | Fan-out updates, stale copies | Reference it; embed only stable summary fields |
-| Embedding unbounded arrays | MongoDB | Documents grow towards 16 MB; reads slow down | Separate collection, indexed by parent ID |
+| Embedding unbounded arrays | MongoDB | Documents grow towards 16 MiB; reads slow down | Separate collection, indexed by parent ID |
 | Moving or deleting JCR content with scripts | JCR | Broken path references across the site | Use AEM's move with reference adjustment, or check references first |
 | Choosing one database for everything | All | The model fits one kind of data and fights the rest | Match each kind of data to its writer and its read pattern |
 
