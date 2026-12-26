@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Capstone: build, launch and monitor a small site"
 seo_title: "Capstone: build, launch and monitor a small site"
 description: "A hands-on project: plan, build, index, test, launch and monitor a small Edge Delivery Services site, with a clear definition of done to self-assess against."

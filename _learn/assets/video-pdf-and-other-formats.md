@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Video, PDF and other formats"
 description: "How AEM Assets as a Cloud Service handles video, PDF, Office files and design files such as PSD and InDesign, and what to check before relying on a format."
 track: assets

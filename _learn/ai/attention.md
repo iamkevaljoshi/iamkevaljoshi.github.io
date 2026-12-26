@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Attention: letting tokens look at each other"
 description: "Queries, keys and values, scaled dot-product attention worked on three tokens, causal masking, multiple heads, and why attention cost grows with length squared."
 track: ai

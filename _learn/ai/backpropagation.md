@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Backpropagation: the chain rule on a graph"
 description: "How a network computes the slope of its loss with respect to every weight, by multiplying local derivatives backwards through a computational graph."
 track: ai

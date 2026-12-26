@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "From base model to assistant: instruction tuning"
 seo_title: "From base model to assistant: instruction tuning"
 description: "Why a freshly pretrained model rambles instead of answering, and how supervised fine-tuning on prompt and response pairs turns it into an assistant."

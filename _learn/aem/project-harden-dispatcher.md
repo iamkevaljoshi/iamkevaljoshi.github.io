@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: harden and tune a Dispatcher configuration"
 seo_title: "Project: harden and tune a Dispatcher configuration"
 description: "A hands-on project: start from the Dispatcher SDK defaults, probe the filters for gaps, fix the findings, add caching rules and validate the configuration."

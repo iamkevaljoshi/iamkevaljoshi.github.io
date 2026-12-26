@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Tensors and PyTorch: thinking in shapes"
 description: "Tensors, dtype and device, broadcasting and the silent bug it causes, autograd and nn.Module, ending with a short MLP training skeleton for a laptop CPU."
 track: ai

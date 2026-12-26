@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The anatomy of a block"
 description: "What a block is in Edge Delivery Services: a table in a document, a div tree in the page, and a folder with a JS and CSS file. Learn how the three connect."
 track: eds

@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Dynamic Media with OpenAPI"
 description: "What Dynamic Media with OpenAPI capabilities is, how it differs from classic Dynamic Media, how approved assets get delivery URLs, and which caveats to check."
 track: assets

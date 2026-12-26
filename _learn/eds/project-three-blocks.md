@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: build three custom blocks"
 description: "Build a Hero with variants, a Cards block from a list and an Accordion from details, test them with aem up, and finish with a Lighthouse check."
 track: eds

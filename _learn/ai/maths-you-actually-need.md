@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The maths you actually need: vectors, slopes and probabilities"
 seo_title: "The maths you need: vectors, slopes and probabilities"
 description: "The minimum maths for machine learning, with numbers: dot products, matrix-vector products, slopes by nudging, the chain rule, softmax, logs and probabilities."

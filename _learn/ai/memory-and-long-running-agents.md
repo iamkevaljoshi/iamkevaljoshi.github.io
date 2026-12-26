@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Memory, compaction and long-running agents"
 description: "Why a model has no memory beyond its context window, and the techniques that let agents work for hours: notes, compaction, sub-agents and checkpoints."
 track: ai

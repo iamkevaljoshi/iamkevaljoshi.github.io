@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: build a tiny autograd engine and train a network"
 seo_title: "Project: build a tiny autograd engine and train a net"
 description: "Build a scalar autograd engine in pure Python, check its gradients against finite differences, then train a small neural network on XOR with your own code."

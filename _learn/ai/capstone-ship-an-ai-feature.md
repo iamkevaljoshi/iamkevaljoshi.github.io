@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Capstone: design, evaluate and ship an AI feature"
 seo_title: "Capstone: design, evaluate and ship an AI feature"
 description: "Put the course together: write a one-document plan for a policy-question assistant with metric, architecture, eval plan, security review, cost and rollout."

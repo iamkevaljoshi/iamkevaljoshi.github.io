@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Decoration: block JavaScript and CSS"
 description: "How a block's decorate function reshapes its rows into real markup, and how to scope CSS so one block never leaks into another. With a worked cards example."
 track: eds

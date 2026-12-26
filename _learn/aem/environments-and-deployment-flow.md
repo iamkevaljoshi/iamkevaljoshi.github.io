@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Environments and the deployment flow"
 description: "Dev, stage, production and Rapid Development Environments explained: how code moves, why deployments are rolling, and why new code must tolerate old code."
 track: aem

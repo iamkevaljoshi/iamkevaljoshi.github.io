@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "XMP and embedded metadata"
 description: "What XMP, IPTC and EXIF are, how AEM Assets extracts them on upload, and how the optional DAM Metadata Writeback sends edits back into renditions."
 track: assets

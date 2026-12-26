@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Cloud Manager pipelines and quality gates"
 description: "How Cloud Manager turns a Git commit into a running AEM environment: pipeline types, what each deploys, the quality gates that stop bad code, and approvals."
 track: aem

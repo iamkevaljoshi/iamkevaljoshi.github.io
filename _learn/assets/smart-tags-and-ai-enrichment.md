@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Smart tags and AI enrichment"
 description: "How smart tags suggest keywords for images, text and video in AEM Assets as a Cloud Service, and how to review and control them without over-trusting AI."
 track: assets

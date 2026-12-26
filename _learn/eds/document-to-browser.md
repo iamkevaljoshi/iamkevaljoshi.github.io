@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "How a page gets from a document to the browser"
 description: "Follow a page from a Word or Google document to preview on .aem.page and live on .aem.live: content bus, code bus, generated markup and block decoration."
 track: eds

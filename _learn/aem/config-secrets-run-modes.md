@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Configuration, secrets and run modes"
 description: "How AEM as a Cloud Service handles OSGi configuration as code, run mode folders, environment variables and secrets, and why passwords never belong in Git."
 track: aem

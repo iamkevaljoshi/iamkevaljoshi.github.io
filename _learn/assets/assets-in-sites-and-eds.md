@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Using assets in Sites and Edge Delivery Services"
 seo_title: "Using assets in Sites and Edge Delivery Services"
 description: "How DAM assets reach pages: the Core Image component, adaptive images, fragments, and images on Edge Delivery Services, with AEM Assets as a possible source."

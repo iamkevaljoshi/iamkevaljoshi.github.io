@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "AI in production: cost, latency, caching and observability"
 seo_title: "AI in production: cost, latency, caching, observability"
 description: "Estimate what an AI feature costs per day, then cut that bill with caching, batching and routing, and watch it with traces, token counts and user feedback."

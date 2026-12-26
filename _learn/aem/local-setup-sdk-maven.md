@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Local setup: the SDK, Maven and your first run"
 description: "Install the AEM as a Cloud Service SDK and Maven, start a local author on port 4502, generate a project from the archetype and deploy it."
 track: aem

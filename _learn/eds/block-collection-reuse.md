@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The Block Collection and reuse"
 description: "Learn what the Block Collection is, how it differs from the boilerplate, and how to copy a block into your project, adapt it and avoid building from scratch."
 track: eds

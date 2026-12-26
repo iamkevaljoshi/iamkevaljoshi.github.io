@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: a published page from a document"
 description: "Create an Edge Delivery Services site from the boilerplate, connect a content source, write a document, then preview and publish it with the Sidekick."
 track: eds

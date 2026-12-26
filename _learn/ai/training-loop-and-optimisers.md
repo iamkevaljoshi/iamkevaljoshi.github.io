@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The training loop: batches, optimisers and learning rates"
 seo_title: "The training loop: batches, optimisers, learning rates"
 description: "The five-step loop that trains every neural network, plus mini-batches, momentum, Adam and AdamW, learning-rate schedules, and how to read a loss curve."

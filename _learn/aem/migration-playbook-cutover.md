@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The migration playbook and cutover"
 description: "The phases of an AEM as a Cloud Service migration, how top-up transfers shrink the content freeze, and how to plan redirects, cutover and rollback."
 track: aem

@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Creative Cloud and Connected Assets"
 description: "How designers use AEM Assets from Photoshop, InDesign and Illustrator, and how Connected Assets lets Sites authors use a remote DAM as the source of truth."
 track: assets

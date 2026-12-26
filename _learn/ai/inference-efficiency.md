@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Inside inference: KV cache, quantisation, mixture of experts and long context"
 seo_title: "Inference: KV cache, quantisation, MoE and long context"
 description: "Why serving an LLM is a memory problem: prefill versus decode, KV cache arithmetic, quantisation, mixture of experts, long context and speculative decoding."

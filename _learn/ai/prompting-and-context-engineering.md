@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Prompting and context engineering"
 description: "Write prompts that work, then go beyond them: manage the whole token budget, retrieve just in time, trim tool output, and test prompts like code."
 track: ai

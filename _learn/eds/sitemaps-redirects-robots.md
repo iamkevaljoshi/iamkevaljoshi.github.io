@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Sitemaps, redirects and robots.txt"
 description: "How Edge Delivery Services generates sitemaps from an index, manages redirects in a spreadsheet, and serves robots.txt from the configuration service."
 track: eds

@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Pretraining, data and scaling laws"
 description: "How base models are pretrained on web-scale text, why compute is roughly 6 times parameters times tokens, and what the Kaplan and Chinchilla scaling laws say."
 track: ai

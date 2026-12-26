@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: a name generator, from a count table to a neural network"
 seo_title: "Project: a name generator, from counts to a neural net"
 description: "Build a character-level name generator twice, as a NumPy bigram count table and as a small PyTorch network with an embedding table, then compare losses."

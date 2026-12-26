@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Best Practices Analyzer and Repository Modernizer"
 seo_title: "Best Practices Analyzer and Repository Modernizer"
 description: "Learn what the Best Practices Analyzer reports, how to read its findings, what the Repository Modernizer restructures, and how both feed migration estimates."

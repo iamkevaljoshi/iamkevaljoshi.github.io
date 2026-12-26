@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: design a governance model"
 description: "A paper project: design roles, folder permissions, an approval flow, an expiry policy and a clean-up routine for a fictional firm with 8 brands and 3 agencies."
 track: assets

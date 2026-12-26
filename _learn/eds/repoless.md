@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Repoless: one codebase, many sites"
 description: "What repoless means on Edge Delivery Services: many sites sharing one GitHub repository via the Configuration Service, when to use it, and the blast radius."
 track: eds

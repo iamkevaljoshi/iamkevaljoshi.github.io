@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Evaluating AI: benchmarks, eval sets and LLM-as-judge"
 seo_title: "Evaluating AI: benchmarks, eval sets and LLM-as-judge"
 description: "How to tell whether an AI feature actually works: read public benchmarks with suspicion, build your own eval set, and use LLM judges without fooling yourself."

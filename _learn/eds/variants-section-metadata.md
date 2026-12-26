@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Variants and section metadata"
 description: "Give authors safe choices: block variants written in brackets become CSS classes, and section metadata styles a whole section. Learn when to use each."
 track: eds

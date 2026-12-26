@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project structure: core, ui.apps, ui.content and ui.config"
 seo_title: "AEM project structure: core, ui.apps, ui.content, ui.config"
 description: "What each module of the AEM Project Archetype is for, and why Cloud Service splits immutable code in /apps from mutable content in /content."

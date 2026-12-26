@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: train and evaluate your first model"
 description: "Train your first model in Google Colab with scikit-learn: split California housing data, beat a mean baseline, report MAE and write three observations."
 track: ai

@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The three-phase loading model"
 description: "How an Edge Delivery Services page loads in three phases, eager, lazy and delayed, and how to decide which phase each piece of your page belongs to."
 track: eds

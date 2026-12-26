@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Edge workers and JSON2HTML"
 description: "Learn the one question that separates JSON2HTML from an edge worker on Edge Delivery Services: does your logic run at publish time or at request time?"
 track: eds

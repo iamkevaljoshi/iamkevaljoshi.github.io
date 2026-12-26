@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: deploy a hello-world component locally"
 seo_title: "Project: deploy a hello-world component locally"
 description: "Generate an AEM project from the archetype, add a hello component with an HTL script and a dialog, deploy to local author and place it on a page."

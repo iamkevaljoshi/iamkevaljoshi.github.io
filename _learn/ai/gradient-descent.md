@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Gradient descent: learning by walking downhill"
 description: "How gradient descent adjusts parameters step by step to reduce loss, what the learning rate does, and how mini-batches make it practical."
 track: ai

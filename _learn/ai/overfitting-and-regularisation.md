@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Overfitting, generalisation and regularisation"
 description: "Why a model can fit its training data perfectly and still fail on new data, how to spot it in train and validation curves, and the main ways to prevent it."
 track: ai

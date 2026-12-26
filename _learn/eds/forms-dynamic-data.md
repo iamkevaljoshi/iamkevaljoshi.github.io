@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Forms and dynamic data"
 description: "How forms and live data work on a static Edge Delivery Services site: spreadsheet-defined forms, the submission service, and fetching JSON from a block."
 track: eds

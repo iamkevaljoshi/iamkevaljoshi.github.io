@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Local development with the AEM CLI"
 description: "Set up local Edge Delivery Services development: Node, the AEM CLI, aem up on localhost:3000, the project layout, linting and how local code meets real content."
 track: eds

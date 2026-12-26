@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Linear regression and loss"
 description: "Fit a straight line to data, measure the error with a loss function, and see why mean squared error and mean absolute error treat outliers differently."
 track: ai

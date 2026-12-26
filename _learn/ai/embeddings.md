@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Embeddings: meaning as coordinates"
 description: "How networks turn words, sentences and other items into lists of numbers where closeness means similarity, and how an embedding is just a learned lookup table."
 track: ai

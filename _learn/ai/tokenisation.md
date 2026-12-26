@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Tokenisation: how text becomes numbers"
 description: "How language models split text into subword tokens with byte pair encoding, why tokens are not words, and why that explains odd failures and your bill."
 track: ai

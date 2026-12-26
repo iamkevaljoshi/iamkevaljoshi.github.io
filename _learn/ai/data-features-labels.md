@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Data, features, labels and the train, validation and test split"
 seo_title: "Data, features, labels and the train/validation/test split"
 description: "How tabular data becomes model input, why you split it into train, validation and test sets, and how data leakage fakes good results."

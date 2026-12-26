@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Measuring real users with RUM"
 description: "How Operational Telemetry (RUM) on Edge Delivery Services shows real-visitor Core Web Vitals, and how to read it so you catch regressions the lab misses."
 track: eds

@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Workflows and agents: the patterns that work"
 description: "The five workflow patterns and the autonomous agent loop from Anthropic's 'Building effective agents', plus how to decide which one a task needs."
 track: ai

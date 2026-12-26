@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Accessibility in blocks"
 description: "Build accessible Edge Delivery Services blocks: semantic elements, keyboard use, visible focus, alt text and reduced motion, with a details-based accordion."
 track: eds

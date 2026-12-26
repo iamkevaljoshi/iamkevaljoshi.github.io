@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Generative models: autoencoders, GANs and diffusion"
 seo_title: "Generative models: autoencoders, GANs and diffusion"
 description: "How models create new images and other data: autoencoders and VAEs, GANs, and diffusion, plus where autoregressive language models and multimodal models fit."

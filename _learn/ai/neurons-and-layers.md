@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Neurons, layers and activation functions"
 description: "What a neuron computes, why networks need non-linear activations, and how a forward pass through a small layered network works, with numbers you can check."
 track: ai

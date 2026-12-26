@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The transformer, layer by layer"
 description: "Follow a token through a GPT-style transformer: embeddings, position, attention and MLP blocks, residuals and norms, then logits. Count GPT-2 small."
 track: ai

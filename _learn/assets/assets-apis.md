@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The Assets APIs"
 description: "Which API to use for AEM Assets as a Cloud Service: the Assets HTTP API, the OpenAPI Assets Author API or direct binary upload, explained in plain words."
 track: assets

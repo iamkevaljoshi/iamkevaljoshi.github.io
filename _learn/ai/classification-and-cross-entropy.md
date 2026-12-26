@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Classification: logistic regression, softmax and cross-entropy"
 seo_title: "Classification: logistic regression, softmax, cross-entropy"
 description: "How a model turns a score into a probability with sigmoid or softmax, and why cross-entropy, not squared error, is the loss that trains classifiers."

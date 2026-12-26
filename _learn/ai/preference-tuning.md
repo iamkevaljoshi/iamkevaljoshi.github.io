@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Learning from preferences: RLHF, DPO and constitutional AI"
 seo_title: "Learning from preferences: RLHF, DPO, constitutional AI"
 description: "How models are tuned from human or AI judgements of which answer is better: reward models, RLHF, DPO and constitutional AI, plus the side effects."

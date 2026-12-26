@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: a blog with an index and a sitemap"
 description: "Build a five-page blog on Edge Delivery Services with an index in the configuration service, a listing block reading query-index.json, a sitemap and a redirect."
 track: eds

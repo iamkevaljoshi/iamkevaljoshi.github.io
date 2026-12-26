@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Estimation and planning"
 description: "Why AEM estimates go wrong, how to estimate with ranges instead of single numbers, and which drivers, assumptions and risks to track."
 track: aem

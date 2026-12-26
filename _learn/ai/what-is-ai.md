@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "What AI is: AI, machine learning, deep learning and generative AI"
 seo_title: "What AI is: AI, ML, deep learning and generative AI"
 description: "How AI, machine learning, deep learning and generative AI nest together, when learned rules beat hand-written ones, and what today's models can and cannot do."

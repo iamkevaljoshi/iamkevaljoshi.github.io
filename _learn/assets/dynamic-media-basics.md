@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Dynamic Media basics"
 description: "What Dynamic Media is, how image presets, smart crop and URL parameters work, how video is delivered, what it costs in licence terms, and when it is overkill."
 track: assets

@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Tool calling and structured output"
 description: "How a language model uses tools: it asks, your code runs the function, and the result goes back. Includes JSON Schema definitions and good tool design."
 track: ai

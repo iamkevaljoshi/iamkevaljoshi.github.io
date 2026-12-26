@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Decoding: temperature, top-k and top-p"
 description: "How a language model turns logits into the next token: greedy decoding, temperature, top-k and top-p, with the softmax maths worked at three temperatures."
 track: ai

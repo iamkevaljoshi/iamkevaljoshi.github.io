@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Before transformers: recurrent networks and their limits"
 seo_title: "Before transformers: recurrent networks and limits"
 description: "How recurrent networks carry a hidden state, why they forget and train slowly, and what attention and state-space models changed."

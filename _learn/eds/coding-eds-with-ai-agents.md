@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Coding Edge Delivery Services with AI agents"
 description: "Give an AI coding agent the context it needs on Edge Delivery Services: AGENTS.md, Adobe's skills, MCP servers and a visual check before you review its work."
 track: eds

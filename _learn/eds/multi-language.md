@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Multi-language sites"
 description: "How to structure a multi-language Edge Delivery Services site: language folders, per-language indexes and sitemaps, hreflang, and locale placeholders."
 track: eds

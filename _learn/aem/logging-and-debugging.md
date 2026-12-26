@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Logging and debugging on Cloud Service"
 description: "Which logs AEM as a Cloud Service gives you, how to download and tail them, how to set log levels, and how to debug a 404, a 500, a slow page or a stale page."
 track: aem

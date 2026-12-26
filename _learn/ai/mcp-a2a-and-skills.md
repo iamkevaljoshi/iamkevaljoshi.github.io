@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "MCP, A2A and agent skills"
 description: "The open standards for agents: MCP connects models to tools and data, A2A connects agents to each other, and Agent Skills package know-how in folders."
 track: ai

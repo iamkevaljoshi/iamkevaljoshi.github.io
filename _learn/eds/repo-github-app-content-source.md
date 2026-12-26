@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The code repository, the GitHub app and the content source"
 seo_title: "EDS code repository, GitHub app and content source"
 description: "How an Edge Delivery Services project connects a GitHub repository, the AEM Code Sync app and a content source, and how branches map to URLs."

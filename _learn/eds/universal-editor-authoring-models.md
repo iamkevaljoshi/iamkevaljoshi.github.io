@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Universal Editor and authoring models"
 description: "Compare the three ways to author an Edge Delivery Services site, and see how the Universal Editor learns about your blocks through three JSON files."
 track: eds

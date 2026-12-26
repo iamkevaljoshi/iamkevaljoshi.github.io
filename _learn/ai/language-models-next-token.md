@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Language models: predicting the next token"
 description: "What a language model is: the probability of the next token. Build a count table by hand, sample from it, and score it with log loss and perplexity."
 track: ai

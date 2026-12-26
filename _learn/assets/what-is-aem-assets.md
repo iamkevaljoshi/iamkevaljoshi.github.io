@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "What a DAM is, and what AEM Assets adds"
 description: "What a digital asset management system is, the problems it solves, and what AEM Assets as a Cloud Service adds: metadata, renditions, governance and delivery."
 track: assets

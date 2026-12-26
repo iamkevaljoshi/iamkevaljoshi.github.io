@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Workflows and post-processing"
 description: "How asset processing moved from the 6.5 DAM Update Asset workflow to microservices, and how post-processing workflows add custom steps on Cloud Service."
 track: assets

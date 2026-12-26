@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "A model is a function with parameters"
 description: "A model is a function with adjustable numbers called parameters. See a worked house-price example and the memory arithmetic for a 7-billion-parameter model."
 track: ai

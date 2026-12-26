@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: ship a change through a pipeline"
 description: "Make a small change to your AEM project, push it, run it through Cloud Manager's quality gates to stage, and verify it, or rehearse the same steps locally."
 track: aem

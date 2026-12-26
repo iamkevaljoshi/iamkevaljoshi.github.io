@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Responsive design in blocks"
 description: "Mobile-first block CSS for Edge Delivery Services: the boilerplate's 900px breakpoint, clamp() for fluid sizes, and grids that adapt without media queries."
 track: eds

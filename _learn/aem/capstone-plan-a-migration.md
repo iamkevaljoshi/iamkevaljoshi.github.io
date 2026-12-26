@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Capstone: plan a migration end to end"
 description: "Project: turn a fictional AEM 6.5 estate into a migration plan with an architecture choice, estimate range, timeline, risks, cutover plan and go-live checklist."
 track: aem

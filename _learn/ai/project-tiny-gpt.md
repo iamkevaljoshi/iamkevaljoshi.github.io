@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Project: build and train a tiny GPT"
 description: "Write a character-level GPT in about 120 lines of PyTorch, train it on Tiny Shakespeare on a CPU, sample at three temperatures and count parameters."
 track: ai

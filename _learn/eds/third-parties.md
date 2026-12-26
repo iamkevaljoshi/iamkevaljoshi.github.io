@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Third-party scripts without breaking performance"
 seo_title: "Third-party scripts without breaking performance"
 description: "Why analytics, consent, chat and tag managers slow Edge Delivery Services pages and how delayed loading, consent gating and facades contain the cost."

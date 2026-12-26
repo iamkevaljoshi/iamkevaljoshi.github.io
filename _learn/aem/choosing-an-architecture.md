@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Choosing an architecture: AEM, Edge Delivery Services or headless"
 seo_title: "Choosing an architecture: AEM, EDS or headless"
 description: "Compare traditional AEM Sites, headless Content Fragments, Edge Delivery Services and hybrid builds, and learn the questions that decide which one fits."

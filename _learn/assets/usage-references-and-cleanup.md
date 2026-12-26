@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Usage, references and cleanup"
 description: "How to see where an asset is used in AEM Assets as a Cloud Service, delete and move assets without breaking pages, and run a regular clean-up routine."
 track: assets

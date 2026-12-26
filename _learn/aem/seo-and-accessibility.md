@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "SEO and accessibility on AEM"
 description: "The SEO and accessibility basics an AEM project owns: canonical URLs, sitemaps, robots.txt, hreflang, structured data, semantic HTML and accessible components."
 track: aem

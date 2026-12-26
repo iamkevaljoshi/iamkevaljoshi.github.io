@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Safety, alignment and interpretability"
 description: "The alignment problem in plain words, how labs test dangerous capabilities, and how interpretability researchers try to read what a model is doing inside."
 track: ai

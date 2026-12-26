@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Authoring in documents and spreadsheets"
 description: "How authors build EDS pages in Word or Google Docs: sections, blocks as tables, the metadata block, spreadsheets as JSON, and the Sidekick for preview."
 track: eds

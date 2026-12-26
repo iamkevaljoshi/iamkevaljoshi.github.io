@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Retrieval-augmented generation: chunking, hybrid search and reranking"
 seo_title: "RAG: chunking, hybrid search and reranking"
 description: "How RAG finds the right passages and puts them in the prompt: chunking, embeddings, hybrid keyword and vector search with RRF, reranking and citations."

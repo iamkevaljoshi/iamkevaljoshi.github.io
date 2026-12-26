@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "The go-live checklist"
 description: "A grouped AEM go-live checklist covering performance, security, SEO, accessibility, monitoring, content and operations, with the reason each item matters."
 track: aem

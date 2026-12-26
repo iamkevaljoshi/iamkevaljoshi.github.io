@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Keeping training healthy: initialisation, normalisation and residual connections"
 seo_title: "Healthy training: initialisation, normalisation, residuals"
 description: "Why signals and gradients shrink or blow up in deep networks, and the standard fixes: initialisation, normalisation, residual connections, clipping and bf16."

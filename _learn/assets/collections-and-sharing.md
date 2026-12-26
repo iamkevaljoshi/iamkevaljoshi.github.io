@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-24
 title: "Collections and sharing"
 description: "When to use an AEM Assets collection instead of a folder, how static and smart collections differ, and how link sharing, expiry and permissions work."
 track: assets

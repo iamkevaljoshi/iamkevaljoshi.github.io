@@ -1,5 +1,7 @@
 ---
+last_modified_at: 2026-12-26
 title: "Preparing code for Java 25 and the deprecated API removal"
+seo_title: "Java 25 and Deprecated APIs in AEM: Prepare Your Code"
 description: "Find deprecated Java APIs in an AEM project, pin the right Java version in Cloud Manager and plan for the 2027 Java 25 runtime move, with a hands-on check."
 track: aem
 level: 5
