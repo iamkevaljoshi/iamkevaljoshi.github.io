@@ -1,0 +1,78 @@
+{%- comment -%}
+  related-cluster.html: curated cross-links between tools, posts and lessons, from _data/clusters.yml.
+  Include once near the end of a tool, post or lesson layout. Param: wrap="narrow" adds a .wrap container.
+  Cost: one pass over the (few) clusters that contain this page, then at most ~9 lookups.
+  Posts are looked up in site.posts, so a post that is not published yet (future date) simply never renders.
+  Renders nothing when there is nothing to link to. A page never links to itself.
+{%- endcomment -%}
+{%- assign rc_coll = page.collection -%}
+{%- assign rc_key = nil -%}
+{%- if rc_coll == 'tools' -%}
+  {%- assign rc_key = page.slug -%}{%- assign rc_max_t = 3 -%}{%- assign rc_max_p = 3 -%}{%- assign rc_max_l = 3 -%}
+  {%- assign rc_cl = site.data.clusters | where_exp: 'c', 'c.tools contains page.slug' -%}
+{%- elsif rc_coll == 'posts' -%}
+  {%- assign rc_key = page.slug -%}{%- assign rc_max_t = 3 -%}{%- assign rc_max_p = 0 -%}{%- assign rc_max_l = 2 -%}
+  {%- assign rc_cl = site.data.clusters | where_exp: 'c', 'c.posts contains page.slug' -%}
+{%- elsif rc_coll == 'learn' -%}
+  {%- assign rc_key = page.track | append: '/' | append: page.slug -%}{%- assign rc_max_t = 3 -%}{%- assign rc_max_p = 2 -%}{%- assign rc_max_l = 0 -%}
+  {%- assign rc_cl = site.data.clusters | where_exp: 'c', 'c.lessons contains rc_key' -%}
+{%- endif -%}
+{%- if rc_key and rc_cl.size > 0 -%}
+  {%- assign rc_tools = "" | split: "" -%}{%- assign rc_posts = "" | split: "" -%}{%- assign rc_lessons = "" | split: "" -%}
+  {%- assign rc_seen_t = "" | split: "" -%}{%- assign rc_seen_p = "" | split: "" -%}{%- assign rc_seen_l = "" | split: "" -%}
+  {%- for c in rc_cl -%}
+    {%- if rc_max_t > 0 and rc_tools.size < rc_max_t -%}
+      {%- for s in c.tools -%}
+        {%- if rc_tools.size < rc_max_t and s != page.slug -%}{%- unless rc_seen_t contains s -%}
+          {%- assign rc_seen_t = rc_seen_t | push: s -%}
+          {%- assign d = site.tools | where: 'slug', s | first -%}
+          {%- if d and d.url != page.url -%}{%- assign rc_tools = rc_tools | push: d -%}{%- endif -%}
+        {%- endunless -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if rc_max_p > 0 and rc_posts.size < rc_max_p -%}
+      {%- for s in c.posts -%}
+        {%- if rc_posts.size < rc_max_p -%}{%- unless rc_seen_p contains s -%}
+          {%- assign rc_seen_p = rc_seen_p | push: s -%}
+          {%- assign d = site.posts | where: 'slug', s | first -%}
+          {%- if d and d.url != page.url -%}{%- assign rc_posts = rc_posts | push: d -%}{%- endif -%}
+        {%- endunless -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if rc_max_l > 0 and rc_lessons.size < rc_max_l -%}
+      {%- for s in c.lessons -%}
+        {%- if rc_lessons.size < rc_max_l and s != rc_key -%}{%- unless rc_seen_l contains s -%}
+          {%- assign rc_seen_l = rc_seen_l | push: s -%}
+          {%- assign rc_url = '/learn/' | append: s | append: '/' -%}
+          {%- assign d = site.learn | where: 'url', rc_url | first -%}
+          {%- if d and d.url != page.url -%}{%- assign rc_lessons = rc_lessons | push: d -%}{%- endif -%}
+        {%- endunless -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign rc_total = rc_tools.size | plus: rc_posts.size | plus: rc_lessons.size -%}
+  {%- if rc_total > 0 -%}
+    {%- if rc_coll == 'tools' -%}
+<nav class="cluster-links cluster-links-block" aria-label="Learn more">
+  <h2>Learn more</h2>
+  <div class="cluster-grid">
+    {%- if rc_posts.size > 0 %}<div>{% include related-cluster-list.html items=rc_posts heading="Articles" level="h3" %}</div>{% endif %}
+    {%- if rc_lessons.size > 0 %}<div>{% include related-cluster-list.html items=rc_lessons heading="Course lessons" level="h3" %}</div>{% endif %}
+    {%- if rc_tools.size > 0 %}<div>{% include related-cluster-list.html items=rc_tools heading="Related tools" level="h3" %}</div>{% endif %}
+  </div>
+</nav>
+    {%- else -%}
+{%- if include.wrap %}<div class="wrap {{ include.wrap }}">{% endif %}
+<div class="cluster-links-set">
+      {%- if rc_coll == 'posts' -%}
+{% include related-cluster-list.html items=rc_tools heading="Try the tools" label="Try the tools" level="h2" nav=true %}
+{% include related-cluster-list.html items=rc_lessons heading="Go deeper in the course" label="Go deeper in the course" level="h2" nav=true %}
+      {%- else -%}
+{% include related-cluster-list.html items=rc_tools heading="Practise with a tool" label="Practise with a tool" level="h2" nav=true %}
+{% include related-cluster-list.html items=rc_posts heading="Related articles" label="Related articles" level="h2" nav=true %}
+      {%- endif %}
+</div>
+{%- if include.wrap %}</div>{% endif %}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

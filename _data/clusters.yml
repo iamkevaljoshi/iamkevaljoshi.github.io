@@ -1,0 +1,447 @@
+# Curated topic clusters: the single source for cross-linking tools, posts and lessons.
+# Rendered by _includes/related-cluster.html. Hand-curated: only list items that genuinely belong together.
+# tools: slugs in _tools/. posts: filename without date and extension (future-dated posts are fine: they only render once published).
+# lessons: "course/slug" as in _learn/. Order matters: earlier entries are shown first when a block is capped.
+
+- id: technical-seo
+  name: "Technical SEO"
+  tools:
+    - "seo-audit"
+    - "robots-txt-validator"
+    - "sitemap-validator"
+  posts:
+    - "what-actually-matters-in-seo"
+    - "seo-vs-geo-making-your-site-visible-in-ai-search"
+    - "website-migration-seo-plan-benchmark-day-90"
+  lessons:
+    - "aem/seo-and-accessibility"
+    - "eds/sitemaps-redirects-robots"
+    - "eds/metadata-indexing-helix-query"
+
+- id: international-seo
+  name: "International SEO and language copies"
+  tools:
+    - "hreflang-checker-generator"
+    - "seo-audit"
+    - "sitemap-validator"
+  posts:
+    - "international-seo-aem-domains-folders-hreflang"
+    - "aem-msm-language-copies-cloud-service"
+  lessons:
+    - "aem/multi-site-language-copies"
+    - "eds/multi-language"
+
+- id: structured-data
+  name: "Structured data and schema markup"
+  tools:
+    - "json-ld-generator-validator"
+    - "seo-audit"
+    - "geo-audit"
+  posts:
+    - "schema-markup-aem-eds-at-scale"
+    - "agent-ready-aem-site-structured-content-nlweb-webmcp"
+  lessons:
+    - "eds/metadata-indexing-helix-query"
+    - "aem/seo-and-accessibility"
+
+- id: ai-search-visibility
+  name: "Visibility in AI search"
+  tools:
+    - "geo-audit"
+    - "llms-txt-generator"
+    - "robots-txt-validator"
+  posts:
+    - "seo-vs-geo-making-your-site-visible-in-ai-search"
+    - "llms-txt-ai-crawlers-robots-txt-what-to-allow"
+    - "ai-crawlers-bot-traffic-content-requests-caching-aem"
+    - "measuring-ai-search-visibility"
+    - "agent-ready-aem-site-structured-content-nlweb-webmcp"
+  lessons: []
+
+- id: how-llms-work
+  name: "How language models work"
+  tools:
+    - "token-counter"
+    - "how-ai-answers"
+  posts:
+    - "llm-vs-slm-when-to-use-large-or-small-language-models"
+    - "real-cost-of-ai-features"
+  lessons:
+    - "ai/what-is-ai"
+    - "ai/tokenisation"
+    - "ai/language-models-next-token"
+    - "ai/decoding-and-sampling"
+    - "ai/attention"
+    - "ai/transformer-block"
+    - "ai/instruction-tuning"
+    - "ai/preference-tuning"
+    - "ai/reasoning-models"
+    - "ai/pretraining-and-scaling-laws"
+    - "ai/inference-efficiency"
+    - "ai/prompting-and-context-engineering"
+    - "ai/ai-in-production"
+
+- id: ai-agents-and-tool-use
+  name: "AI agents and tool use"
+  tools:
+    - "token-counter"
+    - "how-ai-answers"
+  posts:
+    - "coding-aem-with-ai-agents-agents-md-skills-mcp"
+    - "letting-ai-agents-query-your-database-safely"
+    - "building-browser-tools-for-aem-teams-with-ai"
+  lessons:
+    - "ai/tool-calling"
+    - "ai/mcp-a2a-and-skills"
+    - "ai/workflows-and-agents"
+    - "ai/project-tool-using-agent"
+    - "ai/memory-and-long-running-agents"
+    - "ai/ai-security-prompt-injection"
+    - "eds/coding-eds-with-ai-agents"
+    - "ai/capstone-ship-an-ai-feature"
+
+- id: rag-and-vector-search
+  name: "Retrieval-augmented generation and vector search"
+  tools:
+    - "token-counter"
+  posts:
+    - "vector-search-pgvector-vs-mongodb-atlas-vs-vector-database"
+    - "evaluating-rag-assistants"
+  lessons:
+    - "ai/retrieval-augmented-generation"
+    - "ai/embeddings"
+    - "ai/project-rag-assistant"
+    - "ai/evaluating-ai-systems"
+    - "ai/fine-tuning-and-lora"
+
+- id: ai-assisted-aem
+  name: "AI for AEM teams"
+  tools:
+    - "aem-migration-estimator"
+    - "aem-cloud-code-checker"
+  posts:
+    - "ai-in-aem-what-is-real-what-is-useful"
+    - "ai-assisted-aem-cloud-service-migration"
+    - "ai-metadata-aem-assets-brand-aware-metadata-smart-tags-content-hub"
+    - "coding-aem-with-ai-agents-agents-md-skills-mcp"
+  lessons:
+    - "assets/smart-tags-and-ai-enrichment"
+    - "eds/coding-eds-with-ai-agents"
+    - "aem/bpa-and-repository-modernizer"
+
+- id: accessibility
+  name: "Accessibility and compliance"
+  tools:
+    - "accessibility-checker"
+    - "pdf-accessibility-checker"
+  posts:
+    - "accessibility-on-aem-fix-the-component-not-the-page"
+    - "european-accessibility-act-enforcement-en-301-549-wcag-2-2"
+    - "digital-accessibility-indian-banks-insurers-rbi-sebi-is-17802"
+    - "aem-dynamic-media-video-accessibility"
+  lessons:
+    - "eds/accessible-blocks"
+    - "aem/seo-and-accessibility"
+    - "assets/video-pdf-and-other-formats"
+
+- id: eds-blocks-and-authoring
+  name: "Edge Delivery Services blocks and authoring"
+  tools:
+    - "eds-block-builder"
+    - "edge-delivery-services-helper"
+  posts:
+    - "universal-editor-vs-document-based-authoring"
+  lessons:
+    - "eds/anatomy-of-a-block"
+    - "eds/decoration-js-css"
+    - "eds/variants-section-metadata"
+    - "eds/project-three-blocks"
+    - "eds/block-collection-reuse"
+    - "eds/authoring-docs-and-sheets"
+    - "eds/universal-editor-authoring-models"
+    - "eds/responsive-blocks"
+
+- id: eds-architecture
+  name: "Edge Delivery Services architecture and configuration"
+  tools:
+    - "edge-delivery-services-helper"
+    - "eds-block-builder"
+  posts:
+    - "aem-edge-delivery-services-vs-traditional-aemaacs"
+    - "aem-eds-repoless-one-codebase-many-sites"
+    - "aem-eds-edge-worker-vs-json2html"
+    - "composable-headless-or-traditional-aem-decision-framework"
+  lessons:
+    - "eds/what-is-eds"
+    - "eds/document-to-browser"
+    - "eds/paths-fstab-mappings"
+    - "eds/repoless"
+    - "eds/edge-workers-json2html"
+    - "eds/repo-github-app-content-source"
+    - "eds/local-dev-aem-up"
+    - "eds/capstone-build-launch-monitor"
+
+- id: web-performance
+  name: "Web performance and Core Web Vitals"
+  tools:
+    - "image-optimiser"
+    - "third-party-tag-cost-estimator"
+    - "web-page-comparison"
+  posts:
+    - "edge-delivery-services-performance-keep-lighthouse-100"
+    - "image-optimisation-on-aem-dynamic-media-and-edge-delivery-services"
+    - "dpdp-consent-adobe-web-sdk-performance"
+  lessons:
+    - "eds/why-100-lighthouse"
+    - "eds/three-phase-loading"
+    - "eds/third-parties"
+    - "eds/fonts-icons-images"
+    - "eds/project-fix-slow-page"
+    - "eds/rum-measuring"
+    - "aem/performance-core-web-vitals"
+    - "assets/web-optimised-images-and-core-web-vitals"
+
+- id: experimentation-and-forms
+  name: "Experimentation, personalisation and forms"
+  tools: []
+  posts:
+    - "aem-eds-experimentation-how-it-works-and-how-to-measure-success"
+    - "adobe-target-vs-edge-delivery-services-experimentation"
+    - "personalisation-why-it-matters-and-how-to-do-it-well"
+    - "aem-forms-vs-eds-forms"
+  lessons:
+    - "eds/experimentation-personalisation"
+    - "eds/forms-dynamic-data"
+
+- id: cdn-and-caching
+  name: "CDN, headers and caching"
+  tools:
+    - "aem-cdn-yaml-validator"
+    - "http-header-inspector"
+    - "cdn-log-analyser"
+  posts:
+    - "aem-cloud-service-cdn-yaml-headers-proxy-redirects"
+    - "ai-crawlers-bot-traffic-content-requests-caching-aem"
+    - "observability-on-aem-cloud-service-log-forwarding-cdn-logs-alerts"
+  lessons:
+    - "aem/cdn-and-cdn-yaml"
+    - "assets/caching-and-cdn-for-assets"
+
+- id: dispatcher
+  name: "Dispatcher filters and caching"
+  tools:
+    - "aem-dispatcher-filter-tester"
+    - "http-header-inspector"
+    - "aem-cdn-yaml-validator"
+  posts:
+    - "dispatcher-on-aem-as-a-cloud-service-caching-and-invalidation"
+  lessons:
+    - "aem/dispatcher-mental-model"
+    - "aem/dispatcher-filters-caching-invalidation"
+    - "aem/project-harden-dispatcher"
+
+- id: logging-and-observability
+  name: "Logs and observability on AEM as a Cloud Service"
+  tools:
+    - "aem-log-analyser"
+    - "cdn-log-analyser"
+  posts:
+    - "observability-on-aem-cloud-service-log-forwarding-cdn-logs-alerts"
+  lessons:
+    - "aem/logging-and-debugging"
+
+- id: config-and-deployment
+  name: "Configuration, packages and deployment"
+  tools:
+    - "osgi-config-generator"
+    - "repoinit-builder"
+    - "content-package-filter-validator"
+  posts:
+    - "aem-cloud-manager-pipelines-quality-gates-rde-config-pipeline"
+    - "aem-filter-xml-repoinit-cloud-service"
+  lessons:
+    - "aem/config-secrets-run-modes"
+    - "aem/project-structure"
+    - "aem/cloud-manager-pipelines"
+    - "aem/environments-and-deployment-flow"
+    - "aem/project-ship-through-pipeline"
+
+- id: background-jobs-and-events
+  name: "Background jobs and events"
+  tools:
+    - "quartz-cron-builder"
+    - "event-idempotency-simulator"
+  posts:
+    - "aem-cloud-service-sling-jobs-resumable-background-work"
+    - "integrating-aem-app-builder-io-events-api-mesh-edge-functions"
+    - "event-driven-aem-adobe-io-events-idempotency"
+  lessons: []
+
+- id: go-live-and-security
+  name: "Go-live and security"
+  tools:
+    - "http-header-inspector"
+    - "robots-txt-validator"
+    - "aem-redirect-map-builder"
+  posts:
+    - "aem-go-live-checklist"
+    - "aem-cloud-service-waf-traffic-filter-rules-starter-set"
+    - "aem-pen-test-findings-and-how-to-fix-them"
+  lessons:
+    - "aem/go-live-checklist"
+    - "aem/security-and-permissions"
+
+- id: code-quality-and-deadlines
+  name: "Code quality and platform deadlines"
+  tools:
+    - "aem-cloud-code-checker"
+    - "aem-java25-readiness"
+    - "aem-deadline-calendar"
+  posts:
+    - "aem-2027-code-deadlines-java-25-deprecated-api-removal"
+    - "aem-as-a-cloud-service-ops-calendar-h1-2027"
+    - "auditing-an-inherited-aem-codebase-in-five-days"
+  lessons:
+    - "aem/java-25-and-deprecated-apis"
+    - "aem/bpa-and-repository-modernizer"
+
+- id: migration-and-estimation
+  name: "Migration and estimation"
+  tools:
+    - "aem-migration-estimator"
+    - "aem-redirect-map-builder"
+    - "web-page-comparison"
+  posts:
+    - "aem-on-premise-and-managed-services-to-aem-as-a-cloud-service-migration"
+    - "how-to-estimate-an-aem-project"
+    - "aem-6-5-lts-or-aem-as-a-cloud-service-how-to-decide"
+    - "ai-assisted-aem-cloud-service-migration"
+    - "incremental-aem-migration-strangler-canary"
+    - "website-migration-seo-plan-benchmark-day-90"
+  lessons:
+    - "aem/estimation-and-planning"
+    - "aem/migration-playbook-cutover"
+    - "aem/capstone-plan-a-migration"
+    - "aem/bpa-and-repository-modernizer"
+    - "assets/migrating-assets-to-cloud-service"
+
+- id: architecture-decisions
+  name: "Architecture decisions and requirements"
+  tools:
+    - "adr-nfr-builder"
+    - "aem-migration-estimator"
+  posts:
+    - "composable-headless-or-traditional-aem-decision-framework"
+    - "solution-architect-first-two-weeks"
+    - "real-cost-of-aem-licences-hosting-build-and-run"
+    - "aem-vs-sitecore-xm-cloud-vs-contentful-vs-optimizely-architect-comparison"
+    - "architecture-decision-record-examples-aem"
+    - "nfr-catalogue-digital-experience-platforms"
+    - "safe-agile-aem-pi-planning-architectural-runway"
+    - "aem-commerce-integration-options"
+    - "aem-site-search-options"
+  lessons:
+    - "aem/choosing-an-architecture"
+    - "aem/estimation-and-planning"
+    - "aem/capstone-plan-a-migration"
+
+- id: headless-delivery
+  name: "Headless delivery and GraphQL"
+  tools:
+    - "persisted-query-encoder"
+    - "http-header-inspector"
+  posts:
+    - "aem-content-fragment-delivery-openapi-vs-graphql"
+    - "composable-headless-or-traditional-aem-decision-framework"
+  lessons:
+    - "aem/graphql-persisted-queries"
+    - "aem/content-fragments-and-models"
+    - "aem/project-headless-feed"
+
+- id: jcr-and-oak
+  name: "The JCR, Oak and queries"
+  tools:
+    - "oak-index-generator"
+    - "database-toolkit"
+  posts:
+    - "jcr-explained-for-sql-developers"
+    - "jcr-queries-oak-indexes-aem-performance"
+    - "oak-storage-tarmk-mongomk-aem-cloud-service"
+    - "content-modelling-jcr-vs-relational-vs-document-database"
+    - "when-aem-content-belongs-outside-the-jcr"
+  lessons:
+    - "aem/oak-indexes-and-queries"
+    - "aem/jcr-nodes-properties-paths"
+
+- id: database-performance
+  name: "Database performance"
+  tools:
+    - "database-toolkit"
+  posts:
+    - "reading-query-plans-postgresql-mysql-oracle-mongodb"
+    - "database-indexing-postgresql-mysql-oracle-mongodb-oak"
+    - "database-connection-pooling-hikaricp-pgbouncer"
+    - "transactions-isolation-levels-mvcc-in-practice"
+    - "caching-in-front-of-databases-redis-cdn"
+    - "database-backup-restore-disaster-recovery"
+  lessons: []
+
+- id: database-choice-and-migration
+  name: "Choosing and migrating databases"
+  tools:
+    - "database-toolkit"
+  posts:
+    - "mysql-vs-postgresql-vs-oracle-how-to-choose"
+    - "sql-vs-nosql-is-the-wrong-question"
+    - "postgres-jsonb-vs-mongodb"
+    - "mongodb-schema-design-for-relational-developers"
+    - "migrating-oracle-to-postgresql"
+    - "vector-search-pgvector-vs-mongodb-atlas-vs-vector-database"
+  lessons: []
+
+- id: assets-metadata
+  name: "Asset metadata and ingestion"
+  tools:
+    - "assets-metadata-csv-checker"
+  posts:
+    - "ai-metadata-aem-assets-brand-aware-metadata-smart-tags-content-hub"
+  lessons:
+    - "assets/metadata-schemas"
+    - "assets/bulk-metadata-editing-and-import"
+    - "assets/xmp-and-embedded-metadata"
+    - "assets/tags-and-taxonomy"
+    - "assets/project-metadata-model"
+    - "assets/uploading-and-ingestion"
+    - "assets/folders-structure-and-naming"
+
+- id: dynamic-media-delivery
+  name: "Dynamic Media and image delivery"
+  tools:
+    - "dynamic-media-url-builder"
+    - "image-optimiser"
+  posts:
+    - "image-optimisation-on-aem-dynamic-media-and-edge-delivery-services"
+    - "governed-dynamic-media-openapi-delivery"
+    - "aem-dynamic-media-video-accessibility"
+  lessons:
+    - "assets/dynamic-media-basics"
+    - "assets/dynamic-media-with-openapi"
+    - "assets/delivering-assets-overview"
+    - "assets/project-deliver-optimised-images"
+    - "assets/renditions-and-processing-profiles"
+
+- id: dam-governance-and-sharing
+  name: "DAM governance and sharing"
+  tools:
+    - "assets-metadata-csv-checker"
+  posts:
+    - "content-hub-vs-brand-portal-vs-assets-view-sharing-assets-outside-the-dam"
+    - "designing-dam-governance-model-aem-assets"
+    - "migrate-dam-to-aem-assets"
+  lessons:
+    - "assets/what-is-aem-assets"
+    - "assets/collections-and-sharing"
+    - "assets/permissions-and-access"
+    - "assets/project-governance-model"
+    - "assets/capstone-design-a-dam"
+    - "assets/migrating-assets-to-cloud-service"

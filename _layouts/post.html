@@ -54,6 +54,7 @@ layout: default
     {%- endif %}
     {%- endif %}
   </div>
+  {%- include related-cluster.html wrap="narrow" %}
   {%- assign related = "" | split: "" -%}
   {%- for other in site.posts -%}
     {%- if other.url != page.url and page.category and other.category == page.category -%}{%- assign related = related | push: other -%}{%- endif -%}

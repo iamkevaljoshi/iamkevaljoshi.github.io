@@ -1,0 +1,14 @@
+{%- comment -%}
+  Renders one group of cluster links. Used only by related-cluster.html.
+  Params: items (array of docs), label (aria-label for a standalone nav), heading, level (h2 or h3), nav (true = wrap in its own nav landmark)
+{%- endcomment -%}
+{%- if include.items.size > 0 -%}
+{%- if include.nav %}<nav class="cluster-links" aria-label="{{ include.label }}">{% endif %}
+<{{ include.level }}>{{ include.heading }}</{{ include.level }}>
+<ul>
+{%- for d in include.items %}
+<li><a href="{{ d.url | relative_url }}">{{ d.title | escape }}</a></li>
+{%- endfor %}
+</ul>
+{%- if include.nav %}</nav>{% endif %}
+{%- endif -%}

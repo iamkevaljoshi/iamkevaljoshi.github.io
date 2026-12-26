@@ -94,6 +94,8 @@ layout: default
     </section>
     {%- endif %}
 
+    {%- include related-cluster.html %}
+
     <nav class="ln-nav" aria-label="Lesson navigation">
       {%- if prev %}<a class="ln-prev" href="{{ prev.url | relative_url }}"><span class="muted">Previous</span><strong>{{ prev.title }}</strong></a>{% else %}<a class="ln-prev" href="{{ '/learn/' | append: page.track | append: '/' | relative_url }}"><span class="muted">Course</span><strong>All lessons</strong></a>{% endif %}
       {%- if next %}<a class="ln-next" href="{{ next.url | relative_url }}" id="lnNext"><span class="muted">Up next</span><strong>{{ next.title }}</strong></a>{% else %}<a class="ln-next" href="{{ '/learn/' | append: page.track | append: '/' | relative_url }}" id="lnNext"><span class="muted">Finished the course</span><strong>See your progress</strong></a>{% endif %}

@@ -989,3 +989,13 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .ln-filter [id="lnFilterCount"]{margin:.5rem 0 0;font-size:.95rem;min-height:1.4em}
 /* display:grid on .ln-item would otherwise beat the hidden attribute */
 .ln-item[hidden],.ln-level[hidden],.ln-filter[hidden]{display:none}
+
+/* ---------- cluster links: curated cross-links (tools, posts, lessons) ---------- */
+.cluster-links{margin:2.5rem 0 1rem;padding:1.25rem 1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:.75rem}
+.cluster-links h2{font-size:1.3rem;letter-spacing:-.02em;margin:0 0 .6rem;max-width:none}
+.cluster-links h3{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .4rem;font-weight:600;max-width:none}
+.cluster-links ul{list-style:none;margin:0;padding:0}
+.cluster-links li{margin:.35rem 0;line-height:1.4}
+.cluster-links a{font-weight:600}
+.cluster-links-set .cluster-links{margin-top:1.25rem}
+.cluster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem 2rem}
