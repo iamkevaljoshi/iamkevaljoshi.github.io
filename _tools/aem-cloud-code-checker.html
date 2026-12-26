@@ -29,3 +29,23 @@ faq:
   <div id="ccOut" hidden aria-live="polite"></div>
   <p class="muted kt-hint">Reference: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/development-guidelines">AEM as a Cloud Service development guidelines</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/developing/advanced/service-users">Adobe service users</a>.</p>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>The checker reads your snippet line by line and tests each line against six fixed text patterns. It flags <code>getAdministrativeResourceResolver</code>, thread or timer creation, local file access, scheduler usage, the legacy <code>sling:OsgiConfig</code> node type and <code>getServiceResourceResolver</code>. Every hit is a prompt to look, shown as a warning with its line number. It does not parse Java, follow data flow or know your project, so it cannot tell a real problem from a comment or a string. Input over 1 MB is refused.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>You are moving a 6.5 code base to AEM as a Cloud Service and want a fast first pass over a package before a proper review.</li>
+    <li>You are reviewing a pull request and want to be sure nobody has slipped in an administrative resolver or a raw thread.</li>
+    <li>You inherited old OSGi configuration and want to find nodes that should become <code>.cfg.json</code> files.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>This four-line excerpt:</p>
+  <pre><code>public void run() {
+  ResourceResolver rr = factory.getAdministrativeResourceResolver(null);
+  new Thread(() -&gt; process(rr)).start();
+  File f = new File("/tmp/export.csv");
+}</code></pre>
+  <p>produces three warnings. Line 2 says to replace the administrative resolver with a narrowly scoped service user. Line 3 says to review the thread's lifecycle and whether managed Sling Jobs would suit better. Line 4 says to confirm that the temporary file is disposable and not relied on across instances. Line 1 and the braces produce nothing.</p>
+  <h2>Limits</h2>
+  <p>Six patterns are a small slice of what changes on Cloud Service. A clean result does not mean the code is ready, and the tool does not compile anything or check Oak indexes, Dispatcher rules or the Java version. The service resolver warning cannot prove that a mapping is missing. Use it alongside the <a href="{{ '/learn/aem/config-secrets-run-modes/' | relative_url }}">configuration lesson</a>, the <a href="{{ '/learn/aem/security-and-permissions/' | relative_url }}">security lesson</a> and the post on <a href="{{ '/blog/2026/12/aem-cloud-service-sling-jobs-resumable-background-work/' | relative_url }}">Sling Jobs for resumable background work</a>.</p>
+</section>

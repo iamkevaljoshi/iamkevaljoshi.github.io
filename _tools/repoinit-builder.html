@@ -44,3 +44,22 @@ faq:
   <div id="riLintOut" hidden aria-live="polite"></div>
   <p class="muted kt-hint">Reference: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/developing/advanced/service-users">Adobe service users</a> and <a href="https://sling.apache.org/documentation/bundles/repository-initialization.html">Apache Sling repoinit</a>.</p>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>The builder writes a repoinit script that creates a service user and grants it a set of privileges on one path. It also writes two companion snippets: the JSON for a repoinit OSGi configuration that holds the script, and the <code>user.mapping</code> entry that ties a bundle and subservice name to the user. Names may contain letters, digits, dots, underscores and hyphens. The path must be absolute, with no empty or dot segments, and each privilege must be namespaced, such as <code>jcr:read</code>. Anything else is rejected with a message. A separate linter reviews any pasted script and warns about five things: <code>jcr:all</code>, an allow rule on the repository root, an ACL without a service user under <code>system/cq:services</code>, a created user with no ACL, and the word "password".</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>You are replacing an administrative resolver with a service user and need the three pieces written consistently.</li>
+    <li>A colleague sends a repoinit script and you want a quick check for over-broad permissions before review.</li>
+    <li>You are teaching the pattern and want a correct example for a given path.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>For user <code>my-site-reader</code>, folder <code>my-site</code>, bundle <code>com.example.core</code>, subservice <code>reader</code>, path <code>/content/my-site</code> and privilege <code>jcr:read</code>, the script is:</p>
+  <pre><code>create service user my-site-reader with forced path system/cq:services/my-site
+set principal ACL for my-site-reader
+    allow jcr:read on /content/my-site
+end</code></pre>
+  <p>The mapping snippet contains <code>com.example.core:reader=[my-site-reader]</code> and the linter reports nothing. Pasting a script that allows <code>jcr:all</code> on <code>/</code> gives two warnings: broad privileges, and an allow rule on the repository root.</p>
+  <h2>Limits</h2>
+  <p>The generator covers one user and one ACL. It does not check that the path exists, that the bundle name matches your code or that the privileges are enough for your use case. The linter reads text only and cannot see ACLs defined in other scripts, so its "no ACL" warning may be a false alarm. Test every script on a local SDK before it reaches a pipeline. Background reading: the lessons on <a href="{{ '/learn/aem/config-secrets-run-modes/' | relative_url }}">configuration and run modes</a> and <a href="{{ '/learn/aem/security-and-permissions/' | relative_url }}">security and permissions</a>.</p>
+</section>

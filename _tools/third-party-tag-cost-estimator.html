@@ -34,3 +34,17 @@ Chat widget | 120 | 180 | chat</textarea></label>
   <div id="tcOut" hidden aria-live="polite"></div>
   <p class="muted kt-hint">Reference: <a href="https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript">web.dev: loading third-party JavaScript</a> and <a href="https://www.aem.live/developer/keeping-it-100">AEM Edge Delivery Services performance guidance</a>.</p>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>You list one tag per line in the form <code>name | transfer KB | main-thread ms | type</code>. The type must be one of essential, analytics, marketing, chat or other. The tool adds up the kilobytes and milliseconds, shows each tag in a table and suggests a starting load phase by type. Essential tags should load early only if the first view needs them. Analytics and marketing tags wait for consent and load lazily or delayed. Chat loads on interaction or delayed. Everything else should be lazy or delayed, after checking dependencies. Up to 200 lines are accepted, and anything malformed is rejected with its line number.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>Marketing asks for another tag and you want to show the running total before agreeing.</li>
+    <li>You are planning what can move out of the critical path on an Edge Delivery Services site.</li>
+    <li>You need a one-page tag inventory to discuss with the performance and privacy owners.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>Four tags: an analytics suite at 120 KB and 180 ms, a consent banner at 45 KB and 60 ms (essential), a chat widget at 210 KB and 320 ms, and an ad pixel at 30 KB and 40 ms (marketing). The tool reports 4 tags, 405 KB and 600 ms. It suggests loading the consent banner eagerly only if required, the analytics suite after consent when measurement permits, the chat widget on interaction or delayed, and the ad pixel after consent on the relevant interaction. The chat widget alone is over half of both totals, which is why it is the first candidate to defer.</p>
+  <h2>Limits</h2>
+  <p>The numbers are whatever you type. The tool does not fetch or measure anything, so take transfer and main-thread figures from a real profile, such as a browser performance trace, and treat the totals as a budget conversation, not a measurement. Main-thread time varies with device and with what else is running. The load phases are general guidance, and consent rules depend on your legal advice. See the lessons on <a href="{{ '/learn/eds/third-parties/' | relative_url }}">third-party code in Edge Delivery Services</a> and <a href="{{ '/learn/eds/three-phase-loading/' | relative_url }}">three-phase loading</a>, and the post on <a href="{{ '/blog/2026/11/edge-delivery-services-performance-keep-lighthouse-100/' | relative_url }}">keeping Lighthouse at 100</a>.</p>
+</section>

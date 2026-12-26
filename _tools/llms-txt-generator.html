@@ -53,3 +53,17 @@ faq:
   </form>
   <div id="llOut" hidden aria-live="polite"></div>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>The generator builds a Markdown file in the layout proposed at llmstxt.org: one H1 with the site name, an optional one-line summary as a blockquote, optional details, then H2 sections that each hold a list of links. You enter a name, a summary and a list of pages, with "## Section" lines to group them. A page line can be "Title | URL | note", "URL | note" or a bare URL. When there is no title, one is guessed from the last part of the URL. The validator checks any pasted file for a single H1, a summary, H2 sections, deeper headings, list items in the form <code>- [Title](https://url)</code>, relative or duplicate links, empty sections and files with more than 50 links.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>You want to publish a short, curated index of your best pages for tools that read plain text.</li>
+    <li>You inherited an llms.txt file and want to check its structure.</li>
+    <li>You are comparing what to put in robots.txt, the sitemap and llms.txt, and want to see a real file.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>For a fictional "Example Co" with a one-line summary, a Services section holding "AEM development" with a note and a bare SEO URL, and an Articles section with one entry, the tool writes the H1, the summary blockquote and two H2 sections with three list items. The bare URL becomes <code>[Seo]</code>, because the title is guessed from the URL, so give it a title yourself. The validator confirms the H1, the summary and "3 links in the right format". Pasting a file with a relative link, an H3 and a plain asterisk item instead gives two warnings.</p>
+  <h2>Limits</h2>
+  <p>The llmstxt.org page describes llms.txt as a proposal, not a formal standard. Whether a given AI tool or search engine reads the file is up to that tool, and this page cannot tell you, so treat it as low-cost housekeeping, not a growth lever. The validator is also stricter than the proposal, which allows deeper headings and a base URL for relative links, so read its warnings as style advice. The tool does not fetch your site, check that the links resolve or judge which pages deserve a place. It does not replace robots.txt, which governs crawler access. For context, read the post on <a href="{{ '/blog/2026/11/llms-txt-ai-crawlers-robots-txt-what-to-allow/' | relative_url }}">llms.txt, AI crawlers and robots.txt</a> and the one on <a href="{{ '/blog/2026/10/seo-vs-geo-making-your-site-visible-in-ai-search/' | relative_url }}">SEO and GEO</a>.</p>
+</section>

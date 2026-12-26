@@ -55,3 +55,17 @@ faq:
   </form>
   <div id="hlOut" hidden aria-live="polite"></div>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>The checker accepts either an XML sitemap with <code>xhtml:link</code> alternates or HTML link tags grouped under a "# page URL" line. For each page it tests the language codes against the pattern Google documents: a two-letter language, an optional four-letter script and an optional two-letter region. It reports numeric regions, underscores and common mistakes such as <code>en-UK</code>. It also checks that every URL is absolute, that each page lists itself, that no code repeats, that http and https are not mixed, and that every alternate you pasted links back. A missing x-default is a warning. The generator takes lines of "code URL" and writes both a block of link tags and a sitemap, then runs the checker on its own output.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>You are launching a new language and want to be sure the existing pages point to it and it points back.</li>
+    <li>Search Console or a crawler reports hreflang problems and you want to see them in a small sample first.</li>
+    <li>You need a correct starting block to paste into a page template.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>The sample has three pages. The English page declares <code>fr_FR</code> and <code>de-de</code> for its alternates, the French page lists French and English, and the German page lists only German. The tool returns two errors, three warnings and one note. The errors are the invalid code <code>fr_FR</code>, with the suggestion <code>fr-FR</code>, and a missing return link, because the German page does not point back to the English one. The warnings are that none of the three pages has an x-default. The note is that <code>de-de</code> works but is conventionally written <code>de-DE</code>.</p>
+  <h2>Limits</h2>
+  <p>It checks only what you paste. Alternate URLs outside the paste are listed but their return links cannot be tested. It does not fetch pages, test redirects, canonicals or status codes, or confirm that each URL really serves the stated language. It supports the code forms Google documents, so three-letter languages and numeric regions are flagged. Choose one method, tags or sitemap, and keep it consistent. For the surrounding architecture, see the lessons on <a href="{{ '/learn/aem/multi-site-language-copies/' | relative_url }}">multi-site language copies</a> and <a href="{{ '/learn/eds/multi-language/' | relative_url }}">multi-language Edge Delivery Services sites</a>, and the post on <a href="{{ '/blog/2026/11/aem-msm-language-copies-cloud-service/' | relative_url }}">language copies on AEM as a Cloud Service</a>.</p>
+</section>

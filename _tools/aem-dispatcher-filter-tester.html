@@ -43,3 +43,17 @@ faq:
   </form>
   <div id="dtOut" hidden aria-live="polite"></div>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>Paste the rule blocks from a Dispatcher <code>/filter</code> section and the tool reads each rule's type (allow or deny) and its fields. It follows the behaviour Adobe documents: every element in a rule must match for the rule to apply, the last matching rule wins, and a request that matches no rule is allowed. Values in double quotes are read as simple glob patterns and values in single quotes as regular expressions. Each test URL, with an optional method in front, is split into method, path, selectors, extension, suffix and query. You then see the verdict, the rule that decided it, and a trace of every rule showing which element failed. A fixed security probe also tries 13 well-known paths, such as the OSGi console, CRXDE Lite, QueryBuilder and infinity JSON dumps, and one normal page that should be allowed.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>You are reviewing a pull request that changes a filter file and want to see its effect on real URLs.</li>
+    <li>A page or JSON endpoint returns 404 from the publish tier and you suspect a rule.</li>
+    <li>You want to check, before a penetration test, that the usual disclosure paths are blocked.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>With two rules, a deny on <code>*</code> and an allow on <code>/content/*</code> for GET, the tool reports one baseline rule and two rules read. <code>GET /content/site/en.html</code> is allowed by the second rule. <code>POST</code> to the same path and <code>GET /system/console</code> are denied by the first. <code>GET /content/site/en.infinity.json</code> is also allowed, because nothing restricts selectors or extension. The security probe agrees: 12 of 13 paths behave as expected, and it flags <code>/content/dam.tidy.-1.json</code> as reachable. That is the cue to add a deny rule for depth-limiting selectors.</p>
+  <h2>Limits</h2>
+  <p>This is an approximation of the Dispatcher module, not the module itself. It does not process <code>$include</code> files, so paste their contents in. It ignores fields it cannot test, such as <code>/protocol</code>. URL splitting follows the common conventions and may differ for unusual paths. Rewrites, vhost rules and CDN configuration are out of scope. Always confirm with the Dispatcher SDK or a lower environment before you deploy. For background, see the lessons on the <a href="{{ '/learn/aem/dispatcher-mental-model/' | relative_url }}">Dispatcher mental model</a>, <a href="{{ '/learn/aem/dispatcher-filters-caching-invalidation/' | relative_url }}">filters, caching and invalidation</a> and <a href="{{ '/learn/aem/project-harden-dispatcher/' | relative_url }}">hardening the Dispatcher</a>, and the post on <a href="{{ '/blog/2026/11/dispatcher-on-aem-as-a-cloud-service-caching-and-invalidation/' | relative_url }}">Dispatcher on AEM as a Cloud Service</a>.</p>
+</section>

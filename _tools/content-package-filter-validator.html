@@ -38,3 +38,17 @@ faq:
   <div id="fpOut" hidden aria-live="polite"></div>
   <p class="muted kt-hint">Reference: <a href="https://jackrabbit.apache.org/filevault/filter.html">Apache FileVault workspace filters</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/aem-project-content-package-structure">Adobe's AEM project structure</a>.</p>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>The validator reads a <code>filter.xml</code> and checks each filter root against your declared package type: application, content, container or not specified. It sorts each root into a group. Roots under <code>/apps</code> or <code>/libs</code> are treated as immutable, <code>/oak:index</code> as an index and everything else as mutable. It warns about roots that cover the whole repository, <code>/libs</code> roots (an error, as that path is reserved for Adobe's code), unknown modes, the deprecated <code>merge</code> and <code>update</code> modes, and <code>replace</code> on content, which can remove content that is not in the package. It also flags a package that mixes immutable and mutable roots, patterns that do not start with a slash or wildcard, and overlaps with earlier filters or with a second package's filter file. A missing mode is treated as replace.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>Before a code review of a new or changed content package.</li>
+    <li>When a Cloud Manager deployment fails and you suspect two packages claim the same path.</li>
+    <li>When you are splitting an old all-in-one package into code and content for Cloud Service.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>The sample button loads a content package with two filters, <code>/content/example</code> in <code>merge_properties</code> mode and <code>/content/example/en</code>, plus a second package that filters <code>/content/example/en</code>. The tool gives four warnings. The first filter overlaps the other package's root. The second uses replace, which may remove covered content that is absent from the package. The second also overlaps the first, and FileVault uses the first matching root, so check the order. Finally it overlaps the other package's root, so check contents, dependencies and install order.</p>
+  <h2>Limits</h2>
+  <p>It is a static read of the XML. It does not evaluate include and exclude patterns, open the package, see dependencies, or know the repository's state or installation order. DOCTYPE declarations and namespaced elements are rejected. An overlap is a prompt to look, not proof of a conflict, and a clean result does not guarantee a successful deployment. Run the FileVault validators and deploy to a non-production environment first. The lessons on <a href="{{ '/learn/aem/project-structure/' | relative_url }}">project structure</a> and <a href="{{ '/learn/aem/cloud-manager-pipelines/' | relative_url }}">Cloud Manager pipelines</a> explain how code and content packages are split and deployed.</p>
+</section>

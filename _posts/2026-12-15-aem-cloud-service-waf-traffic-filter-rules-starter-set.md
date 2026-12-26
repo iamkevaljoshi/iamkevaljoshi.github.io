@@ -1,11 +1,11 @@
 ---
 layout: post
 title: "WAF and traffic filter rules on AEM as a Cloud Service: a starter rule set tuned from real CDN logs"
-seo_title: "AEM Cloud Service WAF and Traffic Filter Rules: A Starter Set"
+seo_title: "AEM Cloud Service WAF and Traffic Filter Rules: Starter Set"
 description: "AEM as a Cloud Service traffic filter and WAF rules: Adobe's starter rules, per-POP rate limits, and tuning from CDN logs in log mode to avoid false positives."
 ai_summary: "AEM as a Cloud Service has two kinds of CDN rules in cdn.yaml. Standard traffic filter rules (IP, hostname, path, user agent and rate limits) are available to Sites and Forms customers. WAF rules reference WAF flags such as SQLI, XSS and ATTACK and need an Extended Security licence (formerly WAF-DDoS Protection) that must also be switched on in Cloud Manager. Adobe's current starter set blocks the ATTACK-FROM-BAD-IP flag immediately, logs the broader ATTACK flag, and adds per-IP rate limits of 100 requests per second to origin and 500 per second overall in log mode. Rate limits are counted per CDN point of presence, with windows of 1, 10 or 60 seconds and penalties of 60 to 3600 seconds. Rules should start in log mode, be tuned from CDN logs (which lag by up to five minutes and show WAF matches only for misses and passes), get allow rules for false positives, and only then move to block. A blocked request returns HTTP 406 by default."
 date: 2026-12-15 10:00:00 +0530
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 last_reviewed: 2026-12-24
 category: aem-cloud-service
 image: /assets/img/og/aem-cloud-service-waf-traffic-filter-rules-starter-set.png

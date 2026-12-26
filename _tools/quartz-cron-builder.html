@@ -38,3 +38,17 @@ faq:
   <div id="qcOut" hidden aria-live="polite"></div>
   <p class="muted kt-hint">Reference: <a href="https://www.quartz-scheduler.org/documentation/quartz-2.5.x/tutorials/crontrigger.html">Quartz cron expressions</a> and <a href="https://sling.apache.org/documentation/bundles/scheduler-service-commons-scheduler.html">Sling scheduler</a>.</p>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>The builder supports three shapes of schedule: every day, once a week on one chosen weekday, and once a month on one day from 1 to 28. You choose the hour and minute and a timezone name such as <code>Asia/Kolkata</code>. It writes a Quartz expression in the six-field form of seconds, minutes, hours, day of month, month and day of week, with <code>?</code> in whichever of the two day fields is unused. It then lists the next ten matching times, shown both in UTC and in the chosen timezone, using your browser's timezone data. The day of month stops at 28 so that every month has a match.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>You are writing a Sling scheduler configuration and want the expression right the first time.</li>
+    <li>A team in another timezone asks when a job will really run and you want a list, not a guess.</li>
+    <li>You want to check that a daylight-saving change does not move a job to an awkward hour.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>Choose weekly, Monday, hour 2, minute 30, timezone Asia/Kolkata. The expression is <code>0 30 2 ? * MON</code>. Previewing from 26 December 2026, the first three times are Monday 28 December 2026, Monday 4 January 2027 and Monday 11 January 2027, all at 02:30 local time, which is 21:00 UTC on the Sunday before. For monthly, day 1, 09:00 in Europe/London, the expression is <code>0 0 9 1 * ?</code> and the first matches are 1 January and 1 February 2027.</p>
+  <h2>Limits</h2>
+  <p>It builds only those three patterns. Ranges, lists, intervals such as every 15 minutes, and the special characters L, W and # are not supported, so write those by hand. A cron expression carries no timezone. The scheduler uses its own configured zone, so set that separately and confirm it. The preview shows when wall-clock times occur, not when the scheduler will actually fire: misfires, restarts and multiple instances can all change that. For long jobs that must survive a restart, read the post on <a href="{{ '/blog/2026/12/aem-cloud-service-sling-jobs-resumable-background-work/' | relative_url }}">Sling Jobs and resumable background work</a> and the lesson on <a href="{{ '/learn/aem/config-secrets-run-modes/' | relative_url }}">configuration and run modes</a>.</p>
+</section>

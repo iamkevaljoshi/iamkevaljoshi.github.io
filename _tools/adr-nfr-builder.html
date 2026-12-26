@@ -39,3 +39,17 @@ faq:
   <div id="anOut" hidden aria-live="polite"></div>
   <p class="muted kt-hint">Reference: <a href="https://adr.github.io/madr/">Markdown Architectural Decision Records</a>.</p>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>The builder turns a short form into a Markdown architecture decision record. The page has a title, status, date and owners, followed by four sections: context and problem, options considered, decision and rationale, and consequences and follow-up. Any section left empty is filled with "To be completed", and an empty date or owner becomes "To be agreed", so gaps stay visible. Only the title is required. You can also tick any of seven illustrative non-functional requirements (performance, availability, accessibility, security, recovery, search and observability). Each adds a short example sentence under a heading, with a reminder to define the measurement method, scope and exclusions.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>You need a consistent record of a platform choice, such as Edge Delivery Services against a traditional AEM build, before the steering group meets.</li>
+    <li>A team keeps making decisions in chat and wants a template that goes straight into a repository.</li>
+    <li>You are writing a first set of non-functional requirements and want a starting wording to argue with, not to copy.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>With the title "Use Edge Delivery Services for the marketing site", status Proposed, owners "Architecture team", short notes in each box and the Performance and Search boxes ticked, the output begins with the title as a heading and the status, date and owners as a bullet list. The four sections follow with your notes. The last section reads "Illustrative non-functional requirements", with a Performance example about LCP at the 75th percentile under 2.5 seconds over a rolling 28-day period, and a Search example about a canonical URL and robots directive on every indexable template. The numbers are placeholders from the tool's catalogue, not recommendations.</p>
+  <h2>Limits</h2>
+  <p>The tool fills a template. It does not judge whether your options are fair, whether a decision is sound or whether a target is achievable. The example requirements are illustrative and carry no authority, so agree scope, percentile, method and exclusions with stakeholders before adopting any of them. It does not save anything, so copy or download the Markdown before you leave. For the thinking behind a decision, see the lesson on <a href="{{ '/learn/aem/choosing-an-architecture/' | relative_url }}">choosing an architecture</a> and the posts on <a href="{{ '/blog/2026/11/aem-edge-delivery-services-vs-traditional-aemaacs/' | relative_url }}">Edge Delivery Services against traditional AEM as a Cloud Service</a> and the <a href="{{ '/blog/2026/11/composable-headless-or-traditional-aem-decision-framework/' | relative_url }}">composable, headless or traditional decision framework</a>.</p>
+</section>

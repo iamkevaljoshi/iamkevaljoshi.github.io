@@ -40,3 +40,17 @@ faq:
   <div id="evOut" hidden aria-live="polite"></div>
   <p class="muted kt-hint">Reference: <a href="https://developer.adobe.com/events/docs/guides/">Adobe I/O Events webhooks</a> and <a href="https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md">CloudEvents specification</a>.</p>
 </div>
+<section class="pc-about">
+  <h2>How it works</h2>
+  <p>Paste one JSON event object and name the two fields that identify it: an ID and a source. Paths are dot-separated object keys, so <code>data.eventId</code> works, but array positions do not. The tool parses the JSON, lists the top-level keys with their types, and builds a deduplication key from the pair of source and ID. Both fields must be non-empty strings. It then plays four deliveries against an in-memory set: the original, an exact duplicate, a distinct event with a different ID, and another distinct event. The first and the distinct ones are marked as new keys. The duplicate is marked as one to skip.</p>
+  <h2>When to use it</h2>
+  <ul class="list">
+    <li>You are about to write a webhook or event handler and need to decide which fields form the deduplication key.</li>
+    <li>You are explaining to a team why "at least once" delivery means the same event can arrive twice.</li>
+    <li>You suspect a provider's payload has the ID nested somewhere unexpected and want to check the path.</li>
+  </ul>
+  <h2>Worked example</h2>
+  <p>Take an event with <code>id</code> set to "event-001", <code>source</code> set to "example/provider", a <code>type</code> of "content.updated" and a <code>data</code> object. With the default paths, the tool reports the keys as string, string, string and object, and the dedupe key as <code>["example/provider","event-001"]</code>. The simulation then says: original delivery, new key; duplicate delivery, skip a completed effect; and the two distinct events, new key, with a note that ordering needs a provider-defined version. If you instead point the ID path at an object, the tool stops with an error that both fields must be non-empty strings.</p>
+  <h2>Limits</h2>
+  <p>This is an illustration, not a test of your handler. It holds its set in memory, so it says nothing about concurrent deliveries, crashes between the side effect and the marker, or retention of old keys. It does not verify signatures or validate schemas. In production the claim needs an atomic unique constraint in durable storage. Related reading: the post on <a href="{{ '/blog/2026/12/integrating-aem-app-builder-io-events-api-mesh-edge-functions/' | relative_url }}">integrating AEM with App Builder and I/O Events</a> and the one on <a href="{{ '/blog/2026/12/aem-cloud-service-sling-jobs-resumable-background-work/' | relative_url }}">Sling Jobs and resumable background work</a>.</p>
+</section>
